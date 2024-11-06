@@ -6,7 +6,7 @@ using System.Security;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace stage0
+namespace Stage0
 {
 
     partial class Program
