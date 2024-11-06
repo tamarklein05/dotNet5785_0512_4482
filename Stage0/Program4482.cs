@@ -13,7 +13,7 @@ namespace Stage0
     {
         static partial void Welcome4482()
         {
-            Console.WriteLine("Hi Tamar, I joined");
+            Console.WriteLine("Hi Tamar, I join");
         }
     }
 }
