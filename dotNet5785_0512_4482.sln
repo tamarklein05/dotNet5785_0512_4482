@@ -10,6 +10,12 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		README.md = README.md
 	EndProjectSection
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DalFacade", "DalFacade\DalFacade.csproj", "{0E709391-DF03-4120-9878-B52697846A0D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DalList", "DalList\DalList.csproj", "{A85EC2B6-F584-4907-B8A9-8C042F807DA8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DalTest", "DalTest\DalTest.csproj", "{3EE67C12-F135-499F-9789-63A2F5657873}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -20,6 +26,18 @@ Global
 		{A8F5D5A6-61FD-4C89-967C-E8F96E49C451}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A8F5D5A6-61FD-4C89-967C-E8F96E49C451}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A8F5D5A6-61FD-4C89-967C-E8F96E49C451}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0E709391-DF03-4120-9878-B52697846A0D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0E709391-DF03-4120-9878-B52697846A0D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0E709391-DF03-4120-9878-B52697846A0D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0E709391-DF03-4120-9878-B52697846A0D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A85EC2B6-F584-4907-B8A9-8C042F807DA8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A85EC2B6-F584-4907-B8A9-8C042F807DA8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A85EC2B6-F584-4907-B8A9-8C042F807DA8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A85EC2B6-F584-4907-B8A9-8C042F807DA8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3EE67C12-F135-499F-9789-63A2F5657873}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3EE67C12-F135-499F-9789-63A2F5657873}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3EE67C12-F135-499F-9789-63A2F5657873}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3EE67C12-F135-499F-9789-63A2F5657873}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
