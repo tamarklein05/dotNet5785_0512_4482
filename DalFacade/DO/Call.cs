@@ -15,18 +15,18 @@ namespace DO;
 public record Call
 (
     int Id,
-    Enum TypeOfCall,
-    string Description,
-    string Adress,
-    double Latitude,
-    double Longtitude,
-    DateTime OpeningTime,
-    DateTime MaxTime
+    Enum? TypeOfCall,
+    string? Description,
+    string? Adress,
+    double? Latitude,
+    double? Longtitude,
+    DateTime? OpeningTime,
+    DateTime? MaxTime
 )
 {
     /// <summary>
     /// Default constructor for stage 3
     /// </summary>
-    public Call() : this(0, null, null, null,  0, 0, "0000/00/00", "1998/04/30") { }
+    public Call() : this(0, null, null, null,  0, 0, null, null) { }
 
 }

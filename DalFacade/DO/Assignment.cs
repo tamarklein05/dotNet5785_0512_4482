@@ -14,15 +14,15 @@ namespace DO;
 public record Assignment
 (
     int Id,
-    int CallId,
-    int VolunteerId,
-    DateTime TimeOfCall,
-    DateTime EndOfCall,
-    Enum TypeOfEnd
+    int? CallId,
+    int? VolunteerId,
+    DateTime? TimeOfCall,
+    DateTime? EndOfCall,
+    Enum? TypeOfEnd
 )
 {
 /// <summary>
 /// Default constructor for stage 3
 /// </summary>
-public Assignment() : this(0, 0, 0, "0000/00/00", "0000/00/00", 0) { }
+public Assignment() : this(0, 0, 0, null, null, null) { }
 }
