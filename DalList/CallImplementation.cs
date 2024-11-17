@@ -18,7 +18,7 @@ public class CallImplementation : ICall
     {
         if (Read(id) == null)
         {
-            throw new NotImplementedException($"Student with ID={id} doesn't exist");
+            throw new NotImplementedException($"Call with ID={id} doesn't exist");
         }
         else
         {
@@ -53,6 +53,6 @@ public class CallImplementation : ICall
             DataSource.Calls.Remove(Read(item.Id));
             DataSource.Calls.Add(item);
         }
-        throw new NotImplementedException($"Student with ID={item.Id} doesn't exist");
+        throw new NotImplementedException($"Call with ID={item.Id} doesn't exist");
     }
 }

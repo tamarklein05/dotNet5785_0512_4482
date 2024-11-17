@@ -9,7 +9,7 @@ public class AssignmentImplementation : IAssignment
     {
         if (Read(item.Id) != null)
         {
-            throw new NotImplementedException($"Student with ID={item.Id} already exist");
+            throw new NotImplementedException($"Assignment with ID={item.Id} already exist");
         }
         else
         {
@@ -21,7 +21,7 @@ public class AssignmentImplementation : IAssignment
     {
         if (Read(id) == null)
         {
-            throw new NotImplementedException($"Student with ID={id} doesn't exist");
+            throw new NotImplementedException($"Assignment with ID={id} doesn't exist");
         }
         else
         {
@@ -56,6 +56,6 @@ public class AssignmentImplementation : IAssignment
             DataSource.Assignments.Remove(Read(item.Id));
             DataSource.Assignments.Add(item);
         }
-        throw new NotImplementedException($"Student with ID={item.Id} doesn't exist");
+        throw new NotImplementedException($"Assignment with ID={item.Id} doesn't exist");
     }
 }
