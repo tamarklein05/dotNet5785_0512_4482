@@ -27,7 +27,7 @@ public record Volunteer
     string? Address,
     double? Latitude,
     double? Longitude,
-    Enum Assignment,
+    Enum Job,
     Boolean IsActive,
     double? MaxDistance,
     Enum TypeOfDistance
