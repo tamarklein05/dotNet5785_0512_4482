@@ -137,7 +137,7 @@ public static class Initialization
 
         for (int i = 0; i < 50; i++)
         {
-            int Id;
+            
             Enum? TypeOfCall = (Calls)Enum.ToObject(typeof(Calls), i % 15 / 3);
             string? Description = Descriptions[i % 15];
             string? Adress = addresses[i];
@@ -145,20 +145,20 @@ public static class Initialization
             double? Longtitude = longtitudes[i];
             DateTime? OpeningTime = ;
             DateTime ? MaxTime = ;
+            s_dalCall.Create(new(0,TypeOfCall, Description, Adress
+           , Latitude, Longtitude, OpeningTime, MaxTime));
 
-         
 
 
         }
     }
     private static void createAssignments()
     {
-        int Id = s_dalConfig.NextAssignmentId; ;
-        int CallId=Calls.;
+       
         int VolunteerId =;
-        DateTime? TimeOfCall =Call.
-         EndOfCall =
-         TypeOfEnd =
+        DateTime? TimeOfCall = Call;
+        DateTime? EndOfCall =;
+        Enum TypeOfEnd =; 
          asimebt=new(0,)
          
 
