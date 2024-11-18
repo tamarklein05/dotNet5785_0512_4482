@@ -20,7 +20,7 @@ public static class Initialization
         string[] VolunteerNames =
         { "Dani Levy", "Eli Amar", "Yair Cohen", "Ariela Levin", "Dina Klein",
           "Shira Israelof","Shaul Menachem","Shiri Shabtay","Orly Lev","Ishay Shimon",
-          "Tamar Ashkenazi","Yonatan Biton", "Ariel Niv","Daniel Katz","Michal Chemed"};
+          "Tamar Ashkenazi","Yonatan Biton", "Ariel Niv","Daniel Katz","Michal Chemed","Tamarrrrr"};
         
         string[] VolunteerPhoneNumbers =
         { "0525744777", "0545832866", "0545877664", "0548789756", "0543678921",
