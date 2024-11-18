@@ -153,13 +153,14 @@ public static class Initialization
     }
     private static void createAssignments()
     {
-        int Id;
-        int CallId;
-        int VolunteerId = new Random().Next()
-         TimeOfCall =
+        int Id = s_dalConfig.NextAssignmentId; ;
+        int CallId=Calls.;
+        int VolunteerId =;
+        DateTime? TimeOfCall =Call.
          EndOfCall =
          TypeOfEnd =
-
+         asimebt=new(0,)
+         
 
 
     }

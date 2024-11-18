@@ -90,7 +90,7 @@ namespace DalTest
                         Console.WriteLine(s_dalVolunteer.ReadAll());
                         break;
                     case "4":
-
+                        updateVolunteer();
                         break;
                     case "5":
                         Console.WriteLine("Please enter a volunteer id:");
@@ -110,11 +110,19 @@ namespace DalTest
             }
 
         }
-        private static void createVolunteer()
+
+        private static void updateVolunteer()
+        {
+            s_dalVolunteer.Update(VolunteerInput());
+
+        }
+
+        
+        private static Volunteer VolunteerInput()
         {
             Console.Write("Enter volunteer's name: ");
-            int id = int.Parse (Console.ReadLine());
-            
+            int id = int.Parse(Console.ReadLine());
+
             Console.Write("Enter volunteer's name: ");
             string name = Console.ReadLine();
 
@@ -124,7 +132,7 @@ namespace DalTest
             Console.Write("Enter email address: ");
             string email = Console.ReadLine();
 
-            Console.Write("Enter address: ");
+            Console.Write("Enter password: ");
             string? password = Console.ReadLine();
 
             Console.Write("Enter address: ");
@@ -148,11 +156,17 @@ namespace DalTest
             Console.Write("Enter Type Of Distance: ");
             Enum typeOfDistance = (TypeOfDistance)Enum.ToObject(typeof(TypeOfDistance), Console.ReadLine());
 
-            Volunteer volunteer = new Volunteer(id,name,phoneNumber,email,password, address,
-                latitude, longtitude, job, isActive, maxDistance, typeOfDistance);
-            s_dalVolunteer.Create(volunteer);
+            Volunteer volunteer = new Volunteer(id, name, phoneNumber, email, password, address,
+              latitude, longtitude, job, isActive, maxDistance, typeOfDistance);
+            return volunteer;
+        }
+        private static void createVolunteer()
+        {
+
+            s_dalVolunteer.Create(VolunteerInput());
 
         }
+
         private static void readVolunteer()
         {
             Console.WriteLine("Please enter a volunteer id:");
@@ -186,7 +200,7 @@ namespace DalTest
                         Console.WriteLine(s_dalCall.ReadAll());
                         break;
                     case "4":
-
+                        updateCall();
                         break;
                     case "5":
                         Console.WriteLine("Please enter a call id:");
@@ -207,6 +221,55 @@ namespace DalTest
 
         }
 
+        private static void updateCall()
+        {
+            s_dalCall.Update(CallInput());
+        }
+
+        private static void readCall()
+        {
+            Console.WriteLine("Please enter a call id:");
+            int id = int.Parse(Console.ReadLine());
+            Console.WriteLine(s_dalCall.Read(id));
+        }
+
+        private static void createCall()
+        {
+            s_dalCall.Create(CallInput());
+        }
+
+        private static Call CallInput()
+        {
+            Console.Write("Enter Call's id: ");
+            int id = int.Parse(Console.ReadLine());
+
+            Console.Write("Enter Type Of Call: ");
+            Enum typeofcall = (Calls)Enum.ToObject(typeof(Calls), Console.ReadLine());
+
+            Console.Write("Enter Description: ");
+            string description = Console.ReadLine();
+
+            Console.Write("Enter call address: ");
+            string address = Console.ReadLine();
+
+            Console.Write("Enter latitude: ");
+            double? latitude = double.Parse(Console.ReadLine());
+
+            Console.Write("Enter longtitude: ");
+            double? longtitude = double.Parse(Console.ReadLine());
+
+            Console.Write("Enter an opening time: ");
+            DateTime openingTime = DateTime.Parse(Console.ReadLine());
+
+
+            Console.Write("Enter maximum time: ");
+            DateTime? maxtime = DateTime.Parse(Console.ReadLine());
+
+            
+            Call call = new Call (id, typeofcall, description, address, latitude, longtitude,
+             openingTime, maxtime);
+            return call;
+        }
         public static void subMenuAssignment()
         {
             bool exit = false;
