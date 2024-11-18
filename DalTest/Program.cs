@@ -230,25 +230,21 @@ namespace DalTest
                 Console.WriteLine("==== Config Menu ====");
                 Console.WriteLine("1. Add Minute");
                 Console.WriteLine("2.Add Hour");
-                Console.WriteLine("3. ");
-                Console.WriteLine("4. Current Clock");
-                Console.WriteLine("5.  Delete ");
-                Console.WriteLine("6. DeleteAll");
-                Console.WriteLine("7. Reset");
+                Console.WriteLine("3. Current Clock");
+                Console.WriteLine("4.  Delete ");
+                Console.WriteLine("5. DeleteAll");
+                Console.WriteLine("6. Reset");
                 Console.WriteLine("0. Exit");
                 Console.Write("Please choose an option: ");
                 switch (Console.ReadLine())
                 {
                     case "1":
-                        s_dalConfig.Clock = s_dalConfig.Clock.AddHours(1);
-                        break;
-                    case "2":
                         s_dalConfig.Clock = s_dalConfig.Clock.AddMinutes(1);
                         break;
-                    case "3":
-
+                    case "2":
+                        s_dalConfig.Clock = s_dalConfig.Clock.AddHours(1);
                         break;
-                    case "4":
+                    case "3":
                         Console.WriteLine(s_dalConfig.Clock);
                         break;
                     case "5":
@@ -272,7 +268,67 @@ namespace DalTest
             }
         }
        
-        private static Call CallInput()
+       
+        
+        private static void createVolunteer()
+        {
+            Console.Write("Enter volunteer's Id: ");
+            if (!int.TryParse(Console.ReadLine(), out int id))
+                throw new Exception("Invalid Id");
+
+            Console.Write("Enter volunteer's name: ");
+            string name = Console.ReadLine();
+
+
+            Console.Write("Enter phone number: ");
+            string phoneNumber = Console.ReadLine();
+
+            Console.Write("Enter email address: ");
+            string email = Console.ReadLine();
+
+            Console.Write("Enter password: ");
+            string? password = Console.ReadLine();
+
+            Console.Write("Enter address: ");
+            string? address = Console.ReadLine();
+
+            Console.Write("Enter latitude: ");
+            if (!double.TryParse(Console.ReadLine(), out double latitude))
+                throw new Exception("Invalid latitude");
+           
+
+            Console.Write("Enter longtitude: ");
+            if (!double.TryParse(Console.ReadLine(), out double longtitude))
+                throw new Exception("Invalid longtitude");
+           
+
+            Console.Write("Enter job: ");
+            if (!Enum.TryParse(Console.ReadLine(), out Enum job))
+                throw new Exception("Invalid input");
+
+            
+
+            Console.Write("Enter Activness status: ");
+            if (!bool.TryParse(Console.ReadLine(), out bool isActive))
+                throw new Exception("Invalid input");
+
+           
+
+            Console.Write("Enter maximum distance: ");
+            if (!double.TryParse(Console.ReadLine(), out double maxDistance))
+                throw new Exception("Invalid input");
+           
+
+            Console.Write("Enter Type Of Distance: ");
+            Enum typeOfDistance = (TypeOfDistance)Enum.ToObject(typeof(TypeOfDistance), Console.ReadLine());
+
+            Volunteer volunteer = new Volunteer(id, name, phoneNumber, email, password, address,
+              latitude, longtitude, job, isActive, maxDistance, typeOfDistance);
+
+            s_dalVolunteer.Create(volunteer);
+
+        }
+        private static void createCall()
         {
             Console.Write("Enter Call's id: ");
             int id = int.Parse(Console.ReadLine());
@@ -302,18 +358,46 @@ namespace DalTest
 
             Call call = new Call(id, typeofcall, description, address, latitude, longtitude,
              openingTime, maxtime);
-            return call;
+            s_dalCall.Create(call);
         }
-        
-        private static void createVolunteer()
+
+        private static void createAssignment()
         {
-            Console.Write("Enter volunteer's Id: ");
+            Console.Write("Enter Assignment's Id: ");
             if (!int.TryParse(Console.ReadLine(), out int id))
                 throw new Exception("Invalid Id");
 
-            Console.Write("Enter volunteer's name: ");
-            if (!string.TryParse(Console.ReadLine(), out string name))
+            Console.Write("Enter a call Id: ");
+            if (!int.TryParse(Console.ReadLine(), out int callId))
+                throw new Exception("Invalid Id"); 
+
+            Console.Write("Enter a Volunteer Id : ");
+            if (!int.TryParse(Console.ReadLine(), out int volunteerId))
                 throw new Exception("Invalid Id");
+
+            Console.Write("Enter a time of call: ");
+            DateTime timeOfCall = DateTime.Parse(Console.ReadLine());
+
+            Console.Write("Enter a end of call: ");
+            DateTime endOfCall = DateTime.Parse(Console.ReadLine());
+
+            Console.Write("Enter type of end: ");
+            Enum typeofend = (CallStatus)Enum.ToObject(typeof(CallStatus), Console.ReadLine());
+
+            s_dalAssignment.Create(new(id, callId, volunteerId, timeOfCall, endOfCall, typeofend));
+
+        }
+        private static void updateVolunteer()
+        {
+
+            Console.WriteLine("Please enter a volunteer's id:");
+            if (!int.TryParse(Console.ReadLine(), out int id))
+                throw new Exception("Invalid Id");
+            Console.WriteLine(s_dalVolunteer?.Read(id));
+
+
+            Console.Write("Enter updated volunteer's name: ");
+            string name = Console.ReadLine();
 
             Console.Write("Enter phone number: ");
             string phoneNumber = Console.ReadLine();
@@ -328,48 +412,103 @@ namespace DalTest
             string? address = Console.ReadLine();
 
             Console.Write("Enter latitude: ");
-            double? latitude = double.Parse(Console.ReadLine());
+            if (!double.TryParse(Console.ReadLine(), out double latitude))
+                throw new Exception("Invalid latitude");
+
 
             Console.Write("Enter longtitude: ");
-            double? longtitude = double.Parse(Console.ReadLine());
+            if (!double.TryParse(Console.ReadLine(), out double longtitude))
+                throw new Exception("Invalid longtitude");
+
 
             Console.Write("Enter job: ");
-            Enum job = (Job)Enum.ToObject(typeof(Job), Console.ReadLine());
+            if (!Enum.TryParse(Console.ReadLine(), out Enum job))
+                throw new Exception("Invalid input");
+
+
 
             Console.Write("Enter Activness status: ");
-            bool isActive = bool.Parse(Console.ReadLine());
+            if (!bool.TryParse(Console.ReadLine(), out bool isActive))
+                throw new Exception("Invalid input");
 
-            Console.Write("Enter maximum distanc: ");
-            double? maxDistance = double.Parse(Console.ReadLine());
+
+
+            Console.Write("Enter maximum distance: ");
+            if (!double.TryParse(Console.ReadLine(), out double maxDistance))
+                throw new Exception("Invalid input");
+
 
             Console.Write("Enter Type Of Distance: ");
             Enum typeOfDistance = (TypeOfDistance)Enum.ToObject(typeof(TypeOfDistance), Console.ReadLine());
 
             Volunteer volunteer = new Volunteer(id, name, phoneNumber, email, password, address,
               latitude, longtitude, job, isActive, maxDistance, typeOfDistance);
-            
 
-
-        }
-        private static void createCall()
-        {
-            s_dalCall.Create(CallInput());
-        }
-
-        private static void createAssignment()
-        {
-
-        }
-        private static void updateVolunteer()
-        {
-            s_dalVolunteer.Update(VolunteerInput());
+            s_dalVolunteer.Update(volunteer);
 
         }
         private static void updateCall()
         {
-            s_dalCall.Update(CallInput());
-        }
+            Console.WriteLine("Please enter a call's id:");
+            if (!int.TryParse(Console.ReadLine(), out int id))
+                throw new Exception("Invalid Id");
+            Console.WriteLine(s_dalCall?.Read(id));
 
+            Console.Write("Enter Type Of Call: ");
+            Enum typeofcall = (Calls)Enum.ToObject(typeof(Calls), Console.ReadLine());
+
+            Console.Write("Enter Description: ");
+            string description = Console.ReadLine();
+
+            Console.Write("Enter call address: ");
+            string address = Console.ReadLine();
+
+            Console.Write("Enter latitude: ");
+            double? latitude = double.Parse(Console.ReadLine());
+
+            Console.Write("Enter longtitude: ");
+            double? longtitude = double.Parse(Console.ReadLine());
+
+            Console.Write("Enter an opening time: ");
+            DateTime openingTime = DateTime.Parse(Console.ReadLine());
+
+
+            Console.Write("Enter maximum time: ");
+            DateTime? maxtime = DateTime.Parse(Console.ReadLine());
+
+
+            Call call = new Call(id, typeofcall, description, address, latitude, longtitude,
+             openingTime, maxtime);
+            s_dalCall.Update(call);
+        }
+        private static void updateAssignment()
+        {
+            Console.Write("Enter Assignment's Id: ");
+            if (!int.TryParse(Console.ReadLine(), out int id))
+                throw new Exception("Invalid Id");
+            Console.WriteLine(s_dalAssignment?.Read(id));
+
+
+            Console.Write("Enter a call id: ");
+            int callId = int.Parse(Console.ReadLine());
+
+            Console.Write("Enter a Volunteer Id: ");
+            int volunteerId = int.Parse(Console.ReadLine());
+
+            Console.Write("Enter a time of call: ");
+            DateTime timeofcall = DateTime.Parse(Console.ReadLine());
+
+            Console.Write("Enter a end of call: ");
+            DateTime endofcall = DateTime.Parse(Console.ReadLine());
+
+            Console.Write("Enter Type Of end: ");
+            Enum typeofend = (CallStatus)Enum.ToObject(typeof(CallStatus), Console.ReadLine());
+
+
+            s_dalAssignment.Update(new(id, callId, volunteerId, timeofcall, endofcall, typeofend));
+
+
+        }
         private static void readVolunteer()
         {
             Console.WriteLine("Please enter a volunteer's id:");
@@ -383,12 +522,24 @@ namespace DalTest
             Console.WriteLine("Please enter a call id:");
             if (!int.TryParse(Console.ReadLine(), out int id))
                 throw new Exception("Invalid Id");
+            Console.WriteLine(s_dalCall.Read(id));
         }
 
+        private static void readAssignment()
+        {
+            Console.WriteLine("Please enter a Assignment's id:");
+            if (!int.TryParse(Console.ReadLine(), out int id))
+                throw new Exception("Invalid Id");
+
+            Console.WriteLine(s_dalAssignment?.Read(id));
+        }
         private static void displayAll()
         {
             displayVolunteer();
+            displayCall();
+            displayAssignment();
         }
+
         private static void displayVolunteer()
         {
             var volunteers = s_dalVolunteer.ReadAll();
@@ -403,6 +554,15 @@ namespace DalTest
             foreach (var call in calls)
             {
                 Console.WriteLine(call);
+            }
+        }
+
+        private static void displayAssignment()
+        {
+            var assignments = s_dalAssignment.ReadAll();
+            foreach (var assignment in assignments)
+            {
+                Console.WriteLine(assignment);
             }
         }
         static void Main(string[] args)
