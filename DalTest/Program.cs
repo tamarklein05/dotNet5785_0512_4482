@@ -15,6 +15,7 @@ namespace DalTest
         private static IConfig? s_dalConfig = new ConfigImplementation();
         public static void MainMenu()
         {
+            Menu choice;
             bool exit = false;
             while (exit == false)
             {
@@ -24,37 +25,41 @@ namespace DalTest
                 Console.WriteLine("3. Assignment");
                 Console.WriteLine("4. Initialization");
                 Console.WriteLine("5. Display Data ");
-                Console.WriteLine("6. Config");
+                Console.WriteLine("6. Configuration");
                 Console.WriteLine("7. Reset Data");
                 Console.WriteLine("0. Exit Menu");
                 Console.Write("Please choose an option: ");
-                switch (Console.ReadLine())
+                
+                if (!int.TryParse(Console.ReadLine(), out int numChoice))
+                    throw new Exception("Invalid choice");
+                choice = (Menu)numChoice;
+                switch (choice)
                 {
-                    case "1":
+                    case Menu.Volunteer:
                         subMenuVolunteer();
                         break;
-                    case "2":
+                    case Menu.Call:
                         subMenuCall();
                         break;
-                    case "3":
+                    case Menu.Assignment:
                         subMenuAssignment();
                         break;
-                    case "4":
+                    case Menu.Initialization:
                         Initialization.Do(s_dalVolunteer, s_dalCall, s_dalAssignment, s_dalConfig);
                         break;
-                    case "5":
+                    case Menu.ViewAll:
                         displayAll();
                         break;
-                    case "6":
+                    case Menu.Config:
                         subMenuConfig();
                         break;
-                    case "7":
+                    case Menu.DeleteAll:
                         s_dalVolunteer.DeleteAll();
                         s_dalCall.DeleteAll();
                         s_dalAssignment.DeleteAll();
                         s_dalConfig.Reset();
                         break;
-                    case "0":
+                    case Menu.Exit:
                         exit = true;
                         break;
                     default:
@@ -66,6 +71,7 @@ namespace DalTest
         }
         private static void subMenuVolunteer()
         {
+            SubMenu choice;
             bool exit = false;
             while (exit == false)
             {
@@ -75,32 +81,36 @@ namespace DalTest
                 Console.WriteLine("3. ReadAll");
                 Console.WriteLine("4. Update");
                 Console.WriteLine("5. Delete");
-                Console.WriteLine("6. DeleteAll");
+                Console.WriteLine("6. Delete All");
                 Console.WriteLine("0. Exit");
-                Console.Write("Please choose an option: ");
-                switch (Console.ReadLine())
+                Console.Write("Please choose an option:");
+                if (!int.TryParse(Console.ReadLine(), out int numChoice))
+                    throw new Exception("Invalid choice");
+                choice = (SubMenu)numChoice;
+                switch (choice)
                 {
-                    case "1":
+                    case SubMenu.Create:
                         createVolunteer();
                         break;
-                    case "2":
+                    case SubMenu.Read:
                         readVolunteer();
                         break;
-                    case "3":
-                        Console.WriteLine(s_dalVolunteer.ReadAll());
+                    case SubMenu.ReadAll:
+                        displayVolunteer();
                         break;
-                    case "4":
+                    case SubMenu.Update:
                         updateVolunteer();
                         break;
-                    case "5":
+                    case SubMenu.Delete:
                         Console.WriteLine("Please enter a volunteer id:");
-                        int id = int.Parse(Console.ReadLine());
+                        if (!int.TryParse(Console.ReadLine(), out int id))
+                            throw new Exception("Id is invalid!");
                         s_dalVolunteer.Delete(id);
                         break;
-                    case "6":
+                    case SubMenu.DeleteAll:
                         s_dalVolunteer.DeleteAll();
                         break;
-                    case "0":
+                    case SubMenu.Exit:
                         exit = true;
                         break;
                     default:
@@ -110,21 +120,200 @@ namespace DalTest
             }
 
         }
-
-        private static void updateVolunteer()
+        private static void subMenuCall()
         {
-            s_dalVolunteer.Update(VolunteerInput());
+            SubMenu choice;
+            bool exit = false;
+            while (exit == false)
+            {
+                Console.WriteLine("==== Call Menu ====");
+                Console.WriteLine("1. Create");
+                Console.WriteLine("2.Read");
+                Console.WriteLine("3. ReadAll");
+                Console.WriteLine("4. Update");
+                Console.WriteLine("5.  Delete ");
+                Console.WriteLine("6. DeleteAll");
+                Console.WriteLine("0. Exit");
+                Console.Write("Please choose an option: ");
+
+                if (!int.TryParse(Console.ReadLine(), out int numChoice))
+                    throw new Exception("Invalid choice");
+                
+                choice = (SubMenu)numChoice;
+                switch (choice)
+                {
+                    case SubMenu.Create:
+                        createCall();
+                        break;
+                    case SubMenu.Read:
+                        readCall();
+                        break;
+                    case SubMenu.ReadAll:
+                        Console.WriteLine(s_dalCall.ReadAll());
+                        break;
+                    case SubMenu.Update:
+                        updateCall();
+                        break;
+                    case SubMenu.Delete:
+                        Console.WriteLine("Please enter a volunteer id:");
+                        if (!int.TryParse(Console.ReadLine(), out int id))
+                            throw new Exception("Id is invalid!");
+                        break;
+                    case SubMenu.DeleteAll:
+                        s_dalCall.DeleteAll();
+                        break;
+                    case SubMenu.Exit:
+                        exit = true;
+                        break;
+                    default:
+                        Console.WriteLine("Invalid option, please try again.");
+                        break;
+                }
+            }
 
         }
-
-        
-        private static Volunteer VolunteerInput()
+        public static void subMenuAssignment()
         {
-            Console.Write("Enter volunteer's name: ");
+            SubMenu choice;
+            bool exit = false;
+            while (exit == false)
+            {
+                Console.WriteLine("==== Assignment Menu ====");
+                Console.WriteLine("1. Create");
+                Console.WriteLine("2.Read");
+                Console.WriteLine("3. ReadAll");
+                Console.WriteLine("4. Update");
+                Console.WriteLine("5.  Delete ");
+                Console.WriteLine("6. DeleteAll");
+                Console.WriteLine("0. Exit");
+                Console.Write("Please choose an option: ");
+
+                if (!int.TryParse(Console.ReadLine(), out int numChoice))
+                    throw new Exception("Invalid choice");
+                choice = (SubMenu)numChoice;
+                switch (choice)
+                {
+                    case SubMenu.Create:
+                        createAssignment();
+                        break;
+                    case SubMenu.Read:
+                        readAssignment();
+                        break;
+                    case SubMenu.ReadAll:
+                        Console.WriteLine(s_dalAssignment.ReadAll());
+                        break;
+                    case SubMenu.Update:
+
+                        break;
+                    case SubMenu.Delete:
+                        Console.WriteLine("Please enter an Assignment id:");
+                        int id = int.Parse(Console.ReadLine());
+                        s_dalAssignment.Delete(id);
+                        break;
+                    case SubMenu.DeleteAll:
+                        s_dalAssignment.DeleteAll();
+                        break;
+                    case SubMenu.Exit:
+                        exit = true;
+                        break;
+                    default:
+                        Console.WriteLine("Invalid option, please try again.");
+                        break;
+                }
+            }
+        }
+        private static void subMenuConfig()
+        {
+            bool exit = false;
+            while (exit == false)
+            {
+                Console.WriteLine("==== Config Menu ====");
+                Console.WriteLine("1. Add Minute");
+                Console.WriteLine("2.Add Hour");
+                Console.WriteLine("3. ");
+                Console.WriteLine("4. Current Clock");
+                Console.WriteLine("5.  Delete ");
+                Console.WriteLine("6. DeleteAll");
+                Console.WriteLine("7. Reset");
+                Console.WriteLine("0. Exit");
+                Console.Write("Please choose an option: ");
+                switch (Console.ReadLine())
+                {
+                    case "1":
+                        s_dalConfig.Clock = s_dalConfig.Clock.AddHours(1);
+                        break;
+                    case "2":
+                        s_dalConfig.Clock = s_dalConfig.Clock.AddMinutes(1);
+                        break;
+                    case "3":
+
+                        break;
+                    case "4":
+                        Console.WriteLine(s_dalConfig.Clock);
+                        break;
+                    case "5":
+                        Console.WriteLine("Please enter an Assignment id:");
+                        int id = int.Parse(Console.ReadLine());
+                        s_dalAssignment.Delete(id);
+                        break;
+                    case "6":
+                        s_dalAssignment.DeleteAll();
+                        break;
+                    case "7":
+                        s_dalConfig.Reset();
+                        break;
+                    case "0":
+                        exit = true;
+                        break;
+                    default:
+                        Console.WriteLine("Invalid option, please try again.");
+                        break;
+                }
+            }
+        }
+       
+        private static Call CallInput()
+        {
+            Console.Write("Enter Call's id: ");
             int id = int.Parse(Console.ReadLine());
 
+            Console.Write("Enter Type Of Call: ");
+            Enum typeofcall = (Calls)Enum.ToObject(typeof(Calls), Console.ReadLine());
+
+            Console.Write("Enter Description: ");
+            string description = Console.ReadLine();
+
+            Console.Write("Enter call address: ");
+            string address = Console.ReadLine();
+
+            Console.Write("Enter latitude: ");
+            double? latitude = double.Parse(Console.ReadLine());
+
+            Console.Write("Enter longtitude: ");
+            double? longtitude = double.Parse(Console.ReadLine());
+
+            Console.Write("Enter an opening time: ");
+            DateTime openingTime = DateTime.Parse(Console.ReadLine());
+
+
+            Console.Write("Enter maximum time: ");
+            DateTime? maxtime = DateTime.Parse(Console.ReadLine());
+
+
+            Call call = new Call(id, typeofcall, description, address, latitude, longtitude,
+             openingTime, maxtime);
+            return call;
+        }
+        
+        private static void createVolunteer()
+        {
+            Console.Write("Enter volunteer's Id: ");
+            if (!int.TryParse(Console.ReadLine(), out int id))
+                throw new Exception("Invalid Id");
+
             Console.Write("Enter volunteer's name: ");
-            string name = Console.ReadLine();
+            if (!string.TryParse(Console.ReadLine(), out string name))
+                throw new Exception("Invalid Id");
 
             Console.Write("Enter phone number: ");
             string phoneNumber = Console.ReadLine();
@@ -158,217 +347,64 @@ namespace DalTest
 
             Volunteer volunteer = new Volunteer(id, name, phoneNumber, email, password, address,
               latitude, longtitude, job, isActive, maxDistance, typeOfDistance);
-            return volunteer;
-        }
-        private static void createVolunteer()
-        {
+            
 
-            s_dalVolunteer.Create(VolunteerInput());
 
         }
-
-        private static void readVolunteer()
-        {
-            Console.WriteLine("Please enter a volunteer id:");
-            int id = int.Parse(Console.ReadLine());
-            Console.WriteLine(s_dalVolunteer.Read(id));
-        }
-
-        private static void subMenuCall()
-        {
-            bool exit = false;
-            while (exit == false)
-            {
-                Console.WriteLine("==== Call Menu ====");
-                Console.WriteLine("1. Create");
-                Console.WriteLine("2.Read");
-                Console.WriteLine("3. ReadAll");
-                Console.WriteLine("4. Update");
-                Console.WriteLine("5.  Delete ");
-                Console.WriteLine("6. DeleteAll");
-                Console.WriteLine("0. Exit");
-                Console.Write("Please choose an option: ");
-                switch (Console.ReadLine())
-                {
-                    case "1":
-                        createCall();
-                        break;
-                    case "2":
-                        readCall();
-                        break;
-                    case "3":
-                        Console.WriteLine(s_dalCall.ReadAll());
-                        break;
-                    case "4":
-                        updateCall();
-                        break;
-                    case "5":
-                        Console.WriteLine("Please enter a call id:");
-                        int id = int.Parse(Console.ReadLine());
-                        s_dalCall.Delete(id);
-                        break;
-                    case "6":
-                        s_dalCall.DeleteAll();
-                        break;
-                    case "0":
-                        exit = true;
-                        break;
-                    default:
-                        Console.WriteLine("Invalid option, please try again.");
-                        break;
-                }
-            }
-
-        }
-
-        private static void updateCall()
-        {
-            s_dalCall.Update(CallInput());
-        }
-
-        private static void readCall()
-        {
-            Console.WriteLine("Please enter a call id:");
-            int id = int.Parse(Console.ReadLine());
-            Console.WriteLine(s_dalCall.Read(id));
-        }
-
         private static void createCall()
         {
             s_dalCall.Create(CallInput());
         }
 
-        private static Call CallInput()
+        private static void createAssignment()
         {
-            Console.Write("Enter Call's id: ");
-            int id = int.Parse(Console.ReadLine());
 
-            Console.Write("Enter Type Of Call: ");
-            Enum typeofcall = (Calls)Enum.ToObject(typeof(Calls), Console.ReadLine());
+        }
+        private static void updateVolunteer()
+        {
+            s_dalVolunteer.Update(VolunteerInput());
 
-            Console.Write("Enter Description: ");
-            string description = Console.ReadLine();
+        }
+        private static void updateCall()
+        {
+            s_dalCall.Update(CallInput());
+        }
 
-            Console.Write("Enter call address: ");
-            string address = Console.ReadLine();
-
-            Console.Write("Enter latitude: ");
-            double? latitude = double.Parse(Console.ReadLine());
-
-            Console.Write("Enter longtitude: ");
-            double? longtitude = double.Parse(Console.ReadLine());
-
-            Console.Write("Enter an opening time: ");
-            DateTime openingTime = DateTime.Parse(Console.ReadLine());
-
-
-            Console.Write("Enter maximum time: ");
-            DateTime? maxtime = DateTime.Parse(Console.ReadLine());
-
+        private static void readVolunteer()
+        {
+            Console.WriteLine("Please enter a volunteer's id:");
+            if (!int.TryParse(Console.ReadLine(), out int id))
+                throw new Exception("Invalid Id");
             
-            Call call = new Call (id, typeofcall, description, address, latitude, longtitude,
-             openingTime, maxtime);
-            return call;
+            Console.WriteLine(s_dalVolunteer?.Read(id));
         }
-        public static void subMenuAssignment()
+        private static void readCall()
         {
-            bool exit = false;
-            while (exit == false)
-            {
-                Console.WriteLine("==== Assignment Menu ====");
-                Console.WriteLine("1. Create");
-                Console.WriteLine("2.Read");
-                Console.WriteLine("3. ReadAll");
-                Console.WriteLine("4. Update");
-                Console.WriteLine("5.  Delete ");
-                Console.WriteLine("6. DeleteAll");
-                Console.WriteLine("0. Exit");
-                Console.Write("Please choose an option: ");
-                switch (Console.ReadLine())
-                {
-                    case "1":
-                        createAssignment();
-                        break;
-                    case "2":
-                        readAssignment();
-                        break;
-                    case "3":
-                        Console.WriteLine(s_dalAssignment.ReadAll());
-                        break;
-                    case "4":
+            Console.WriteLine("Please enter a call id:");
+            if (!int.TryParse(Console.ReadLine(), out int id))
+                throw new Exception("Invalid Id");
+        }
 
-                        break;
-                    case "5":
-                        Console.WriteLine("Please enter an Assignment id:");
-                        int id = int.Parse(Console.ReadLine());
-                        s_dalAssignment.Delete(id);
-                        break;
-                    case "6":
-                        s_dalAssignment.DeleteAll();
-                        break;
-                    case "0":
-                        exit = true;
-                        break;
-                    default:
-                        Console.WriteLine("Invalid option, please try again.");
-                        break;
-                }
-            }
-        }
-        private static void subMenuConfig()
-        {
-            bool exit = false;
-            while (exit == false)
-            {
-                Console.WriteLine("==== Config Menu ====");
-                Console.WriteLine("1. Add Minute");
-                Console.WriteLine("2.Add Hour");
-                Console.WriteLine("3. ");
-                Console.WriteLine("4. Current Clock");
-                Console.WriteLine("5.  Delete ");
-                Console.WriteLine("6. DeleteAll");
-                Console.WriteLine("7. Reset");
-                Console.WriteLine("0. Exit");
-                Console.Write("Please choose an option: ");
-                switch (Console.ReadLine())
-                {
-                    case "1":
-                        s_dalConfig.Clock = s_dalConfig.Clock.AddHours(1);
-                        break;
-                    case "2":
-                        s_dalConfig.Clock = s_dalConfig.Clock.AddMinutes(1);
-                        break;
-                    case "3":
-                        
-                        break;
-                    case "4":
-                        Console.WriteLine(s_dalConfig.Clock);
-                        break;
-                    case "5":
-                        Console.WriteLine("Please enter an Assignment id:");
-                        int id = int.Parse(Console.ReadLine());
-                        s_dalAssignment.Delete(id);
-                        break;
-                    case "6":
-                        s_dalAssignment.DeleteAll();
-                        break;
-                    case "7":
-                        s_dalConfig.Reset();
-                        break;
-                    case "0":
-                        exit = true;
-                        break;
-                    default:
-                        Console.WriteLine("Invalid option, please try again.");
-                        break;
-                }
-            }
-        }
         private static void displayAll()
         {
-            
+            displayVolunteer();
         }
-
+        private static void displayVolunteer()
+        {
+            var volunteers = s_dalVolunteer.ReadAll();
+            foreach (var volunteer in volunteers)
+            {
+                Console.WriteLine(volunteer);
+            }
+        }
+        private static void displayCall()
+        {
+            var calls = s_dalCall.ReadAll();
+            foreach (var call in calls)
+            {
+                Console.WriteLine(call);
+            }
+        }
         static void Main(string[] args)
         {
 

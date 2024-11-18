@@ -45,10 +45,7 @@ public class VolunteerImplementation : IVolunteer
         return null;
     }
 
-    public List<Volunteer> ReadAll()
-    {
-        return new List<Volunteer>(DataSource.Volunteers);
-    }
+    public List<Volunteer> ReadAll() => new List<Volunteer>(DataSource.Volunteers);
 
     public void Update(Volunteer item)
     {

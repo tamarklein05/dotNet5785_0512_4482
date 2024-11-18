@@ -20,60 +20,92 @@ public static class Initialization
         string[] VolunteerNames =
         { "Dani Levy", "Eli Amar", "Yair Cohen", "Ariela Levin", "Dina Klein",
           "Shira Israelof","Shaul Menachem","Shiri Shabtay","Orly Lev","Ishay Shimon",
-          "Tamar Ashkenazi","Yonatan Biton", "Ariel Niv","Daniel Katz","Michal Chemed","Tamarrrrr"};
+          "Tamar Ashkenazi","Yonatan Biton", "Ariel Niv","Daniel Katz","Michal Chemed", "Chaya Shor", "Rachel Orlik"};
         
         string[] VolunteerPhoneNumbers =
         { "0525744777", "0545832866", "0545877664", "0548789756", "0543678921",
           "0528754333","0547668797","0547653222","0523455678","0525677844","0546899768","0525666784",
-          "0556544323","0525677896","0543336785"};
-        
-        string[] VolunteerEmail =
+          "0556544323","0525677896","0543336785", "0525447925", "0545232379"};
+
+        string[] VolunteerEmails =
         { "Dani2000@gmail.com","EliA@gmail.com" , "Cohen@gmail.com", "Ariela15@gmail.com","DKlein@gmail.com",
           "2005_Shira@gmail.com","Shaul222@gmail.com","11Shiri@gmail.com","OrlyLev@gmail.com","IS7844@gmail.com",
-          "Tamar9768@gmail.com","Biton33@gmail.com", "ANiv1@gmail.com","D5677896@gmail.com","MichalChemed@gmail.com"};
-        
-        string[] VolunteerPassword =
-        { "33333","6gkgk","5555dddd","reAsd33","TehJk9F7","RfE888O9","66As9900","AsDs9845",
-          "WqQui21S","Qumal3232","Jg3939","AsJk8KK","rgjflkd","78yufgc","54rueifd"};
+          "Tamar9768@gmail.com","Biton33@gmail.com", "ANiv1@gmail.com","D5677896@gmail.com","MichalChemed@gmail.com",
+           "Cs3@gmail.com", "Orlikr@gmail.com"};
         
         string[] VolunteerAddress =
-        { "Chevron 22,Bnei Brak,Israel","Amiel 6,Bnei Brak,Israel","Daniel 8,Bnei Brak,Israel",
-          "Avishai 3,Ramat Gan,Israel","Rabi Akiva 102,Bnei Brak,Israel","Golomb 4,Ramat Gan,Israel",
-          "Rashi 3,Bnei Brak,Israel","Habanim 5,Ramat Gan,Israel", "Habanim 3,Ramat Gan,Israel",
-          "Gordon 8,Bnei Brak,Israel","Yael 4,Bnei Brak,Israel","Chevron 12,Bnei Brak,Israel",
-          "Ben Gurion 17,Ramat Gan,Israel","Rabi Akiva 5,Bnei Brak,Israel","HaRoeh 105,Ramat Gan,Israel"};
+        { "Chevron 22, Bnei Brak, Israel",
+          "Amiel 6, Bnei Brak, Israel",
+          "Daniel 8, Bnei Brak, Israel",
+          "Avishai 3, Ramat Gan, Israel",
+          "Rabi Akiva 102, Bnei Brak, Israel",
+          "Golomb 4, Ramat Gan, Israel",
+          "Rashi 3, Bnei Brak, Israel",
+          "Habanim 5, Ramat Gan, Israel",
+          "Habanim 3,Ramat Gan,Israel",
+          "Gordon 8, Bnei Brak, Israel",
+          "Yael 4, Bnei Brak, Israel",
+          "Chevron 12, Bnei Brak, Israel",
+          "Ben Gurion 17, Ramat Gan, Israel",
+          "Rabi Akiva 5,Bnei Brak,Israel","HaRoeh 105,Ramat Gan,Israel",
+           "Yeoshua 2, Bnei Brak, Israel", "Amiel 8, Bnei Brak, Israel"};
 
         double[] Latitudes = { 32.08566 , 32.0790639, 32.081888, 32.071749, 32.085832, 32.075549, 32.085477,32.084998,
-                               32.085179,32.077245,32.078066,32.084181,32.093092,32.0906455,32.080625};
+                               32.085179,32.077245,32.078066,32.084181,32.093092,32.0906455,32.080625, 32.085771, 32.0790011};
         
         double[] Longitudes = { 34.826199, 34.8276657, 34.826228, 34.823386, 34.832693 , 34.830135, 34.835532, 34.824821,
-                                34.824798, 34.830205, 34.83184, 34.826343,34.822515,34.8256817,34.82586};
+                                34.824798, 34.830205, 34.83184, 34.826343,34.822515,34.8256817,34.82586, 34.827923, 34.8274486};
         
         for (int i = 0; i < 15; i++)
         {
 
             int id = s_rand.Next(320000000, 329999999);
+            string name = VolunteerNames[i];
+            string phoneNumber = VolunteerPhoneNumbers[i];
+            string email = VolunteerEmails[i];
+            string password = s_rand.Next(11111, 99999).ToString();
+            string address = VolunteerAddress[i];
             double Latitude = Latitudes[i];
             double Longitude = Longitudes[i];
             Enum Job = DO.Job.Volunteer;
-            Boolean IsActive = true;
-            double MaxDistance = s_rand.Next(1, 10);
+            bool IsActive = true;
+            double MaxDistance = s_rand.Next(1, 11);
             Enum TypeOfDistance = DO.TypeOfDistance.AirDistance;
-            s_dalVolunteer!.Create(new(id, VolunteerNames[i], VolunteerPhoneNumbers[i], VolunteerEmail[i], VolunteerPassword[i],
-            VolunteerAddress[i], Latitude, Longitude, Job, IsActive, MaxDistance, TypeOfDistance));
+            if(s_dalVolunteer.Read(id) == null)
+            {
+                s_dalVolunteer!.Create(new(id, name, phoneNumber, email, password,
+                address, Latitude, Longitude, Job, IsActive, MaxDistance, TypeOfDistance));
+            }
+        }
+        for (int i = 15; i < 17; i++)
+        {
 
+            int id = s_rand.Next(320000000, 329999999);
+            string name = VolunteerNames[i];
+            string phoneNumber = VolunteerPhoneNumbers[i];
+            string email = VolunteerEmails[i];
+            string password = s_rand.Next(11111, 99999).ToString();
+            string adress = VolunteerAddress[i];
+            double latitude = Latitudes[i];
+            double longitude = Longitudes[i];
+            Enum Job = DO.Job.Volunteer;
+            bool IsActive = false;
+            double MaxDistance = s_rand.Next(1, 11);
+            Enum TypeOfDistance = DO.TypeOfDistance.AirDistance;
+            s_dalVolunteer!.Create(new(id, name, phoneNumber, email, password,
+            adress, latitude, longitude, Job, IsActive, MaxDistance, TypeOfDistance));
         }
 
-        int id1 = s_rand.Next(320000000, 329999999);
-        double Latitude1 = 32.080625;
-        double Longitude1 = 34.82586;
-        Enum Job1 = DO.Job.Boss;
-        Boolean IsActive1 = true;
-        double MaxDistance1 = s_rand.Next(1, 10);
-        Enum TypeOfDistance1 = DO.TypeOfDistance.AirDistance;
-
-        s_dalVolunteer!.Create(new(id1, "Yoni Meshulam", "0525667897", "Yoni7897@gmail.com", "uhjk77S9", "Agilgal 3,Ramat Gan,Israel"
-        , Latitude1, Longitude1, Job1, IsActive1, MaxDistance1, TypeOfDistance1));
+        int _id = s_rand.Next(320000000, 329999999);
+        double _latitude = 32.080625;
+        double _longitude = 34.82586;
+        Enum _job = DO.Job.Boss;
+        Boolean _isActive = true;
+        double _maxDistance = s_rand.Next(1, 10);
+        Enum _typeOfDistance = DO.TypeOfDistance.AirDistance;
+        if (s_dalVolunteer.Read(_id) == null)
+            s_dalVolunteer!.Create(new(_id, "Yoni Meshulam", "0525667897", "Yoni7897@gmail.com", "34891", "Hagilgal 3, Ramat Gan,Israel"
+       , _latitude, _longitude, _job, _isActive, _maxDistance, _typeOfDistance));
     }
     private static void createCalls()
     {
@@ -93,7 +125,7 @@ public static class Initialization
           "Washing, drying, and neatly folding laundry to keep it organized and ready to use.",
           "Handling all steps of laundry care, including stain treatment and arranging"
         };
-        string[] addresses = new string[]
+        string[] addresses =
         {
           "Ben Gurion 100, Bnei Brak, Israel", "Jabotinsky 5, Bnei Brak, Israel", "Yehuda HaNasi 8, Bnei Brak, Israel",
           "Herzl 2, Ramat Gan, Israel", "Rabbi Akiva 47, Bnei Brak, Israel", "Bialik 8, Bnei Brak, Israel",
@@ -111,7 +143,13 @@ public static class Initialization
           "Hashura 4, Ramat Gan, Israel", "Herzog 21, Bnei Brak, Israel", "Abarbanel 50, Bnei Brak, Israel",
           "Elisha 6, Bnei Brak, Israel", "Natan Hanavi 15, Bnei Brak, Israel", "Metzada 10, Bnei Brak, Israel",
           "Shlomo HaMelech 12, Bnei Brak, Israel", "Molcho 7, Ramat Gan, Israel", "Tirza 9, Ramat Gan, Israel",
-          "Yavne 3, Ramat Gan, Israel", "Rachel 1, Bnei Brak, Israel", "Mate Aaron, Ramat Gan, Israel"
+          "Yavne 3, Ramat Gan, Israel", "Rachel 1, Bnei Brak, Israel", "Mate Aaron 3, Ramat Gan, Israel",
+          "Rabbi Akiva 18, Bnei Brak, Israel", "Jabotinsky 12, Bnei Brak, Israel", "Chazon Ish 22, Bnei Brak, Israel",
+          "HaRav Shach 4, Bnei Brak, Israel", "Ben Yaakov 15, Bnei Brak, Israel", "Kahaneman 7, Bnei Brak, Israel,", 
+          "Rashi 30, Bnei Brak, Israel", "HaGra 9, Bnei Brak, Israel", "Hashomer 21, Bnei Brak, Israel",
+          "Bar Ilan 5, Bnei Brak, Israel", "Herzl 33, Bnei Brak, Israel", "Ben Gurion 14, Bnei Brak, Israel",
+          "Ahiezer 6, Bnei Brak, Israel", "Ramat Aharon 10, Bnei Brak, Israel", "Aharonovitz 8, Bnei Brak, Israel"
+
         };
         double[] latitudes =
         {
@@ -121,7 +159,9 @@ public static class Initialization
             32.0876658, 32.074142, 32.088327, 32.086292, 32.083274, 32.095914, 32.0981822, 32.07966,
             32.0829566, 32.087025, 32.09111, 32.0910301, 32.088921, 32.027522, 32.078106, 32.082066,
             32.088964, 32.084466, 32.089871, 32.0960186, 32.078742, 32.074811, 32.074348, 32.0820281,
-            32.0828646, 32.070182
+            32.0828646, 32.070182, 32.089788, 32.090987, 32.083274, 32.086011, 32.077991, 32.0814134,
+            32.082901, 32.085898, 32.027527, 32.088547, 32.059887, 32.0940523, 32.087629, 32.084826,
+            32.091719
         };
         double[] longtitudes =
         {
@@ -131,22 +171,25 @@ public static class Initialization
             34.8305319, 34.832538, 34.834502, 34.824375, 34.835551, 34.824769, 34.8340824, 34.838372,
             34.8305225, 34.824932, 34.825372, 34.8266788, 34.826472, 34.778915, 34.837997, 34.823005,
             34.8252, 34.838664, 34.823245, 34.824692, 34.840635, 34.829684, 34.828286, 34.8240345,
-            34.8258636, 34.8287561
+            34.8258636, 34.8287561, 34.825886, 34.824547, 34.835551, 34.835579, 34.839687, 34.8413637,
+            34.834793, 34.828879, 34.778453, 34.839637, 34.770708, 34.8223312, 34.828997, 34.841284,
+            34.83906
 
         };
 
-        for (int i = 0; i < 50; i++)
+        for (int i = 0; i < 65; i++)
         {
             
-            Enum? TypeOfCall = (Calls)Enum.ToObject(typeof(Calls), i % 15 / 3);
+            Enum? TypeOfCall = (Calls)Enum.ToObject(typeof(Calls), (i % 15) / 3);
             string? Description = Descriptions[i % 15];
             string? Adress = addresses[i];
             double? Latitude = latitudes[i];
             double? Longtitude = longtitudes[i];
-            DateTime? OpeningTime = ;
-            DateTime ? MaxTime = ;
-            s_dalCall.Create(new(0,TypeOfCall, Description, Adress
-           , Latitude, Longtitude, OpeningTime, MaxTime));
+            DateTime OpeningTime = s_dalConfig.Clock.AddHours(-s_rand.Next(1, 300));
+            DateTime? MaxTime = OpeningTime.AddHours(s_rand.Next(0,6));
+            
+            s_dalCall?.Create(new(0,TypeOfCall, Description, Adress, Latitude,
+            Longtitude, OpeningTime, MaxTime));
 
 
 
@@ -154,20 +197,47 @@ public static class Initialization
     }
     private static void createAssignments()
     {
-       
-        int VolunteerId =;
-        DateTime? TimeOfCall = Call;
-        DateTime? EndOfCall =;
-        Enum TypeOfEnd =; 
-         asimebt=new(0,)
-         
-
-
+        var calls = s_dalCall?.ReadAll();
+        var volunteers = s_dalVolunteer?.ReadAll();
+        for(int i = 0; i < calls?.Count - 15; i++)
+        {
+            Call currentCall = calls[i];
+            int callId = currentCall.Id;
+            int volunteerId = volunteers[s_rand.Next(volunteers.Count)].Id;
+            int range = (int)(currentCall.MaxTime?.Subtract((DateTime)currentCall.OpeningTime).TotalSeconds ?? 0);
+            if(currentCall.MaxTime > s_dalConfig?.Clock)
+            {
+                range = (int)(s_dalConfig.Clock.Subtract((DateTime)currentCall.OpeningTime).TotalSeconds);
+            }
+            DateTime start = currentCall.OpeningTime.AddSeconds(s_rand.Next(range));
+            range = (int)(currentCall.MaxTime?.Subtract(start).TotalSeconds ?? 0);
+            if (currentCall.MaxTime > s_dalConfig?.Clock)
+            {
+                range = (int)(s_dalConfig.Clock.Subtract(start).TotalSeconds);
+            }
+            DateTime? end = start.AddHours(s_rand.Next(range));
+            CallStatus? status = null;
+            status = CallStatus.Treated;
+            if (i < 10)
+            {
+                status = CallStatus.ManagerCancel;
+            }
+            if (i>10 && i<15)
+            {
+                status = CallStatus.SelfCancel;
+            }
+            if (i > 15 && i < 25)
+            {
+                status = CallStatus.Expired;
+                end = currentCall.MaxTime?.AddSeconds(s_rand.Next((int)(s_dalConfig.Clock.Subtract(currentCall.)
+            }
+            s_dalAssignment.Create(new(0, callId, volunteerId, start, end, status));
+        }
     }
-    public static void Do(IVolunteer? dalVolunteer, ICall? dalCall, IAssignment? dalAssignment, IConfig? dalConfig) //stage 1
+    public static void Do(IVolunteer? dalVolunteer, ICall? dalCall, IAssignment? dalAssignment, IConfig? dalConfig)
     {
-        s_dalVolunteer = dalVolunteer ?? throw new NullReferenceException("DAL object can not be null!"); //stage 1
-                                                                                                          //...
+        s_dalVolunteer = dalVolunteer ?? throw new NullReferenceException("DAL object can not be null!");
+        
 
         Console.WriteLine("Reset Configuration values and List values...");
         s_dalConfig.Reset(); //stage 1

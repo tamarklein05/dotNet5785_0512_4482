@@ -28,7 +28,7 @@ public record Volunteer
     double? Latitude,
     double? Longitude,
     Enum Job,
-    Boolean IsActive,
+    bool IsActive,
     double? MaxDistance,
     Enum TypeOfDistance
 )
