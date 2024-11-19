@@ -30,12 +30,12 @@ public class ConfigImplementation : IConfig
     /// <summary>
     /// Gets the next available unique ID for a call.
     /// </summary>
-    public int NextCallId =>NextCallId; // Accesses the next call ID from Config.
+    public int NextCallId => Config.NextCallId; // Accesses the next call ID from Config.
 
     /// <summary>
     /// Gets the next available unique ID for an assignment.
     /// </summary>
-    public int NextAssignmentId => NextAssignmentId;
+    public int NextAssignmentId => Config.NextAssignmentId;
 
     /// <summary>
     /// Resets all configuration values to their default states.
