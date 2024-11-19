@@ -25,7 +25,7 @@ internal static class Config
     /// Gets the next available unique ID for an assignment, and increments it.
     /// </summary>
     internal static int NextAssignmentId { get => nextAssignmentId++; }
-   
+
     /// <summary>
     /// The starting ID for chosen calls.
     /// </summary>

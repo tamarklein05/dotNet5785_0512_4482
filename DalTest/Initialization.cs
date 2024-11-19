@@ -229,7 +229,7 @@ public static class Initialization
             if (i > 15 && i < 25)
             {
                 status = CallStatus.Expired;
-                end = currentCall.MaxTime?.AddSeconds(s_rand.Next(Math.Max(1, (int)(s_dalConfig.Clock.Subtract(currentCall.MaxTime ??s_dalConfig.Clock).TotalSeconds))));
+                end = currentCall.MaxTime?.AddSeconds(s_rand.Next(Math.Max(1, (int)(s_dalConfig.Clock.Subtract(currentCall.MaxTime ??s_dalConfig.Clock).TotalSeconds)))); // ChatGPT
             }
             if(i > 25 && i < 30)
             {
@@ -237,7 +237,7 @@ public static class Initialization
                 end = null;
             }
 
-            s_dalAssignment.Create(new(1, callId, volunteerId, start, end, status));
+            s_dalAssignment.Create(new(s_dalConfig.NextAssignmentId, callId, volunteerId, start, end, status));
         }
     }
     public static void Do(IVolunteer? dalVolunteer, ICall? dalCall, IAssignment? dalAssignment, IConfig? dalConfig)
