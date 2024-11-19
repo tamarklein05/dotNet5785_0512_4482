@@ -7,7 +7,7 @@ using System.Security.Cryptography.X509Certificates;
 using System.Threading.Channels;
 /// <summary>
 /// Main program for managing a volunteer and call system.
-/// Provides menu-driven options to interact with volunteer, call, and assignment data, as well as system configuration.
+/// Provides menu-driven options to interact with volunteer, a call, and assignment data, as well as system configuration.
 /// </summary>
 namespace DalTest;
 
