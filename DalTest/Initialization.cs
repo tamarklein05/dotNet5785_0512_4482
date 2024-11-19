@@ -188,7 +188,7 @@ public static class Initialization
             DateTime OpeningTime = s_dalConfig.Clock.AddHours(-s_rand.Next(1, 300));
             DateTime? MaxTime = OpeningTime.AddHours(s_rand.Next(0,6));
             
-            s_dalCall?.Create(new(1,TypeOfCall, Description, Adress, Latitude,
+            s_dalCall?.Create(new(s_dalConfig.NextCallId,TypeOfCall, Description, Adress, Latitude,
             Longtitude, OpeningTime, MaxTime));
 
 

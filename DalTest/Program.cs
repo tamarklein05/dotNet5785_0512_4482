@@ -5,15 +5,23 @@ using System.Data;
 using System.Data.Common;
 using System.Security.Cryptography.X509Certificates;
 using System.Threading.Channels;
-
+/// <summary>
+/// Main program for managing a volunteer and call system.
+/// Provides menu-driven options to interact with volunteer, call, and assignment data, as well as system configuration.
+/// </summary>
 namespace DalTest
 {
     internal class Program
     {
+        // Data Access Layer instances for managing volunteers, calls, assignments, and configurations.
         private static IVolunteer? s_dalVolunteer = new VolunteerImplementation();
         private static ICall? s_dalCall = new CallImplementation();
         private static IAssignment? s_dalAssignment = new AssignmentImplementation();
         private static IConfig? s_dalConfig = new ConfigImplementation();
+        
+        /// <summary>
+        /// Main menu providing various operations for the user to interact with the system.
+        /// </summary>
         public static void MainMenu()
         {
             try
@@ -27,7 +35,7 @@ namespace DalTest
                     Console.WriteLine("2. Call");
                     Console.WriteLine("3. Assignment");
                     Console.WriteLine("4. Initialization");
-                    Console.WriteLine("5. Display Data ");
+                    Console.WriteLine("5. Display Data");
                     Console.WriteLine("6. Configuration");
                     Console.WriteLine("7. Reset Data");
                     Console.WriteLine("0. Exit Menu");
@@ -77,6 +85,10 @@ namespace DalTest
             }
 
         }
+        
+        /// <summary>
+        /// Handles sub-menu operations for managing volunteers (Create, Read, Update, Delete, etc.).
+        /// </summary>
         private static void subMenuVolunteer()
         {
             try
@@ -135,6 +147,10 @@ namespace DalTest
             }
 
         }
+
+        /// <summary>
+        /// Handles sub-menu operations for managing calls (Create, Read, Update, Delete, etc.).
+        /// </summary>
         private static void subMenuCall()
         {
             try
@@ -145,10 +161,10 @@ namespace DalTest
                 {
                     Console.WriteLine("==== Call Menu ====");
                     Console.WriteLine("1. Create");
-                    Console.WriteLine("2.Read");
+                    Console.WriteLine("2. Read");
                     Console.WriteLine("3. ReadAll");
                     Console.WriteLine("4. Update");
-                    Console.WriteLine("5.  Delete ");
+                    Console.WriteLine("5. Delete ");
                     Console.WriteLine("6. DeleteAll");
                     Console.WriteLine("0. Exit");
                     Console.Write("Please choose an option: ");
@@ -194,6 +210,10 @@ namespace DalTest
             }
 
         }
+
+        /// <summary>
+        /// Handles sub-menu operations for managing assignments (Create, Read, Update, Delete, etc.).
+        /// </summary>
         public static void subMenuAssignment()
         {
             try
@@ -204,10 +224,10 @@ namespace DalTest
                 {
                     Console.WriteLine("==== Assignment Menu ====");
                     Console.WriteLine("1. Create");
-                    Console.WriteLine("2.Read");
+                    Console.WriteLine("2. Read");
                     Console.WriteLine("3. ReadAll");
                     Console.WriteLine("4. Update");
-                    Console.WriteLine("5.  Delete ");
+                    Console.WriteLine("5. Delete ");
                     Console.WriteLine("6. DeleteAll");
                     Console.WriteLine("0. Exit");
                     Console.Write("Please choose an option: ");
@@ -227,7 +247,7 @@ namespace DalTest
                             Console.WriteLine(s_dalAssignment.ReadAll());
                             break;
                         case SubMenu.Update:
-
+                            updateAssignment();
                             break;
                         case SubMenu.Delete:
                             Console.WriteLine("Please enter an Assignment id:");
@@ -251,6 +271,10 @@ namespace DalTest
                 Console.WriteLine(e.Message);
             }
         }
+
+        /// <summary>
+        /// Handles configuration operations, such as updating the system clock or resetting settings.
+        /// </summary>
         private static void subMenuConfig()
         {
             try
@@ -303,9 +327,10 @@ namespace DalTest
                 Console.WriteLine(e.Message);
             }
         }
-       
-       
-        
+
+        // <summary>
+        /// Creates a new volunteer by collecting input data from the user such as ID, name, phone number, address, etc., 
+        /// then creates and saves a Volunteer object.
         private static void createVolunteer()
         {
             Console.Write("Enter volunteer's Id: ");
@@ -373,6 +398,11 @@ namespace DalTest
             s_dalVolunteer.Create(volunteer);
 
         }
+
+        /// <summary>
+        /// Creates a new call by collecting input data from the user such as ID, type of call, description, address, etc., 
+        /// then creates and saves a Call object.
+        /// </summary>
         private static void createCall()
         {
             Console.Write("Enter Call's id: ");
@@ -416,6 +446,11 @@ namespace DalTest
             nullableOpeningTime, nullableMaxTime);
             s_dalCall.Create(call);
         }
+
+        /// <summary>
+        /// Creates a new assignment by collecting input data from the user such as ID, call ID, volunteer ID, 
+        /// and timing information, then creates and saves an Assignment object.
+        /// </summary>
         private static void createAssignment()
         {
             Console.Write("Enter Assignment's Id: ");
@@ -449,6 +484,11 @@ namespace DalTest
             s_dalAssignment.Create(new(id, callId, volunteerId, nullableTimeOfCall, nullableEndOfCall, (CallStatus)typeOfEnd));
 
         }
+        
+        /// <summary>
+        /// Updates an existing volunteer by collecting updated input data from the user for fields like name, 
+        /// phone number, address, role, etc., and updates the Volunteer object in the database.
+        /// </summary>
         private static void updateVolunteer()
         {
             Console.WriteLine("Please enter a volunteer's id:");
@@ -466,35 +506,35 @@ namespace DalTest
 
             Console.Write("Enter updated volunteer's name: ");
             string name = Console.ReadLine();
-            if (name==null)
+            if (name=="")
             {
                 name = s_dalVolunteer.Read(id).Name;
             }
 
             Console.Write("Enter phone number: ");
             string phoneNumber = Console.ReadLine();
-                if (phoneNumber == null)
+                if (phoneNumber == "")
                 {
                     phoneNumber = s_dalVolunteer.Read(id).PhoneNumber;
                 }
 
             Console.Write("Enter email address: ");
             string email = Console.ReadLine();
-               if (email == null)
+               if (email == "")
                {
                   email = s_dalVolunteer.Read(id).Email;
                }
 
             Console.Write("Enter password: ");
             string? password = Console.ReadLine();
-               if (password == null)
+               if (password == "")
                 {
                   password = s_dalVolunteer.Read(id).Password;
                 }
 
             Console.Write("Enter address: ");
             string? address = Console.ReadLine();
-               if (address == null)
+               if (address == "")
                 {
                   address = s_dalVolunteer.Read(id).Address;
                 }
@@ -557,8 +597,8 @@ namespace DalTest
 
 
             Console.WriteLine("Enter type of distance:");
-            Console.WriteLine("1.Air Distance");
-            Console.WriteLine("2.Walking Distance ");
+            Console.WriteLine("1. Air Distance");
+            Console.WriteLine("2. Walking Distance ");
             Console.WriteLine("3. drivingDistance");
             if (!int.TryParse(Console.ReadLine(), out int type))
                 throw new Exception("Invalid input ");
@@ -574,6 +614,11 @@ namespace DalTest
             s_dalVolunteer.Update(volunteer);
 
         }
+
+        /// <summary>
+        /// Updates an existing call by collecting updated input data from the user for fields like type of call, 
+        /// description, address, etc., and updates the Call object in the database.
+        /// </summary>
         private static void updateCall()
         {
             Console.WriteLine("Please enter a call's id:");
@@ -664,6 +709,10 @@ namespace DalTest
             nullableOpeningTime, nullableMaxTime);
             s_dalCall.Update(call);
         }
+        
+        /// <summary>
+        /// Updates configuration settings, such as Clock or Risk Range, based on user input.
+        /// </summary>
         private static void updateConfig()
         {
             Console.WriteLine("Which configuration variable would you like to update?");
@@ -698,6 +747,11 @@ namespace DalTest
             }
 
         }
+
+        /// <summary>
+        /// Updates an existing assignment by collecting updated input data from the user for fields like call ID, 
+        /// volunteer ID, call times, etc., and updates the Assignment object in the database.
+        /// </summary>
         private static void updateAssignment()
         {
             Console.WriteLine("Please enter a  Assignment's Id:");
@@ -771,6 +825,10 @@ namespace DalTest
 
 
         }
+
+        /// <summary>
+        /// Reads and displays information for a specific volunteer by prompting the user for a volunteer ID.
+        /// </summary>
         private static void readVolunteer()
         {
             Console.WriteLine("Please enter a volunteer's id:");
@@ -778,7 +836,12 @@ namespace DalTest
                 throw new Exception("Invalid Id");
             if (s_dalVolunteer.Read(id) == null)
                 Console.WriteLine("Couldn't find id");
+            Console.WriteLine(s_dalVolunteer.Read(id));
         }
+
+        /// <summary>
+        /// Reads and displays information for a specific call by prompting the user for a call ID.
+        /// </summary>
         private static void readCall()
         {
             Console.WriteLine("Please enter a call id:");
@@ -786,6 +849,10 @@ namespace DalTest
                 throw new Exception("Invalid Id");
             Console.WriteLine(s_dalCall.Read(id));
         }
+        
+        /// <summary>
+        /// Reads and displays information for a specific assignment by prompting the user for an assignment ID.
+        /// </summary>
         private static void readAssignment()
         {
             Console.WriteLine("Please enter a Assignment's id:");
@@ -794,12 +861,20 @@ namespace DalTest
 
             Console.WriteLine(s_dalAssignment?.Read(id));
         }
+
+        /// <summary>
+        /// Displays all volunteers, calls, and assignments by calling the respective display methods.
+        /// </summary>
         private static void displayAll()
         {
             displayVolunteer();
             displayCall();
             displayAssignment();
         }
+        
+        /// <summary>
+        /// Retrieves and displays all volunteers from the data store.
+        /// </summary>
         private static void displayVolunteer()
         {
             var volunteers = s_dalVolunteer.ReadAll();
@@ -808,6 +883,10 @@ namespace DalTest
                 Console.WriteLine(volunteer);
             }
         }
+        
+        /// <summary>
+        /// Retrieves and displays all calls from the data store.
+        /// </summary>
         private static void displayCall()
         {
             var calls = s_dalCall.ReadAll();
@@ -816,6 +895,10 @@ namespace DalTest
                 Console.WriteLine(call);
             }
         }
+
+        /// <summary>
+        /// Retrieves and displays all assignments from the data store.
+        /// </summary>
         private static void displayAssignment()
         {
             var assignments = s_dalAssignment.ReadAll();
@@ -824,6 +907,10 @@ namespace DalTest
                 Console.WriteLine(assignment);
             }
         }
+
+        /// <summary>
+        /// Displays a selected configuration variable (Clock or Risk Range) based on user input.
+        /// </summary>
         private static void displayConfig()
         {
             Console.WriteLine("Which configuration variable would you like to display?");
@@ -851,6 +938,10 @@ namespace DalTest
                     break;
             }
         }
+        
+        /// <summary>
+        /// Entry point of the program. Executes the main menu logic while handling any exceptions that occur.
+        /// </summary>
         static void Main(string[] args)
         {
             try
@@ -860,7 +951,7 @@ namespace DalTest
 
             catch (Exception e)
             {
-                Console.WriteLine(e.Message);
+                Console.WriteLine(e.Message); // Catches and displays exceptions that occur during program execution
             }
         }
     }
