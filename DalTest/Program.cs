@@ -10,6 +10,7 @@ namespace DalTest
 {
     internal class Program
     {
+        int ttttttttttttttttttt=6;
         private static IVolunteer? s_dalVolunteer = new VolunteerImplementation();
         private static ICall? s_dalCall = new CallImplementation();
         private static IAssignment? s_dalAssignment = new AssignmentImplementation();
