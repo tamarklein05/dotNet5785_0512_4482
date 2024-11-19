@@ -188,7 +188,7 @@ public static class Initialization
             DateTime OpeningTime = s_dalConfig.Clock.AddHours(-s_rand.Next(1, 300));
             DateTime? MaxTime = OpeningTime.AddHours(s_rand.Next(0,6));
             
-            s_dalCall?.Create(new(i,TypeOfCall, Description, Adress, Latitude,
+            s_dalCall?.Create(new(1,TypeOfCall, Description, Adress, Latitude,
             Longtitude, OpeningTime, MaxTime));
 
 
@@ -231,7 +231,13 @@ public static class Initialization
                 status = CallStatus.Expired;
                 end = currentCall.MaxTime?.AddSeconds(s_rand.Next(Math.Max(1, (int)(s_dalConfig.Clock.Subtract(currentCall.MaxTime ??s_dalConfig.Clock).TotalSeconds))));
             }
-            s_dalAssignment.Create(new(i, callId, volunteerId, start, end, status));
+            if(i > 25 && i < 30)
+            {
+                status = null;
+                end = null;
+            }
+
+            s_dalAssignment.Create(new(1, callId, volunteerId, start, end, status));
         }
     }
     public static void Do(IVolunteer? dalVolunteer, ICall? dalCall, IAssignment? dalAssignment, IConfig? dalConfig)

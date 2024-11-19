@@ -7,7 +7,7 @@ internal static class Config
     /// <summary>
     /// The starting ID for calls.
     /// </summary>
-    internal const int startCallId = 0;
+    internal const int startCallId = 1;
     private static int nextCallId = startCallId;
     
     /// <summary>
@@ -18,7 +18,7 @@ internal static class Config
     /// <summary>
     /// The starting ID for assignments.
     /// </summary>
-    internal const int startAssignmentId = 0;
+    internal const int startAssignmentId = 1;
     private static int nextAssignmentId = startAssignmentId;
 
     /// <summary>
@@ -29,7 +29,7 @@ internal static class Config
     /// <summary>
     /// The starting ID for chosen calls.
     /// </summary>
-    internal const int startChosenCallId = 0;
+    internal const int startChosenCallId = 1;
     private static int nextChosenCallId = startChosenCallId;
     
     /// <summary>
