@@ -67,7 +67,7 @@ public static class Initialization
             string address = VolunteerAddress[i];
             double Latitude = Latitudes[i];
             double Longitude = Longitudes[i];
-            Enum Job = DO.Job.Volunteer;
+            Enum Job = DO.Role.Volunteer;
             bool IsActive = true;
             double MaxDistance = s_rand.Next(1, 11);
             Enum TypeOfDistance = DO.TypeOfDistance.AirDistance;
@@ -88,7 +88,7 @@ public static class Initialization
             string adress = VolunteerAddress[i];
             double latitude = Latitudes[i];
             double longitude = Longitudes[i];
-            Enum Job = DO.Job.Volunteer;
+            Enum Job = DO.Role.Volunteer;
             bool IsActive = false;
             double MaxDistance = s_rand.Next(1, 11);
             Enum TypeOfDistance = DO.TypeOfDistance.AirDistance;
@@ -99,7 +99,7 @@ public static class Initialization
         int _id = s_rand.Next(320000000, 329999999);
         double _latitude = 32.080625;
         double _longitude = 34.82586;
-        Enum _job = DO.Job.Boss;
+        Enum _job = DO.Role.Boss;
         Boolean _isActive = true;
         double _maxDistance = s_rand.Next(1, 10);
         Enum _typeOfDistance = DO.TypeOfDistance.AirDistance;
@@ -209,7 +209,7 @@ public static class Initialization
             {
                 range = (int)(s_dalConfig.Clock.Subtract((DateTime)currentCall.OpeningTime).TotalSeconds);
             }
-            DateTime start = currentCall.OpeningTime.AddSeconds(s_rand.Next(range));
+            DateTime start = currentCall.OpeningTime.Value.AddSeconds(s_rand.Next(range));
             range = (int)(currentCall.MaxTime?.Subtract(start).TotalSeconds ?? 0);
             if (currentCall.MaxTime > s_dalConfig?.Clock)
             {
@@ -229,7 +229,7 @@ public static class Initialization
             if (i > 15 && i < 25)
             {
                 status = CallStatus.Expired;
-                end = currentCall.MaxTime?.AddSeconds(s_rand.Next((int)(s_dalConfig.Clock.Subtract(currentCall.)
+                end = currentCall.MaxTime?.AddSeconds(s_rand.Next(Math.Max(1, (int)(s_dalConfig.Clock.Subtract(currentCall.MaxTime ??s_dalConfig.Clock).TotalSeconds))));
             }
             s_dalAssignment.Create(new(0, callId, volunteerId, start, end, status));
         }
@@ -239,32 +239,31 @@ public static class Initialization
         s_dalVolunteer = dalVolunteer ?? throw new NullReferenceException("DAL object can not be null!");
         
 
-        Console.WriteLine("Reset Configuration values and List values...");
-        s_dalConfig.Reset(); //stage 1
-        s_dalVolunteer.DeleteAll(); //stage 1
-                                    //...
-        Console.WriteLine("Initializing Volunteers list ...");
+        Console.WriteLine("Reset Configuration values and List values");
+        s_dalConfig?.Reset();
+        s_dalVolunteer?.DeleteAll();
+        
+        Console.WriteLine("Initializing Volunteers list");
         createVolunteers();
+        
+        
+        s_dalCall = dalCall ?? throw new NullReferenceException("DAL object can not be null!"); 
 
-        s_dalCall = dalCall ?? throw new NullReferenceException("DAL object can not be null!"); //stage 1
-                                                                                                //...
-
-        Console.WriteLine("Reset Configuration values and List values...");
-        s_dalConfig.Reset(); //stage 1
-        s_dalCall.DeleteAll(); //stage 1
-                               //...
-        Console.WriteLine("Initializing Calls list ...");
+        Console.WriteLine("Reset Configuration values and List values");
+        s_dalConfig?.Reset();
+        s_dalCall.DeleteAll();
+        
+        Console.WriteLine("Initializing Calls list");
         createCalls();
 
 
-        s_dalAssignment = dalAssignment ?? throw new NullReferenceException("DAL object can not be null!"); //stage 1
-                                                                                                            //...
+        s_dalAssignment = dalAssignment ?? throw new NullReferenceException("DAL object can not be null!");
 
-        Console.WriteLine("Reset Configuration values and List values...");
-        s_dalConfig.Reset(); //stage 1
-        s_dalAssignment.DeleteAll(); //stage 1
-                                     //...
-        Console.WriteLine("Initializing Assignments list ...");
+        Console.WriteLine("Reset Configuration values and List values");
+        s_dalConfig?.Reset();
+        s_dalAssignment.DeleteAll();
+        
+        Console.WriteLine("Initializing Assignments list");
         createAssignments();
 
 

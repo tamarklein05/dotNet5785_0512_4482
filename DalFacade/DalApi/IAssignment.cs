@@ -1,6 +1,9 @@
 ﻿
 namespace DalApi;
 using DO;
+/// <summary>
+/// An interface for performing CRUD operations on Assignment Entity.
+/// </summary>
 public interface IAssignment
 {
     void Create(Assignment item); //Creates new entity object in DAL

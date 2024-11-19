@@ -1,5 +1,8 @@
 ﻿namespace DalApi;
 using DO;
+/// <summary>
+/// An interface for performing CRUD operations on Volunteer Entity.
+/// </summary>
 public interface IVolunteer
 {
     void Create(Volunteer item); //Creates new entity object in DAL

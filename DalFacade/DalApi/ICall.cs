@@ -1,5 +1,8 @@
 ﻿namespace DalApi;
 using DO;
+/// <summary>
+/// An interface for performing CRUD operations on Call Entity.
+/// </summary>
 public interface ICall
 {
     void Create(Call item); //Creates new entity object in DAL

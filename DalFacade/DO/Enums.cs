@@ -1,10 +1,27 @@
 ﻿namespace DO;
 
-
-public enum Calls { PreparingMeals, ProvidingCompanionship, TechnologicalHelp, HomeMaintenance, LaundryPreparation };
+/// <summary>
+/// Enum representing different types of calls.
+/// </summary>
+public enum Calls { PreparingMeals = 1, ProvidingCompanionship, TechnologicalHelp, HomeMaintenance, LaundryPreparation };
+/// <summary>
+/// Enum representing the main menu options.
+/// </summary>
 public enum Menu { Exit, Volunteer, Call, Assignment, Initialization, ViewAll, Config, DeleteAll};
+/// <summary>
+/// Enum representing the sub-menu options.
+/// </summary>
 public enum SubMenu { Exit, Create, Read, ReadAll,Update, Delete, DeleteAll};
-public enum Job { Boss, Volunteer};
-public enum TypeOfDistance { AirDistance=0, walkingDistance, drivingDistance };
-public enum CallStatus { Treated, SelfCancel, ManagerCancel, Expired};
+/// <summary>
+/// Enum representing different job roles.
+/// </summary>
+public enum Role { Boss, Volunteer};
+/// <summary>
+/// Enum representing different types of distance measurements.
+/// </summary>
+public enum TypeOfDistance { AirDistance, walkingDistance, drivingDistance };
+/// <summary>
+/// Enum representing the status of a call.
+/// </summary>
+public enum CallStatus { Treated =1, SelfCancel, ManagerCancel, Expired};
 

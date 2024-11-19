@@ -1,11 +1,19 @@
-﻿
-namespace Dal;
+﻿namespace Dal;
 using DalApi;
 using DO;
 using System.Collections.Generic;
 
+/// <summary>
+/// Implementation of the IVolunteer interface for managing Volunteer objects.
+/// Provides methods to create, read, update, and delete volunteers in the system.
+/// </summary>
 public class VolunteerImplementation : IVolunteer
 {
+    /// <summary>
+    /// Creates a new volunteer and adds it to the data source.
+    /// Throws an exception if a volunteer with the same ID already exists.
+    /// </summary>
+    /// <param name="item">The volunteer object to create.</param>
     public void Create(Volunteer item)
     {
         if(Read(item.Id) != null)
@@ -17,7 +25,12 @@ public class VolunteerImplementation : IVolunteer
             DataSource.Volunteers.Add(item);
         }
     }
-
+    
+    /// <summary>
+    /// Deletes a volunteer by its ID.
+    /// Throws an exception if the volunteer does not exist.
+    /// </summary>
+    /// <param name="id">The ID of the volunteer to delete.</param>
     public void Delete(int id)
     {
         if (Read(id) == null)
@@ -30,11 +43,20 @@ public class VolunteerImplementation : IVolunteer
         }
     }
 
+    /// <summary>
+    /// Deletes all volunteers from the data source.
+    /// </summary>
     public void DeleteAll()
     {
         DataSource.Volunteers.Clear();
     }
 
+    /// <summary>
+    /// Reads a specific volunteer by its ID.
+    /// Returns null if the volunteer is not found.
+    /// </summary>
+    /// <param name="id">The ID of the volunteer to read.</param>
+    /// <returns>The volunteer object if found, otherwise null.</returns>
     public Volunteer? Read(int id)
     {
         foreach (Volunteer item in DataSource.Volunteers)
@@ -45,8 +67,17 @@ public class VolunteerImplementation : IVolunteer
         return null;
     }
 
+    /// <summary>
+    /// Reads all volunteers from the data source.
+    /// </summary>
+    /// <returns>A list of all volunteer objects.</returns>
     public List<Volunteer> ReadAll() => new List<Volunteer>(DataSource.Volunteers);
 
+    /// <summary>
+    /// Updates an existing volunteer in the data source.
+    /// Throws an exception if the volunteer does not exist.
+    /// </summary>
+    /// <param name="item">The updated volunteer object.</param>
     public void Update(Volunteer item)
     {
         if(Read(item.Id) != null)
