@@ -7,15 +7,17 @@ using System.Net;
 using System.Runtime.InteropServices;
 using System.Xml.Linq;
 
+/// <summary>
+/// Static class for initializing the data layer with mock data.
+/// </summary>
 public static class Initialization
 {
-    //private static IVolunteer? s_dalVolunteer;
-    //private static ICall? s_dalCall;
-    //private static IAssignment? s_dalAssignment;
-    //private static IConfig? s_dalConfig;
-    private static readonly Random s_rand = new();
-    private static IDal? s_dal;
+    private static readonly Random s_rand = new(); // Random instance for generating random data.
+    private static IDal? s_dal; // Data Access Layer interface instance.
 
+    /// <summary>
+    /// Creates mock data for Volunteers and adds them to the DAL.
+    /// </summary>
     private static void createVolunteers()
     {
         string[] VolunteerNames =
@@ -56,7 +58,8 @@ public static class Initialization
         
         double[] Longitudes = { 34.826199, 34.8276657, 34.826228, 34.823386, 34.832693 , 34.830135, 34.835532, 34.824821,
                                 34.824798, 34.830205, 34.83184, 34.826343,34.822515,34.8256817,34.82586, 34.827923, 34.8274486};
-        
+
+        // Creating 15 active volunteers
         for (int i = 0; i < 15; i++)
         {
 
@@ -78,6 +81,7 @@ public static class Initialization
                 address, Latitude, Longitude, Job, IsActive, MaxDistance, TypeOfDistance));
             }
         }
+        // Creating 2 inactive volunteers
         for (int i = 15; i < 17; i++)
         {
 
@@ -97,6 +101,7 @@ public static class Initialization
             adress, latitude, longitude, Job, IsActive, MaxDistance, TypeOfDistance));
         }
 
+        // Adding a manager to the volunteer list
         int _id = s_rand.Next(320000000, 329999999);
         double _latitude = 32.080625;
         double _longitude = 34.82586;
@@ -108,6 +113,10 @@ public static class Initialization
             s_dal!.Volunteer.Create(new(_id, "Yoni Meshulam", "0525667897", "Yoni7897@gmail.com", "34891", "Hagilgal 3, Ramat Gan,Israel"
        , _latitude, _longitude, _job, _isActive, _maxDistance, _typeOfDistance));
     }
+
+    /// <summary>
+    /// Creates mock data for Calls and adds them to the DAL.
+    /// </summary>
     private static void createCalls()
     {
         string[] Descriptions =
@@ -196,6 +205,10 @@ public static class Initialization
 
         }
     }
+    
+    /// <summary>
+    /// Creates mock data for Assignments and adds them to the DAL.
+    /// </summary>
     private static void createAssignments()
     {
         var calls = s_dal!.Call.ReadAll().ToList();
@@ -205,6 +218,7 @@ public static class Initialization
             Call currentCall = calls[i];
             int callId = currentCall.Id;
             int volunteerId = volunteers[s_rand.Next(volunteers.Count())].Id;
+            // Calculate start and end times based on random ranges
             int range = (int)(currentCall.MaxTime?.Subtract((DateTime)currentCall.OpeningTime).TotalSeconds ?? 0);
             if(currentCall.MaxTime > s_dal!.Config?.Clock)
             {
@@ -217,6 +231,7 @@ public static class Initialization
                 range = (int)(s_dal!.Config.Clock.Subtract(start).TotalSeconds);
             }
             DateTime? end = start.AddHours(s_rand.Next(range));
+            // Set call status based on the index
             CallStatus? status = null;
             status = CallStatus.Treated;
             if (i < 10)
@@ -241,37 +256,25 @@ public static class Initialization
             s_dal!.Assignment.Create(new(s_dal.Config.NextAssignmentId, callId, volunteerId, start, end, status));
         }
     }
+
+    /// <summary>
+    /// Performs the initialization process, resetting the database and creating mock data.
+    /// </summary>
+    /// <param name="dal">The data layer instance to initialize.</param>
+    /// <exception cref="DalObjectCanNotBeNull">Thrown if the provided DAL object is null.</exception>
     public static void Do(IDal dal)
     {
         s_dal = dal ?? throw new DalObjectCanNotBeNull("DAL object can not be null!");
-        //s_dalVolunteer = dalVolunteer ?? throw new NullReferenceException("DAL object can not be null!");
-
-        //s_dalConfig = dalConfig ?? throw new NullReferenceException("DAL object can not be null!");
 
         Console.WriteLine("Reset Configuration values and List values");
         s_dal.ResetDB();
-        //s_dalConfig?.Reset();
-        //s_dalVolunteer?.DeleteAll();
 
         Console.WriteLine("Initializing Volunteers list");
         createVolunteers();
-       
-        //s_dalCall = dalCall ?? throw new NullReferenceException("DAL object can not be null!"); 
 
-        //Console.WriteLine("Reset Configuration values and List values");
-        //s_dalConfig?.Reset();
-        //s_dalCall.DeleteAll();
-        
         Console.WriteLine("Initializing Calls list");
         createCalls();
 
-
-        //s_dalAssignment = dalAssignment ?? throw new NullReferenceException("DAL object can not be null!");
-
-        //Console.WriteLine("Reset Configuration values and List values");
-        //s_dalConfig?.Reset();
-        //s_dalAssignment.DeleteAll();
-        
         Console.WriteLine("Initializing Assignments list");
         createAssignments();
 

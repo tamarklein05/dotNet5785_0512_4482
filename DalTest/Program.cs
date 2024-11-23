@@ -942,6 +942,7 @@ internal class Program
     {
         try
         {
+            // Initialize the DAL (Data Access Layer) and populate the database with sample data.
             Initialization.Do(s_dal);
             MainMenu();
         }

@@ -56,15 +56,29 @@ internal class CallImplementation : ICall
         return DataSource.Calls.FirstOrDefault(item => item.Id == id);
     }
 
+    /// <summary>
+    /// Retrieves the first Call object from the data source that matches the specified filter condition.
+    /// </summary>
+    /// <param name="filter">A function that defines the condition to filter the Call objects.</param>
+    /// <returns>
+    /// The first Call object that satisfies the filter condition, or null if no matching object is found.
+    /// </returns>
     public Call? Read(Func<Call, bool> filter)
     {
         return DataSource.Calls.FirstOrDefault(filter);
        
     }
+    
     /// <summary>
-    /// Reads all calls from the data source.
+    /// Retrieves all Call objects from the data source, optionally filtered by a specified condition.
     /// </summary>
-    /// <returns>A list of all call objects.</returns>
+    /// <param name="filter">
+    /// An optional function that defines a condition to filter the Call objects.
+    /// If no filter is provided (null), all Call objects are returned.
+    /// </param>
+    /// <returns>
+    /// An IEnumerable of Call objects that match the filter condition, or all Call objects if no filter is specified.
+    /// </returns>
     public IEnumerable<Call> ReadAll(Func< Call, bool>? filter = null)
        => filter != null
         ? from item in DataSource.Calls

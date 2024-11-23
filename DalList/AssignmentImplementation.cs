@@ -58,15 +58,29 @@ internal class AssignmentImplementation : IAssignment
       return DataSource.Assignments.FirstOrDefault(item => item.Id == id);
     }
 
+    /// <summary>
+    /// Retrieves the first Assignment object from the data source that matches the specified filter condition.
+    /// </summary>
+    /// <param name="filter">A function that defines the condition to filter the Assignment objects.</param>
+    /// <returns>
+    /// The first Assignment object that satisfies the filter condition, or null if no matching object is found.
+    /// </returns>
     public Assignment? Read(Func<Assignment, bool> filter)
     {
+        // Uses LINQ's FirstOrDefault to find the first Assignment object that matches the filter.
         return DataSource.Assignments.FirstOrDefault(filter);
     }
 
     /// <summary>
-    /// Reads all assignments.
+    /// Retrieves all Assignment objects from the data source, optionally filtered by a specified condition.
     /// </summary>
-    /// <returns>A list of all assignments.</returns>
+    /// <param name="filter">
+    /// An optional function that defines a condition to filter the Assignment objects.
+    /// If no filter is provided (null), all Assignment objects are returned.
+    /// </param>
+    /// <returns>
+    /// An IEnumerable of Assignment objects that match the filter condition, or all Assignment objects if no filter is specified.
+    /// </returns>
     public IEnumerable<Assignment> ReadAll(Func<Assignment, bool>? filter = null)
        => filter != null
         ? from item in DataSource.Assignments

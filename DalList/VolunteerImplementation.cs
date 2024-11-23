@@ -64,20 +64,35 @@ internal class VolunteerImplementation : IVolunteer
         return DataSource.Volunteers.FirstOrDefault(item => item.Id == id);
     }
 
+    /// <summary>
+    /// Retrieves the first Volunteer object from the data source that matches the specified filter condition.
+    /// </summary>
+    /// <param name="filter">A function that defines the condition to filter the Volunteer objects.</param>
+    /// <returns>
+    /// The first Volunteer object that satisfies the filter condition, or null if no matching object is found.
+    /// </returns>
     public Volunteer? Read (Func<Volunteer, bool> filter)
     {
         return DataSource.Volunteers.FirstOrDefault(filter);
     }
 
     /// <summary>
-    /// Reads all volunteers from the data source.
+    /// Retrieves all Volunteer objects from the data source, optionally filtered by a specified condition.
     /// </summary>
-    /// <returns>A list of all volunteer objects.</returns>
+    /// <param name="filter">
+    /// An optional function that defines a condition to filter the Volunteer objects.
+    /// If no filter is provided (null), all Volunteer objects are returned.
+    /// </param>
+    /// <returns>
+    /// An IEnumerable of Volunteer objects that match the filter condition, or all Volunteer objects if no filter is specified.
+    /// </returns>
     public IEnumerable<Volunteer> ReadAll(Func<Volunteer, bool>? filter = null)
-       => filter != null
+        // If a filter is provided, use LINQ to return only the items that satisfy the filter condition.
+        => filter != null
         ? from item in DataSource.Volunteers
           where filter(item)
           select item
+          // If no filter is provided, return all items in the data source.
         : from item in DataSource.Volunteers
           select item;
         
