@@ -38,7 +38,7 @@ internal class Program
                 Console.Write("Please choose an option: ");
 
                 if (!int.TryParse(Console.ReadLine(), out int numChoice))
-                    throw new Exception("Invalid choice");
+                    throw new InvalidInput("Invalid choice");
                 choice = (Menu)numChoice;
                 switch (choice)
                 {
@@ -103,7 +103,7 @@ internal class Program
                 Console.WriteLine("0. Exit");
                 Console.Write("Please choose an option:");
                 if (!int.TryParse(Console.ReadLine(), out int numChoice))
-                    throw new Exception("Invalid choice");
+                    throw new InvalidInput("Invalid choice");
                 choice = (SubMenu)numChoice;
                 switch (choice)
                 {
@@ -122,7 +122,7 @@ internal class Program
                     case SubMenu.Delete:
                         Console.WriteLine("Please enter a volunteer id:");
                         if (!int.TryParse(Console.ReadLine(), out int id))
-                            throw new Exception("Id is invalid!");
+                            throw new InvalidInput("Id is invalid!");
                         s_dal.Volunteer.Delete(id);
                         break;
                     case SubMenu.DeleteAll:
@@ -166,7 +166,7 @@ internal class Program
                 Console.Write("Please choose an option: ");
 
                 if (!int.TryParse(Console.ReadLine(), out int numChoice))
-                    throw new Exception("Invalid choice");
+                    throw new InvalidInput("Invalid choice");
 
                 choice = (SubMenu)numChoice;
                 switch (choice)
@@ -186,7 +186,7 @@ internal class Program
                     case SubMenu.Delete:
                         Console.WriteLine("Please enter a volunteer id:");
                         if (!int.TryParse(Console.ReadLine(), out int id))
-                            throw new Exception("Id is invalid!");
+                            throw new InvalidInput("Id is invalid!");
                         break;
                     case SubMenu.DeleteAll:
                         s_dal.Call.DeleteAll();
@@ -229,7 +229,7 @@ internal class Program
                 Console.Write("Please choose an option: ");
 
                 if (!int.TryParse(Console.ReadLine(), out int numChoice))
-                    throw new Exception("Invalid choice");
+                    throw new InvalidInput("Invalid choice");
                 choice = (SubMenu)numChoice;
                 switch (choice)
                 {
@@ -331,7 +331,7 @@ internal class Program
     {
         Console.Write("Enter volunteer's Id: ");
         if (!int.TryParse(Console.ReadLine(), out int id))
-            throw new Exception("Invalid Id");
+            throw new InvalidInput("Invalid Id");
 
         Console.Write("Enter volunteer's name: ");
         string name = Console.ReadLine() ?? "";
@@ -351,32 +351,32 @@ internal class Program
 
         Console.Write("Enter latitude: ");
         if (!double.TryParse(Console.ReadLine(), out double latitude))
-            throw new Exception("Invalid latitude");
+            throw new InvalidInput("Invalid latitude");
        
 
         Console.Write("Enter longtitude: ");
         if (!double.TryParse(Console.ReadLine(), out double longtitude))
-            throw new Exception("Invalid longtitude");
+            throw new InvalidInput("Invalid longtitude");
        
 
         Console.WriteLine("Enter role:");
         Console.WriteLine("0. Admin");
         Console.WriteLine("1. volunteer");
         if (!int.TryParse(Console.ReadLine(), out int role))
-            throw new Exception("Invalid role");
+            throw new InvalidInput("Invalid role");
 
 
         Console.WriteLine("Enter Activness status: ");
         Console.WriteLine("0. Active");
         Console.WriteLine("1. Not active");
         if (!int.TryParse(Console.ReadLine(), out int isActive))
-            throw new Exception("Invalid input");
+            throw new InvalidInput("Invalid input");
         bool isActiveStatus = (isActive == 0);
 
 
         Console.Write("Enter maximum distance: ");
         if (!double.TryParse(Console.ReadLine(), out double maxDistance))
-            throw new Exception("Invalid input");
+            throw new InvalidInput("Invalid input");
 
 
 
@@ -385,7 +385,7 @@ internal class Program
         Console.WriteLine("2.Walking Distance ");
         Console.WriteLine("3. drivingDistance");
         if (!int.TryParse(Console.ReadLine(), out int typeOfDistance))
-            throw new Exception("Invalid input ");
+            throw new InvalidInput("Invalid input ");
         
 
         Volunteer volunteer = new Volunteer(id, name, phoneNumber, email, password, address,
@@ -403,7 +403,7 @@ internal class Program
     {
         Console.Write("Enter Call's id: ");
         if (!int.TryParse(Console.ReadLine(), out int id))
-            throw new Exception("Invalid Id");
+            throw new InvalidInput("Invalid Id");
 
         Console.WriteLine("Enter Type Of Call:");
         Console.WriteLine("1. Preparing Meals");
@@ -412,7 +412,7 @@ internal class Program
         Console.WriteLine("4. Home Maintenance");
         Console.WriteLine("5. Laundry Preparation");
         if (!int.TryParse(Console.ReadLine(), out int typeOfCall))
-            throw new Exception("Invalid tupe of call");
+            throw new InvalidInput("Invalid tupe of call");
 
         Console.Write("Enter Description: ");
         string description = Console.ReadLine() ?? "";
@@ -422,20 +422,20 @@ internal class Program
 
         Console.Write("Enter latitude: ");
         if (!double.TryParse(Console.ReadLine(), out double latitude))
-            throw new Exception("Invalid latitude");
+            throw new InvalidInput("Invalid latitude");
       
         Console.Write("Enter longtitude: ");
         if (!double.TryParse(Console.ReadLine(), out double longtitude))
-            throw new Exception("Invalid longtitude");
+            throw new InvalidInput("Invalid longtitude");
 
         Console.Write("Enter an opening time: ");
         if (!DateTime.TryParse(Console.ReadLine(), out DateTime openingTime))
-            throw new Exception("Invalid opening time");
+            throw new InvalidInput("Invalid opening time");
         DateTime? nullableOpeningTime = openingTime;
 
         Console.Write("Enter maximum time: ");
         if (!DateTime.TryParse(Console.ReadLine(), out DateTime maxTime))
-            throw new Exception("Invalid maximum time");
+            throw new InvalidInput("Invalid maximum time");
        DateTime? nullableMaxTime = maxTime;
 
         Call call = new Call(id, (Calls)typeOfCall, description, address, latitude, longtitude,
@@ -451,22 +451,22 @@ internal class Program
     {
         Console.Write("Enter Assignment's Id: ");
         if (!int.TryParse(Console.ReadLine(), out int id))
-            throw new Exception("Invalid Id");
+            throw new InvalidInput("Invalid Id");
 
         Console.Write("Enter a call Id: ");
         if (!int.TryParse(Console.ReadLine(), out int callId))
-            throw new Exception("Invalid Id"); 
+            throw new InvalidInput("Invalid Id"); 
 
         Console.Write("Enter a Volunteer Id : ");
         if (!int.TryParse(Console.ReadLine(), out int volunteerId))
-            throw new Exception("Invalid Id");
+            throw new InvalidInput("Invalid Id");
 
         if (!DateTime.TryParse(Console.ReadLine(), out DateTime timeOfCall))
-            throw new Exception("Invalid maximum time");
+            throw new InvalidInput("Invalid maximum time");
         DateTime? nullableTimeOfCall = timeOfCall;
 
         if (!DateTime.TryParse(Console.ReadLine(), out DateTime endOfCall))
-            throw new Exception("Invalid maximum time");
+            throw new InvalidInput("Invalid maximum time");
         DateTime? nullableEndOfCall = endOfCall;
 
         Console.Write("Enter type of end: ");
@@ -475,7 +475,7 @@ internal class Program
         Console.WriteLine("3. Manager Canceled");
         Console.WriteLine("4. Expired");
         if (!int.TryParse(Console.ReadLine(), out int typeOfEnd))
-            throw new Exception("Invalid tupe of call");
+            throw new InvalidInput("Invalid tupe of call");
 
         s_dal.Assignment.Create(new(id, callId, volunteerId, nullableTimeOfCall, nullableEndOfCall, (CallStatus)typeOfEnd));
 
@@ -489,7 +489,7 @@ internal class Program
     {
         Console.WriteLine("Please enter a volunteer's id:");
         if (!int.TryParse(Console.ReadLine(), out int id))
-            throw new Exception("Invalid Id");
+            throw new InvalidInput("Invalid Id");
         if (s_dal.Volunteer.Read(id) != null)
         {
             Console.WriteLine(s_dal.Volunteer?.Read(id));
@@ -537,7 +537,7 @@ internal class Program
 
         Console.Write("Enter latitude: ");
         if (!double.TryParse(Console.ReadLine(), out double latitude))
-            throw new Exception("Invalid latitude");
+            throw new InvalidInput("Invalid latitude");
         double? nullableLatitude = latitude;
         if(nullableLatitude == null)
         {
@@ -547,7 +547,7 @@ internal class Program
 
         Console.Write("Enter longtitude: ");
         if (!double.TryParse(Console.ReadLine(), out double longtitude))
-            throw new Exception("Invalid longtitude");
+            throw new InvalidInput("Invalid longtitude");
         double? nullableLongtitude = longtitude;
         if (nullableLongtitude == null)
         {
@@ -559,7 +559,7 @@ internal class Program
         Console.WriteLine("0. Admin");
         Console.WriteLine("1. volunteer");
         if (!int.TryParse(Console.ReadLine(), out int role))
-            throw new Exception("Invalid input");
+            throw new InvalidInput("Invalid input");
         Enum _role = (Role)role;
         if (_role ==null)
         {
@@ -572,7 +572,7 @@ internal class Program
         Console.WriteLine("0. Active");
         Console.WriteLine("1. Not active");
         if (!int.TryParse(Console.ReadLine(), out int isActive))
-            throw new Exception("Invalid input");
+            throw new InvalidInput("Invalid input");
         bool isActiveStatus = (isActive == 0);
         if(isActiveStatus==null)
         {
@@ -583,7 +583,7 @@ internal class Program
 
         Console.Write("Enter maximum distance: ");
         if (!double.TryParse(Console.ReadLine(), out double maxDistance))
-            throw new Exception("Invalid input");
+            throw new InvalidInput("Invalid input");
         double? nullableMaxDistance = maxDistance;
         if (nullableMaxDistance == null)
         {
@@ -597,7 +597,7 @@ internal class Program
         Console.WriteLine("2. Walking Distance ");
         Console.WriteLine("3. drivingDistance");
         if (!int.TryParse(Console.ReadLine(), out int type))
-            throw new Exception("Invalid input ");
+            throw new InvalidInput("Invalid input ");
         Enum typeOfDistance=(TypeOfDistance)type;
         if (typeOfDistance == null)
         {
@@ -716,7 +716,7 @@ internal class Program
         Console.WriteLine("1. Risk Range");
         if (!int.TryParse(Console.ReadLine(),out int variable))
         {
-            throw new Exception("Invalid choice");
+            throw new InvalidInput("Invalid choice");
         }
         if(s_dal.Config == null)
         {
@@ -728,13 +728,13 @@ internal class Program
             case 0:
                 Console.WriteLine("Enter the new clock time:");
                 if (!DateTime.TryParse(Console.ReadLine(), out DateTime clock))
-                    throw new Exception("Invalid time");
+                    throw new InvalidInput("Invalid time");
                 s_dal.Config.Clock = clock;
                 break;
             case 1:
                 Console.WriteLine("Enter the new risk range time:");
                 if (!TimeSpan.TryParse(Console.ReadLine(), out TimeSpan riskRange))
-                    throw new Exception("Invalid time");
+                    throw new InvalidInput("Invalid time");
                 s_dal.Config.RiskRange = riskRange;
                 break;
             default:
@@ -752,7 +752,7 @@ internal class Program
     {
         Console.WriteLine("Please enter a  Assignment's Id:");
         if (!int.TryParse(Console.ReadLine(), out int id))
-            throw new Exception("Invalid Id");
+            throw new InvalidInput("Invalid Id");
         if (s_dal.Assignment.Read(id) != null)
         {
             Console.WriteLine(s_dal.Assignment?.Read(id));
@@ -766,7 +766,7 @@ internal class Program
 
         Console.Write("Enter a call Id: ");
         if (!int.TryParse(Console.ReadLine(), out int callId))
-            throw new Exception("Invalid Id");
+            throw new InvalidInput("Invalid Id");
         int? nullableCallId = callId;
         if (nullableCallId==null)
         {
@@ -775,7 +775,7 @@ internal class Program
 
         Console.Write("Enter a Volunteer Id: ");
         if (!int.TryParse(Console.ReadLine(), out int volunteerlId))
-            throw new Exception("Invalid Id");
+            throw new InvalidInput("Invalid Id");
         int? nullableVolunteerId = volunteerlId;
         if (nullableVolunteerId == null)
         {
@@ -785,7 +785,7 @@ internal class Program
 
         Console.Write("Enter a time of call: ");
         if (!DateTime.TryParse(Console.ReadLine(), out DateTime timeofcall))
-            throw new Exception("Invalid input");
+            throw new InvalidInput("Invalid input");
         DateTime? nullableTimeOfCall = timeofcall;
         if (nullableTimeOfCall == null)
         {
@@ -795,7 +795,7 @@ internal class Program
 
         Console.Write("Enter a end of call: ");
         if (!DateTime.TryParse(Console.ReadLine(), out DateTime endofcall))
-            throw new Exception("Invalid input");
+            throw new InvalidInput("Invalid input");
         DateTime? nullableEndOfCall = endofcall;
         if (nullableEndOfCall == null)
         {
@@ -809,7 +809,7 @@ internal class Program
         Console.WriteLine("3. Manager Canceled");
         Console.WriteLine("4. Expired");
         if (!int.TryParse(Console.ReadLine(), out int typeOfEnd))
-            throw new Exception("Invalid tupe of call");
+            throw new InvalidInput("Invalid tupe of call");
         Enum type = (CallStatus)typeOfEnd;
         if (type == null)
         {
@@ -829,7 +829,7 @@ internal class Program
     {
         Console.WriteLine("Please enter a volunteer's id:");
         if (!int.TryParse(Console.ReadLine(), out int id))
-            throw new Exception("Invalid Id");
+            throw new InvalidInput("Invalid Id");
         if (s_dal.Volunteer.Read(id) == null)
             Console.WriteLine("Couldn't find id");
         Console.WriteLine(s_dal.Volunteer.Read(id));
@@ -842,7 +842,7 @@ internal class Program
     {
         Console.WriteLine("Please enter a call id:");
         if (!int.TryParse(Console.ReadLine(), out int id))
-            throw new Exception("Invalid Id");
+            throw new InvalidInput("Invalid Id");
         Console.WriteLine(s_dal.Call.Read(id));
     }
     
@@ -853,7 +853,7 @@ internal class Program
     {
         Console.WriteLine("Please enter a Assignment's id:");
         if (!int.TryParse(Console.ReadLine(), out int id))
-            throw new Exception("Invalid Id");
+            throw new InvalidInput("Invalid Id");
 
         Console.WriteLine(s_dal.Assignment?.Read(id));
     }
@@ -914,7 +914,7 @@ internal class Program
         Console.WriteLine("1. Risk Range");
         if (!int.TryParse(Console.ReadLine(), out int variable))
         {
-            throw new Exception("Invalid choice");
+            throw new InvalidInput("Invalid choice");
         }
         if (s_dal.Config == null)
         {

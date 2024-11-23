@@ -2,6 +2,7 @@
 using DalApi;
 using DO;
 using System.Collections.Generic;
+using System.Linq;
 
 /// <summary>
 /// Implementation of the IVolunteer interface for managing Volunteer objects.
@@ -18,7 +19,7 @@ internal class VolunteerImplementation : IVolunteer
     {
         if (Read(item.Id) != null)
         {
-            throw new NotImplementedException($"Volunteer with ID={item.Id} already exist");
+            throw new DalAlreadyExistsException($"Volunteer with ID={item.Id} already exist");
         }
         else
         {
@@ -35,7 +36,7 @@ internal class VolunteerImplementation : IVolunteer
     {
         if (Read(id) == null)
         {
-            throw new NotImplementedException($"Volunteer with ID={id} does Not exist");
+            throw new DalDoesNotExistException($"Volunteer with ID={id} does Not exist");
         }
         else
         {
@@ -65,12 +66,7 @@ internal class VolunteerImplementation : IVolunteer
 
     public Volunteer? Read (Func<Volunteer, bool> filter)
     {
-        foreach(Volunteer item in DataSource.Volunteers)
-        {
-            if (filter(item))
-                return item;
-        }
-        return null;
+        return DataSource.Volunteers.FirstOrDefault(filter);
     }
 
     /// <summary>
@@ -98,6 +94,6 @@ internal class VolunteerImplementation : IVolunteer
             DataSource.Volunteers.Remove(Read(item.Id));
             DataSource.Volunteers.Add(item);
         }
-        throw new NotImplementedException($"Volunteer with ID={item.Id} does Not exist");
+        throw new DalDoesNotExistException($"Volunteer with ID={item.Id} does Not exist");
     }
 }

@@ -30,7 +30,7 @@ internal class CallImplementation : ICall
     {
         if (Read(id) == null)
         {
-            throw new NotImplementedException($"Call with ID={id} doesn't exist");
+            throw new DalDoesNotExistException($"Call with ID={id} doesn't exist");
         }
         else
         {
@@ -58,12 +58,8 @@ internal class CallImplementation : ICall
 
     public Call? Read(Func<Call, bool> filter)
     {
-        foreach (Call item in DataSource.Calls)
-        {
-            if (filter(item))
-                return item;
-        }
-        return null;
+        return DataSource.Calls.FirstOrDefault(filter);
+       
     }
     /// <summary>
     /// Reads all calls from the data source.
@@ -88,6 +84,6 @@ internal class CallImplementation : ICall
             DataSource.Calls.Remove(Read(item.Id));
             DataSource.Calls.Add(item);
         }
-        throw new NotImplementedException($"Call with ID={item.Id} doesn't exist");
+        throw new DalDoesNotExistException($"Call with ID={item.Id} doesn't exist");
     }
 }

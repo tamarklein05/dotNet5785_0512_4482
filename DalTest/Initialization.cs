@@ -198,13 +198,13 @@ public static class Initialization
     }
     private static void createAssignments()
     {
-        var calls = s_dal!.Call?.ReadAll();
-        var volunteers = s_dal!.Volunteer?.ReadAll();
-        for(int i = 0; i < calls?.Count - 15; i++)
+        var calls = s_dal!.Call.ReadAll().ToList();
+        var volunteers = s_dal!.Volunteer?.ReadAll().ToList();
+        for(int i = 0; i < calls?.Count() - 15; i++)
         {
             Call currentCall = calls[i];
             int callId = currentCall.Id;
-            int volunteerId = volunteers[s_rand.Next(volunteers.Count)].Id;
+            int volunteerId = volunteers[s_rand.Next(volunteers.Count())].Id;
             int range = (int)(currentCall.MaxTime?.Subtract((DateTime)currentCall.OpeningTime).TotalSeconds ?? 0);
             if(currentCall.MaxTime > s_dal!.Config?.Clock)
             {
@@ -243,7 +243,7 @@ public static class Initialization
     }
     public static void Do(IDal dal)
     {
-        s_dal = dal ?? throw new NullReferenceException("DAL object can not be null!");
+        s_dal = dal ?? throw new DalObjectCanNotBeNull("DAL object can not be null!");
         //s_dalVolunteer = dalVolunteer ?? throw new NullReferenceException("DAL object can not be null!");
 
         //s_dalConfig = dalConfig ?? throw new NullReferenceException("DAL object can not be null!");

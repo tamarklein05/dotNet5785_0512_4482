@@ -2,6 +2,8 @@
 using DalApi;
 using DO;
 using System.Collections.Generic;
+using System.Linq;
+
 /// <summary>
 /// Implementation of the IAssignment interface for managing Assignment objects.
 /// </summary>
@@ -15,7 +17,7 @@ internal class AssignmentImplementation : IAssignment
     {
         if (Read(item.Id) != null)
         {
-            throw new NotImplementedException($"Assignment with ID={item.Id} already exist");
+            throw new DalAlreadyExistsException($"Assignment with ID={item.Id} already exist");
         }
         else
         {
@@ -30,7 +32,7 @@ internal class AssignmentImplementation : IAssignment
     {
         if (Read(id) == null)
         {
-            throw new NotImplementedException($"Assignment with ID={id} doesn't exist");
+            throw new DalDoesNotExistException($"Assignment with ID={id} doesn't exist");
         }
         else
         {
@@ -58,12 +60,7 @@ internal class AssignmentImplementation : IAssignment
 
     public Assignment? Read(Func<Assignment, bool> filter)
     {
-        foreach (Assignment item in DataSource.Assignments)
-        {
-            if (filter(item))
-                return item;
-        }
-        return null;
+        return DataSource.Assignments.FirstOrDefault(filter);
     }
 
     /// <summary>
@@ -89,6 +86,6 @@ internal class AssignmentImplementation : IAssignment
             DataSource.Assignments.Remove(Read(item.Id));
             DataSource.Assignments.Add(item);
         }
-        throw new NotImplementedException($"Assignment with ID={item.Id} doesn't exist");
+        throw new DalDoesNotExistException($"Assignment with ID={item.Id} doesn't exist");
     }
 }
