@@ -1,4 +1,5 @@
-﻿using Dal;
+﻿namespace DalTest;
+using Dal;
 using DalApi;
 using DO;
 using System.Data;
@@ -9,16 +10,11 @@ using System.Threading.Channels;
 /// Main program for managing a volunteer and call system.
 /// Provides menu-driven options to interact with volunteer, a call, and assignment data, as well as system configuration.
 /// </summary>
-namespace DalTest;
+
 
 internal class Program
 {
-    // Data Access Layer instances for managing volunteers, calls, assignments, and configurations.
-    private static IVolunteer? s_dalVolunteer = new VolunteerImplementation();
-    private static ICall? s_dalCall = new CallImplementation();
-    private static IAssignment? s_dalAssignment = new AssignmentImplementation();
-    private static IConfig? s_dalConfig = new ConfigImplementation();
-    
+    static readonly IDal s_dal = new DalList();
     /// <summary>
     /// Main menu providing various operations for the user to interact with the system.
     /// </summary>
@@ -56,7 +52,7 @@ internal class Program
                         subMenuAssignment();
                         break;
                     case Menu.Initialization:
-                        Initialization.Do(s_dalVolunteer, s_dalCall, s_dalAssignment, s_dalConfig);
+                        Initialization.Do(s_dal);
                         break;
                     case Menu.ViewAll:
                         displayAll();
@@ -65,10 +61,10 @@ internal class Program
                         subMenuConfig();
                         break;
                     case Menu.DeleteAll:
-                        s_dalVolunteer.DeleteAll();
-                        s_dalCall.DeleteAll();
-                        s_dalAssignment.DeleteAll();
-                        s_dalConfig.Reset();
+                        s_dal.Volunteer.DeleteAll();
+                        s_dal.Call.DeleteAll();
+                        s_dal.Assignment.DeleteAll();
+                        s_dal.Config.Reset();
                         break;
                     case Menu.Exit:
                         exit = true;
@@ -127,10 +123,10 @@ internal class Program
                         Console.WriteLine("Please enter a volunteer id:");
                         if (!int.TryParse(Console.ReadLine(), out int id))
                             throw new Exception("Id is invalid!");
-                        s_dalVolunteer.Delete(id);
+                        s_dal.Volunteer.Delete(id);
                         break;
                     case SubMenu.DeleteAll:
-                        s_dalVolunteer.DeleteAll();
+                        s_dal.Volunteer.DeleteAll();
                         break;
                     case SubMenu.Exit:
                         exit = true;
@@ -182,7 +178,7 @@ internal class Program
                         readCall();
                         break;
                     case SubMenu.ReadAll:
-                        Console.WriteLine(s_dalCall.ReadAll());
+                        Console.WriteLine(s_dal.Call.ReadAll());
                         break;
                     case SubMenu.Update:
                         updateCall();
@@ -193,7 +189,7 @@ internal class Program
                             throw new Exception("Id is invalid!");
                         break;
                     case SubMenu.DeleteAll:
-                        s_dalCall.DeleteAll();
+                        s_dal.Call.DeleteAll();
                         break;
                     case SubMenu.Exit:
                         exit = true;
@@ -244,7 +240,7 @@ internal class Program
                         readAssignment();
                         break;
                     case SubMenu.ReadAll:
-                        Console.WriteLine(s_dalAssignment.ReadAll());
+                        Console.WriteLine(s_dal.Assignment.ReadAll());
                         break;
                     case SubMenu.Update:
                         updateAssignment();
@@ -252,10 +248,10 @@ internal class Program
                     case SubMenu.Delete:
                         Console.WriteLine("Please enter an Assignment id:");
                         int id = int.Parse(Console.ReadLine());
-                        s_dalAssignment.Delete(id);
+                        s_dal.Assignment.Delete(id);
                         break;
                     case SubMenu.DeleteAll:
-                        s_dalAssignment.DeleteAll();
+                        s_dal.Assignment.DeleteAll();
                         break;
                     case SubMenu.Exit:
                         exit = true;
@@ -294,15 +290,15 @@ internal class Program
                 switch (Console.ReadLine())
                 {
                     case "1":
-                        if (s_dalConfig != null)
-                            s_dalConfig.Clock = s_dalConfig.Clock.AddMinutes(1);
+                        if (s_dal.Config != null)
+                            s_dal.Config.Clock = s_dal.Config.Clock.AddMinutes(1);
                         break;
                     case "2":
-                        if (s_dalConfig != null)
-                            s_dalConfig.Clock = s_dalConfig.Clock.AddHours(1);
+                        if (s_dal.Config != null)
+                            s_dal.Config.Clock = s_dal.Config.Clock.AddHours(1);
                         break;
                     case "3":
-                        Console.WriteLine(s_dalConfig.Clock);
+                        Console.WriteLine(s_dal.Config.Clock);
                         break;
                     case "4":
                         updateConfig();
@@ -311,7 +307,7 @@ internal class Program
                         displayConfig();
                         break;
                     case "6":
-                        s_dalConfig.Reset();
+                        s_dal.Config.Reset();
                         break;
                     case "0":
                         exit = true;
@@ -395,7 +391,7 @@ internal class Program
         Volunteer volunteer = new Volunteer(id, name, phoneNumber, email, password, address,
           latitude, longtitude, (Role)role, isActiveStatus, maxDistance,(TypeOfDistance) typeOfDistance);
 
-        s_dalVolunteer.Create(volunteer);
+        s_dal.Volunteer.Create(volunteer);
 
     }
 
@@ -444,7 +440,7 @@ internal class Program
 
         Call call = new Call(id, (Calls)typeOfCall, description, address, latitude, longtitude,
         nullableOpeningTime, nullableMaxTime);
-        s_dalCall.Create(call);
+        s_dal.Call.Create(call);
     }
 
     /// <summary>
@@ -481,7 +477,7 @@ internal class Program
         if (!int.TryParse(Console.ReadLine(), out int typeOfEnd))
             throw new Exception("Invalid tupe of call");
 
-        s_dalAssignment.Create(new(id, callId, volunteerId, nullableTimeOfCall, nullableEndOfCall, (CallStatus)typeOfEnd));
+        s_dal.Assignment.Create(new(id, callId, volunteerId, nullableTimeOfCall, nullableEndOfCall, (CallStatus)typeOfEnd));
 
     }
     
@@ -494,9 +490,9 @@ internal class Program
         Console.WriteLine("Please enter a volunteer's id:");
         if (!int.TryParse(Console.ReadLine(), out int id))
             throw new Exception("Invalid Id");
-        if (s_dalVolunteer.Read(id) != null)
+        if (s_dal.Volunteer.Read(id) != null)
         {
-            Console.WriteLine(s_dalVolunteer?.Read(id));
+            Console.WriteLine(s_dal.Volunteer?.Read(id));
         }
         else
         {
@@ -508,35 +504,35 @@ internal class Program
         string name = Console.ReadLine();
         if (name=="")
         {
-            name = s_dalVolunteer.Read(id).Name;
+            name = s_dal.Volunteer.Read(id).Name;
         }
 
         Console.Write("Enter phone number: ");
         string phoneNumber = Console.ReadLine();
             if (phoneNumber == "")
             {
-                phoneNumber = s_dalVolunteer.Read(id).PhoneNumber;
+                phoneNumber = s_dal.Volunteer.Read(id).PhoneNumber;
             }
 
         Console.Write("Enter email address: ");
         string email = Console.ReadLine();
            if (email == "")
            {
-              email = s_dalVolunteer.Read(id).Email;
+              email = s_dal.Volunteer.Read(id).Email;
            }
 
         Console.Write("Enter password: ");
         string? password = Console.ReadLine();
            if (password == "")
             {
-              password = s_dalVolunteer.Read(id).Password;
+              password = s_dal.Volunteer.Read(id).Password;
             }
 
         Console.Write("Enter address: ");
         string? address = Console.ReadLine();
            if (address == "")
             {
-              address = s_dalVolunteer.Read(id).Address;
+              address = s_dal.Volunteer.Read(id).Address;
             }
 
         Console.Write("Enter latitude: ");
@@ -545,7 +541,7 @@ internal class Program
         double? nullableLatitude = latitude;
         if(nullableLatitude == null)
         {
-            nullableLatitude = s_dalVolunteer.Read(id).Latitude;
+            nullableLatitude = s_dal.Volunteer.Read(id).Latitude;
         }
 
 
@@ -555,7 +551,7 @@ internal class Program
         double? nullableLongtitude = longtitude;
         if (nullableLongtitude == null)
         {
-            nullableLongtitude = s_dalVolunteer.Read(id).Longitude;
+            nullableLongtitude = s_dal.Volunteer.Read(id).Longitude;
         }
 
 
@@ -567,7 +563,7 @@ internal class Program
         Enum _role = (Role)role;
         if (_role ==null)
         {
-            _role = (Role)s_dalVolunteer.Read(id).Role;
+            _role = (Role)s_dal.Volunteer.Read(id).Role;
         }
 
 
@@ -580,7 +576,7 @@ internal class Program
         bool isActiveStatus = (isActive == 0);
         if(isActiveStatus==null)
         {
-            isActiveStatus = s_dalVolunteer.Read(id).IsActive;
+            isActiveStatus = s_dal.Volunteer.Read(id).IsActive;
         }
 
 
@@ -591,7 +587,7 @@ internal class Program
         double? nullableMaxDistance = maxDistance;
         if (nullableMaxDistance == null)
         {
-            nullableMaxDistance = s_dalVolunteer.Read(id).MaxDistance;
+            nullableMaxDistance = s_dal.Volunteer.Read(id).MaxDistance;
         }
 
 
@@ -605,13 +601,13 @@ internal class Program
         Enum typeOfDistance=(TypeOfDistance)type;
         if (typeOfDistance == null)
         {
-            typeOfDistance = s_dalVolunteer.Read(id).TypeOfDistance;
+            typeOfDistance = s_dal.Volunteer.Read(id).TypeOfDistance;
         }
 
         Volunteer volunteer = new Volunteer(id, name, phoneNumber, email, password, address,
           latitude, longtitude, _role, isActiveStatus, maxDistance, typeOfDistance);
 
-        s_dalVolunteer.Update(volunteer);
+        s_dal.Volunteer.Update(volunteer);
 
     }
 
@@ -624,9 +620,9 @@ internal class Program
         Console.WriteLine("Please enter a call's id:");
         if (!int.TryParse(Console.ReadLine(), out int id))
             throw new Exception("Invalid Id");
-        if (s_dalCall.Read(id) != null)
+        if (s_dal.Call.Read(id) != null)
         {
-            Console.WriteLine(s_dalCall?.Read(id));
+            Console.WriteLine(s_dal.Call?.Read(id));
         }
         else
         {
@@ -646,7 +642,7 @@ internal class Program
         Enum type = (Calls)typeOfCall;
         if (type == null)
         {
-            type = (Calls)s_dalCall.Read(id).TypeOfCall;
+            type = (Calls)s_dal.Call.Read(id).TypeOfCall;
         }
 
 
@@ -655,14 +651,14 @@ internal class Program
         string description = Console.ReadLine();
         if (description == null)
         {
-            description = s_dalCall.Read(id).Description;
+            description = s_dal.Call.Read(id).Description;
         }
 
         Console.Write("Enter call address: ");
         string address = Console.ReadLine();
         if (address == null)
         {
-           address = s_dalCall.Read(id).Adress;
+           address = s_dal.Call.Read(id).Adress;
         }
 
         
@@ -672,7 +668,7 @@ internal class Program
         double? nullableLatitude = latitude;
         if (nullableLatitude == null)
         {
-            nullableLatitude = s_dalCall.Read(id).Latitude;
+            nullableLatitude = s_dal.Call.Read(id).Latitude;
         }
 
         Console.Write("Enter longtitude: ");
@@ -681,7 +677,7 @@ internal class Program
         double? nullabLongtitude = longtitude;
         if (nullabLongtitude == null)
         {
-            nullabLongtitude = s_dalCall.Read(id).Latitude;
+            nullabLongtitude = s_dal.Call.Read(id).Latitude;
         }
 
 
@@ -691,7 +687,7 @@ internal class Program
         DateTime? nullableOpeningTime = openingTime;
         if(nullableOpeningTime == null)
         {
-            nullableOpeningTime = s_dalCall.Read(id).OpeningTime;
+            nullableOpeningTime = s_dal.Call.Read(id).OpeningTime;
         }
 
 
@@ -701,13 +697,13 @@ internal class Program
         DateTime? nullableMaxTime = maxTime;
         if(nullableMaxTime==null)
         {
-            nullableMaxTime = s_dalCall.Read(id).MaxTime;
+            nullableMaxTime = s_dal.Call.Read(id).MaxTime;
         }
 
 
         Call call = new Call(id, type, description, address, latitude, longtitude,
         nullableOpeningTime, nullableMaxTime);
-        s_dalCall.Update(call);
+        s_dal.Call.Update(call);
     }
     
     /// <summary>
@@ -722,7 +718,7 @@ internal class Program
         {
             throw new Exception("Invalid choice");
         }
-        if(s_dalConfig == null)
+        if(s_dal.Config == null)
         {
             Console.WriteLine("Configuration variable isn't available");
             return;
@@ -733,13 +729,13 @@ internal class Program
                 Console.WriteLine("Enter the new clock time:");
                 if (!DateTime.TryParse(Console.ReadLine(), out DateTime clock))
                     throw new Exception("Invalid time");
-                s_dalConfig.Clock = clock;
+                s_dal.Config.Clock = clock;
                 break;
             case 1:
                 Console.WriteLine("Enter the new risk range time:");
                 if (!TimeSpan.TryParse(Console.ReadLine(), out TimeSpan riskRange))
                     throw new Exception("Invalid time");
-                s_dalConfig.RiskRange = riskRange;
+                s_dal.Config.RiskRange = riskRange;
                 break;
             default:
                 Console.WriteLine("Invalid choice");
@@ -757,9 +753,9 @@ internal class Program
         Console.WriteLine("Please enter a  Assignment's Id:");
         if (!int.TryParse(Console.ReadLine(), out int id))
             throw new Exception("Invalid Id");
-        if (s_dalAssignment.Read(id) != null)
+        if (s_dal.Assignment.Read(id) != null)
         {
-            Console.WriteLine(s_dalAssignment?.Read(id));
+            Console.WriteLine(s_dal.Assignment?.Read(id));
         }
         else
         {
@@ -774,7 +770,7 @@ internal class Program
         int? nullableCallId = callId;
         if (nullableCallId==null)
         {
-            nullableCallId = s_dalAssignment.Read(id).CallId;
+            nullableCallId = s_dal.Assignment.Read(id).CallId;
         }
 
         Console.Write("Enter a Volunteer Id: ");
@@ -783,7 +779,7 @@ internal class Program
         int? nullableVolunteerId = volunteerlId;
         if (nullableVolunteerId == null)
         {
-            nullableVolunteerId = s_dalAssignment.Read(id).VolunteerId;
+            nullableVolunteerId = s_dal.Assignment.Read(id).VolunteerId;
         }
 
 
@@ -793,7 +789,7 @@ internal class Program
         DateTime? nullableTimeOfCall = timeofcall;
         if (nullableTimeOfCall == null)
         {
-            nullableTimeOfCall = s_dalAssignment.Read(id).TimeOfCall;
+            nullableTimeOfCall = s_dal.Assignment.Read(id).TimeOfCall;
         }
 
 
@@ -803,7 +799,7 @@ internal class Program
         DateTime? nullableEndOfCall = endofcall;
         if (nullableEndOfCall == null)
         {
-            nullableEndOfCall = s_dalAssignment.Read(id).EndOfCall;
+            nullableEndOfCall = s_dal.Assignment.Read(id).EndOfCall;
         }
 
 
@@ -817,11 +813,11 @@ internal class Program
         Enum type = (CallStatus)typeOfEnd;
         if (type == null)
         {
-            type = (Calls)s_dalCall.Read(id).TypeOfCall;
+            type = (Calls)s_dal.Call.Read(id).TypeOfCall;
         }
 
 
-        s_dalAssignment.Update(new(id, nullableCallId, nullableVolunteerId, nullableTimeOfCall,nullableEndOfCall, type));
+        s_dal.Assignment.Update(new(id, nullableCallId, nullableVolunteerId, nullableTimeOfCall,nullableEndOfCall, type));
 
 
     }
@@ -834,9 +830,9 @@ internal class Program
         Console.WriteLine("Please enter a volunteer's id:");
         if (!int.TryParse(Console.ReadLine(), out int id))
             throw new Exception("Invalid Id");
-        if (s_dalVolunteer.Read(id) == null)
+        if (s_dal.Volunteer.Read(id) == null)
             Console.WriteLine("Couldn't find id");
-        Console.WriteLine(s_dalVolunteer.Read(id));
+        Console.WriteLine(s_dal.Volunteer.Read(id));
     }
 
     /// <summary>
@@ -847,7 +843,7 @@ internal class Program
         Console.WriteLine("Please enter a call id:");
         if (!int.TryParse(Console.ReadLine(), out int id))
             throw new Exception("Invalid Id");
-        Console.WriteLine(s_dalCall.Read(id));
+        Console.WriteLine(s_dal.Call.Read(id));
     }
     
     /// <summary>
@@ -859,7 +855,7 @@ internal class Program
         if (!int.TryParse(Console.ReadLine(), out int id))
             throw new Exception("Invalid Id");
 
-        Console.WriteLine(s_dalAssignment?.Read(id));
+        Console.WriteLine(s_dal.Assignment?.Read(id));
     }
 
     /// <summary>
@@ -877,7 +873,7 @@ internal class Program
     /// </summary>
     private static void displayVolunteer()
     {
-        var volunteers = s_dalVolunteer.ReadAll();
+        var volunteers = s_dal.Volunteer.ReadAll();
         foreach (var volunteer in volunteers)
         {
             Console.WriteLine(volunteer);
@@ -889,7 +885,7 @@ internal class Program
     /// </summary>
     private static void displayCall()
     {
-        var calls = s_dalCall.ReadAll();
+        var calls = s_dal.Call.ReadAll();
         foreach (var call in calls)
         {
             Console.WriteLine(call);
@@ -901,7 +897,7 @@ internal class Program
     /// </summary>
     private static void displayAssignment()
     {
-        var assignments = s_dalAssignment.ReadAll();
+        var assignments = s_dal.Assignment.ReadAll();
         foreach (var assignment in assignments)
         {
             Console.WriteLine(assignment);
@@ -920,7 +916,7 @@ internal class Program
         {
             throw new Exception("Invalid choice");
         }
-        if (s_dalConfig == null)
+        if (s_dal.Config == null)
         {
             Console.WriteLine("Configuration variable isn't available");
             return;
@@ -928,10 +924,10 @@ internal class Program
         switch (variable)
         {
             case 0:
-                Console.WriteLine(s_dalConfig.Clock);
+                Console.WriteLine(s_dal.Config.Clock);
                 break;
             case 1:
-                Console.WriteLine(s_dalConfig.RiskRange);
+                Console.WriteLine(s_dal.Config.RiskRange);
                 break;
             default:
                 Console.WriteLine("Invalid choice");
@@ -946,6 +942,7 @@ internal class Program
     {
         try
         {
+            Initialization.Do(s_dal);
             MainMenu();
         }
 

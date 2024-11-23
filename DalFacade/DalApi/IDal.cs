@@ -4,19 +4,15 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DalApi
+namespace DalApi;
+
+public interface IDal
 {
-    public interface IDal
-    {
-       
-        
-        IVolunteer Volunteer { get; }
-        ICall Call { get; }
-        IAssignment Assignment { get; }
+    IVolunteer Volunteer { get; }
+    ICall Call { get; }
+    IAssignment Assignment { get; }
 
-        IConfig Config { get; }
-        void ResetDB();
-
-    }
+    IConfig Config { get; }
+    void ResetDB();
 
 }

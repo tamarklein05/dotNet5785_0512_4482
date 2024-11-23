@@ -9,11 +9,12 @@ using System.Xml.Linq;
 
 public static class Initialization
 {
-    private static IVolunteer? s_dalVolunteer;
-    private static ICall? s_dalCall;
-    private static IAssignment? s_dalAssignment;
-    private static IConfig? s_dalConfig;
+    //private static IVolunteer? s_dalVolunteer;
+    //private static ICall? s_dalCall;
+    //private static IAssignment? s_dalAssignment;
+    //private static IConfig? s_dalConfig;
     private static readonly Random s_rand = new();
+    private static IDal? s_dal;
 
     private static void createVolunteers()
     {
@@ -71,9 +72,9 @@ public static class Initialization
             bool IsActive = true;
             double MaxDistance = s_rand.Next(1, 11);
             Enum TypeOfDistance = DO.TypeOfDistance.AirDistance;
-            if(s_dalVolunteer.Read(id) == null)
+            if(s_dal!.Volunteer.Read(id) == null)
             {
-                s_dalVolunteer!.Create(new(id, name, phoneNumber, email, password,
+                s_dal!.Volunteer.Create(new(id, name, phoneNumber, email, password,
                 address, Latitude, Longitude, Job, IsActive, MaxDistance, TypeOfDistance));
             }
         }
@@ -92,7 +93,7 @@ public static class Initialization
             bool IsActive = false;
             double MaxDistance = s_rand.Next(1, 11);
             Enum TypeOfDistance = DO.TypeOfDistance.AirDistance;
-            s_dalVolunteer!.Create(new(id, name, phoneNumber, email, password,
+            s_dal!.Volunteer.Create(new(id, name, phoneNumber, email, password,
             adress, latitude, longitude, Job, IsActive, MaxDistance, TypeOfDistance));
         }
 
@@ -103,8 +104,8 @@ public static class Initialization
         Boolean _isActive = true;
         double _maxDistance = s_rand.Next(1, 10);
         Enum _typeOfDistance = DO.TypeOfDistance.AirDistance;
-        if (s_dalVolunteer.Read(_id) == null)
-            s_dalVolunteer!.Create(new(_id, "Yoni Meshulam", "0525667897", "Yoni7897@gmail.com", "34891", "Hagilgal 3, Ramat Gan,Israel"
+        if (s_dal!.Volunteer.Read(_id) == null)
+            s_dal!.Volunteer.Create(new(_id, "Yoni Meshulam", "0525667897", "Yoni7897@gmail.com", "34891", "Hagilgal 3, Ramat Gan,Israel"
        , _latitude, _longitude, _job, _isActive, _maxDistance, _typeOfDistance));
     }
     private static void createCalls()
@@ -185,10 +186,10 @@ public static class Initialization
             string? Adress = addresses[i];
             double? Latitude = latitudes[i];
             double? Longtitude = longtitudes[i];
-            DateTime OpeningTime = s_dalConfig.Clock.AddHours(-s_rand.Next(1, 300));
+            DateTime OpeningTime = s_dal!.Config.Clock.AddHours(-s_rand.Next(1, 300));
             DateTime? MaxTime = OpeningTime.AddHours(s_rand.Next(0,6));
             
-            s_dalCall?.Create(new(s_dalConfig.NextCallId,TypeOfCall, Description, Adress, Latitude,
+            s_dal!.Call?.Create(new(s_dal!.Config.NextCallId,TypeOfCall, Description, Adress, Latitude,
             Longtitude, OpeningTime, MaxTime));
 
 
@@ -197,23 +198,23 @@ public static class Initialization
     }
     private static void createAssignments()
     {
-        var calls = s_dalCall?.ReadAll();
-        var volunteers = s_dalVolunteer?.ReadAll();
+        var calls = s_dal!.Call?.ReadAll();
+        var volunteers = s_dal!.Volunteer?.ReadAll();
         for(int i = 0; i < calls?.Count - 15; i++)
         {
             Call currentCall = calls[i];
             int callId = currentCall.Id;
             int volunteerId = volunteers[s_rand.Next(volunteers.Count)].Id;
             int range = (int)(currentCall.MaxTime?.Subtract((DateTime)currentCall.OpeningTime).TotalSeconds ?? 0);
-            if(currentCall.MaxTime > s_dalConfig?.Clock)
+            if(currentCall.MaxTime > s_dal!.Config?.Clock)
             {
-                range = (int)(s_dalConfig.Clock.Subtract((DateTime)currentCall.OpeningTime).TotalSeconds);
+                range = (int)(s_dal!.Config.Clock.Subtract((DateTime)currentCall.OpeningTime).TotalSeconds);
             }
             DateTime start = currentCall.OpeningTime.Value.AddSeconds(s_rand.Next(range));
             range = (int)(currentCall.MaxTime?.Subtract(start).TotalSeconds ?? 0);
-            if (currentCall.MaxTime > s_dalConfig?.Clock)
+            if (currentCall.MaxTime > s_dal!.Config?.Clock)
             {
-                range = (int)(s_dalConfig.Clock.Subtract(start).TotalSeconds);
+                range = (int)(s_dal!.Config.Clock.Subtract(start).TotalSeconds);
             }
             DateTime? end = start.AddHours(s_rand.Next(range));
             CallStatus? status = null;
@@ -229,7 +230,7 @@ public static class Initialization
             if (i > 15 && i < 25)
             {
                 status = CallStatus.Expired;
-                end = currentCall.MaxTime?.AddSeconds(s_rand.Next(Math.Max(1, (int)(s_dalConfig.Clock.Subtract(currentCall.MaxTime ??s_dalConfig.Clock).TotalSeconds)))); // ChatGPT
+                end = currentCall.MaxTime?.AddSeconds(s_rand.Next(Math.Max(1, (int)(s_dal.Config.Clock.Subtract(currentCall.MaxTime ??s_dal!.Config.Clock).TotalSeconds)))); // ChatGPT
             }
             if(i > 25 && i < 30)
             {
@@ -237,38 +238,39 @@ public static class Initialization
                 end = null;
             }
 
-            s_dalAssignment.Create(new(s_dalConfig.NextAssignmentId, callId, volunteerId, start, end, status));
+            s_dal!.Assignment.Create(new(s_dal.Config.NextAssignmentId, callId, volunteerId, start, end, status));
         }
     }
-    public static void Do(IVolunteer? dalVolunteer, ICall? dalCall, IAssignment? dalAssignment, IConfig? dalConfig)
+    public static void Do(IDal dal)
     {
-        s_dalVolunteer = dalVolunteer ?? throw new NullReferenceException("DAL object can not be null!");
-        
-        s_dalConfig = dalConfig ?? throw new NullReferenceException("DAL object can not be null!");
+        s_dal = dal ?? throw new NullReferenceException("DAL object can not be null!");
+        //s_dalVolunteer = dalVolunteer ?? throw new NullReferenceException("DAL object can not be null!");
+
+        //s_dalConfig = dalConfig ?? throw new NullReferenceException("DAL object can not be null!");
 
         Console.WriteLine("Reset Configuration values and List values");
-        s_dalConfig?.Reset();
-        s_dalVolunteer?.DeleteAll();
-        
+        s_dal.ResetDB();
+        //s_dalConfig?.Reset();
+        //s_dalVolunteer?.DeleteAll();
+
         Console.WriteLine("Initializing Volunteers list");
         createVolunteers();
-        
-        
-        s_dalCall = dalCall ?? throw new NullReferenceException("DAL object can not be null!"); 
+       
+        //s_dalCall = dalCall ?? throw new NullReferenceException("DAL object can not be null!"); 
 
-        Console.WriteLine("Reset Configuration values and List values");
-        s_dalConfig?.Reset();
-        s_dalCall.DeleteAll();
+        //Console.WriteLine("Reset Configuration values and List values");
+        //s_dalConfig?.Reset();
+        //s_dalCall.DeleteAll();
         
         Console.WriteLine("Initializing Calls list");
         createCalls();
 
 
-        s_dalAssignment = dalAssignment ?? throw new NullReferenceException("DAL object can not be null!");
+        //s_dalAssignment = dalAssignment ?? throw new NullReferenceException("DAL object can not be null!");
 
-        Console.WriteLine("Reset Configuration values and List values");
-        s_dalConfig?.Reset();
-        s_dalAssignment.DeleteAll();
+        //Console.WriteLine("Reset Configuration values and List values");
+        //s_dalConfig?.Reset();
+        //s_dalAssignment.DeleteAll();
         
         Console.WriteLine("Initializing Assignments list");
         createAssignments();

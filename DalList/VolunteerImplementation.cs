@@ -7,7 +7,7 @@ using System.Collections.Generic;
 /// Implementation of the IVolunteer interface for managing Volunteer objects.
 /// Provides methods to create, read, update, and delete volunteers in the system.
 /// </summary>
-public class VolunteerImplementation : IVolunteer
+internal class VolunteerImplementation : IVolunteer
 {
     /// <summary>
     /// Creates a new volunteer and adds it to the data source.
@@ -16,16 +16,16 @@ public class VolunteerImplementation : IVolunteer
     /// <param name="item">The volunteer object to create.</param>
     public void Create(Volunteer item)
     {
-        if(Read(item.Id) != null)
+        if (Read(item.Id) != null)
         {
-            throw new NotImplementedException($"Student with ID={item.Id} already exist");
+            throw new NotImplementedException($"Volunteer with ID={item.Id} already exist");
         }
         else
         {
             DataSource.Volunteers.Add(item);
         }
     }
-    
+
     /// <summary>
     /// Deletes a volunteer by its ID.
     /// Throws an exception if the volunteer does not exist.
@@ -35,7 +35,7 @@ public class VolunteerImplementation : IVolunteer
     {
         if (Read(id) == null)
         {
-            throw new NotImplementedException($"Student with ID={id} does Not exist");
+            throw new NotImplementedException($"Volunteer with ID={id} does Not exist");
         }
         else
         {
@@ -59,9 +59,15 @@ public class VolunteerImplementation : IVolunteer
     /// <returns>The volunteer object if found, otherwise null.</returns>
     public Volunteer? Read(int id)
     {
-        foreach (Volunteer item in DataSource.Volunteers)
+
+        return DataSource.Volunteers.FirstOrDefault(item => item.Id == id);
+    }
+
+    public Volunteer? Read (Func<Volunteer, bool> filter)
+    {
+        foreach(Volunteer item in DataSource.Volunteers)
         {
-            if (id == item.Id)
+            if (filter(item))
                 return item;
         }
         return null;
@@ -71,7 +77,14 @@ public class VolunteerImplementation : IVolunteer
     /// Reads all volunteers from the data source.
     /// </summary>
     /// <returns>A list of all volunteer objects.</returns>
-    public List<Volunteer> ReadAll() => new List<Volunteer>(DataSource.Volunteers);
+    public IEnumerable<Volunteer> ReadAll(Func<Volunteer, bool>? filter = null)
+       => filter != null
+        ? from item in DataSource.Volunteers
+          where filter(item)
+          select item
+        : from item in DataSource.Volunteers
+          select item;
+        
 
     /// <summary>
     /// Updates an existing volunteer in the data source.
@@ -85,6 +98,6 @@ public class VolunteerImplementation : IVolunteer
             DataSource.Volunteers.Remove(Read(item.Id));
             DataSource.Volunteers.Add(item);
         }
-        throw new NotImplementedException($"Student with ID={item.Id} does Not exist");
+        throw new NotImplementedException($"Volunteer with ID={item.Id} does Not exist");
     }
 }

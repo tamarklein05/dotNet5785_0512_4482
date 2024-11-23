@@ -6,7 +6,7 @@ using System.Collections.Generic;
 /// <summary>
 /// Implementation of the ICall interface for managing Call objects.
 /// </summary>
-public class CallImplementation : ICall
+internal class CallImplementation : ICall
 {
     /// <summary>
     /// Creates a new call and adds it to the data source. 
@@ -52,9 +52,15 @@ public class CallImplementation : ICall
     /// <returns>The call object if found, otherwise null.</returns>
     public Call? Read(int id)
     {
+
+        return DataSource.Calls.FirstOrDefault(item => item.Id == id);
+    }
+
+    public Call? Read(Func<Call, bool> filter)
+    {
         foreach (Call item in DataSource.Calls)
         {
-            if (id == item.Id)
+            if (filter(item))
                 return item;
         }
         return null;
@@ -63,11 +69,14 @@ public class CallImplementation : ICall
     /// Reads all calls from the data source.
     /// </summary>
     /// <returns>A list of all call objects.</returns>
-    public List<Call> ReadAll()
-    {
-        return new List<Call>(DataSource.Calls);
-    }
-    
+    public IEnumerable<Call> ReadAll(Func< Call, bool>? filter = null)
+       => filter != null
+        ? from item in DataSource.Calls
+          where filter(item)
+          select item
+        : from item in DataSource.Calls
+          select item;
+
     /// <summary>
     /// Updates an existing call. If the call doesn't exist, throws an exception.
     /// </summary>

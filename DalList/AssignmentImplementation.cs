@@ -5,7 +5,7 @@ using System.Collections.Generic;
 /// <summary>
 /// Implementation of the IAssignment interface for managing Assignment objects.
 /// </summary>
-public class AssignmentImplementation : IAssignment
+internal class AssignmentImplementation : IAssignment
 {
     /// <summary>
     /// Creates a new assignment. Throws an exception if an assignment with the same ID already exists.
@@ -53,9 +53,14 @@ public class AssignmentImplementation : IAssignment
     /// <returns>The assignment if found; otherwise, null.</returns>
     public Assignment? Read(int id)
     {
+      return DataSource.Assignments.FirstOrDefault(item => item.Id == id);
+    }
+
+    public Assignment? Read(Func<Assignment, bool> filter)
+    {
         foreach (Assignment item in DataSource.Assignments)
         {
-            if (id == item.Id)
+            if (filter(item))
                 return item;
         }
         return null;
@@ -65,10 +70,13 @@ public class AssignmentImplementation : IAssignment
     /// Reads all assignments.
     /// </summary>
     /// <returns>A list of all assignments.</returns>
-    public List<Assignment> ReadAll()
-    {
-        return new List<Assignment>(DataSource.Assignments);
-    }
+    public IEnumerable<Assignment> ReadAll(Func<Assignment, bool>? filter = null)
+       => filter != null
+        ? from item in DataSource.Assignments
+          where filter(item)
+          select item
+        : from item in DataSource.Assignments
+          select item;
 
     /// <summary>
     /// Updates an existing assignment. Throws an exception if the assignment does not exist.
