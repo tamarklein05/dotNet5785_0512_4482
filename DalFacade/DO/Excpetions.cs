@@ -29,9 +29,9 @@ public class DalAlreadyExistsException : Exception
 /// </summary>
 /// <param name="message">The error message describing the exception.</param>
 [Serializable]
-public class DalDeletionImpossible : Exception
+public class DalDeletionImpossibleException : Exception
 {
-    public DalDeletionImpossible(string? message) : base(message) { }
+    public DalDeletionImpossibleException(string? message) : base(message) { }
 }
 
 /// <summary>
@@ -39,9 +39,9 @@ public class DalDeletionImpossible : Exception
 /// </summary>
 /// <param name="message">The error message describing the exception.</param>
 [Serializable]
-public class InvalidInput : Exception
+public class InvalidInputException : Exception
 {
-    public InvalidInput(string? message) : base(message) { }
+    public InvalidInputException(string? message) : base(message) { }
 }
 
 /// <summary>
@@ -49,7 +49,12 @@ public class InvalidInput : Exception
 /// </summary>
 /// <param name="message">The error message describing the exception.</param>
 [Serializable]
-public class DalObjectCanNotBeNull : Exception
+public class DalObjectCanNotBeNullException : Exception
 {
-    public DalObjectCanNotBeNull(string? message) : base(message) { }
+    public DalObjectCanNotBeNullException(string? message) : base(message) { }
+}
+[Serializable]
+public class DalXMLFileLoadCreateException : Exception
+{
+    public DalXMLFileLoadCreateException(string? message) : base(message) { }
 }

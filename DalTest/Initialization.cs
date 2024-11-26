@@ -261,10 +261,10 @@ public static class Initialization
     /// Performs the initialization process, resetting the database and creating mock data.
     /// </summary>
     /// <param name="dal">The data layer instance to initialize.</param>
-    /// <exception cref="DalObjectCanNotBeNull">Thrown if the provided DAL object is null.</exception>
+    /// <exception cref="DalObjectCanNotBeNullException">Thrown if the provided DAL object is null.</exception>
     public static void Do(IDal dal)
     {
-        s_dal = dal ?? throw new DalObjectCanNotBeNull("DAL object can not be null!");
+        s_dal = dal ?? throw new DalObjectCanNotBeNullException("DAL object can not be null!");
 
         Console.WriteLine("Reset Configuration values and List values");
         s_dal.ResetDB();
