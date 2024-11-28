@@ -1,5 +1,9 @@
-
-
 <?xml version="1.0" encoding="utf-8"?>
 <config>
+	<NextCallId>0</NextCallId>
+	<NextAssignmentId>0</NextAssignmentId>
+	<NextChosenCallId>0</NextChosenCallId>
+	<Clock>0</Clock>
+	<RiskRange>0</RiskRange>
+
 </config>
