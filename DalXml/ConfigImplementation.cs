@@ -1,10 +1,10 @@
 ﻿namespace Dal;
-
+using DalApi;
 /// <summary>
 /// Implementation of the IConfig interface for managing configuration settings.
 /// This class interfaces with the static Config class to manage configuration properties.
 /// </summary>
-internal class ConfigImplementation
+internal class ConfigImplementation : IConfig
 {
     /// <summary>
     /// Gets or sets the current system clock (DateTime).

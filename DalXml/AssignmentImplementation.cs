@@ -1,5 +1,4 @@
-﻿
-namespace Dal;
+﻿namespace Dal;
 using DalApi;
 using DO;
 using System;
@@ -38,8 +37,8 @@ internal class AssignmentImplementation : IAssignment
     }
     public void Create(Assignment item)
     {
-        int id = Config.NextAssignmentId;
-        Assignment assignment = item with { Id = id };
+        int nextId = Config.NextAssignmentId;
+        Assignment assignment = item with { Id = nextId };
         XElement assignmentsRootElem = XMLTools.LoadListFromXMLElement(Config.s_assignments_xml);
         assignmentsRootElem.Add(CreateAssignmentElement(assignment));
         XMLTools.SaveListToXMLElement(assignmentsRootElem, Config.s_assignments_xml);
@@ -48,24 +47,24 @@ internal class AssignmentImplementation : IAssignment
 
     public void Delete(int id)
     {
-      XElement? AssignmentElem =
-      XMLTools.LoadListFromXMLElement(Config.s_assignments_xml).Elements().FirstOrDefault(asm => (int?)asm.Element("Id") == id);
-      if(AssignmentElem is null)
+        XElement? AssignmentElem =
+        XMLTools.LoadListFromXMLElement(Config.s_assignments_xml).Elements().FirstOrDefault(asm => (int?)asm.Element("Id") == id);
+        if(AssignmentElem is null)
         {
-            throw new DalDoesNotExistException($"Assignment with ID={id} doesn't exist");
+           throw new DalDoesNotExistException($"Assignment with ID={id} doesn't exist");
         }
         else
         {
-
-
-
+            AssignmentElem.Remove();
+            XMLTools.SaveListToXMLElement(AssignmentElem, Config.s_assignments_xml);
         }
-
     }
 
     public void DeleteAll()
     {
-        
+        XElement assignmentsRootElem = XMLTools.LoadListFromXMLElement(Config.s_assignments_xml);
+        assignmentsRootElem.RemoveAll();
+        XMLTools.SaveListToXMLElement(assignmentsRootElem, Config.s_assignments_xml); //check
     }
 
     public Assignment? Read(int id)
@@ -83,7 +82,7 @@ internal class AssignmentImplementation : IAssignment
 
     public IEnumerable<Assignment> ReadAll(Func<Assignment, bool>? filter = null)
     {
-        throw new NotImplementedException();
+        return XMLTools.LoadListFromXMLElement(Config.s_assignments_xml).Elements().Select(s => getAssignment(s)).Where(filter ?? (a => true));
     }
 
     public void Update(Assignment item)

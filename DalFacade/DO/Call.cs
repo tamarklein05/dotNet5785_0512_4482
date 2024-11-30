@@ -28,5 +28,4 @@ public record Call
     /// Default constructor for stage 3
     /// </summary>
     public Call() : this(0, null, null, null,  0, 0, null, null) { }
-
 }
