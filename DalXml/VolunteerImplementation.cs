@@ -58,6 +58,6 @@ internal class VolunteerImplementation : IVolunteer
         if (Volunteers.RemoveAll(it => it.Id == item.Id) == 0)
             throw new DalDoesNotExistException($"Volunteer with ID={item.Id} does Not exist");
         Volunteers.Add(item);
-        XMLTools.SaveListToXMLSerializer(Volunteers, Config.s_assignments_xml);
+        XMLTools.SaveListToXMLSerializer(Volunteers, Config.s_volunteers_xml);
     }
 }
