@@ -3,6 +3,7 @@ using DalApi;
 using DO;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 internal class VolunteerImplementation : IVolunteer
 {
@@ -44,12 +45,8 @@ internal class VolunteerImplementation : IVolunteer
     public IEnumerable<Volunteer> ReadAll(Func<Volunteer, bool>? filter = null)
     {
         List<Volunteer> Volunteers = XMLTools.LoadListFromXMLSerializer<Volunteer>(Config.s_volunteers_xml);
+        return filter == null ? Volunteers : Volunteers.Where(filter);
 
-        var query = from volunteer in Volunteers
-                    where filter == null || filter(volunteer)
-                    select volunteer;
-
-        return (IEnumerable<Volunteer>)query.FirstOrDefault();
     }
 
     public void Update(Volunteer item)

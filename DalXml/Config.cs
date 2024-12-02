@@ -44,10 +44,10 @@ internal static class Config
 
     internal static void Reset()
     {
-        NextCallId = 0;
-        NextAssignmentId = 0;
-        NextChosenCallId = 0;
+        NextCallId = 1;
+        NextAssignmentId = 1;
+        //NextChosenCallId = 0;
         Clock = DateTime.Now;
-        RiskRange = TimeSpan.Zero;
+        RiskRange = TimeSpan.FromHours(3);
     }
 }

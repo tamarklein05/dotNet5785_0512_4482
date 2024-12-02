@@ -9,14 +9,14 @@ internal class AssignmentImplementation : IAssignment
 {
     static Assignment getAssignment (XElement element)
     {
-        return new Assignment
+        return new DO.Assignment()
         {
             Id = element.ToIntNullable("Id") ?? throw new DO.FormatException("can't convert id"),
             CallId = element.ToIntNullable("CallId") ?? throw new DO.FormatException("can't convert call id"),
             VolunteerId = element.ToIntNullable("VolunteerId") ?? throw new DO.FormatException("can't convert volunteer id"),
-            TimeOfCall = element.ToDateTimeNullable("TimeOfCall") ?? Config.Clock,//check
-            EndOfCall = element.ToDateTimeNullable("EndOfCall") ?? throw new DO.FormatException("can't convert end of call"),
-            TypeOfEnd = element.ToEnumNullable<CallStatus>("TypeOfEnd") ?? CallStatus.ManagerCancel,
+            TimeOfCall = element.ToDateTimeNullable("TimeOfCall") ?? throw new DO.FormatException("can't convert time of call"),
+            EndOfCall = element.ToDateTimeNullable("EndOfCall") ,
+            TypeOfEnd = element.ToEnumNullable<CallStatus>("TypeOfEnd") ?? throw new DO.FormatException("can't convert end of call")
         };
 
     }

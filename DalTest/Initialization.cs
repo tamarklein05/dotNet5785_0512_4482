@@ -71,10 +71,10 @@ public static class Initialization
             string address = VolunteerAddress[i];
             double Latitude = Latitudes[i];
             double Longitude = Longitudes[i];
-            Enum Job = DO.Role.Volunteer;
+            Role ?Job = DO.Role.Volunteer;
             bool IsActive = true;
             double MaxDistance = s_rand.Next(1, 11);
-            Enum TypeOfDistance = DO.TypeOfDistance.AirDistance;
+            TypeOfDistance? TypeOfDistance = DO.TypeOfDistance.AirDistance;
             if(s_dal!.Volunteer.Read(id) == null)
             {
                 s_dal!.Volunteer.Create(new(id, name, phoneNumber, email, password,
@@ -93,10 +93,10 @@ public static class Initialization
             string adress = VolunteerAddress[i];
             double latitude = Latitudes[i];
             double longitude = Longitudes[i];
-            Enum Job = DO.Role.Volunteer;
+            Role ?Job = DO.Role.Volunteer;
             bool IsActive = false;
             double MaxDistance = s_rand.Next(1, 11);
-            Enum TypeOfDistance = DO.TypeOfDistance.AirDistance;
+            TypeOfDistance? TypeOfDistance = DO.TypeOfDistance.AirDistance;
             s_dal!.Volunteer.Create(new(id, name, phoneNumber, email, password,
             adress, latitude, longitude, Job, IsActive, MaxDistance, TypeOfDistance));
         }
@@ -105,10 +105,10 @@ public static class Initialization
         int _id = s_rand.Next(320000000, 329999999);
         double _latitude = 32.080625;
         double _longitude = 34.82586;
-        Enum _job = DO.Role.Boss;
+        Role? _job = DO.Role.Boss;
         Boolean _isActive = true;
         double _maxDistance = s_rand.Next(1, 10);
-        Enum _typeOfDistance = DO.TypeOfDistance.AirDistance;
+        TypeOfDistance? _typeOfDistance = DO.TypeOfDistance.AirDistance;
         if (s_dal!.Volunteer.Read(_id) == null)
             s_dal!.Volunteer.Create(new(_id, "Yoni Meshulam", "0525667897", "Yoni7897@gmail.com", "34891", "Hagilgal 3, Ramat Gan,Israel"
        , _latitude, _longitude, _job, _isActive, _maxDistance, _typeOfDistance));
@@ -190,7 +190,7 @@ public static class Initialization
         for (int i = 0; i < 65; i++)
         {
             
-            Enum? TypeOfCall = (Calls)Enum.ToObject(typeof(Calls), (i % 15) / 3);
+            Calls? TypeOfCall = (Calls)(i % 15 / 3);
             string? Description = Descriptions[i % 15];
             string? Adress = addresses[i];
             double? Latitude = latitudes[i];
@@ -198,7 +198,7 @@ public static class Initialization
             DateTime OpeningTime = s_dal!.Config.Clock.AddHours(-s_rand.Next(1, 300));
             DateTime? MaxTime = OpeningTime.AddHours(s_rand.Next(0,6));
             
-            s_dal!.Call?.Create(new(s_dal!.Config.NextCallId,TypeOfCall, Description, Adress, Latitude,
+            s_dal!.Call?.Create(new (s_dal!.Config.NextCallId,TypeOfCall, Description, Adress, Latitude,
             Longtitude, OpeningTime, MaxTime));
 
 
