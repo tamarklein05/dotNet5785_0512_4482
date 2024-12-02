@@ -18,7 +18,7 @@ public record Assignment
     int? VolunteerId,
     DateTime? TimeOfCall,
     DateTime? EndOfCall,
-    Enum? TypeOfEnd
+    CallStatus? TypeOfEnd
 )
 {
 /// <summary>

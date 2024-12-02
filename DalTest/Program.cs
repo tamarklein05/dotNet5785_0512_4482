@@ -462,12 +462,14 @@ internal class Program
         if (!int.TryParse(Console.ReadLine(), out int volunteerId))
             throw new InvalidInputException("Invalid Id");
 
+        Console.Write("Enter opening time:");
         if (!DateTime.TryParse(Console.ReadLine(), out DateTime timeOfCall))
-            throw new InvalidInputException("Invalid maximum time");
+            throw new InvalidInputException("Invalid opening time");
         DateTime? nullableTimeOfCall = timeOfCall;
 
+        Console.Write("Enter end time: ");
         if (!DateTime.TryParse(Console.ReadLine(), out DateTime endOfCall))
-            throw new InvalidInputException("Invalid maximum time");
+            throw new InvalidInputException("Invalid end time");
         DateTime? nullableEndOfCall = endOfCall;
 
         Console.Write("Enter type of end: ");
@@ -561,7 +563,7 @@ internal class Program
         Console.WriteLine("1. volunteer");
         if (!int.TryParse(Console.ReadLine(), out int role))
             throw new InvalidInputException("Invalid input");
-        Enum _role = (Role)role;
+        Role?_role = (Role)role;
         if (_role ==null)
         {
             _role = (Role)s_dal.Volunteer.Read(id).Role;
@@ -599,7 +601,7 @@ internal class Program
         Console.WriteLine("3. drivingDistance");
         if (!int.TryParse(Console.ReadLine(), out int type))
             throw new InvalidInputException("Invalid input ");
-        Enum typeOfDistance=(TypeOfDistance)type;
+        TypeOfDistance? typeOfDistance=(TypeOfDistance)type;
         if (typeOfDistance == null)
         {
             typeOfDistance = s_dal.Volunteer.Read(id).TypeOfDistance;
@@ -640,7 +642,7 @@ internal class Program
         Console.WriteLine("5. Laundry Preparation");
         if (!int.TryParse(Console.ReadLine(), out int typeOfCall))
             throw new Exception("Invalid tupe of call");
-        Enum type = (Calls)typeOfCall;
+        Calls? type = (Calls)typeOfCall;
         if (type == null)
         {
             type = (Calls)s_dal.Call.Read(id).TypeOfCall;
@@ -811,10 +813,10 @@ internal class Program
         Console.WriteLine("4. Expired");
         if (!int.TryParse(Console.ReadLine(), out int typeOfEnd))
             throw new InvalidInputException("Invalid tupe of call");
-        Enum type = (CallStatus)typeOfEnd;
+        CallStatus type = (CallStatus)typeOfEnd;
         if (type == null)
         {
-            type = (Calls)s_dal.Call.Read(id).TypeOfCall;
+            type = (CallStatus)s_dal.Assignment.Read(id).TypeOfEnd;
         }
 
 

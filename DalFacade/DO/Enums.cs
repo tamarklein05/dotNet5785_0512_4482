@@ -3,7 +3,7 @@
 /// <summary>
 /// Enum representing different types of calls.
 /// </summary>
-public enum Calls { PreparingMeals = 1, ProvidingCompanionship, TechnologicalHelp, HomeMaintenance, LaundryPreparation };
+public enum Calls { PreparingMeals, ProvidingCompanionship, TechnologicalHelp, HomeMaintenance, LaundryPreparation };
 /// <summary>
 /// Enum representing the main menu options.
 /// </summary>

@@ -26,6 +26,7 @@ internal class CallImplementation : ICall
 
     public void DeleteAll()
     {
+
         XMLTools.SaveListToXMLSerializer(new List<Call>(), Config.s_calls_xml);
     }
 
@@ -44,12 +45,8 @@ internal class CallImplementation : ICall
     public IEnumerable<Call> ReadAll(Func<Call, bool>? filter = null)
     {
         List<Call> Calls = XMLTools.LoadListFromXMLSerializer<Call>(Config.s_calls_xml);
-
-        var query = from call in Calls
-                    where filter == null || filter(call)
-                    select call;
-
-        return (IEnumerable<Call>)query.FirstOrDefault();
+        return filter == null ? Calls : Calls.Where(filter);
+        
     }
 
     public void Update(Call item)

@@ -27,10 +27,10 @@ public record Volunteer
     string? Address,
     double? Latitude,
     double? Longitude,
-    Enum Role,
+    Role? Role,
     bool IsActive,
     double? MaxDistance,
-    Enum TypeOfDistance
+   TypeOfDistance? TypeOfDistance
 )
     
 {
