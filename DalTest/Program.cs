@@ -458,16 +458,16 @@ internal class Program
         if (!int.TryParse(Console.ReadLine(), out int callId))
             throw new InvalidInputException("Invalid Id"); 
 
-        Console.Write("Enter a Volunteer Id : ");
+        Console.Write("Enter a Volunteer Id: ");
         if (!int.TryParse(Console.ReadLine(), out int volunteerId))
             throw new InvalidInputException("Invalid Id");
 
-        Console.Write("Enter opening time:");
+        Console.Write("Enter opening time: ");
         if (!DateTime.TryParse(Console.ReadLine(), out DateTime timeOfCall))
             throw new InvalidInputException("Invalid opening time");
         DateTime? nullableTimeOfCall = timeOfCall;
 
-        Console.Write("Enter end time:: ");
+        Console.Write("Enter end time: ");
         if (!DateTime.TryParse(Console.ReadLine(), out DateTime endOfCall))
             throw new InvalidInputException("Invalid end time");
         DateTime? nullableEndOfCall = endOfCall;
@@ -490,7 +490,7 @@ internal class Program
     /// </summary>
     private static void updateVolunteer()
     {
-        Console.WriteLine("Please enter a volunteer's id:");
+        Console.WriteLine("Please enter a volunteer's id: ");
         if (!int.TryParse(Console.ReadLine(), out int id))
             throw new InvalidInputException("Invalid Id");
         if (s_dal.Volunteer.Read(id) != null)
