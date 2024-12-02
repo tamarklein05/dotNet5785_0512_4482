@@ -467,7 +467,7 @@ internal class Program
             throw new InvalidInputException("Invalid opening time");
         DateTime? nullableTimeOfCall = timeOfCall;
 
-        Console.Write("Enter end time: ");
+        Console.Write("Enter end time:: ");
         if (!DateTime.TryParse(Console.ReadLine(), out DateTime endOfCall))
             throw new InvalidInputException("Invalid end time");
         DateTime? nullableEndOfCall = endOfCall;
