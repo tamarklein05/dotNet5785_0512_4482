@@ -5,8 +5,15 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
+/// <summary>
+/// Implementation of the IVolunteer interface for managing volunteers using XML data storage.
+/// </summary>
 internal class VolunteerImplementation : IVolunteer
 {
+    /// <summary>
+    /// Adds a new volunteer to the data store.
+    /// </summary>
+    /// <param name="item">The volunteer to create.</param>
     public void Create(Volunteer item)
     {
         List<Volunteer> Volunteers = XMLTools.LoadListFromXMLSerializer<Volunteer>(Config.s_volunteers_xml);
@@ -17,6 +24,10 @@ internal class VolunteerImplementation : IVolunteer
         XMLTools.SaveListToXMLSerializer(Volunteers, Config.s_volunteers_xml);
     }
 
+    /// <summary>
+    /// Deletes a volunteer by their unique identifier.
+    /// </summary>
+    /// <param name="id">The unique identifier of the volunteer to delete.</param>
     public void Delete(int id)
     {
         List<Volunteer> Volunteers = XMLTools.LoadListFromXMLSerializer<Volunteer>(Config.s_volunteers_xml);
@@ -25,30 +36,51 @@ internal class VolunteerImplementation : IVolunteer
         XMLTools.SaveListToXMLSerializer(Volunteers, Config.s_volunteers_xml);
     }
 
+    /// <summary>
+    /// Deletes all volunteers from the data store.
+    /// </summary>
     public void DeleteAll()
     {
         XMLTools.SaveListToXMLSerializer(new List<Volunteer>(), Config.s_volunteers_xml);
     }
 
+    /// <summary>
+    /// Retrieves a volunteer by their unique identifier.
+    /// </summary>
+    /// <param name="id">The unique identifier of the volunteer to retrieve.</param>
+    /// <returns>The volunteer if found; otherwise, null.</returns>
     public Volunteer? Read(int id)
     {
         List<Volunteer> Volunteers = XMLTools.LoadListFromXMLSerializer<Volunteer>(Config.s_volunteers_xml);
         return Volunteers.FirstOrDefault(item => item.Id == id);
     }
 
+    /// <summary>
+    /// Retrieves the first volunteer that matches the specified condition.
+    /// </summary>
+    /// <param name="filter">A function to filter the volunteers.</param>
+    /// <returns>The matching volunteer if found; otherwise, null.</returns>
     public Volunteer? Read(Func<Volunteer, bool> filter)
     {
         List<Volunteer> Volunteers = XMLTools.LoadListFromXMLSerializer<Volunteer>(Config.s_volunteers_xml);
         return Volunteers.FirstOrDefault(filter);
     }
 
+    /// <summary>
+    /// Retrieves all volunteers. If a filter is provided, returns only the matching volunteers.
+    /// </summary>
+    /// <param name="filter">An optional function to filter the volunteers.</param>
+    /// <returns>An enumerable collection of volunteers.</returns>
     public IEnumerable<Volunteer> ReadAll(Func<Volunteer, bool>? filter = null)
     {
         List<Volunteer> Volunteers = XMLTools.LoadListFromXMLSerializer<Volunteer>(Config.s_volunteers_xml);
         return filter == null ? Volunteers : Volunteers.Where(filter);
-
     }
 
+    /// <summary>
+    /// Updates an existing volunteer in the data store.
+    /// </summary>
+    /// <param name="item">The updated volunteer.</param>
     public void Update(Volunteer item)
     {
         List<Volunteer> Volunteers = XMLTools.LoadListFromXMLSerializer<Volunteer>(Config.s_volunteers_xml);
@@ -58,3 +90,4 @@ internal class VolunteerImplementation : IVolunteer
         XMLTools.SaveListToXMLSerializer(Volunteers, Config.s_volunteers_xml);
     }
 }
+

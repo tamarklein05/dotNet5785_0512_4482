@@ -6,12 +6,11 @@ using System.Data;
 using System.Data.Common;
 using System.Security.Cryptography.X509Certificates;
 using System.Threading.Channels;
+
 /// <summary>
 /// Main program for managing a volunteer and a call system.
 /// Provides menu-driven options to interact with volunteer, call, and assignment data, as well as system configuration.
 /// </summary>
-
-
 internal class Program
 {
     //static readonly IDal s_dal = new DalList();

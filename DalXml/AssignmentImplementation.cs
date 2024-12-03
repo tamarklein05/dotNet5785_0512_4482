@@ -5,8 +5,17 @@ using System;
 using System.Collections.Generic;
 using System.Xml.Linq;
 
+/// <summary>
+/// Provides implementation for managing Assignment entities in the data layer.
+/// </summary>
 internal class AssignmentImplementation : IAssignment
 {
+    /// <summary>
+    /// Converts an XElement to an Assignment object.
+    /// </summary>
+    /// <param name="element">The XElement representing an assignment.</param>
+    /// <returns>An Assignment object.</returns>
+    /// <exception cref="DO.FormatException">Thrown if required fields cannot be converted.</exception>
     static Assignment getAssignment (XElement element)
     {
         return new DO.Assignment()
@@ -21,6 +30,11 @@ internal class AssignmentImplementation : IAssignment
 
     }
 
+    /// <summary>
+    /// Creates an XElement from an Assignment object.
+    /// </summary>
+    /// <param name="assignment">The Assignment object to convert.</param>
+    /// <returns>The XElement representing the assignment.</returns>
     static XElement CreateAssignmentElement(Assignment assignment)
     {
         XElement element = new("Assignment",
@@ -35,6 +49,11 @@ internal class AssignmentImplementation : IAssignment
         return element;
 
     }
+
+    /// <summary>
+    /// Creates a new assignment and saves it to the XML data store.
+    /// </summary>
+    /// <param name="item">The Assignment to create.</param>
     public void Create(Assignment item)
     {
         int nextId = Config.NextAssignmentId;
@@ -45,6 +64,11 @@ internal class AssignmentImplementation : IAssignment
 
     }
 
+    /// <summary>
+    /// Deletes an assignment by ID.
+    /// </summary>
+    /// <param name="id">The ID of the assignment to delete.</param>
+    /// <exception cref="DalDoesNotExistException">Thrown if the assignment does not exist.</exception>
     public void Delete(int id)
     {
         XElement? AssignmentElem =
@@ -60,6 +84,9 @@ internal class AssignmentImplementation : IAssignment
         }
     }
 
+    /// <summary>
+    /// Deletes all assignments from the XML data store.
+    /// </summary>
     public void DeleteAll()
     {
         XElement assignmentsRootElem = XMLTools.LoadListFromXMLElement(Config.s_assignments_xml);
@@ -67,6 +94,11 @@ internal class AssignmentImplementation : IAssignment
         XMLTools.SaveListToXMLElement(assignmentsRootElem, Config.s_assignments_xml); //check
     }
 
+    /// <summary>
+    /// Reads a single assignment by ID.
+    /// </summary>
+    /// <param name="id">The ID of the assignment to read.</param>
+    /// <returns>The Assignment object, or null if not found.</returns>
     public Assignment? Read(int id)
     {
         XElement? AssignmentElem =
@@ -75,16 +107,31 @@ internal class AssignmentImplementation : IAssignment
 
     }
 
+    /// <summary>
+    /// Reads the first assignment that matches a given filter.
+    /// </summary>
+    /// <param name="filter">A filter function to apply.</param>
+    /// <returns>The matching Assignment, or null if none found.</returns>
     public Assignment? Read(Func<Assignment, bool> filter)
     {
         return XMLTools.LoadListFromXMLElement(Config.s_assignments_xml).Elements().Select(s => getAssignment(s)).FirstOrDefault(filter);
     }
 
+    /// <summary>
+    /// Reads all assignments, optionally filtered.
+    /// </summary>
+    /// <param name="filter">An optional filter function.</param>
+    /// <returns>An IEnumerable of matching assignments.</returns>
     public IEnumerable<Assignment> ReadAll(Func<Assignment, bool>? filter = null)
     {
         return XMLTools.LoadListFromXMLElement(Config.s_assignments_xml).Elements().Select(s => getAssignment(s)).Where(filter ?? (a => true));
     }
 
+    /// <summary>
+    /// Updates an existing assignment.
+    /// </summary>
+    /// <param name="item">The updated Assignment object.</param>
+    /// <exception cref="DO.DalDoesNotExistException">Thrown if the assignment does not exist.</exception>
     public void Update(Assignment item)
     {
         XElement assignmentsRootElem = XMLTools.LoadListFromXMLElement(Config.s_assignments_xml);

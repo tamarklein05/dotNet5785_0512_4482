@@ -27,17 +27,6 @@ internal static class Config
     internal static int NextAssignmentId { get => nextAssignmentId++; }
 
     /// <summary>
-    /// The starting ID for chosen calls.
-    /// </summary>
-    internal const int startChosenCallId = 1;
-    private static int nextChosenCallId = startChosenCallId;
-    
-    /// <summary>
-    /// Gets the next available unique ID for a chosen call, and increments it.
-    /// </summary>
-    internal static int NextChosenCallId { get => nextChosenCallId++; }
-
-    /// <summary>
     /// The current system clock, defaulting to the current time.
     /// </summary>
     internal static DateTime Clock { get; set; } = DateTime.Now;
@@ -54,7 +43,6 @@ internal static class Config
     {
         nextCallId = startCallId;
         nextAssignmentId = startAssignmentId;
-        nextChosenCallId = startChosenCallId;
         Clock = DateTime.Now;
         RiskRange = TimeSpan.Zero;
     }
