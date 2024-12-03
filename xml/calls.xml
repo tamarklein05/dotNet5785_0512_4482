@@ -7,8 +7,8 @@
     <Adress>Ben Gurion 100, Bnei Brak, Israel</Adress>
     <Latitude>32.084675</Latitude>
     <Longtitude>34.821516</Longtitude>
-    <OpeningTime>2024-11-25T13:29:09</OpeningTime>
-    <MaxTime>2024-11-25T13:29:09</MaxTime>
+    <OpeningTime>2024-11-26T09:30:17</OpeningTime>
+    <MaxTime>2024-11-26T10:30:17</MaxTime>
   </Call>
   <Call>
     <Id>4</Id>
@@ -17,8 +17,8 @@
     <Adress>Jabotinsky 5, Bnei Brak, Israel</Adress>
     <Latitude>32.0914664</Latitude>
     <Longtitude>34.8241168</Longtitude>
-    <OpeningTime>2024-11-28T12:29:09</OpeningTime>
-    <MaxTime>2024-11-28T15:29:09</MaxTime>
+    <OpeningTime>2024-11-29T20:30:17</OpeningTime>
+    <MaxTime>2024-11-29T23:30:17</MaxTime>
   </Call>
   <Call>
     <Id>6</Id>
@@ -27,8 +27,8 @@
     <Adress>Yehuda HaNasi 8, Bnei Brak, Israel</Adress>
     <Latitude>32.13511</Latitude>
     <Longtitude>34.855501</Longtitude>
-    <OpeningTime>2024-11-23T03:29:09</OpeningTime>
-    <MaxTime>2024-11-23T04:29:09</MaxTime>
+    <OpeningTime>2024-11-21T09:30:17</OpeningTime>
+    <MaxTime>2024-11-21T11:30:17</MaxTime>
   </Call>
   <Call>
     <Id>8</Id>
@@ -37,8 +37,8 @@
     <Adress>Herzl 2, Ramat Gan, Israel</Adress>
     <Latitude>32.080592</Latitude>
     <Longtitude>34.819826</Longtitude>
-    <OpeningTime>2024-11-26T23:29:09</OpeningTime>
-    <MaxTime>2024-11-27T00:29:09</MaxTime>
+    <OpeningTime>2024-12-02T00:30:17</OpeningTime>
+    <MaxTime>2024-12-02T01:30:17</MaxTime>
   </Call>
   <Call>
     <Id>10</Id>
@@ -47,8 +47,8 @@
     <Adress>Rabbi Akiva 47, Bnei Brak, Israel</Adress>
     <Latitude>32.0877865</Latitude>
     <Longtitude>34.8279864</Longtitude>
-    <OpeningTime>2024-11-26T05:29:09</OpeningTime>
-    <MaxTime>2024-11-26T10:29:09</MaxTime>
+    <OpeningTime>2024-12-01T16:30:17</OpeningTime>
+    <MaxTime>2024-12-01T18:30:17</MaxTime>
   </Call>
   <Call>
     <Id>12</Id>
@@ -57,8 +57,8 @@
     <Adress>Bialik 8, Bnei Brak, Israel</Adress>
     <Latitude>32.093515</Latitude>
     <Longtitude>34.83658</Longtitude>
-    <OpeningTime>2024-11-24T22:29:09</OpeningTime>
-    <MaxTime>2024-11-25T01:29:09</MaxTime>
+    <OpeningTime>2024-11-30T05:30:17</OpeningTime>
+    <MaxTime>2024-11-30T06:30:17</MaxTime>
   </Call>
   <Call>
     <Id>14</Id>
@@ -67,8 +67,8 @@
     <Adress>HaRav Kook 15, Bnei Brak, Israel</Adress>
     <Latitude>32.086697</Latitude>
     <Longtitude>34.826699</Longtitude>
-    <OpeningTime>2024-11-28T01:29:09</OpeningTime>
-    <MaxTime>2024-11-28T03:29:09</MaxTime>
+    <OpeningTime>2024-11-23T12:30:17</OpeningTime>
+    <MaxTime>2024-11-23T16:30:17</MaxTime>
   </Call>
   <Call>
     <Id>16</Id>
@@ -77,8 +77,8 @@
     <Adress>Golomb 1, Ramat Gan, Israel</Adress>
     <Latitude>32.075762</Latitude>
     <Longtitude>34.829391</Longtitude>
-    <OpeningTime>2024-11-26T12:29:09</OpeningTime>
-    <MaxTime>2024-11-26T16:29:09</MaxTime>
+    <OpeningTime>2024-11-25T11:30:17</OpeningTime>
+    <MaxTime>2024-11-25T12:30:17</MaxTime>
   </Call>
   <Call>
     <Id>18</Id>
@@ -87,8 +87,8 @@
     <Adress>Yehudit 3, Bnei Brak, Israel</Adress>
     <Latitude>32.077956</Latitude>
     <Longtitude>34.827675</Longtitude>
-    <OpeningTime>2024-11-21T18:29:09</OpeningTime>
-    <MaxTime>2024-11-21T20:29:09</MaxTime>
+    <OpeningTime>2024-12-02T20:30:17</OpeningTime>
+    <MaxTime>2024-12-02T20:30:17</MaxTime>
   </Call>
   <Call>
     <Id>20</Id>
@@ -97,8 +97,8 @@
     <Adress>Hazon Ish 50, Bnei Brak, Israel</Adress>
     <Latitude>32.077956</Latitude>
     <Longtitude>34.827675</Longtitude>
-    <OpeningTime>2024-12-02T06:29:09</OpeningTime>
-    <MaxTime>2024-12-02T08:29:09</MaxTime>
+    <OpeningTime>2024-12-03T00:30:17</OpeningTime>
+    <MaxTime>2024-12-03T00:30:17</MaxTime>
   </Call>
   <Call>
     <Id>22</Id>
@@ -107,8 +107,8 @@
     <Adress>Barkai 9, Ramat Gan, Israel</Adress>
     <Latitude>32.077083</Latitude>
     <Longtitude>34.825995</Longtitude>
-    <OpeningTime>2024-11-23T16:29:09</OpeningTime>
-    <MaxTime>2024-11-23T18:29:09</MaxTime>
+    <OpeningTime>2024-12-02T01:30:17</OpeningTime>
+    <MaxTime>2024-12-02T03:30:17</MaxTime>
   </Call>
   <Call>
     <Id>24</Id>
@@ -117,8 +117,8 @@
     <Adress>Gotlib 7, Bnei Brak, Israel</Adress>
     <Latitude>32.081693</Latitude>
     <Longtitude>34.828399</Longtitude>
-    <OpeningTime>2024-11-29T09:29:09</OpeningTime>
-    <MaxTime>2024-11-29T12:29:09</MaxTime>
+    <OpeningTime>2024-12-02T00:30:17</OpeningTime>
+    <MaxTime>2024-12-02T00:30:17</MaxTime>
   </Call>
   <Call>
     <Id>26</Id>
@@ -127,8 +127,8 @@
     <Adress>Dakar 2, Bnei Brak, Israel</Adress>
     <Latitude>32.078989</Latitude>
     <Longtitude>34.830849</Longtitude>
-    <OpeningTime>2024-11-24T23:29:09</OpeningTime>
-    <MaxTime>2024-11-25T02:29:09</MaxTime>
+    <OpeningTime>2024-11-22T06:30:17</OpeningTime>
+    <MaxTime>2024-11-22T06:30:17</MaxTime>
   </Call>
   <Call>
     <Id>28</Id>
@@ -137,8 +137,8 @@
     <Adress>Negba 10, Ramat Gan, Israel</Adress>
     <Latitude>32.070329</Latitude>
     <Longtitude>34.823737</Longtitude>
-    <OpeningTime>2024-11-20T11:29:09</OpeningTime>
-    <MaxTime>2024-11-20T15:29:09</MaxTime>
+    <OpeningTime>2024-11-21T03:30:17</OpeningTime>
+    <MaxTime>2024-11-21T06:30:17</MaxTime>
   </Call>
   <Call>
     <Id>30</Id>
@@ -147,8 +147,8 @@
     <Adress>Shaul HaMelech 11, Bnei Brak, Israel</Adress>
     <Latitude>32.0780853</Latitude>
     <Longtitude>34.8409469</Longtitude>
-    <OpeningTime>2024-11-28T10:29:09</OpeningTime>
-    <MaxTime>2024-11-28T14:29:09</MaxTime>
+    <OpeningTime>2024-12-03T07:30:17</OpeningTime>
+    <MaxTime>2024-12-03T11:30:17</MaxTime>
   </Call>
   <Call>
     <Id>32</Id>
@@ -157,8 +157,8 @@
     <Adress>HaShlosha 3, Bnei Brak, Israel</Adress>
     <Latitude>32.0622476</Latitude>
     <Longtitude>34.7888893</Longtitude>
-    <OpeningTime>2024-11-23T03:29:09</OpeningTime>
-    <MaxTime>2024-11-23T07:29:09</MaxTime>
+    <OpeningTime>2024-11-30T09:30:17</OpeningTime>
+    <MaxTime>2024-11-30T10:30:17</MaxTime>
   </Call>
   <Call>
     <Id>34</Id>
@@ -167,8 +167,8 @@
     <Adress>Daniel 14, Bnei Brak, Israel</Adress>
     <Latitude>32.0811406</Latitude>
     <Longtitude>34.8264513</Longtitude>
-    <OpeningTime>2024-11-23T01:29:09</OpeningTime>
-    <MaxTime>2024-11-23T01:29:09</MaxTime>
+    <OpeningTime>2024-11-21T14:30:17</OpeningTime>
+    <MaxTime>2024-11-21T16:30:17</MaxTime>
   </Call>
   <Call>
     <Id>36</Id>
@@ -177,8 +177,8 @@
     <Adress>Mordechai Anielewicz 19, Bnei Brak, Israel</Adress>
     <Latitude>32.08196</Latitude>
     <Longtitude>34.830259</Longtitude>
-    <OpeningTime>2024-11-21T03:29:09</OpeningTime>
-    <MaxTime>2024-11-21T04:29:09</MaxTime>
+    <OpeningTime>2024-11-24T16:30:17</OpeningTime>
+    <MaxTime>2024-11-24T18:30:17</MaxTime>
   </Call>
   <Call>
     <Id>38</Id>
@@ -187,8 +187,8 @@
     <Adress>Rabi Tarfon 6 St, Bnei Brak, Israel</Adress>
     <Latitude>32.0867008</Latitude>
     <Longtitude>34.8281908</Longtitude>
-    <OpeningTime>2024-11-25T09:29:09</OpeningTime>
-    <MaxTime>2024-11-25T09:29:09</MaxTime>
+    <OpeningTime>2024-12-01T17:30:17</OpeningTime>
+    <MaxTime>2024-12-01T19:30:17</MaxTime>
   </Call>
   <Call>
     <Id>40</Id>
@@ -197,8 +197,8 @@
     <Adress>Chagai 2, Bnei Brak, Israel</Adress>
     <Latitude>32.09331</Latitude>
     <Longtitude>34.779343</Longtitude>
-    <OpeningTime>2024-11-21T08:29:09</OpeningTime>
-    <MaxTime>2024-11-21T11:29:09</MaxTime>
+    <OpeningTime>2024-11-26T05:30:17</OpeningTime>
+    <MaxTime>2024-11-26T10:30:17</MaxTime>
   </Call>
   <Call>
     <Id>42</Id>
@@ -207,8 +207,8 @@
     <Adress>Amos 5, Bnei Brak, Israel</Adress>
     <Latitude>32.086915</Latitude>
     <Longtitude>34.83728</Longtitude>
-    <OpeningTime>2024-11-20T23:29:09</OpeningTime>
-    <MaxTime>2024-11-21T00:29:09</MaxTime>
+    <OpeningTime>2024-11-24T07:30:17</OpeningTime>
+    <MaxTime>2024-11-24T09:30:17</MaxTime>
   </Call>
   <Call>
     <Id>44</Id>
@@ -217,8 +217,8 @@
     <Adress>Micha 7, Bnei Brak, Israel</Adress>
     <Latitude>32.086295</Latitude>
     <Longtitude>34.837579</Longtitude>
-    <OpeningTime>2024-11-23T03:29:09</OpeningTime>
-    <MaxTime>2024-11-23T07:29:09</MaxTime>
+    <OpeningTime>2024-11-30T23:30:17</OpeningTime>
+    <MaxTime>2024-12-01T02:30:17</MaxTime>
   </Call>
   <Call>
     <Id>46</Id>
@@ -227,8 +227,8 @@
     <Adress>Yoel 4, Bnei Brak, Israel</Adress>
     <Latitude>32.089388</Latitude>
     <Longtitude>34.837857</Longtitude>
-    <OpeningTime>2024-11-23T10:29:09</OpeningTime>
-    <MaxTime>2024-11-23T14:29:09</MaxTime>
+    <OpeningTime>2024-12-01T19:30:17</OpeningTime>
+    <MaxTime>2024-12-01T22:30:17</MaxTime>
   </Call>
   <Call>
     <Id>48</Id>
@@ -237,8 +237,8 @@
     <Adress>Sokolov 17, Bnei Brak, Israel</Adress>
     <Latitude>32.087703</Latitude>
     <Longtitude>34.833752</Longtitude>
-    <OpeningTime>2024-11-23T12:29:09</OpeningTime>
-    <MaxTime>2024-11-23T13:29:09</MaxTime>
+    <OpeningTime>2024-11-22T00:30:17</OpeningTime>
+    <MaxTime>2024-11-22T04:30:17</MaxTime>
   </Call>
   <Call>
     <Id>50</Id>
@@ -247,8 +247,8 @@
     <Adress>HaRav Maimon 16, Bnei Brak, Israel</Adress>
     <Latitude>32.0876658</Latitude>
     <Longtitude>34.8305319</Longtitude>
-    <OpeningTime>2024-11-21T18:29:09</OpeningTime>
-    <MaxTime>2024-11-21T22:29:09</MaxTime>
+    <OpeningTime>2024-11-23T21:30:17</OpeningTime>
+    <MaxTime>2024-11-23T23:30:17</MaxTime>
   </Call>
   <Call>
     <Id>52</Id>
@@ -257,8 +257,8 @@
     <Adress>Meir Ba'al HaNes 24, Bnei Brak, Israel</Adress>
     <Latitude>32.074142</Latitude>
     <Longtitude>34.832538</Longtitude>
-    <OpeningTime>2024-11-28T00:29:09</OpeningTime>
-    <MaxTime>2024-11-28T02:29:09</MaxTime>
+    <OpeningTime>2024-11-28T23:30:17</OpeningTime>
+    <MaxTime>2024-11-29T01:30:17</MaxTime>
   </Call>
   <Call>
     <Id>54</Id>
@@ -267,8 +267,8 @@
     <Adress>Radak 8, Bnei Brak, Israel</Adress>
     <Latitude>32.088327</Latitude>
     <Longtitude>34.834502</Longtitude>
-    <OpeningTime>2024-12-01T12:29:09</OpeningTime>
-    <MaxTime>2024-12-01T17:29:09</MaxTime>
+    <OpeningTime>2024-11-29T15:30:17</OpeningTime>
+    <MaxTime>2024-11-29T19:30:17</MaxTime>
   </Call>
   <Call>
     <Id>56</Id>
@@ -277,8 +277,8 @@
     <Adress>Ami 7, Bnei Brak, Israel</Adress>
     <Latitude>32.086292</Latitude>
     <Longtitude>34.824375</Longtitude>
-    <OpeningTime>2024-11-28T20:29:09</OpeningTime>
-    <MaxTime>2024-11-29T01:29:09</MaxTime>
+    <OpeningTime>2024-11-25T21:30:17</OpeningTime>
+    <MaxTime>2024-11-26T02:30:17</MaxTime>
   </Call>
   <Call>
     <Id>58</Id>
@@ -287,8 +287,8 @@
     <Adress>Chazon Ish 22, Bnei Brak, Israel</Adress>
     <Latitude>32.083274</Latitude>
     <Longtitude>34.835551</Longtitude>
-    <OpeningTime>2024-11-30T03:29:09</OpeningTime>
-    <MaxTime>2024-11-30T06:29:09</MaxTime>
+    <OpeningTime>2024-11-25T07:30:17</OpeningTime>
+    <MaxTime>2024-11-25T08:30:17</MaxTime>
   </Call>
   <Call>
     <Id>60</Id>
@@ -297,8 +297,8 @@
     <Adress>HaYarkon 13, Bnei Brak, Israel</Adress>
     <Latitude>32.095914</Latitude>
     <Longtitude>34.824769</Longtitude>
-    <OpeningTime>2024-12-01T14:29:09</OpeningTime>
-    <MaxTime>2024-12-01T19:29:09</MaxTime>
+    <OpeningTime>2024-11-29T03:30:17</OpeningTime>
+    <MaxTime>2024-11-29T07:30:17</MaxTime>
   </Call>
   <Call>
     <Id>62</Id>
@@ -307,8 +307,8 @@
     <Adress>Harel 4, Bnei Brak, Israel</Adress>
     <Latitude>32.0981822</Latitude>
     <Longtitude>34.8340824</Longtitude>
-    <OpeningTime>2024-11-23T22:29:09</OpeningTime>
-    <MaxTime>2024-11-24T03:29:09</MaxTime>
+    <OpeningTime>2024-11-22T08:30:17</OpeningTime>
+    <MaxTime>2024-11-22T13:30:17</MaxTime>
   </Call>
   <Call>
     <Id>64</Id>
@@ -317,8 +317,8 @@
     <Adress>Ezra 28, Bnei Brak, Israel</Adress>
     <Latitude>32.07966</Latitude>
     <Longtitude>34.838372</Longtitude>
-    <OpeningTime>2024-11-27T12:29:09</OpeningTime>
-    <MaxTime>2024-11-27T13:29:09</MaxTime>
+    <OpeningTime>2024-11-26T17:30:17</OpeningTime>
+    <MaxTime>2024-11-26T22:30:17</MaxTime>
   </Call>
   <Call>
     <Id>66</Id>
@@ -327,8 +327,8 @@
     <Adress>Ben Zacai 20, Bnei Brak, Israel</Adress>
     <Latitude>32.0829566</Latitude>
     <Longtitude>34.8305225</Longtitude>
-    <OpeningTime>2024-11-24T08:29:09</OpeningTime>
-    <MaxTime>2024-11-24T13:29:09</MaxTime>
+    <OpeningTime>2024-11-29T03:30:17</OpeningTime>
+    <MaxTime>2024-11-29T05:30:17</MaxTime>
   </Call>
   <Call>
     <Id>68</Id>
@@ -337,8 +337,8 @@
     <Adress>Menachem 1, Bnei Brak, Israel</Adress>
     <Latitude>32.087025</Latitude>
     <Longtitude>34.824932</Longtitude>
-    <OpeningTime>2024-11-29T06:29:09</OpeningTime>
-    <MaxTime>2024-11-29T10:29:09</MaxTime>
+    <OpeningTime>2024-11-28T07:30:17</OpeningTime>
+    <MaxTime>2024-11-28T11:30:17</MaxTime>
   </Call>
   <Call>
     <Id>70</Id>
@@ -347,8 +347,8 @@
     <Adress>Perel 5, Bnei Brak, Israel</Adress>
     <Latitude>32.09111</Latitude>
     <Longtitude>34.825372</Longtitude>
-    <OpeningTime>2024-11-24T18:29:09</OpeningTime>
-    <MaxTime>2024-11-24T19:29:09</MaxTime>
+    <OpeningTime>2024-11-26T01:30:17</OpeningTime>
+    <MaxTime>2024-11-26T06:30:17</MaxTime>
   </Call>
   <Call>
     <Id>72</Id>
@@ -357,8 +357,8 @@
     <Adress>Mintz 15, Bnei Brak, Israel</Adress>
     <Latitude>32.0910301</Latitude>
     <Longtitude>34.8266788</Longtitude>
-    <OpeningTime>2024-12-01T05:29:09</OpeningTime>
-    <MaxTime>2024-12-01T06:29:09</MaxTime>
+    <OpeningTime>2024-11-24T05:30:17</OpeningTime>
+    <MaxTime>2024-11-24T09:30:17</MaxTime>
   </Call>
   <Call>
     <Id>74</Id>
@@ -367,8 +367,8 @@
     <Adress>Rabi Akiva 1, Bnei Brak, Israel</Adress>
     <Latitude>32.088921</Latitude>
     <Longtitude>34.826472</Longtitude>
-    <OpeningTime>2024-12-01T05:29:09</OpeningTime>
-    <MaxTime>2024-12-01T08:29:09</MaxTime>
+    <OpeningTime>2024-12-02T07:30:17</OpeningTime>
+    <MaxTime>2024-12-02T12:30:17</MaxTime>
   </Call>
   <Call>
     <Id>76</Id>
@@ -377,8 +377,8 @@
     <Adress>Hashomer 20, Bnei Brak, Israel</Adress>
     <Latitude>32.027522</Latitude>
     <Longtitude>34.778915</Longtitude>
-    <OpeningTime>2024-11-29T12:29:09</OpeningTime>
-    <MaxTime>2024-11-29T14:29:09</MaxTime>
+    <OpeningTime>2024-12-02T08:30:17</OpeningTime>
+    <MaxTime>2024-12-02T13:30:17</MaxTime>
   </Call>
   <Call>
     <Id>78</Id>
@@ -387,8 +387,8 @@
     <Adress>Rav Ashi 2, Bnei Brak, Israel</Adress>
     <Latitude>32.078106</Latitude>
     <Longtitude>34.837997</Longtitude>
-    <OpeningTime>2024-11-29T23:29:09</OpeningTime>
-    <MaxTime>2024-11-30T01:29:09</MaxTime>
+    <OpeningTime>2024-12-03T03:30:17</OpeningTime>
+    <MaxTime>2024-12-03T03:30:17</MaxTime>
   </Call>
   <Call>
     <Id>80</Id>
@@ -397,8 +397,8 @@
     <Adress>Hashura 4, Ramat Gan, Israel</Adress>
     <Latitude>32.082066</Latitude>
     <Longtitude>34.823005</Longtitude>
-    <OpeningTime>2024-11-21T20:29:09</OpeningTime>
-    <MaxTime>2024-11-21T22:29:09</MaxTime>
+    <OpeningTime>2024-11-29T06:30:17</OpeningTime>
+    <MaxTime>2024-11-29T06:30:17</MaxTime>
   </Call>
   <Call>
     <Id>82</Id>
@@ -407,8 +407,8 @@
     <Adress>Herzog 21, Bnei Brak, Israel</Adress>
     <Latitude>32.088964</Latitude>
     <Longtitude>34.8252</Longtitude>
-    <OpeningTime>2024-12-01T06:29:09</OpeningTime>
-    <MaxTime>2024-12-01T09:29:09</MaxTime>
+    <OpeningTime>2024-11-25T16:30:17</OpeningTime>
+    <MaxTime>2024-11-25T21:30:17</MaxTime>
   </Call>
   <Call>
     <Id>84</Id>
@@ -417,8 +417,8 @@
     <Adress>Abarbanel 50, Bnei Brak, Israel</Adress>
     <Latitude>32.084466</Latitude>
     <Longtitude>34.838664</Longtitude>
-    <OpeningTime>2024-11-24T17:29:09</OpeningTime>
-    <MaxTime>2024-11-24T20:29:09</MaxTime>
+    <OpeningTime>2024-11-29T20:30:17</OpeningTime>
+    <MaxTime>2024-11-29T23:30:17</MaxTime>
   </Call>
   <Call>
     <Id>86</Id>
@@ -427,8 +427,8 @@
     <Adress>Elisha 6, Bnei Brak, Israel</Adress>
     <Latitude>32.089871</Latitude>
     <Longtitude>34.823245</Longtitude>
-    <OpeningTime>2024-11-22T16:29:09</OpeningTime>
-    <MaxTime>2024-11-22T20:29:09</MaxTime>
+    <OpeningTime>2024-11-21T21:30:17</OpeningTime>
+    <MaxTime>2024-11-21T22:30:17</MaxTime>
   </Call>
   <Call>
     <Id>88</Id>
@@ -437,8 +437,8 @@
     <Adress>Natan Hanavi 15, Bnei Brak, Israel</Adress>
     <Latitude>32.0960186</Latitude>
     <Longtitude>34.824692</Longtitude>
-    <OpeningTime>2024-11-30T12:29:09</OpeningTime>
-    <MaxTime>2024-11-30T16:29:09</MaxTime>
+    <OpeningTime>2024-12-01T19:30:17</OpeningTime>
+    <MaxTime>2024-12-01T19:30:17</MaxTime>
   </Call>
   <Call>
     <Id>90</Id>
@@ -447,7 +447,207 @@
     <Adress>Metzada 10, Bnei Brak, Israel</Adress>
     <Latitude>32.078742</Latitude>
     <Longtitude>34.840635</Longtitude>
-    <OpeningTime>2024-11-21T09:29:09</OpeningTime>
-    <MaxTime>2024-11-21T12:29:09</MaxTime>
+    <OpeningTime>2024-11-26T00:30:17</OpeningTime>
+    <MaxTime>2024-11-26T04:30:17</MaxTime>
+  </Call>
+  <Call>
+    <Id>92</Id>
+    <TypeOfCall>PreparingMeals</TypeOfCall>
+    <Description>Cooking healthy meals</Description>
+    <Adress>Shlomo HaMelech 12, Bnei Brak, Israel</Adress>
+    <Latitude>32.074811</Latitude>
+    <Longtitude>34.829684</Longtitude>
+    <OpeningTime>2024-11-26T08:30:17</OpeningTime>
+    <MaxTime>2024-11-26T10:30:17</MaxTime>
+  </Call>
+  <Call>
+    <Id>94</Id>
+    <TypeOfCall>PreparingMeals</TypeOfCall>
+    <Description>Helping with meal preparation</Description>
+    <Adress>Molcho 7, Ramat Gan, Israel</Adress>
+    <Latitude>32.074348</Latitude>
+    <Longtitude>34.828286</Longtitude>
+    <OpeningTime>2024-11-21T04:30:17</OpeningTime>
+    <MaxTime>2024-11-21T09:30:17</MaxTime>
+  </Call>
+  <Call>
+    <Id>96</Id>
+    <TypeOfCall>PreparingMeals</TypeOfCall>
+    <Description>Planning and making nutritious dishes</Description>
+    <Adress>Tirza 9, Ramat Gan, Israel</Adress>
+    <Latitude>32.0820281</Latitude>
+    <Longtitude>34.8240345</Longtitude>
+    <OpeningTime>2024-11-23T19:30:17</OpeningTime>
+    <MaxTime>2024-11-23T23:30:17</MaxTime>
+  </Call>
+  <Call>
+    <Id>98</Id>
+    <TypeOfCall>ProvidingCompanionship</TypeOfCall>
+    <Description>Spending quality time together, sharing conversations and creating meaningful moments.</Description>
+    <Adress>Yavne 3, Ramat Gan, Israel</Adress>
+    <Latitude>32.0828646</Latitude>
+    <Longtitude>34.8258636</Longtitude>
+    <OpeningTime>2024-11-29T04:30:17</OpeningTime>
+    <MaxTime>2024-11-29T09:30:17</MaxTime>
+  </Call>
+  <Call>
+    <Id>100</Id>
+    <TypeOfCall>ProvidingCompanionship</TypeOfCall>
+    <Description>Engaging in activities like reading, playing games, or simply being present to keep loneliness at bay.</Description>
+    <Adress>Rachel 1, Bnei Brak, Israel</Adress>
+    <Latitude>32.070182</Latitude>
+    <Longtitude>34.8287561</Longtitude>
+    <OpeningTime>2024-12-02T01:30:17</OpeningTime>
+    <MaxTime>2024-12-02T04:30:17</MaxTime>
+  </Call>
+  <Call>
+    <Id>102</Id>
+    <TypeOfCall>ProvidingCompanionship</TypeOfCall>
+    <Description>Offering emotional support and a friendly presence to brighten their day.</Description>
+    <Adress>Mate Aaron 3, Ramat Gan, Israel</Adress>
+    <Latitude>32.089788</Latitude>
+    <Longtitude>34.825886</Longtitude>
+    <OpeningTime>2024-12-02T21:30:17</OpeningTime>
+    <MaxTime>2024-12-02T23:30:17</MaxTime>
+  </Call>
+  <Call>
+    <Id>104</Id>
+    <TypeOfCall>TechnologicalHelp</TypeOfCall>
+    <Description>Assisting with setting up and configuring electronic devices like phones, tablets, or computers.</Description>
+    <Adress>Rabbi Akiva 18, Bnei Brak, Israel</Adress>
+    <Latitude>32.090987</Latitude>
+    <Longtitude>34.824547</Longtitude>
+    <OpeningTime>2024-12-02T10:30:17</OpeningTime>
+    <MaxTime>2024-12-02T15:30:17</MaxTime>
+  </Call>
+  <Call>
+    <Id>106</Id>
+    <TypeOfCall>TechnologicalHelp</TypeOfCall>
+    <Description>Troubleshooting and resolving common technical issues with household gadgets and internet connections.</Description>
+    <Adress>Jabotinsky 12, Bnei Brak, Israel</Adress>
+    <Latitude>32.083274</Latitude>
+    <Longtitude>34.835551</Longtitude>
+    <OpeningTime>2024-11-25T02:30:17</OpeningTime>
+    <MaxTime>2024-11-25T02:30:17</MaxTime>
+  </Call>
+  <Call>
+    <Id>108</Id>
+    <TypeOfCall>TechnologicalHelp</TypeOfCall>
+    <Description>Providing step-by-step guidance on using apps, social media, and other digital tools.</Description>
+    <Adress>Chazon Ish 22, Bnei Brak, Israel</Adress>
+    <Latitude>32.086011</Latitude>
+    <Longtitude>34.835579</Longtitude>
+    <OpeningTime>2024-12-02T12:30:17</OpeningTime>
+    <MaxTime>2024-12-02T12:30:17</MaxTime>
+  </Call>
+  <Call>
+    <Id>110</Id>
+    <TypeOfCall>HomeMaintenance</TypeOfCall>
+    <Description>Performing small household repairs and upkeep to maintain a safe living environment.</Description>
+    <Adress>HaRav Shach 4, Bnei Brak, Israel</Adress>
+    <Latitude>32.077991</Latitude>
+    <Longtitude>34.839687</Longtitude>
+    <OpeningTime>2024-11-25T19:30:17</OpeningTime>
+    <MaxTime>2024-11-25T21:30:17</MaxTime>
+  </Call>
+  <Call>
+    <Id>112</Id>
+    <TypeOfCall>HomeMaintenance</TypeOfCall>
+    <Description>Assisting with tasks like fixing leaks, changing lightbulbs, or tightening loose fixtures.</Description>
+    <Adress>Ben Yaakov 15, Bnei Brak, Israel</Adress>
+    <Latitude>32.0814134</Latitude>
+    <Longtitude>34.8413637</Longtitude>
+    <OpeningTime>2024-11-28T00:30:17</OpeningTime>
+    <MaxTime>2024-11-28T05:30:17</MaxTime>
+  </Call>
+  <Call>
+    <Id>114</Id>
+    <TypeOfCall>HomeMaintenance</TypeOfCall>
+    <Description>Helping to ensure the home remains clean, functional, and in good condition.</Description>
+    <Adress>Kahaneman 7, Bnei Brak, Israel,</Adress>
+    <Latitude>32.082901</Latitude>
+    <Longtitude>34.834793</Longtitude>
+    <OpeningTime>2024-11-27T07:30:17</OpeningTime>
+    <MaxTime>2024-11-27T10:30:17</MaxTime>
+  </Call>
+  <Call>
+    <Id>116</Id>
+    <TypeOfCall>LaundryPreparation</TypeOfCall>
+    <Description>Sorting clothes and preparing them for washing, ensuring proper care for delicate items.</Description>
+    <Adress>Rashi 30, Bnei Brak, Israel</Adress>
+    <Latitude>32.085898</Latitude>
+    <Longtitude>34.828879</Longtitude>
+    <OpeningTime>2024-11-21T07:30:17</OpeningTime>
+    <MaxTime>2024-11-21T12:30:17</MaxTime>
+  </Call>
+  <Call>
+    <Id>118</Id>
+    <TypeOfCall>LaundryPreparation</TypeOfCall>
+    <Description>Washing, drying, and neatly folding laundry to keep it organized and ready to use.</Description>
+    <Adress>HaGra 9, Bnei Brak, Israel</Adress>
+    <Latitude>32.027527</Latitude>
+    <Longtitude>34.778453</Longtitude>
+    <OpeningTime>2024-11-24T05:30:17</OpeningTime>
+    <MaxTime>2024-11-24T08:30:17</MaxTime>
+  </Call>
+  <Call>
+    <Id>120</Id>
+    <TypeOfCall>LaundryPreparation</TypeOfCall>
+    <Description>Handling all steps of laundry care, including stain treatment and arranging</Description>
+    <Adress>Hashomer 21, Bnei Brak, Israel</Adress>
+    <Latitude>32.088547</Latitude>
+    <Longtitude>34.839637</Longtitude>
+    <OpeningTime>2024-11-24T09:30:17</OpeningTime>
+    <MaxTime>2024-11-24T14:30:17</MaxTime>
+  </Call>
+  <Call>
+    <Id>122</Id>
+    <TypeOfCall>PreparingMeals</TypeOfCall>
+    <Description>Cooking healthy meals</Description>
+    <Adress>Bar Ilan 5, Bnei Brak, Israel</Adress>
+    <Latitude>32.059887</Latitude>
+    <Longtitude>34.770708</Longtitude>
+    <OpeningTime>2024-12-02T22:30:17</OpeningTime>
+    <MaxTime>2024-12-03T01:30:17</MaxTime>
+  </Call>
+  <Call>
+    <Id>124</Id>
+    <TypeOfCall>PreparingMeals</TypeOfCall>
+    <Description>Helping with meal preparation</Description>
+    <Adress>Herzl 33, Bnei Brak, Israel</Adress>
+    <Latitude>32.0940523</Latitude>
+    <Longtitude>34.8223312</Longtitude>
+    <OpeningTime>2024-11-22T19:30:17</OpeningTime>
+    <MaxTime>2024-11-22T23:30:17</MaxTime>
+  </Call>
+  <Call>
+    <Id>126</Id>
+    <TypeOfCall>PreparingMeals</TypeOfCall>
+    <Description>Planning and making nutritious dishes</Description>
+    <Adress>Ben Gurion 14, Bnei Brak, Israel</Adress>
+    <Latitude>32.087629</Latitude>
+    <Longtitude>34.828997</Longtitude>
+    <OpeningTime>2024-11-28T22:30:17</OpeningTime>
+    <MaxTime>2024-11-29T03:30:17</MaxTime>
+  </Call>
+  <Call>
+    <Id>128</Id>
+    <TypeOfCall>ProvidingCompanionship</TypeOfCall>
+    <Description>Spending quality time together, sharing conversations and creating meaningful moments.</Description>
+    <Adress>Ahiezer 6, Bnei Brak, Israel</Adress>
+    <Latitude>32.084826</Latitude>
+    <Longtitude>34.841284</Longtitude>
+    <OpeningTime>2024-11-21T19:30:17</OpeningTime>
+    <MaxTime>2024-11-21T20:30:17</MaxTime>
+  </Call>
+  <Call>
+    <Id>130</Id>
+    <TypeOfCall>ProvidingCompanionship</TypeOfCall>
+    <Description>Engaging in activities like reading, playing games, or simply being present to keep loneliness at bay.</Description>
+    <Adress>Ramat Aharon 10, Bnei Brak, Israel</Adress>
+    <Latitude>32.091719</Latitude>
+    <Longtitude>34.83906</Longtitude>
+    <OpeningTime>2024-11-27T17:30:17</OpeningTime>
+    <MaxTime>2024-11-27T21:30:17</MaxTime>
   </Call>
 </ArrayOfCall>
