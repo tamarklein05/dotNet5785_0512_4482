@@ -1,11 +1,19 @@
 ﻿namespace Dal;
 using DalApi;
+using System.Diagnostics;
 
 /// <summary>
 /// Sealed class that provides XML-based data access layer implementation.
 /// </summary>
-sealed public class DalXml : IDal
+sealed internal class DalXml : IDal
 {
+        private DalXml() { }
+        public static DalXml Instance => Nested.instance;
+        private static class Nested
+        {
+            internal static readonly DalXml instance = new DalXml();
+        }
+    
     /// <summary>
     /// Gets the volunteer management implementation.
     /// </summary>

@@ -6,12 +6,19 @@ using System.Threading.Tasks;
 
 namespace Dal;
 using DalApi;
+using System.Data.SqlTypes;
 
 /// <summary>
 /// Implementation of the IDal interface using in-memory collections (list-based storage).
 /// </summary>
-sealed public class DalList : IDal
+sealed internal class DalList : IDal
 {
+    private DalList() { }
+    public static DalList Instance => Nested.instance;
+    private static class Nested
+    {
+        internal static readonly DalList instance = new DalList();
+    }
     /// <summary>
     /// Provides CRUD operations for Volunteer entities using a specific implementation.
     /// </summary>
