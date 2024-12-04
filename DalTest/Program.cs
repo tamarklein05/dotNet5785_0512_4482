@@ -14,7 +14,7 @@ using System.Threading.Channels;
 internal class Program
 {
     //static readonly IDal s_dal = new DalList();
-    static readonly IDal s_dal = new DalList();
+    static readonly IDal s_dal = Factory.Get;
     /// <summary>
     /// Main menu providing various operations for the user to interact with the system.
     /// </summary>
