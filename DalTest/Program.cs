@@ -438,7 +438,7 @@ internal class Program
             throw new InvalidInputException("Invalid maximum time");
        DateTime? nullableMaxTime = maxTime;
 
-        Call call = new Call(id, (Calls)typeOfCall, description, address, latitude, longtitude,
+        Call call = new Call(id, (TypeOfCall)typeOfCall, description, address, latitude, longtitude,
         nullableOpeningTime, nullableMaxTime);
         s_dal.Call.Create(call);
     }
@@ -641,10 +641,10 @@ internal class Program
         Console.WriteLine("5. Laundry Preparation");
         if (!int.TryParse(Console.ReadLine(), out int typeOfCall))
             throw new Exception("Invalid tupe of call");
-        Calls? type = (Calls)typeOfCall;
+        TypeOfCall? type = (TypeOfCall)typeOfCall;
         if (type == null)
         {
-            type = (Calls)s_dal.Call.Read(id).TypeOfCall;
+            type = (TypeOfCall)s_dal.Call.Read(id).TypeOfCall;
         }
 
 

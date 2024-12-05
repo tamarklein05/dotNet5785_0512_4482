@@ -190,7 +190,7 @@ public static class Initialization
         for (int i = 0; i < 65; i++)
         {
             
-            Calls? TypeOfCall = (Calls)(i % 15 / 3);
+            TypeOfCall? TypeOfCall = (TypeOfCall)(i % 15 / 3);
             string? Description = Descriptions[i % 15];
             string? Adress = addresses[i];
             double? Latitude = latitudes[i];

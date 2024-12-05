@@ -15,7 +15,7 @@ namespace DO;
 public record Call
 (
     int Id,
-    Calls? TypeOfCall,
+    TypeOfCall? TypeOfCall,
     string? Description,
     string? Adress,
     double? Latitude,
