@@ -262,9 +262,9 @@ public static class Initialization
     /// </summary>
     /// <param name="dal">The data layer instance to initialize.</param>
     /// <exception cref="DalObjectCanNotBeNullException">Thrown if the provided DAL object is null.</exception>
-    public static void Do(IDal dal)
+    public static void Do()
     {
-        s_dal = dal ?? throw new DalObjectCanNotBeNullException("DAL object can not be null!");
+        s_dal = DalApi.Factory.Get;
 
         Console.WriteLine("Reset Configuration values and List values");
         s_dal.ResetDB();

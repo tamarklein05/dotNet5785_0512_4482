@@ -13,8 +13,8 @@ using System.Threading.Channels;
 /// </summary>
 internal class Program
 {
-    //static readonly IDal s_dal = new DalList();
     static readonly IDal s_dal = Factory.Get;
+   
     /// <summary>
     /// Main menu providing various operations for the user to interact with the system.
     /// </summary>
@@ -52,7 +52,7 @@ internal class Program
                         subMenuAssignment();
                         break;
                     case Menu.Initialization:
-                        Initialization.Do(s_dal);
+                        Initialization.Do();
                         break;
                     case Menu.ViewAll:
                         displayAll();
@@ -945,7 +945,7 @@ internal class Program
         try
         {
             // Initialize the DAL (Data Access Layer) and populate the database with sample data.
-            Initialization.Do(s_dal);
+            Initialization.Do();
             MainMenu();
         }
 
