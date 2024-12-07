@@ -1,9 +1,7 @@
 ﻿namespace BO;
 public enum Role { Boss, Volunteer };
 public enum TypeOfDistance { AirDistance = 1, walkingDistance, drivingDistance };
-
-public enum TypeOfCall { PreparingMeals, ProvidingCompanionship, TechnologicalHelp, HomeMaintenance, LaundryPreparation,None};
+public enum TypeOfCall { PreparingMeals, ProvidingCompanionship, TechnologicalHelp, HomeMaintenance, LaundryPreparation, None};
 public enum CurrentStatus { Treatment,TreatmantInRisk};
 public enum TerminationStatus { Treated = 1, SelfCancel, ManagerCancel, Expired};
-
 public enum CallStatus { Open,InTreatment,Close,Expired,OpenInRisk, TreatmantInRisk };

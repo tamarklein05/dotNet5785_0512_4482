@@ -1,6 +1,8 @@
-﻿namespace BO;
+﻿using Helpers;
 
-internal class Call
+namespace BO;
+
+public class Call
 {
     public int callId { get; init; }
     public TypeOfCall typeOfCall { get; init; }
@@ -11,5 +13,7 @@ internal class Call
     public DateTime openingTime { get; init; }
     public DateTime? maxTime { get; set; }
     public CallStatus callStatus { get; set; }
-    public List <BO.CallAssigmentList>? callAssigmentList { get; set; }
+    public List <BO.CallAssignInList>? callAssigmentList { get; set; }
+    public override string ToString() => this.ToStringProperty();
+
 }

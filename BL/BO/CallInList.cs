@@ -1,6 +1,8 @@
-﻿namespace BO;
+﻿using Helpers;
 
-internal class CallInList
+namespace BO;
+
+public class CallInList
 {
     public int? assignmentId { get; init; }
     public int callId { get; init; }
@@ -11,4 +13,5 @@ internal class CallInList
     public TimeSpan? totalCallTime { get; init; }
     public CallStatus status { get; set; }
     public int totalOfAssinments { get; set; }
+    public override string ToString() => this.ToStringProperty();
 }

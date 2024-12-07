@@ -1,6 +1,8 @@
-﻿namespace BO;
+﻿using Helpers;
 
-internal class Volunteer
+namespace BO;
+
+public class Volunteer
 {
     public int Id { get; init; }
     public string fullName { get; init; }
@@ -18,4 +20,5 @@ internal class Volunteer
     public int cancelesCallCount { get; set; }
     public int expiredCallCount  { get; set; }
     public BO.CallInProgress? callInProgress { get; set; }
+    public override string ToString() => this.ToStringProperty();
 }

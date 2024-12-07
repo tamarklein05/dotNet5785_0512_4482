@@ -1,6 +1,8 @@
-﻿namespace BO;
+﻿using Helpers;
 
-internal class CallInProgress
+namespace BO;
+
+public class CallInProgress
 {
     public int Id{ get; init; }
     public int callId { get; init; }
@@ -12,4 +14,5 @@ internal class CallInProgress
     public DateTime callEntryTime { get; init; }
     public double callDistance { get; init; }
     public CurrentStatus callStatus { get; set; }
+    public override string ToString() => this.ToStringProperty();
 }
