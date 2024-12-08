@@ -3,7 +3,7 @@ using BO;
 
 namespace BlApi;
 
-internal interface ICall
+public interface ICall
 {
     IEnumerable<int> GetCallsByStatus();
     IEnumerable<BO.CallInList> listOfCalls(BO.TypeOfCall? typeOfCall, object? obj, BO.CallStatus? status);
@@ -11,7 +11,11 @@ internal interface ICall
     void updateCall(BO.Call call);
     void deleteCall(int id);
     void addCall(BO.Call call);
-    IEnumerable<BO.ClosedCallInList> listOfClosedCalls (int VolunteerId, TypeOfCall? typeOfCall, TerminationStatus? status);
-    IEnumerable<BO.OpenCallInList> listOfOpenCalls(int VolunteerId, TypeOfCall? typeOfCall, TypeOfCall? status);
+    IEnumerable<BO.ClosedCallInList> listOfClosedCalls (int volunteerId, TypeOfCall? typeOfCall, TerminationStatus? status);
+    IEnumerable<BO.OpenCallInList> listOfOpenCalls(int volunteerId, TypeOfCall? typeOfCall, TypeOfCall? status);
+    void endedCallUpdate(int volunteerId, int assignmentId);
+    void canceledCallUpdate(int id, int assignmentId);
+    void chosenCall(int id, int callId);
+
 
 }

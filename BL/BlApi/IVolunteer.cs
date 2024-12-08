@@ -6,5 +6,8 @@ public interface IVolunteer
     BO.Volunteer volunteerDetails(int id);
     void updateVolunteer(int id, BO.Volunteer volunteer);
     void deleteVolunteer(int id);
-    void addVolunteer(BO.Volunteer volunteer);
+    void createVolunteer(BO.Volunteer volunteer);
+    BO.Volunteer? Read(int id);
+   
+
 }
