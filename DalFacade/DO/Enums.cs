@@ -3,7 +3,7 @@
 /// <summary>
 /// Enum representing different types of calls.
 /// </summary>
-public enum TypeOfCall { PreparingMeals, ProvidingCompanionship, TechnologicalHelp, HomeMaintenance, LaundryPreparation };
+public enum TypeOfCall { PreparingMeals, ProvidingCompanionship, TechnologicalHelp, HomeMaintenance, LaundryPreparation,None };
 /// <summary>
 /// Enum representing the main menu options.
 /// </summary>

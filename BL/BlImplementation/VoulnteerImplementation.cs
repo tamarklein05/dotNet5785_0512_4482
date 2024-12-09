@@ -1,6 +1,8 @@
 ﻿namespace BlImplementation;
 using BlApi;
+using Helpers;
 using System.Collections.Generic;
+using System.Net.Mail;
 
 internal class VoulnteerImplementation : BO.IVolunteer
 {
@@ -44,15 +46,23 @@ internal class VoulnteerImplementation : BO.IVolunteer
             phoneNumber = volunteer.PhoneNumber,
             isActive = volunteer.IsActive,
             role = (BO.Role)volunteer.Role,
-            treatedCallCount = Helpers.VolunteerManager.getTreatedCallsCount(id),
-            canceledCallCount = Helpers.VolunteerManager.getCanceledCallsCount(id),
-            expiredCallCount = Helpers.VolunteerManager.getExpiredCallsCount(id),
+            treatedCallCount = VolunteerManager.getTreatedCallsCount(id),
+            canceledCallCount =VolunteerManager.getCanceledCallsCount(id),
+            expiredCallCount = VolunteerManager.getExpiredCallsCount(id),
             callInProgress = new BO.CallInProgress
             {
-               Id = ,
-               callId = 
+                Id = CallManager.getAssignmentId(id),
+                callId = (int)VolunteerManager.getCurrentCallId(id),
+                typeOfCall= CallManager.getTypeOfCall(callId),
+                description= CallManager.getCallDescription(callId),
+                callAddress= CallManager.getCallAdress(callId),
+                openingTime= CallManager.getCallOpeningTime(callId),
+                maxTime= CallManager.getCallMaxTime(callId),
+                callEntryTime= CallManager.getCallEntryTime(callId),
+                callDistance=,
+                callStatus=,
             };
-    }
+        };
 
     public void updateVolunteer(int id, BO.Volunteer volunteer)
     {
