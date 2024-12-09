@@ -1,5 +1,5 @@
 ﻿namespace BO;
-public enum Role { Boss, Volunteer };
+public enum Role { Admin, Volunteer };
 public enum TypeOfDistance { AirDistance = 1, walkingDistance, drivingDistance };
 public enum TypeOfCall { PreparingMeals, ProvidingCompanionship, TechnologicalHelp, HomeMaintenance, LaundryPreparation, None};
 public enum CurrentStatus { Treatment,TreatmantInRisk};

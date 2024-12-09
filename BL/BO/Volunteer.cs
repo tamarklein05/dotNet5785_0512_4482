@@ -17,7 +17,7 @@ public class Volunteer
     public double? maxDistance { get; set; }
     public TypeOfDistance typeOfDistance { get; set; }
     public int treatedCallCount { get; set; }
-    public int cancelesCallCount { get; set; }
+    public int canceledCallCount { get; set; }
     public int expiredCallCount  { get; set; }
     public BO.CallInProgress? callInProgress { get; set; }
     public override string ToString() => this.ToStringProperty();
