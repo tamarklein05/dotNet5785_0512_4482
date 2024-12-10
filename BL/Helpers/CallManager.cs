@@ -7,9 +7,9 @@ internal static class CallManager
 {
     private static IDal s_dal = Factory.Get;
 
-    internal static DateTime? getCallEntryTime(int callId)
+    internal static DateTime getCallEntryTime(int callId)
     {
-        return s_dal.Assignment.ReadAll().Where(c => c.CallId == callId).FirstOrDefault().TimeOfCall;
+        return (DateTime)s_dal.Assignment.ReadAll().Where(c => c.CallId == callId).FirstOrDefault().TimeOfCall;
     }
     internal static int getAssignmentId(int volunteerId)
     {
@@ -27,9 +27,9 @@ internal static class CallManager
     {
         return s_dal.Call.Read(callId).Adress;
     }
-    internal static DateTime? getCallOpeningTime(int callId)
+    internal static DateTime getCallOpeningTime(int callId)
     {
-        return s_dal.Call.Read(callId).OpeningTime;
+        return (DateTime)s_dal.Call.Read(callId).OpeningTime;
     }
     internal static DateTime? getCallMaxTime(int callId)
     {

@@ -53,12 +53,12 @@ internal class VoulnteerImplementation : BO.IVolunteer
             {
                 Id = CallManager.getAssignmentId(id),
                 callId = (int)VolunteerManager.getCurrentCallId(id),
-                typeOfCall= CallManager.getTypeOfCall(callId),
-                description= CallManager.getCallDescription(callId),
-                callAddress= CallManager.getCallAdress(callId),
-                openingTime= CallManager.getCallOpeningTime(callId),
-                maxTime= CallManager.getCallMaxTime(callId),
-                callEntryTime= CallManager.getCallEntryTime(callId),
+                typeOfCall= CallManager.getTypeOfCall((int)VolunteerManager.getCurrentCallId(id)),
+                description= CallManager.getCallDescription((int)VolunteerManager.getCurrentCallId(id)),
+                callAddress= CallManager.getCallAdress((int)VolunteerManager.getCurrentCallId(id)),
+                openingTime= CallManager.getCallOpeningTime((int)VolunteerManager.getCurrentCallId(id)),
+                maxTime= CallManager.getCallMaxTime((int)VolunteerManager.getCurrentCallId(id)),
+                callEntryTime= CallManager.getCallEntryTime((int)VolunteerManager.getCurrentCallId(id)),
                 callDistance=,
                 callStatus=,
             };
