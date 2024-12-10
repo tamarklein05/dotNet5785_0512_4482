@@ -1,10 +1,11 @@
 ﻿namespace BlImplementation;
 using BlApi;
+using BO;
 using Helpers;
 using System.Collections.Generic;
 using System.Net.Mail;
 
-internal class VoulnteerImplementation : BO.IVolunteer
+internal class VoulnteerImplementation :BlApi.IVolunteer
 {
     private readonly DalApi.IDal _dal = DalApi.Factory.Get;
     public BO.Role systemLogin(string userName, string password)
@@ -17,27 +18,43 @@ internal class VoulnteerImplementation : BO.IVolunteer
         return (BO.Role)volunteer.Role;
     }
 
-    public IEnumerable<BO.VolunteerInList> listOfVolunteers(bool? isActive, BO.TypeOfCall? typeOfCall)
+    public IEnumerable<BO.VolunteerInList> listOfVolunteers(bool? isActive, BO.VolunteerInListProperties? volunteerProperties)
     {
         var volunteers = _dal.Volunteer.ReadAll();
-        if(isActive != null)
+        if (isActive != null)
         {
             volunteers = volunteers.Where(v => v.IsActive == isActive);
         }
-        if (typeOfCall != null)
+        if (volunteerProperties != null)
         {
-            
+            switch (volunteerProperties)
+            {
+                case VolunteerInListProperties.Id:
+
+                case VolunteerInListProperties.FullName:
+                case VolunteerInListProperties.IsActive:
+                case VolunteerInListProperties.TotalTreatedCalls:
+                case VolunteerInListProperties.TotalCanceledCalls:
+                case VolunteerInListProperties.TotalExpiredCalls:
+                case VolunteerInListProperties.CurrentCallId:
+                case VolunteerInListProperties.TypeOfCurrentCall:
+
+
+
+
+
+            }
         }
-       
+        
     }
 
-    public BO.Volunteer volunteerDetails(int id)
+    public BO.Volunteer volunteerDetails(int volunteerId)
     {
-        var volunteer = _dal.Volunteer.Read(id);
-        if (volunteer == null)
-        {
-            throw new KeyNotFoundException("Volunteer not found.");
-        }
+        var volunteer = _dal.Volunteer.Read(volunteerId) ?? throw new KeyNotFoundException("Volunteer not found.");
+        var assignment = _dal.Assignment.Read(a => a.VolunteerId == volunteerId);
+        var call = _dal.Call.Read(c => c.Id == assignment.CallId);
+
+
         return new BO.Volunteer
         {
             Id = volunteer.Id,
@@ -46,41 +63,42 @@ internal class VoulnteerImplementation : BO.IVolunteer
             phoneNumber = volunteer.PhoneNumber,
             isActive = volunteer.IsActive,
             role = (BO.Role)volunteer.Role,
-            treatedCallCount = VolunteerManager.getTreatedCallsCount(id),
-            canceledCallCount =VolunteerManager.getCanceledCallsCount(id),
-            expiredCallCount = VolunteerManager.getExpiredCallsCount(id),
-            callInProgress = new BO.CallInProgress
+            treatedCallCount = VolunteerManager.getTreatedCallsCount(volunteerId),
+            canceledCallCount = VolunteerManager.getCanceledCallsCount(volunteerId),
+            expiredCallCount = VolunteerManager.getExpiredCallsCount(volunteerId),
+            callInProgress = call!= null ? new BO.CallInProgress
             {
-                Id = CallManager.getAssignmentId(id),
-                callId = (int)VolunteerManager.getCurrentCallId(id),
-                typeOfCall= CallManager.getTypeOfCall((int)VolunteerManager.getCurrentCallId(id)),
-                description= CallManager.getCallDescription((int)VolunteerManager.getCurrentCallId(id)),
-                callAddress= CallManager.getCallAdress((int)VolunteerManager.getCurrentCallId(id)),
-                openingTime= CallManager.getCallOpeningTime((int)VolunteerManager.getCurrentCallId(id)),
-                maxTime= CallManager.getCallMaxTime((int)VolunteerManager.getCurrentCallId(id)),
-                callEntryTime= CallManager.getCallEntryTime((int)VolunteerManager.getCurrentCallId(id)),
-                callDistance=,
-                callStatus=,
-            };
+                Id = assignment.Id,
+                callId =assignment.CallId,
+                typeOfCall = (BO.TypeOfCall)call.TypeOfCall,
+                description = call.Description,
+                callAddress = call.Adress,
+                openingTime = call.OpeningTime,
+                maxTime = call.MaxTime,
+                callEntryTime =assignment.TimeOfCall,
+                callDistance =,
+                callStatus = ClockManager.Now - call.MaxTime <= ClockManager ? BO.CurrentStatus.TreatmantInRisk,
+            }:null
         };
+       
 
-    public void updateVolunteer(int id, BO.Volunteer volunteer)
-    {
-        throw new NotImplementedException();
-    }
+        public void updateVolunteer(int id, BO.Volunteer volunteer)
+        {
+            throw new NotImplementedException();
+        }
 
-    public void deleteVolunteer(int id)
-    {
-        throw new NotImplementedException();
-    }
+        public void deleteVolunteer(int id)
+        {
+            throw new NotImplementedException();
+        }
 
-     public void createVolunteer(BO.Volunteer volunteer)
-    {
-        throw new NotImplementedException();
-    }
+        public void createVolunteer(BO.Volunteer volunteer)
+        {
+            throw new NotImplementedException();
+        }
 
-    public BO.Volunteer? Read(int id)
-    {
-        throw new NotImplementedException();
+        public BO.Volunteer? Read(int id)
+        {
+            throw new NotImplementedException();
+        }
     }
-}

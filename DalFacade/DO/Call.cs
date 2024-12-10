@@ -15,17 +15,17 @@ namespace DO;
 public record Call
 (
     int Id,
-    TypeOfCall? TypeOfCall,
+    TypeOfCall TypeOfCall,
     string? Description,
-    string? Adress,
-    double? Latitude,
-    double? Longtitude,
-    DateTime? OpeningTime,
+    string Adress,
+    double Latitude,
+    double Longtitude,
+    DateTime OpeningTime,
     DateTime? MaxTime
 )
 {
     /// <summary>
     /// Default constructor for stage 3
     /// </summary>
-    public Call() : this(0, null, null, null,  0, 0, null, null) { }
+    public Call() : this(0, TypeOfCall.None, null, null,  0, 0, default(DateTime), null) { }
 }

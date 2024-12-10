@@ -20,7 +20,6 @@ internal static class VolunteerManager
     }
     internal static int? getCurrentCallId(int id)
     {
-        return s_dal.Assignment.ReadAll().Where(a => a.VolunteerId == id && a.TypeOfEnd == null).FirstOrDefault().CallId 
-            ?? throw new Exception("No current call found"); // TODO: Create a custom exception
+        return s_dal.Assignment.ReadAll().Where(a => a.VolunteerId == id && a.TypeOfEnd==null ).FirstOrDefault().CallId ?? throw new Exception("No current call found"); // TODO: Create a custom exception
     }
 }
