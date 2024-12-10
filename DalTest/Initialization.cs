@@ -105,7 +105,7 @@ public static class Initialization
         int _id = s_rand.Next(320000000, 329999999);
         double _latitude = 32.080625;
         double _longitude = 34.82586;
-        Role? _job = DO.Role.Boss;
+        Role? _job = DO.Role.Admin;
         Boolean _isActive = true;
         double _maxDistance = s_rand.Next(1, 10);
         TypeOfDistance? _typeOfDistance = DO.TypeOfDistance.AirDistance;

@@ -5,7 +5,7 @@ using Helpers;
 using System.Collections.Generic;
 using System.Net.Mail;
 
-internal class VoulnteerImplementation :BlApi.IVolunteer
+internal class VoulnteerImplementation : BlApi.IVolunteer
 {
     private readonly DalApi.IDal _dal = DalApi.Factory.Get;
     public BO.Role systemLogin(string userName, string password)
@@ -25,33 +25,53 @@ internal class VoulnteerImplementation :BlApi.IVolunteer
         {
             volunteers = volunteers.Where(v => v.IsActive == isActive);
         }
-        if (volunteerProperties != null)
+        switch (volunteerProperties)
         {
-            switch (volunteerProperties)
-            {
-                case VolunteerInListProperties.Id:
-
-                case VolunteerInListProperties.FullName:
-                case VolunteerInListProperties.IsActive:
-                case VolunteerInListProperties.TotalTreatedCalls:
-                case VolunteerInListProperties.TotalCanceledCalls:
-                case VolunteerInListProperties.TotalExpiredCalls:
-                case VolunteerInListProperties.CurrentCallId:
-                case VolunteerInListProperties.TypeOfCurrentCall:
-
-
-
-
-
-            }
+            case VolunteerInListProperties.Id:
+                volunteers.OrderBy(v => v.Id);
+                break;
+            case VolunteerInListProperties.FullName:
+                volunteers.OrderBy(v => v.Name);
+                break;
+            case VolunteerInListProperties.IsActive:
+                volunteers.OrderBy(v => v.IsActive);
+                break;
+            case VolunteerInListProperties.TotalTreatedCalls:
+                volunteers.OrderBy(v => VolunteerManager.getTreatedCallsCount(v.Id));
+                break;
+            case VolunteerInListProperties.TotalCanceledCalls:
+                volunteers.OrderBy(v => VolunteerManager.getCanceledCallsCount(v.Id));
+                break;
+            case VolunteerInListProperties.TotalExpiredCalls:
+                volunteers.OrderBy(v => VolunteerManager.getExpiredCallsCount(v.Id));
+                break;
+            case VolunteerInListProperties.CurrentCallId:
+                volunteers.OrderBy(v => VolunteerManager.getCurrentCallId(v.Id));
+                break;
+            case VolunteerInListProperties.TypeOfCurrentCall:
+                volunteers.OrderBy(v => _dal.Call.Read(VolunteerManager.getCurrentCallId(v.Id)).TypeOfCall);
+                break;
+            default:
+                volunteers.OrderBy(v => v.Id);
+                break;
         }
-        
+        return volunteers.Select(v => new BO.VolunteerInList
+        {
+            Id = v.Id,
+            fullName = v.Name,
+            isActive = v.IsActive,
+            totalTreatedCalls = VolunteerManager.getTreatedCallsCount(v.Id),
+            totalCanceledCalls = VolunteerManager.getCanceledCallsCount(v.Id),
+            totalExpiredCalls = VolunteerManager.getExpiredCallsCount(v.Id),
+            currentCallId = VolunteerManager.getCurrentCallId(v.Id),
+            typeOfCurrentCall = (BO.TypeOfCall)_dal.Call.Read(VolunteerManager.getCurrentCallId(v.Id)).TypeOfCall
+        });
     }
 
     public BO.Volunteer volunteerDetails(int volunteerId)
     {
         var volunteer = _dal.Volunteer.Read(volunteerId) ?? throw new KeyNotFoundException("Volunteer not found.");
-        var assignment = _dal.Assignment.Read(a => a.VolunteerId == volunteerId);
+        var assignment = _dal.Assignment.Read(a => a.VolunteerId == volunteerId); // TODO: Check if this is the correct way to get the assignment
         var call = _dal.Call.Read(c => c.Id == assignment.CallId);
 
 
@@ -66,39 +86,152 @@ internal class VoulnteerImplementation :BlApi.IVolunteer
             treatedCallCount = VolunteerManager.getTreatedCallsCount(volunteerId),
             canceledCallCount = VolunteerManager.getCanceledCallsCount(volunteerId),
             expiredCallCount = VolunteerManager.getExpiredCallsCount(volunteerId),
-            callInProgress = call!= null ? new BO.CallInProgress
+            callInProgress = call != null ? new BO.CallInProgress
             {
                 Id = assignment.Id,
-                callId =assignment.CallId,
+                callId = assignment.CallId,
                 typeOfCall = (BO.TypeOfCall)call.TypeOfCall,
                 description = call.Description,
                 callAddress = call.Adress,
                 openingTime = call.OpeningTime,
                 maxTime = call.MaxTime,
-                callEntryTime =assignment.TimeOfCall,
+                callEntryTime = assignment.TimeOfCall,
                 callDistance =,
                 callStatus = ClockManager.Now - call.MaxTime <= ClockManager ? BO.CurrentStatus.TreatmantInRisk,
-            }:null
+            } : null
         };
-       
+    }
 
-        public void updateVolunteer(int id, BO.Volunteer volunteer)
+    public void updateVolunteer(int volunteerId, BO.Volunteer volunteer)
+    {
+        // Check if the requester is an admin or the volunteer himself
+        var requester = _dal.Volunteer.Read(volunteerId);
+        if (requester == null || ((int)requester.Role != (int)Role.Admin && requester.Id != volunteerId))
         {
-            throw new NotImplementedException();
+            throw new UnauthorizedAccessException("Unauthorized to update volunteer details.");
+        }
+        // Validate ID (assuming a valid check digit function exists)
+        if (!VolunteerManager.IsValidId(volunteer.Id))
+        {
+            throw new ArgumentException("Invalid ID.");
         }
 
-        public void deleteVolunteer(int id)
+        // Validate address (assuming a function to validate real-world address exists)
+        if (!VolunteerManager.IsValidAddress(volunteer.address, out double latitude, out double longitude))
         {
-            throw new NotImplementedException();
+            throw new ArgumentException("Invalid address.");
         }
 
-        public void createVolunteer(BO.Volunteer volunteer)
+        // Fetch the existing volunteer record
+        var existingVolunteer = _dal.Volunteer.Read(volunteerId) ?? throw new KeyNotFoundException("Volunteer not found.");
+
+        // Check which fields have changed and if they are allowed to be changed
+        if ((int)requester.Role != (int)BO.Role.Admin && (int)existingVolunteer.Role != (int)volunteer.role)
         {
-            throw new NotImplementedException();
+            throw new UnauthorizedAccessException("Only an administrator can update the volunteer's role.");
         }
 
-        public BO.Volunteer? Read(int id)
+        // Create DO.Volunteer object
+        var updatedVolunteer = new DO.Volunteer
         {
-            throw new NotImplementedException();
+            Id = volunteer.Id,
+            Name = volunteer.fullName,
+            PhoneNumber = volunteer.phoneNumber,
+            Email = volunteer.email,
+            Password = volunteer.password,
+            Address = volunteer.address,
+            Latitude = volunteer.latitude,
+            Longitude = volunteer.longitude,
+            Role = (DO.Role)volunteer.role,
+            IsActive = volunteer.isActive,
+            MaxDistance = volunteer.maxDistance,
+            TypeOfDistance = (DO.TypeOfDistance)volunteer.typeOfDistance
+        };
+
+        // Attempt to update the volunteer in the data layer
+        try
+        {
+            _dal.Volunteer.Update(updatedVolunteer);
+        }
+        catch (Exception ex)
+        {
+            throw new InvalidOperationException("Failed to update volunteer.", ex);
         }
     }
+
+    public void deleteVolunteer(int id)
+    {
+        // Check if the volunteer exists
+        var volunteer = _dal.Volunteer.Read(id) ?? throw new KeyNotFoundException("Volunteer not found.");
+
+        // Check if the volunteer is currently handling or has handled any calls
+        var hasTreatedCalls = _dal.Call.ReadAll().Any(call =>
+            _dal.Assignment.Read(a => a.VolunteerId == id && a.CallId == call.Id && a.TypeOfEnd == DO.CallStatus.Treated) != null);
+
+        // Check if the volunteer is currently handling any calls
+        var isCurrentlyHandlingCall = _dal.Assignment.Read(a => a.VolunteerId == id && a.TypeOfEnd == null) != null;
+
+        if (hasTreatedCalls || isCurrentlyHandlingCall)
+        {
+            throw new InvalidOperationException("Cannot delete volunteer who is currently handling or has handled calls.");
+        }
+
+        // Attempt to delete the volunteer
+        try
+        {
+            _dal.Volunteer.Delete(id);
+        }
+        catch (Exception ex)
+        {
+            throw new InvalidOperationException("Failed to delete volunteer.", ex);
+        }
+    }
+
+    public void createVolunteer(BO.Volunteer volunteer)
+    {
+        // Validate ID (assuming a valid check digit function exists)
+        if (!VolunteerManager.isValidId(volunteer.Id))
+        {
+            throw new ArgumentException("Invalid ID.");
+        }
+
+        // Validate address (assuming a function to validate real-world address exists)
+        if (!VolunteerManager.isValidAddress(volunteer.address, out double latitude, out double longitude))
+        {
+            throw new ArgumentException("Invalid address.");
+        }
+
+        // Create DO.Volunteer object
+        var newVolunteer = new DO.Volunteer
+        {
+            Id = volunteer.Id,
+            Name = volunteer.fullName,
+            PhoneNumber = volunteer.phoneNumber,
+            Email = volunteer.email,
+            Password = volunteer.password,
+            Address = volunteer.address,
+            Latitude = latitude,
+            Longitude = longitude,
+            Role = (DO.Role)volunteer.role,
+            IsActive = volunteer.isActive,
+            MaxDistance = volunteer.maxDistance,
+            TypeOfDistance = (DO.TypeOfDistance)volunteer.typeOfDistance
+        };
+
+        // Attempt to add the new volunteer to the data layer
+        try
+        {
+            _dal.Volunteer.Create(newVolunteer);
+        }
+        catch (Exception ex)
+        {
+            throw new InvalidOperationException("Failed to create volunteer.", ex);
+        }
+    }
+
+    public BO.Volunteer? Read(int id)
+    {
+        throw new NotImplementedException();
+    }
+
+}

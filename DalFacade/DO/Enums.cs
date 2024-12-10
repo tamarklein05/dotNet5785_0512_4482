@@ -15,7 +15,7 @@ public enum SubMenu { Exit, Create, Read, ReadAll,Update, Delete, DeleteAll};
 /// <summary>
 /// Enum representing different job roles.
 /// </summary>
-public enum Role { Boss, Volunteer};
+public enum Role { Admin, Volunteer};
 /// <summary>
 /// Enum representing different types of distance measurements.
 /// </summary>

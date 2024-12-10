@@ -1,5 +1,6 @@
 ﻿namespace Helpers;
 using DalApi;
+using System.Net.Mail;
 
 internal static class VolunteerManager
 {
@@ -13,13 +14,90 @@ internal static class VolunteerManager
     {
         return s_dal.Assignment.ReadAll().Where(a => a.VolunteerId == id && (a.TypeOfEnd == DO.CallStatus.SelfCancel || a.TypeOfEnd == DO.CallStatus.ManagerCancel)).Count();
     }
-    
+
     internal static int getExpiredCallsCount(int id)
     {
         return s_dal.Assignment.ReadAll().Where(a => a.VolunteerId == id && a.TypeOfEnd == DO.CallStatus.Expired).Count();
     }
-    internal static int? getCurrentCallId(int id)
+    internal static int getCurrentCallId(int id)
     {
-        return s_dal.Assignment.ReadAll().Where(a => a.VolunteerId == id && a.TypeOfEnd==null ).FirstOrDefault().CallId ?? throw new Exception("No current call found"); // TODO: Create a custom exception
+        return s_dal.Assignment.ReadAll().Where(a => a.VolunteerId == id && a.TypeOfEnd == null).FirstOrDefault().CallId
+            ?? throw new Exception("No current call found"); // TODO: Create a custom exception
+
+    }
+    internal static bool isValidId(int id)
+    {
+        // Convert the ID to a string
+        string idStr = id.ToString();
+
+        // Check if the ID length is 9 digits
+        if (idStr.Length != 9)
+        {
+            return false;
+        }
+
+        // Calculate the check digit
+        int sum = 0;
+        for (int i = 0; i < 9; i++)
+        {
+            int digit = int.Parse(idStr[i].ToString());
+            if (i % 2 == 0)
+            {
+                sum += digit;
+            }
+            else
+            {
+                int doubled = digit * 2;
+                sum += (doubled > 9) ? doubled - 9 : doubled;
+            }
+        }
+
+        // Valid ID if the sum is divisible by 10
+        return sum % 10 == 0;
+    }
+    internal static bool isValidPhoneNumber(string phoneNumber)
+    {
+        // Check if the phone number is 10 digits long
+        if (phoneNumber.Length != 10)
+        {
+            return false;
+        }
+        // Check if the phone number contains only digits
+        foreach (char c in phoneNumber)
+        {
+            if (!char.IsDigit(c))
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+    internal static bool isValidEmail(string email)
+    {
+        try
+        {
+            var mail = new MailAddress(email);
+            return true;
+        }
+        catch (FormatException)
+        {
+            return false;
+        }
+    }
+    
+    internal static bool isValidAddress(string address, out double latitude, out double longitude)
+    {
+    }
+    internal static void formatAndLogicValidation(BO.Volunteer volunteer)
+    {
+        try
+        {
+            var email = new MailAddress(volunteer.email);
+        }
+        catch (FormatException)
+        {
+            throw new ArgumentException("Invalid email format.");
+        }
+
     }
 }
