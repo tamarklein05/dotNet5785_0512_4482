@@ -71,7 +71,7 @@ internal class VoulnteerImplementation : BlApi.IVolunteer
     public BO.Volunteer volunteerDetails(int volunteerId)
     {
         var volunteer = _dal.Volunteer.Read(volunteerId) ?? throw new KeyNotFoundException("Volunteer not found.");
-        var assignment = _dal.Assignment.Read(a => a.VolunteerId == volunteerId); // TODO: Check if this is the correct way to get the assignment
+        var assignment = _dal.Assignment.Read(a => a.VolunteerId == volunteerId); 
         var call = _dal.Call.Read(c => c.Id == assignment.CallId);
 
 
@@ -111,13 +111,13 @@ internal class VoulnteerImplementation : BlApi.IVolunteer
             throw new UnauthorizedAccessException("Unauthorized to update volunteer details.");
         }
         // Validate ID (assuming a valid check digit function exists)
-        if (!VolunteerManager.IsValidId(volunteer.Id))
+        if (!VolunteerManager.isValidId(volunteer.Id))
         {
             throw new ArgumentException("Invalid ID.");
         }
 
         // Validate address (assuming a function to validate real-world address exists)
-        if (!VolunteerManager.IsValidAddress(volunteer.address, out double latitude, out double longitude))
+        if (!VolunteerManager.isValidAddress(volunteer.address, out double latitude, out double longitude))
         {
             throw new ArgumentException("Invalid address.");
         }
@@ -194,12 +194,20 @@ internal class VoulnteerImplementation : BlApi.IVolunteer
         {
             throw new ArgumentException("Invalid ID.");
         }
-
+        if(!VolunteerManager.isValidPhoneNumber(volunteer.phoneNumber))
+        {
+            throw new ArgumentException("Invalid phoneNumber.");
+        }
+        if(!VolunteerManager.isValidEmail(volunteer.email))
+        {
+            throw new ArgumentException("Invalid email.");
+        }
         // Validate address (assuming a function to validate real-world address exists)
         if (!VolunteerManager.isValidAddress(volunteer.address, out double latitude, out double longitude))
         {
             throw new ArgumentException("Invalid address.");
         }
+       
 
         // Create DO.Volunteer object
         var newVolunteer = new DO.Volunteer
