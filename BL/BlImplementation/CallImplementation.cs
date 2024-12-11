@@ -1,5 +1,7 @@
 ﻿namespace BlImplementation;
 using BlApi;
+using BO;
+using DalApi;
 using DO;
 using System.Collections.Generic;
 
@@ -32,15 +34,16 @@ internal class CallImplementation : ICall
     {
         var calls = _dal.Call.ReadAll().Select(call => new BO.CallInList
         {
-            assignmentId = 
+            assignmentId = _dal.Assignment.ReadAll().Where(a => a.CallId == call.Id).FirstOrDefault().Id,
             callId = call.Id,
             typeOfCall = (BO.TypeOfCall)call.TypeOfCall,
             entryTime = call.OpeningTime,
-            status = call.callStatus,
-            totalOfAssinments = call.callAssigmentList?.Count ?? 0,
-            lastVolunteer = call.callAssigmentList?.LastOrDefault()?.volunteerName,
-            timeUntilEnd = call.maxTime.HasValue ? call.maxTime.Value - call.openingTime : (TimeSpan?)null,
-            totalCallTime = call.callAssigmentList?.LastOrDefault()?.entryTime - call.openingTime
+            timeUntilEnd = call.MaxTime.HasValue ? call.MaxTime.Value - call.OpeningTime : (TimeSpan?)null,
+            lastVolunteer =
+            totalCallTime = call.callAssigmentList?.Count ?? 0,
+            status = call.callAssigmentList?.LastOrDefault()?.volunteerName,
+            totalOfAssinments = call.maxTime.HasValue ? call.maxTime.Value - call.openingTime : (TimeSpan?)null,
+
         });
 
         if (filterByProperty.HasValue && obj != null)
@@ -99,7 +102,7 @@ internal class CallImplementation : ICall
     {
 
     }
-     public void chosenCall(int id, int callId)
+    public void chosenCall(int id, int callId)
     {
 
     }
