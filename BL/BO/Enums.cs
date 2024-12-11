@@ -6,5 +6,25 @@ public enum CurrentStatus { Treatment,TreatmantInRisk};
 public enum TerminationStatus { Treated = 1, SelfCancel, ManagerCancel, Expired};
 public enum CallStatus { Open,InTreatment,Close,Expired,OpenInRisk, TreatmantInRisk };
 public enum TimeUnit { Minute,Hour,Day,Month,Year };
-public enum VolunteerInListProperties{ Id, FullName, IsActive, TotalTreatedCalls,
-    TotalCanceledCalls, TotalExpiredCalls, CurrentCallId, TypeOfCurrentCall };
+public enum VolunteerInListProperties
+{ 
+    Id,
+    FullName,
+    IsActive,
+    TotalTreatedCalls,
+    TotalCanceledCalls,
+    TotalExpiredCalls,
+    CurrentCallId,
+    TypeOfCurrentCall 
+};
+public enum CallInListProperties
+{
+    callId,
+    typeOfCall,
+    entryTime,
+    status,
+    totalOfAssinments,
+    lastVolunteer,
+    timeUntilEnd,
+    totalCallTime
+};

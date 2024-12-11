@@ -19,9 +19,9 @@ public enum Role { Admin, Volunteer};
 /// <summary>
 /// Enum representing different types of distance measurements.
 /// </summary>
-public enum TypeOfDistance { AirDistance=1, WalkingDistance, DrivingDistance };
+public enum TypeOfDistance { AirDistance = 1, WalkingDistance, DrivingDistance };
 /// <summary>
 /// Enum representing the status of a call.
 /// </summary>
-public enum CallStatus { Treated =1, SelfCancel, ManagerCancel, Expired};
+public enum CallStatus { Treated, SelfCancel, ManagerCancel, Expired};
 

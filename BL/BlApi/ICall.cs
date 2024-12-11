@@ -6,7 +6,7 @@ namespace BlApi;
 public interface ICall
 {
     IEnumerable<int> GetCallsByStatus();
-    IEnumerable<BO.CallInList> listOfCalls(BO.TypeOfCall? typeOfCall, object? obj, BO.CallStatus? status);
+    IEnumerable<BO.CallInList> listOfCalls(BO.CallInListProperties? filterByProperty, object? obj, BO.CallInListProperties? sortByproperty);
     BO.Call callDetails(int id);
     void updateCall(BO.Call call);
     void deleteCall(int id);
