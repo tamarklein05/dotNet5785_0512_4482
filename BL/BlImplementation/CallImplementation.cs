@@ -2,12 +2,27 @@
 using BlApi;
 using System.Collections.Generic;
 
-internal class CallImplementation : BO.ICall
+internal class CallImplementation : ICall
 {
     private readonly DalApi.IDal _dal = DalApi.Factory.Get;
     public IEnumerable<int> GetCallsByStatus()
     {
+        var calls = _dal.Call.ReadAll();
+        var assignments = _dal.Assignment.ReadAll();
+        var groupedCalls = assignments.GroupBy((assignment => assignments.)
+                                .OrderBy(group => group.Key)
+                                .Select(group => new { Status = group.Key, Count = group.Count() })
+                                .ToList();
 
+        int maxStatus = Enum.GetValues(typeof(CallStatus)).Cast<int>().Max();
+        int[] statusCounts = new int[maxStatus + 1];
+
+        foreach (var group in groupedCalls)
+        {
+            statusCounts[group.Status] = group.Count;
+        }
+
+        return statusCounts;
     }
     public IEnumerable<BO.CallInList> listOfCalls(BO.TypeOfCall? typeOfCall, object? obj, BO.CallStatus? status)
     {
