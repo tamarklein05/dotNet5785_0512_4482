@@ -66,8 +66,13 @@ internal static class CallManager
 
         return null;
     }
-    internal static bool isValidMaxtime(DateTime? maxTime)
+    internal static bool isValidMaxTime(DateTime? maxTime)
     {
+        if (!maxTime.HasValue)
+        {
+            return false;
+        }
 
+        return maxTime.Value > ClockManager.Now;
     }
 }

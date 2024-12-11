@@ -24,7 +24,7 @@ internal static class Tools
         }
         return result;
     }
-    private static (double, double) GeocodeAddress(string address)
+    internal static (double, double) GeocodeAddress(string address)
     {
         string apiKey = "YOUR_GOOGLE_MAPS_API_KEY"; // Replace with your Google Maps API key
         string url = $"https://maps.googleapis.com/maps/api/geocode/json?address={Uri.EscapeDataString(address)}&key={apiKey}";

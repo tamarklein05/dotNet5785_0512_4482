@@ -107,7 +107,43 @@ internal class CallImplementation : ICall
     }
     public void updateCall(BO.Call call)
     {
+        // Validate the address and update latitude and longitude
+        if (!Tools.isValidAddress(call.callAdress))
+        {
+            throw new ArgumentException("Invalid address.");
+        }
+        (double,double) coordinates = Tools.GeocodeAddress(call.callAdress);
+        call.latitude = coordinates.Item1;
+        call.longitude = coordinates.Item2;
 
+        if(!CallManager.isValidMaxTime(call.maxTime))
+        {
+            throw new ArgumentException("Invalid Maximum time.");
+        }
+
+        // Create a DO.Call object from BO.Call
+        var doCall = new DO.Call
+        {
+            Id = call.callId,
+            TypeOfCall = (DO.TypeOfCall)call.typeOfCall,
+            Description = call.description,
+            Adress = call.callAdress,
+            Latitude = call.latitude,
+            Longtitude = call.longitude,
+            OpeningTime = call.openingTime,
+            MaxTime = call.maxTime
+        };
+
+        try
+        {
+            // Attempt to update the call in the data layer
+            _dal.Call.Update(doCall);
+        }
+        catch (KeyNotFoundException ex)
+        {
+            // Rethrow a suitable exception towards the display layer
+            throw new KeyNotFoundException($"Call with ID {call.callId} not found.", ex);
+        }
     }
     public void deleteCall(int id)
     {
