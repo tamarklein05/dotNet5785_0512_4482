@@ -23,8 +23,8 @@ internal class AssignmentImplementation : IAssignment
             Id = element.ToIntNullable("Id") ?? throw new DO.FormatException("can't convert id"),
             CallId = element.ToIntNullable("CallId") ?? throw new DO.FormatException("can't convert call id"),
             VolunteerId = element.ToIntNullable("VolunteerId") ?? throw new DO.FormatException("can't convert volunteer id"),
-            TimeOfCall = element.ToDateTimeNullable("TimeOfCall") ?? throw new DO.FormatException("can't convert time of call"),
-            EndOfCall = element.ToDateTimeNullable("EndOfCall") ,
+            EntryTime = element.ToDateTimeNullable("TimeOfCall") ?? throw new DO.FormatException("can't convert time of call"),
+            EndTime = element.ToDateTimeNullable("EndOfCall") ,
             TypeOfEnd = element.ToEnumNullable<CallStatus>("TypeOfEnd") ?? throw new DO.FormatException("can't convert end of call")
         };
 
@@ -41,11 +41,11 @@ internal class AssignmentImplementation : IAssignment
             new XElement("Id", assignment.Id),
             new XElement("CallId", assignment.CallId),
             new XElement("VolunteerId", assignment.VolunteerId),
-            new XElement("TimeOfCall", assignment.TimeOfCall));
+            new XElement("TimeOfCall", assignment.EntryTime));
         if (assignment.TypeOfEnd is not null)
             element.Add(new XElement("EndTime", assignment.TypeOfEnd));
-        if (assignment.EndOfCall is not null)
-            element.Add(new XElement("EndOfCall", assignment.EndOfCall));
+        if (assignment.EndTime is not null)
+            element.Add(new XElement("EndOfCall", assignment.EndTime));
         return element;
 
     }

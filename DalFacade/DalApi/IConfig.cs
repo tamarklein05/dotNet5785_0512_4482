@@ -16,7 +16,7 @@ public interface IConfig
     /// <summary>
     /// Gets the next available unique identifier for a call.
     /// </summary>
-    int NextCallId { get ; }
+    int NextCallId { get; }
     /// <summary>
     /// Gets the next available unique identifier for an assignment.
     /// </summary>

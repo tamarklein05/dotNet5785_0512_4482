@@ -12,6 +12,6 @@ public class CallInList
     public string? lastVolunteer { get; set; }
     public TimeSpan? totalCallTime { get; init; }
     public CallStatus status { get; set; }
-    public int totalOfAssinments { get; set; }
+    public int totalAssignments { get; set; }
     public override string ToString() => this.ToStringProperty();
 }

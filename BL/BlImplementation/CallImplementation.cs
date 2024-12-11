@@ -3,11 +3,13 @@ using BlApi;
 using BO;
 using DalApi;
 using DO;
+using Helpers;
 using System.Collections.Generic;
 
 internal class CallImplementation : ICall
 {
     private readonly DalApi.IDal _dal = DalApi.Factory.Get;
+
     public IEnumerable<int> GetCallsByStatus()
     {
         var assignments = _dal.Assignment.ReadAll();
@@ -30,6 +32,7 @@ internal class CallImplementation : ICall
 
         return statusCounts;
     }
+
     public IEnumerable<BO.CallInList> listOfCalls(BO.CallInListProperties? filterByProperty, object? obj, BO.CallInListProperties? sortByproperty)
     {
         var calls = _dal.Call.ReadAll().Select(call => new BO.CallInList
@@ -38,12 +41,11 @@ internal class CallImplementation : ICall
             callId = call.Id,
             typeOfCall = (BO.TypeOfCall)call.TypeOfCall,
             entryTime = call.OpeningTime,
-            timeUntilEnd = call.MaxTime.HasValue ? call.MaxTime.Value - call.OpeningTime : (TimeSpan?)null,
-            lastVolunteer =
-            totalCallTime = call.callAssigmentList?.Count ?? 0,
-            status = call.callAssigmentList?.LastOrDefault()?.volunteerName,
-            totalOfAssinments = call.maxTime.HasValue ? call.maxTime.Value - call.openingTime : (TimeSpan?)null,
-
+            timeUntilEnd = call.MaxTime.HasValue ? call.MaxTime.Value - ClockManager.Now : (TimeSpan?)null,
+            lastVolunteer = CallManager.GetVolunteerNameByAssignmentId(_dal.Assignment.ReadAll().Where(a => a.CallId == call.Id).FirstOrDefault().Id),
+            totalCallTime = CallManager.CalculateTotalCallTime(call),
+            status = CallManager.CalculateCallStatus(call),
+            totalAssignments = _dal.Assignment.ReadAll().Where(a => a.CallId == call.Id).Count(),
         });
 
         if (filterByProperty.HasValue && obj != null)
@@ -70,9 +72,38 @@ internal class CallImplementation : ICall
 
         return calls;
     }
-    public BO.Call callDetails(int id)
-    {
 
+    public BO.Call callDetails(int callId)
+    {
+        var call = _dal.Call.Read(callId);
+        if (call == null)
+        {
+            throw new KeyNotFoundException($"Call with ID {callId} not found.");
+        }
+
+        var assignments = _dal.Assignment.ReadAll(a => a.CallId == callId)
+            .Select(a => new BO.CallAssignInList
+            {
+                volunteerId = a.VolunteerId,
+                volunteerName = CallManager.GetVolunteerNameByAssignmentId(a.Id),
+                entryTime = a.EntryTime,
+                endTime = a.EndTime,
+                terminationStatus = (BO.TerminationStatus?)a.TypeOfEnd
+            }).ToList();
+
+        return new BO.Call
+        {
+            callId = call.Id,
+            typeOfCall = (BO.TypeOfCall)call.TypeOfCall,
+            description = call.Description,
+            callAdress = call.Adress,
+            latitude = call.Latitude,
+            longitude = call.Longtitude,
+            openingTime = call.OpeningTime,
+            maxTime = call.MaxTime,
+            callStatus = CallManager.CalculateCallStatus(call),
+            callAssigmentList = assignments
+        };
     }
     public void updateCall(BO.Call call)
     {
@@ -106,6 +137,5 @@ internal class CallImplementation : ICall
     {
 
     }
-
 }
 

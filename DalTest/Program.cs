@@ -791,7 +791,7 @@ internal class Program
         DateTime? nullableTimeOfCall = timeofcall;
         if (nullableTimeOfCall == null)
         {
-            nullableTimeOfCall = s_dal.Assignment.Read(id).TimeOfCall;
+            nullableTimeOfCall = s_dal.Assignment.Read(id).EntryTime;
         }
 
 
@@ -801,7 +801,7 @@ internal class Program
         DateTime? nullableEndOfCall = endofcall;
         if (nullableEndOfCall == null)
         {
-            nullableEndOfCall = s_dal.Assignment.Read(id).EndOfCall;
+            nullableEndOfCall = s_dal.Assignment.Read(id).EndTime;
         }
 
 

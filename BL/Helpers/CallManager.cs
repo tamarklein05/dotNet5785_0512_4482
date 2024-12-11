@@ -1,38 +1,69 @@
-﻿
+﻿namespace Helpers;
 using DalApi;
-
-namespace Helpers;
-
+using Dal;
 internal static class CallManager
 {
     private static IDal s_dal = Factory.Get;
 
-    internal static DateTime getCallEntryTime(int callId)
+    internal static string GetVolunteerNameByAssignmentId(int assignmentId)
     {
-        return (DateTime)s_dal.Assignment.ReadAll().Where(c => c.CallId == callId).FirstOrDefault().TimeOfCall;
+        var assignment = s_dal.Assignment.Read(assignmentId);
+        if (assignment == null)
+        {
+            throw new Exception("Assignment not found");
+        }
+
+        var volunteer = s_dal.Volunteer.Read(assignment.VolunteerId);
+        if (volunteer == null)
+        {
+            throw new Exception("Volunteer not found");
+        }
+
+        return volunteer.Name;
     }
-    internal static int getAssignmentId(int volunteerId)
+    internal static BO.CallStatus CalculateCallStatus(DO.Call call)
     {
-        return s_dal.Assignment.ReadAll().Where(c => (c.VolunteerId == volunteerId) && (c.EndOfCall==null)).FirstOrDefault().Id;
+        var lastAssignment = s_dal.Assignment.ReadAll().Where(a => a.CallId == call.Id).OrderByDescending(a => a.EntryTime).FirstOrDefault();
+        var isInCare = lastAssignment != null && !lastAssignment.EndTime.HasValue;
+        var isExpired = call.MaxTime.HasValue && call.MaxTime.Value < ClockManager.Now;
+
+        if (isInCare)
+        {
+            //if (isExpired)
+            //{
+            //    return BO.CallStatus.TreatmantInRisk;
+            //}
+            if (call.MaxTime.HasValue && call.MaxTime.Value - ClockManager.Now <= s_dal.Config.RiskRange)
+            {
+                return BO.CallStatus.TreatmantInRisk;
+            }
+            return BO.CallStatus.InTreatment;
+        }
+        else
+        {
+            if (lastAssignment != null && lastAssignment.EndTime.HasValue)
+            {
+                return BO.CallStatus.Close;
+            }
+            else if (isExpired)
+            {
+                return BO.CallStatus.Expired;
+            }
+            else if (call.MaxTime.HasValue && call.MaxTime.Value - ClockManager.Now <= s_dal.Config.RiskRange)
+            {
+                return BO.CallStatus.OpenInRisk;
+            }
+            return BO.CallStatus.Open;
+        }
     }
-    internal static BO.TypeOfCall getTypeOfCall(int callId)
+    internal static TimeSpan? CalculateTotalCallTime(DO.Call call)
     {
-        return (BO.TypeOfCall)s_dal.Call.Read(callId).TypeOfCall;
-    }
-    internal static string getCallDescription(int callId)
-    {
-        return s_dal.Call.Read(callId).Description;
-    }
-    internal static string getCallAdress(int callId)
-    {
-        return s_dal.Call.Read(callId).Adress;
-    }
-    internal static DateTime getCallOpeningTime(int callId)
-    {
-        return (DateTime)s_dal.Call.Read(callId).OpeningTime;
-    }
-    internal static DateTime? getCallMaxTime(int callId)
-    {
-        return s_dal.Call.Read(callId).MaxTime;
+        var assignment = s_dal.Assignment.ReadAll().FirstOrDefault(a => a.CallId == call.Id && a.TypeOfEnd == DO.CallStatus.Treated);
+        if (assignment != null && assignment.EndTime.HasValue)
+        {
+            return assignment.EndTime.Value - call.OpeningTime;
+        }
+
+        return null;
     }
 }
