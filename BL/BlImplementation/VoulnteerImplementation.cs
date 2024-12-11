@@ -107,7 +107,7 @@ internal class VoulnteerImplementation : BlApi.IVolunteer
     {
         // Check if the requester is an admin or the volunteer himself
         var requester = _dal.Volunteer.Read(volunteerId);
-        if (requester == null || ((int)requester.Role != (int)Role.Admin && requester.Id != volunteerId))
+        if (requester == null || ((int)requester.Role != (int)BO.Role.Admin && requester.Id != volunteerId))
         {
             throw new UnauthorizedAccessException("Unauthorized to update volunteer details.");
         }

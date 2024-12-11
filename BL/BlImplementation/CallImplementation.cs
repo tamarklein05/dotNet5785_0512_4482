@@ -1,6 +1,5 @@
 ﻿namespace BlImplementation;
 using BlApi;
-using BO;
 using DalApi;
 using DO;
 using Helpers;
@@ -200,9 +199,40 @@ internal class CallImplementation : ICall
         }
 
     }
-    public IEnumerable<BO.ClosedCallInList> listOfClosedCalls(int volunteerId, TypeOfCall? typeOfCall, TerminationStatus? status)
+    public IEnumerable<BO.ClosedCallInList> listOfClosedCalls(int volunteerId, TypeOfCall? filterByProperty, BO.ClosedCallInListProperties? sortByproperty)
     {
+        var closedCalls = _dal.Call.ReadAll()
+            .Where(call => _dal.Assignment.ReadAll(a => a.CallId == call.Id && a.VolunteerId == volunteerId && a.TypeOfEnd.HasValue).Any())
+            .Select(call => new BO.ClosedCallInList
+            {
+                callId = call.Id,
+                typeOfCall = (BO.TypeOfCall)call.TypeOfCall,
+                callAdress = call.Adress,
+                openingTime = call.OpeningTime,
+                entryTime = _dal.Assignment.ReadAll(a => a.CallId == call.Id && a.VolunteerId == volunteerId).FirstOrDefault().EntryTime,
+                endTime = _dal.Assignment.ReadAll(a => a.CallId == call.Id && a.VolunteerId == volunteerId).FirstOrDefault().EndTime,
+                callStatus = (BO.TerminationStatus)_dal.Assignment.ReadAll(a => a.CallId == call.Id && a.VolunteerId == volunteerId).FirstOrDefault().TypeOfEnd
+            });
 
+        if (filterByProperty.HasValue)
+        {
+            closedCalls = closedCalls.Where(call => (int)call.typeOfCall == (int)filterByProperty.Value);
+        }
+
+        if (sortByproperty.HasValue)
+        {
+            closedCalls = closedCalls.OrderBy(call =>
+            {
+                var property = typeof(BO.ClosedCallInList).GetProperty(sortByproperty.Value.ToString());
+                return property?.GetValue(call);
+            });
+        }
+        else
+        {
+            closedCalls = closedCalls.OrderBy(call => call.callId);
+        }
+
+        return closedCalls;
     }
     public IEnumerable<BO.OpenCallInList> listOfOpenCalls(int volunteerId, TypeOfCall? typeOfCall, TypeOfCall? status)
     {

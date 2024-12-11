@@ -70,3 +70,13 @@ public enum CallInListProperties
     timeUntilEnd,
     totalCallTime
 };
+public enum  ClosedCallInListProperties
+{
+    CallId,
+    TypeOfCall,
+    CallAdress,
+    OpeningTime,
+    EntryTime,
+    EndTime,
+    callStatus
+};
