@@ -96,7 +96,7 @@ internal class VoulnteerImplementation : BlApi.IVolunteer
                 openingTime = call.OpeningTime,
                 maxTime = call.MaxTime,
                 callEntryTime = assignment.TimeOfCall,
-                callDistance =,
+                callDistance = Tools.GetDistanceType(volunteer.TypeOfDistance, volunteer.Address, call.Adress),
                 callStatus = ClockManager.Now - call.MaxTime <= ClockManager ? BO.CurrentStatus.TreatmantInRisk,
             } : null
         };

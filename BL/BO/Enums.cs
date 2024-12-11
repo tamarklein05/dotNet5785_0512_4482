@@ -1,6 +1,6 @@
 ﻿namespace BO;
 public enum Role { Admin, Volunteer };
-public enum TypeOfDistance { AirDistance = 1, walkingDistance, drivingDistance };
+public enum TypeOfDistance { AirDistance = 1, WalkingDistance, DrivingDistance };
 public enum TypeOfCall { PreparingMeals, ProvidingCompanionship, TechnologicalHelp, HomeMaintenance, LaundryPreparation, None};
 public enum CurrentStatus { Treatment,TreatmantInRisk};
 public enum TerminationStatus { Treated = 1, SelfCancel, ManagerCancel, Expired};

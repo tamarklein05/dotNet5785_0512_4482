@@ -19,7 +19,7 @@ public enum Role { Admin, Volunteer};
 /// <summary>
 /// Enum representing different types of distance measurements.
 /// </summary>
-public enum TypeOfDistance { AirDistance=1, walkingDistance, drivingDistance };
+public enum TypeOfDistance { AirDistance=1, WalkingDistance, DrivingDistance };
 /// <summary>
 /// Enum representing the status of a call.
 /// </summary>

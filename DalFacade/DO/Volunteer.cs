@@ -30,14 +30,14 @@ public record Volunteer
     Role Role,
     bool IsActive,
     double? MaxDistance,
-   TypeOfDistance? TypeOfDistance
+   TypeOfDistance TypeOfDistance
 )
     
 {
     /// <summary>
     /// Default constructor for stage 3
     /// </summary>
-    public Volunteer() : this(0, null, null, null, null, null, 0, 0, Role.Volunteer, false, 0, null) { }
+    public Volunteer() : this(0, null, null, null, null, null, 0, 0, Role.Volunteer, false, 0, TypeOfDistance.AirDistance) { }
 
 
 }

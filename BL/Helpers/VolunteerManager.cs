@@ -1,5 +1,6 @@
 ﻿namespace Helpers;
 using DalApi;
+using Newtonsoft.Json.Linq;
 using System.Net.Mail;
 
 internal static class VolunteerManager
@@ -88,16 +89,5 @@ internal static class VolunteerManager
     internal static bool isValidAddress(string address, out double latitude, out double longitude)
     {
     }
-    internal static void formatAndLogicValidation(BO.Volunteer volunteer)
-    {
-        try
-        {
-            var email = new MailAddress(volunteer.email);
-        }
-        catch (FormatException)
-        {
-            throw new ArgumentException("Invalid email format.");
-        }
-
-    }
+    
 }
