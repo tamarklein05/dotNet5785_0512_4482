@@ -1,5 +1,6 @@
 ﻿
 using Newtonsoft.Json.Linq;
+using System.Net.Mail;
 
 namespace Helpers;
 internal static class Tools
@@ -154,5 +155,57 @@ internal static class Tools
     private static double DegreesToRadians(double degrees)
     {
         return degrees * Math.PI / 180.0;
+    }
+
+   
+
+    internal static bool isValidAddress(string address)
+    {
+        if (string.IsNullOrWhiteSpace(address))
+        {
+            throw new ArgumentException("Address cannot be null, empty, or whitespace.");
+        }
+
+        string apiKey = "YOUR_GOOGLE_MAPS_API_KEY"; // Replace with your Google Maps API key
+        string url = $"https://maps.googleapis.com/maps/api/geocode/json?address={Uri.EscapeDataString(address)}&key={apiKey}";
+
+        using (HttpClient client = new HttpClient())
+        {
+            // Synchronous HTTP request
+            HttpResponseMessage response = client.GetAsync(url).Result;
+
+            if (!response.IsSuccessStatusCode)
+            {
+                throw new Exception($"Error connecting to Google Maps API: {response.StatusCode}");
+            }
+
+            string responseBody = response.Content.ReadAsStringAsync().Result;
+            JObject json = JObject.Parse(responseBody);
+
+            // Check if the API response indicates success
+            string status = json["status"].ToString();
+            if (status != "OK")
+            {
+                if (status == "ZERO_RESULTS")
+                {
+                    throw new ArgumentException("Address not found.");
+                }
+                else
+                {
+                    throw new Exception($"Error from Google Maps API: {status}");
+                }
+            }
+
+            // Check if the "results" array contains at least one entry
+            JToken results = json["results"];
+            if (results != null && results.HasValues)
+            {
+                return true; // Address exists
+            }
+            else
+            {
+                return false; // Address does not exist
+            }
+        }
     }
 }

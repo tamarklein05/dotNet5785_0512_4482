@@ -66,4 +66,8 @@ internal static class CallManager
 
         return null;
     }
+    internal static bool isValidMaxtime(DateTime? maxTime)
+    {
+
+    }
 }

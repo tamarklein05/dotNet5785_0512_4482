@@ -26,6 +26,24 @@ internal static class VolunteerManager
             ?? throw new Exception("No current call found"); // TODO: Create a custom exception
 
     }
+  
+    internal static bool VolunteerformatValidation(BO.Volunteer volunteer)
+    {
+        if(!isValidId(volunteer.Id))
+            throw new FormatException ("Id format is unvalid");
+        if(!isValidPhoneNumber(volunteer.phoneNumber))
+            throw new FormatException("Phone Number format is unvalid");
+        if (!isValidEmail(volunteer.email))
+            throw new FormatException("Email format is unvalid");
+        return true;
+        //password
+    }
+    internal static bool VolunteerLogicValidation(BO.Volunteer volunteer)
+    {
+        if (!Tools.isValidAddress(volunteer.address))
+             throw new FormatException("address doesn't exists");
+        return true;
+    }
     internal static bool isValidId(int id)
     {
         // Convert the ID to a string
@@ -85,9 +103,4 @@ internal static class VolunteerManager
             return false;
         }
     }
-    
-    internal static bool isValidAddress(string address, out double latitude, out double longitude)
-    {
-    }
-    
 }
