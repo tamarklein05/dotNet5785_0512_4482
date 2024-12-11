@@ -1,6 +1,7 @@
 ﻿namespace BlImplementation;
 using BlApi;
 using BO;
+using DO;
 using Helpers;
 using System.Collections.Generic;
 using System.Net.Mail;
@@ -179,8 +180,9 @@ internal class VoulnteerImplementation : BlApi.IVolunteer
 
     public void createVolunteer(BO.Volunteer volunteer)
     {
-      
-       
+
+        VolunteerManager.VolunteerformatValidation(volunteer);
+        VolunteerManager.VolunteerLogicValidation(volunteer);
 
         // Create DO.Volunteer object
         var newVolunteer = new DO.Volunteer
@@ -191,8 +193,8 @@ internal class VoulnteerImplementation : BlApi.IVolunteer
             Email = volunteer.email,
             Password = volunteer.password,
             Address = volunteer.address,
-            Latitude = latitude,
-            Longitude = longitude,
+            Latitude = Tools.GeocodeAddress(volunteer.address).Item1,
+            Longitude = Tools.GeocodeAddress(volunteer.address).Item2,
             Role = (DO.Role)volunteer.role,
             IsActive = volunteer.isActive,
             MaxDistance = volunteer.maxDistance,

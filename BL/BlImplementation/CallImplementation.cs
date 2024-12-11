@@ -5,6 +5,7 @@ using DalApi;
 using DO;
 using Helpers;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 internal class CallImplementation : ICall
 {
@@ -147,10 +148,56 @@ internal class CallImplementation : ICall
     }
     public void deleteCall(int id)
     {
-
+        var call = _dal.Call.Read(id)??throw new KeyNotFoundException("Call not found.");
+        var callStatusIsOpen=_dal.Call.ReadAll().Any(call =>
+            _dal.Assignment.Read(a => a.CallId == id && CallManager.CalculateCallStatus(call) == BO.CallStatus.Open) != null);
+        var neverWasAssigned = _dal.Assignment.ReadAll().Any(assignment =>
+        _dal.Assignment.Read(a => a.CallId == id) == null);
+        if (!neverWasAssigned || !callStatusIsOpen)
+            throw new InvalidOperationException("Cannot delete call that isn't currently open or never was assigned");
+        try
+        {
+            _dal.Call.Delete(id);
+        }
+        catch (Exception ex)
+        {
+            throw new InvalidOperationException("Failed to delete call.", ex);
+        }
     }
     public void addCall(BO.Call call)
     {
+        // Validate the address and update latitude and longitude
+        if (!Tools.isValidAddress(call.callAdress))
+        {
+            throw new ArgumentException("Invalid address.");
+        }
+        (double, double) coordinates = Tools.GeocodeAddress(call.callAdress);
+        call.latitude = coordinates.Item1;
+        call.longitude = coordinates.Item2;
+
+        if (!CallManager.isValidMaxTime(call.maxTime))
+        {
+            throw new ArgumentException("Invalid Maximum time.");
+        }
+        var newCall = new DO.Call
+        {
+            Id = call.callId,
+            TypeOfCall = (DO.TypeOfCall)call.typeOfCall,
+            Description = call.description,
+            Adress = call.callAdress,
+            Latitude = call.latitude,
+            Longtitude = call.longitude,
+            OpeningTime = call.openingTime,
+            MaxTime = call.maxTime
+        };
+        try
+        {
+            _dal.Call.Create(newCall);
+        }
+        catch (Exception ex)
+        {
+            throw new InvalidOperationException("Failed to create call.", ex);
+        }
 
     }
     public IEnumerable<BO.ClosedCallInList> listOfClosedCalls(int volunteerId, TypeOfCall? typeOfCall, TerminationStatus? status)
