@@ -80,3 +80,14 @@ public enum  ClosedCallInListProperties
     EndTime,
     callStatus
 };
+
+public enum OpenCallInListProperties
+{
+    Id,
+    TypeOfCall,
+    Description,
+    CallAdress,
+    OpeningTime,
+    MaxTime,
+    CallDistance
+};

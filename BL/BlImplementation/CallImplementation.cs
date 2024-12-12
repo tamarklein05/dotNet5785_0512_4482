@@ -112,11 +112,11 @@ internal class CallImplementation : ICall
         {
             throw new ArgumentException("Invalid address.");
         }
-        (double,double) coordinates = Tools.GeocodeAddress(call.callAdress);
+        (double, double) coordinates = Tools.GeocodeAddress(call.callAdress);
         call.latitude = coordinates.Item1;
         call.longitude = coordinates.Item2;
 
-        if(!CallManager.isValidMaxTime(call.maxTime))
+        if (!CallManager.isValidMaxTime(call.maxTime))
         {
             throw new ArgumentException("Invalid Maximum time.");
         }
@@ -147,8 +147,8 @@ internal class CallImplementation : ICall
     }
     public void deleteCall(int id)
     {
-        var call = _dal.Call.Read(id)??throw new KeyNotFoundException("Call not found.");
-        var callStatusIsOpen=_dal.Call.ReadAll().Any(call =>
+        var call = _dal.Call.Read(id) ?? throw new KeyNotFoundException("Call not found.");
+        var callStatusIsOpen = _dal.Call.ReadAll().Any(call =>
             _dal.Assignment.Read(a => a.CallId == id && CallManager.CalculateCallStatus(call) == BO.CallStatus.Open) != null);
         var neverWasAssigned = _dal.Assignment.ReadAll().Any(assignment =>
         _dal.Assignment.Read(a => a.CallId == id) == null);
@@ -234,9 +234,42 @@ internal class CallImplementation : ICall
 
         return closedCalls;
     }
-    public IEnumerable<BO.OpenCallInList> listOfOpenCalls(int volunteerId, TypeOfCall? typeOfCall, TypeOfCall? status)
+    public IEnumerable<BO.OpenCallInList> listOfOpenCalls(int volunteerId, TypeOfCall? filterByProperty, BO.OpenCallInListProperties? sortByproperty)
     {
+        var volunteer = _dal.Volunteer.Read(volunteerId);
+        var openCalls = _dal.Call.ReadAll()
+            .Where(call => _dal.Assignment.ReadAll(a => a.CallId == call.Id && a.VolunteerId == volunteerId && 
+             (CallManager.CalculateCallStatus(call)==BO.CallStatus.Open|| CallManager.CalculateCallStatus(call)==BO.CallStatus.OpenInRisk)).Any())
+            .Select(call => new BO.OpenCallInList
+            {
+               Id=call.Id,
+               typeOfCall= (BO.TypeOfCall)call.TypeOfCall,
+               description=call.Description,
+               callAdress= call.Adress,
+               openingTime= call.OpeningTime,
+               maxTime=call.MaxTime,
+               callDistance=Tools.GetDistanceType(volunteer.TypeOfDistance,volunteer.Address,call.Adress)
+            });
 
+        if (filterByProperty.HasValue)
+        {
+            openCalls = openCalls.Where(call => (int)call.typeOfCall == (int)filterByProperty.Value);
+        }
+
+        if (sortByproperty.HasValue)
+        {
+            openCalls = openCalls.OrderBy(call =>
+            {
+                var property = typeof(BO.ClosedCallInList).GetProperty(sortByproperty.Value.ToString());
+                return property?.GetValue(call);
+            });
+        }
+        else
+        {
+            openCalls = openCalls.OrderBy(call => call.Id);
+        }
+
+        return openCalls;
     }
     public void endedCallUpdate(int volunteerId, int assignmentId)
     {
