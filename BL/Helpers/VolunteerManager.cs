@@ -8,17 +8,17 @@ internal static class VolunteerManager
     private static IDal s_dal = Factory.Get;
     internal static int getTreatedCallsCount(int id)
     {
-        return s_dal.Assignment.ReadAll().Where(a => a.VolunteerId == id && a.TypeOfEnd == DO.CallStatus.Treated).Count();
+        return s_dal.Assignment.ReadAll().Where(a => a.VolunteerId == id && a.TypeOfEnd == DO.TerminationStatus.Treated).Count();
     }
 
     internal static int getCanceledCallsCount(int id)
     {
-        return s_dal.Assignment.ReadAll().Where(a => a.VolunteerId == id && (a.TypeOfEnd == DO.CallStatus.SelfCancel || a.TypeOfEnd == DO.CallStatus.ManagerCancel)).Count();
+        return s_dal.Assignment.ReadAll().Where(a => a.VolunteerId == id && (a.TypeOfEnd == DO.TerminationStatus.SelfCancel || a.TypeOfEnd == DO.TerminationStatus.ManagerCancel)).Count();
     }
 
     internal static int getExpiredCallsCount(int id)
     {
-        return s_dal.Assignment.ReadAll().Where(a => a.VolunteerId == id && a.TypeOfEnd == DO.CallStatus.Expired).Count();
+        return s_dal.Assignment.ReadAll().Where(a => a.VolunteerId == id && a.TypeOfEnd == DO.TerminationStatus.Expired).Count();
     }
     internal static int getCurrentCallId(int id)
     {

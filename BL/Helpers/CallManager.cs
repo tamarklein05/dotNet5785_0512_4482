@@ -58,7 +58,7 @@ internal static class CallManager
     }
     internal static TimeSpan? CalculateTotalCallTime(DO.Call call)
     {
-        var assignment = s_dal.Assignment.ReadAll().FirstOrDefault(a => a.CallId == call.Id && a.TypeOfEnd == DO.CallStatus.Treated);
+        var assignment = s_dal.Assignment.ReadAll().FirstOrDefault(a => a.CallId == call.Id && a.TypeOfEnd == DO.TerminationStatus.Treated);
         if (assignment != null && assignment.EndTime.HasValue)
         {
             return assignment.EndTime.Value - call.OpeningTime;

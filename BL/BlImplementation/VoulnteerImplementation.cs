@@ -157,7 +157,7 @@ internal class VoulnteerImplementation : BlApi.IVolunteer
 
         // Check if the volunteer is currently handling or has handled any calls
         var hasTreatedCalls = _dal.Call.ReadAll().Any(call =>
-            _dal.Assignment.Read(a => a.VolunteerId == id && a.CallId == call.Id && a.TypeOfEnd == DO.CallStatus.Treated) != null);
+            _dal.Assignment.Read(a => a.VolunteerId == id && a.CallId == call.Id && a.TypeOfEnd == DO.TerminationStatus.Treated) != null);
 
         // Check if the volunteer is currently handling any calls
         var isCurrentlyHandlingCall = _dal.Assignment.Read(a => a.VolunteerId == id && a.TypeOfEnd == null) != null;

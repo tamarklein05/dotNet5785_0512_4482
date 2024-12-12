@@ -232,19 +232,19 @@ public static class Initialization
             }
             DateTime? end = start.AddHours(s_rand.Next(range));
             // Set call status based on the index
-            CallStatus? status = null;
-            status = CallStatus.Treated;
+            TerminationStatus? status = null;
+            status = TerminationStatus.Treated;
             if (i < 10)
             {
-                status = CallStatus.ManagerCancel;
+                status = TerminationStatus.ManagerCancel;
             }
             if (i>10 && i<15)
             {
-                status = CallStatus.SelfCancel;
+                status = TerminationStatus.SelfCancel;
             }
             if (i > 15 && i < 25)
             {
-                status = CallStatus.Expired;
+                status = TerminationStatus.Expired;
                 end = currentCall.MaxTime?.AddSeconds(s_rand.Next(Math.Max(1, (int)(s_dal.Config.Clock.Subtract(currentCall.MaxTime ??s_dal!.Config.Clock).TotalSeconds)))); // ChatGPT
             }
             if(i > 25 && i < 30)

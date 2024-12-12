@@ -1,5 +1,6 @@
 ﻿namespace BlImplementation;
 using BlApi;
+using BO;
 using DalApi;
 using DO;
 using Helpers;
@@ -19,7 +20,7 @@ internal class CallImplementation : ICall
             .Select(group => new { Status = group.Key, Count = group.Count() })
             .ToList();
 
-        int maxStatus = Enum.GetValues(typeof(DO.CallStatus)).Cast<int>().Max();
+        int maxStatus = Enum.GetValues(typeof(DO.TerminationStatus)).Cast<int>().Max();
         int[] statusCounts = new int[maxStatus + 1];
 
         foreach (var group in groupedCalls)
@@ -199,7 +200,7 @@ internal class CallImplementation : ICall
         }
 
     }
-    public IEnumerable<BO.ClosedCallInList> listOfClosedCalls(int volunteerId, TypeOfCall? filterByProperty, BO.ClosedCallInListProperties? sortByproperty)
+    public IEnumerable<BO.ClosedCallInList> listOfClosedCalls(int volunteerId, BO.TypeOfCall? filterByProperty, BO.ClosedCallInListProperties? sortByproperty)
     {
         var closedCalls = _dal.Call.ReadAll()
             .Where(call => _dal.Assignment.ReadAll(a => a.CallId == call.Id && a.VolunteerId == volunteerId && a.TypeOfEnd.HasValue).Any())
@@ -234,7 +235,7 @@ internal class CallImplementation : ICall
 
         return closedCalls;
     }
-    public IEnumerable<BO.OpenCallInList> listOfOpenCalls(int volunteerId, TypeOfCall? filterByProperty, BO.OpenCallInListProperties? sortByproperty)
+    public IEnumerable<BO.OpenCallInList> listOfOpenCalls(int volunteerId, BO.TypeOfCall? filterByProperty, BO.OpenCallInListProperties? sortByproperty)
     {
         var volunteer = _dal.Volunteer.Read(volunteerId);
         var openCalls = _dal.Call.ReadAll()
@@ -273,7 +274,45 @@ internal class CallImplementation : ICall
     }
     public void endedCallUpdate(int volunteerId, int assignmentId)
     {
+        // Fetch the assignment from the data layer
+        var assignment = _dal.Assignment.Read(assignmentId);
+        if (assignment == null)
+        {
+            throw new KeyNotFoundException($"Assignment with ID {assignmentId} not found.");
+        }
 
+        // Check if the requester is the volunteer for whom the assignment is registered
+        if (assignment.VolunteerId != volunteerId)
+        {
+            throw new UnauthorizedAccessException("Volunteer does not have permission to end this assignment.");
+        }
+
+        // Check if the assignment is open
+        if (assignment.EndTime.HasValue || assignment.TypeOfEnd.HasValue)
+        {
+            throw new InvalidOperationException("Assignment is already closed or canceled.");
+        }
+
+        // Update the assignment with end time and status
+        var newAssignment = new DO.Assignment
+        {
+            Id = assignmentId,
+            CallId = assignment.CallId,
+            VolunteerId = assignment.VolunteerId,
+            EntryTime = assignment.EntryTime,
+            EndTime = ClockManager.Now,
+            TypeOfEnd = DO.TerminationStatus.Treated
+        };
+        try
+        {
+            // Attempt to update the assignment in the data layer
+            _dal.Assignment.Update(newAssignment);
+        }
+        catch (KeyNotFoundException ex)
+        {
+            // Rethrow a suitable exception towards the display layer
+            throw new KeyNotFoundException($"Assignment with ID {assignmentId} not found.", ex);
+        }
     }
     public void canceledCallUpdate(int id, int assignmentId)
     {

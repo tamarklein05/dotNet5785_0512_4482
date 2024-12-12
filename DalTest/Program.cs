@@ -479,7 +479,7 @@ internal class Program
         if (!int.TryParse(Console.ReadLine(), out int typeOfEnd))
             throw new InvalidInputException("Invalid tupe of call");
 
-        s_dal.Assignment.Create(new(id, callId, volunteerId, nullableTimeOfCall, nullableEndOfCall, (CallStatus)typeOfEnd));
+        s_dal.Assignment.Create(new(id, callId, volunteerId, nullableTimeOfCall, nullableEndOfCall, (TerminationStatus)typeOfEnd));
 
     }
     
@@ -812,10 +812,10 @@ internal class Program
         Console.WriteLine("4. Expired");
         if (!int.TryParse(Console.ReadLine(), out int typeOfEnd))
             throw new InvalidInputException("Invalid tupe of call");
-        CallStatus type = (CallStatus)typeOfEnd;
+        TerminationStatus type = (TerminationStatus)typeOfEnd;
         if (type == null)
         {
-            type = (CallStatus)s_dal.Assignment.Read(id).TypeOfEnd;
+            type = (TerminationStatus)s_dal.Assignment.Read(id).TypeOfEnd;
         }
 
 

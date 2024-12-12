@@ -59,7 +59,7 @@ public enum TypeOfDistance
 /// <summary>
 /// Enum representing the status of a call.
 /// </summary>
-public enum CallStatus
+public enum TerminationStatus
 {
     Treated,
     SelfCancel,
