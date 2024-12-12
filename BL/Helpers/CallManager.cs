@@ -29,10 +29,6 @@ internal static class CallManager
 
         if (isInCare)
         {
-            //if (isExpired)
-            //{
-            //    return BO.CallStatus.TreatmantInRisk;
-            //}
             if (call.MaxTime.HasValue && call.MaxTime.Value - ClockManager.Now <= s_dal.Config.RiskRange)
             {
                 return BO.CallStatus.TreatmantInRisk;
@@ -74,5 +70,19 @@ internal static class CallManager
         }
 
         return maxTime.Value > ClockManager.Now;
+    }
+    internal static BO.CurrentStatus CalculateCurrentStatus(DO.Call call)
+    {
+        var lastAssignment = s_dal.Assignment.ReadAll().Where(a => a.CallId == call.Id).OrderByDescending(a => a.EntryTime).FirstOrDefault();
+        var isInCare = lastAssignment != null && !lastAssignment.EndTime.HasValue;
+        if (isInCare)
+        {
+            if (call.MaxTime.HasValue && call.MaxTime.Value - ClockManager.Now <= s_dal.Config.RiskRange)
+            {
+                return BO.CurrentStatus.TreatmantInRisk;
+            }
+            return BO.CurrentStatus.Treatment;
+        }
+         throw new NotImplementedException("The call isn't in treatment at all");
     }
 }

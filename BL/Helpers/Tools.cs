@@ -1,6 +1,8 @@
 ﻿
 using Newtonsoft.Json.Linq;
 using System.Net.Mail;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace Helpers;
 internal static class Tools
@@ -26,7 +28,7 @@ internal static class Tools
     }
     internal static (double, double) GeocodeAddress(string address)
     {
-        string apiKey = "YOUR_GOOGLE_MAPS_API_KEY"; // Replace with your Google Maps API key
+        string apiKey = $"AIzaSyDcQ2plHZNO6Lw - D1SsBeZXgXB0qF7qbhA";
         string url = $"https://maps.googleapis.com/maps/api/geocode/json?address={Uri.EscapeDataString(address)}&key={apiKey}";
 
         using (HttpClient client = new HttpClient())
@@ -81,7 +83,7 @@ internal static class Tools
         (double latitude1, double longitude1) = GeocodeAddress(address1);
         (double latitude2, double longitude2) = GeocodeAddress(address2);
 
-        string apiKey = "YOUR_GOOGLE_MAPS_API_KEY"; // Replace with your Google Maps API key
+        string apiKey = $"AIzaSyDcQ2plHZNO6Lw-D1SsBeZXgXB0qF7qbhA";
         string url = $"https://maps.googleapis.com/maps/api/directions/json?origin={latitude1},{longitude1}&destination={latitude2},{longitude2}&mode=walking&key={apiKey}";
 
         using (HttpClient client = new HttpClient())
@@ -109,7 +111,7 @@ internal static class Tools
         (double latitude1, double longitude1) = GeocodeAddress(address1);
         (double latitude2, double longitude2) = GeocodeAddress(address2);
 
-        string apiKey = "YOUR_GOOGLE_MAPS_API_KEY"; // Replace with your Google Maps API key
+        string apiKey = $"AIzaSyDcQ2plHZNO6Lw-D1SsBeZXgXB0qF7qbhA";
         string url = $"https://maps.googleapis.com/maps/api/distancematrix/json?origins={latitude1},{longitude1}&destinations={latitude2},{longitude2}&key={apiKey}";
 
         using (HttpClient client = new HttpClient())
@@ -151,14 +153,10 @@ internal static class Tools
                 throw new ArgumentException("Invalid type of distance.");
         }
     }
-
     private static double DegreesToRadians(double degrees)
     {
         return degrees * Math.PI / 180.0;
     }
-
-   
-
     internal static bool isValidAddress(string address)
     {
         if (string.IsNullOrWhiteSpace(address))
@@ -166,7 +164,7 @@ internal static class Tools
             throw new ArgumentException("Address cannot be null, empty, or whitespace.");
         }
 
-        string apiKey = "YOUR_GOOGLE_MAPS_API_KEY"; // Replace with your Google Maps API key
+        string apiKey = $"AIzaSyDcQ2plHZNO6Lw-D1SsBeZXgXB0qF7qbhA";
         string url = $"https://maps.googleapis.com/maps/api/geocode/json?address={Uri.EscapeDataString(address)}&key={apiKey}";
 
         using (HttpClient client = new HttpClient())
@@ -206,6 +204,63 @@ internal static class Tools
             {
                 return false; // Address does not exist
             }
+        }
+    }
+    // Encrypt a string using AES
+    public static string Encrypt(string plainText, string key= $"AES - 192")
+    {
+        try
+        {
+            byte[] keyBytes = Encoding.UTF8.GetBytes(key);
+            using (Aes aes = Aes.Create())
+            {
+                aes.Key = keyBytes;
+                aes.IV = new byte[16]; // Initialize IV with zeros (not recommended for production)
+
+                using (MemoryStream memoryStream = new MemoryStream())
+                {
+                    using (CryptoStream cryptoStream = new CryptoStream(memoryStream, aes.CreateEncryptor(), CryptoStreamMode.Write))
+                    {
+                        byte[] plainBytes = Encoding.UTF8.GetBytes(plainText);
+                        cryptoStream.Write(plainBytes, 0, plainBytes.Length);
+                    }
+                    return Convert.ToBase64String(memoryStream.ToArray());
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("Error during encryption: " + ex.Message);
+            return null;
+        }
+    }
+    // Decrypt a string using AES
+    public static string Decrypt(string cipherText, string key= $"AES - 192")
+    {
+        try
+        {
+            byte[] keyBytes = Encoding.UTF8.GetBytes(key);
+            byte[] cipherBytes = Convert.FromBase64String(cipherText);
+
+            using (Aes aes = Aes.Create())
+            {
+                aes.Key = keyBytes;
+                aes.IV = new byte[16]; // Same IV used in encryption
+
+                using (MemoryStream memoryStream = new MemoryStream())
+                {
+                    using (CryptoStream cryptoStream = new CryptoStream(memoryStream, aes.CreateDecryptor(), CryptoStreamMode.Write))
+                    {
+                        cryptoStream.Write(cipherBytes, 0, cipherBytes.Length);
+                    }
+                    return Encoding.UTF8.GetString(memoryStream.ToArray());
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("Error during decryption: " + ex.Message);
+            return null;
         }
     }
 }

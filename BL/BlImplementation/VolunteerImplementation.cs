@@ -6,7 +6,7 @@ using Helpers;
 using System.Collections.Generic;
 using System.Net.Mail;
 
-internal class VoulnteerImplementation : BlApi.IVolunteer
+internal class VolunteerImplementation : BlApi.IVolunteer
 {
     private readonly DalApi.IDal _dal = DalApi.Factory.Get;
     public BO.Role systemLogin(string userName, string password)
@@ -81,6 +81,7 @@ internal class VoulnteerImplementation : BlApi.IVolunteer
             Id = volunteer.Id,
             fullName = volunteer.Name,
             email = volunteer.Email,
+            password=Tools.Decrypt(volunteer.Password),
             phoneNumber = volunteer.PhoneNumber,
             isActive = volunteer.IsActive,
             role = (BO.Role)volunteer.Role,
@@ -98,7 +99,7 @@ internal class VoulnteerImplementation : BlApi.IVolunteer
                 maxTime = call.MaxTime,
                 callEntryTime = assignment.EntryTime,
                 callDistance = Tools.GetDistanceType(volunteer.TypeOfDistance, volunteer.Address, call.Adress),
-                callStatus = ClockManager.Now - call.MaxTime <= ClockManager ? BO.CurrentStatus.TreatmantInRisk,
+                callStatus = CallManager.CalculateCurrentStatus(call),
             } : null
         };
     }
@@ -129,7 +130,7 @@ internal class VoulnteerImplementation : BlApi.IVolunteer
             Name = volunteer.fullName,
             PhoneNumber = volunteer.phoneNumber,
             Email = volunteer.email,
-            Password = volunteer.password,
+            Password =Tools.Encrypt(volunteer.password),
             Address = volunteer.address,
             Latitude = volunteer.latitude,
             Longitude = volunteer.longitude,
@@ -191,7 +192,7 @@ internal class VoulnteerImplementation : BlApi.IVolunteer
             Name = volunteer.fullName,
             PhoneNumber = volunteer.phoneNumber,
             Email = volunteer.email,
-            Password = volunteer.password,
+            Password = Tools.Encrypt(volunteer.password),
             Address = volunteer.address,
             Latitude = Tools.GeocodeAddress(volunteer.address).Item1,
             Longitude = Tools.GeocodeAddress(volunteer.address).Item2,

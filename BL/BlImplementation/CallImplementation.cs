@@ -7,10 +7,9 @@ using Helpers;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
-internal class CallImplementation : ICall
+internal class CallImplementation : BlApi.ICall
 {
     private readonly DalApi.IDal _dal = DalApi.Factory.Get;
-
     public IEnumerable<int> GetCallsByStatus()
     {
         var assignments = _dal.Assignment.ReadAll();
@@ -33,7 +32,6 @@ internal class CallImplementation : ICall
 
         return statusCounts;
     }
-
     public IEnumerable<BO.CallInList> listOfCalls(BO.CallInListProperties? filterByProperty, object? obj, BO.CallInListProperties? sortByproperty)
     {
         var calls = _dal.Call.ReadAll().Select(call => new BO.CallInList
@@ -73,7 +71,6 @@ internal class CallImplementation : ICall
 
         return calls;
     }
-
     public BO.Call callDetails(int callId)
     {
         var call = _dal.Call.Read(callId);

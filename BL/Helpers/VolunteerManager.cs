@@ -2,6 +2,7 @@
 using DalApi;
 using Newtonsoft.Json.Linq;
 using System.Net.Mail;
+using System.Text.RegularExpressions;
 
 internal static class VolunteerManager
 {
@@ -35,13 +36,15 @@ internal static class VolunteerManager
             throw new FormatException("Phone Number format is unvalid");
         if (!isValidEmail(volunteer.email))
             throw new FormatException("Email format is unvalid");
+        if(!isValidPassword(volunteer.password))
+            throw new FormatException("Password format is unvalid");
         return true;
-        //password
     }
     internal static bool VolunteerLogicValidation(BO.Volunteer volunteer)
     {
         if (!Tools.isValidAddress(volunteer.address))
              throw new FormatException("address doesn't exists");
+        if(!isValidMaxDistance(volunteer.maxDistance,volunteer.address,))
         return true;
     }
     internal static bool isValidId(int id)
@@ -102,5 +105,22 @@ internal static class VolunteerManager
         {
             return false;
         }
+    }
+    public static bool isValidPassword(string password)
+    {
+        if (string.IsNullOrEmpty(password)) return false;
+
+        // Password strength requirements
+        int minLength = 8;
+        bool hasUpperCase = Regex.IsMatch(password, "[A-Z]");
+        bool hasLowerCase = Regex.IsMatch(password, "[a-z]");
+        bool hasDigit = Regex.IsMatch(password, "[0-9]");
+        bool hasSpecialChar = Regex.IsMatch(password, "[!@#$%^&*(),.?\":{}|<>]");
+
+        return password.Length >= minLength && hasUpperCase && hasLowerCase && hasDigit && hasSpecialChar;
+    }
+    public static bool isValidMaxDistance(double maxDistance,string volunteerAddress,string callAddress,DO.TypeOfDistance typeOfDistance)
+    {
+        return (Tools.GetDistanceType(typeOfDistance, volunteerAddress, callAddress) <= maxDistance);
     }
 }
