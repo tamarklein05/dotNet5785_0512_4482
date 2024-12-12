@@ -314,13 +314,88 @@ internal class CallImplementation : ICall
             throw new KeyNotFoundException($"Assignment with ID {assignmentId} not found.", ex);
         }
     }
-    public void canceledCallUpdate(int id, int assignmentId)
+    public void canceledCallUpdate(int volunteerId, int assignmentId)
     {
+        var volunteer=_dal.Volunteer.Read(volunteerId);
+        var assignment = _dal.Assignment.Read(assignmentId);
+        if (assignment == null)
+        {
+            throw new KeyNotFoundException($"Assignment with ID {assignmentId} not found.");
+        }
+
+        // Check if the requester is the volunteer for whom the assignment is registered
+        if (assignment.VolunteerId != volunteerId && volunteer.Role!=DO.Role.Admin )
+        {
+            throw new UnauthorizedAccessException("Volunteer does not have permission to end this assignment.");
+        }
+        if (assignment.EndTime.HasValue || assignment.TypeOfEnd.HasValue)
+        {
+            throw new InvalidOperationException("Assignment is already closed or canceled.");
+        }
+        var newAssignment = new DO.Assignment
+        {
+            Id = assignmentId,
+            CallId = assignment.CallId,
+            VolunteerId = assignment.VolunteerId,
+            EntryTime = assignment.EntryTime,
+            EndTime = ClockManager.Now,
+            TypeOfEnd = (assignment.VolunteerId == volunteerId) ? DO.TerminationStatus.SelfCancel : DO.TerminationStatus.ManagerCancel,
+        };
+        try
+        {
+            // Attempt to update the assignment in the data layer
+            _dal.Assignment.Update(newAssignment);
+        }
+        catch (KeyNotFoundException ex)
+        {
+            // Rethrow a suitable exception towards the display layer
+            throw new KeyNotFoundException($"Assignment with ID {assignmentId} not found.", ex);
+        }
+
 
     }
-    public void chosenCall(int id, int callId)
+    public void chosenCall(int volunteerId, int callId)
     {
+        // Fetch the call from the data layer
+        var call = _dal.Call.Read(callId);
+        if (call == null)
+        {
+            throw new KeyNotFoundException($"Call with ID {callId} not found.");
+        }
 
+        // Check if the call has expired
+        if (call.MaxTime.HasValue && call.MaxTime.Value < ClockManager.Now)
+        {
+            throw new InvalidOperationException("Cannot handle an expired call.");
+        }
+
+        // Check if the call is already being handled
+        var openAssignments = _dal.Assignment.ReadAll(a => a.CallId == callId && !a.EndTime.HasValue && !a.TypeOfEnd.HasValue);
+        if (openAssignments.Any())
+        {
+            throw new InvalidOperationException("Call is already being handled by another volunteer.");
+        }
+
+        // Create a new assignment entity
+        var newAssignment = new DO.Assignment
+        {
+            Id = _dal.Config.NextAssignmentId,
+            CallId = callId,
+            VolunteerId = volunteerId,
+            EntryTime = ClockManager.Now,
+            EndTime = null,
+            TypeOfEnd = null
+        };
+
+        try
+        {
+            // Attempt to add the new assignment to the data layer
+            _dal.Assignment.Create(newAssignment);
+        }
+        catch (Exception ex)
+        {
+            throw new InvalidOperationException("Failed to create assignment.", ex);
+        }
     }
 }
 
