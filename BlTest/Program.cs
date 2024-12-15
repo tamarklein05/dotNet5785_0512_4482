@@ -637,7 +637,37 @@ internal class Program
     }
     private static IEnumerable<BO.CallInList> listOfCalls()
     {
-        
+        Console.WriteLine("Please choose a call property to filter by:");
+        Console.WriteLine("1. Assignment Id");
+        Console.WriteLine("2. Call Id");
+        Console.WriteLine("3. Type Of Call");
+        Console.WriteLine("4. Entry Time");
+        Console.WriteLine("5. Time Until End");
+        Console.WriteLine("6. Last Volunteer");
+        Console.WriteLine("7. Total Call Time");
+        Console.WriteLine("8. Status");
+        Console.WriteLine("9. Total Assignments");
+        if (!int.TryParse(Console.ReadLine(), out int filterChoice))
+            throw new BlInvalidValueException("Invalid input");
+
+        Console.WriteLine("Please choose a call property to sort by:");
+        Console.WriteLine("1. Assignment Id");
+        Console.WriteLine("2. Call Id");
+        Console.WriteLine("3. Type Of Call");
+        Console.WriteLine("4. Entry Time");
+        Console.WriteLine("5. Time Until End");
+        Console.WriteLine("6. Last Volunteer");
+        Console.WriteLine("7. Total Call Time");
+        Console.WriteLine("8. Status");
+        Console.WriteLine("9. Total Assignments");
+        if (!int.TryParse(Console.ReadLine(), out int sortChoice))
+            throw new BlInvalidValueException("Invalid input");
+
+        Console.WriteLine("Please enter an object for filtering (or press Enter to skip):");
+        string filterObjectInput = Console.ReadLine();
+        object? filterObject = string.IsNullOrEmpty(filterObjectInput) ? null : filterObjectInput;
+
+        return s_bl.Call.listOfCalls((BO.CallInListProperties?)filterChoice, filterObject, (BO.CallInListProperties?)sortChoice);
     }
 }
 
