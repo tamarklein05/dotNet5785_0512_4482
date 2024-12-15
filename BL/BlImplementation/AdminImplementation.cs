@@ -44,7 +44,7 @@ internal class AdminImplementation : IAdmin
                 ClockManager.UpdateClock(ClockManager.Now.AddYears(1));
                 break;
             default:
-                throw new BlInvalidInputException("Invalid incremetation unit");
+                throw new BlInvalidValueException("Invalid incremetation unit");
         }
     }
 

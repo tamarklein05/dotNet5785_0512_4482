@@ -1,6 +1,8 @@
 ﻿namespace Helpers;
 using DalApi;
 using Dal;
+using BO;
+
 internal static class CallManager
 {
     private static IDal s_dal = Factory.Get;
@@ -10,13 +12,13 @@ internal static class CallManager
         var assignment = s_dal.Assignment.Read(assignmentId);
         if (assignment == null)
         {
-            throw new Exception("Assignment not found");
+            throw new BlDoesNotExistException("Assignment not found");
         }
 
         var volunteer = s_dal.Volunteer.Read(assignment.VolunteerId);
         if (volunteer == null)
         {
-            throw new Exception("Volunteer not found");
+            throw new BlDoesNotExistException("Volunteer not found");
         }
 
         return volunteer.Name;

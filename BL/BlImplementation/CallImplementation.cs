@@ -74,12 +74,13 @@ internal class CallImplementation : BlApi.ICall
     public BO.Call callDetails(int callId)
     {
         var call = _dal.Call.Read(callId);
-        if (call == null)
-        {
-            throw new KeyNotFoundException($"Call with ID {callId} not found.");
-        }
         try
         {
+            if (call == null)
+            {
+                throw new BlDoesNotExistException($"Call with ID {callId} not found.");
+            }
+
             var assignments = _dal.Assignment.ReadAll(a => a.CallId == callId)
                 .Select(a => new BO.CallAssignInList
                 {
@@ -106,103 +107,124 @@ internal class CallImplementation : BlApi.ICall
 
             };
         }
-        catch (Exception ex)
+        catch (BlDoesNotExistException ex)
         {
-            Console.WriteLine(ex.Message);
+            throw new BlInvalidOperationException("An error occurred while fetching call details.", ex);
         }
-       
     }
     public void updateCall(BO.Call call)
     {
-        // Validate the address and update latitude and longitude
-        if (!Tools.isValidAddress(call.callAdress))
-        {
-            throw new ArgumentException("Invalid address.");
-        }
-        (double, double) coordinates = Tools.GeocodeAddress(call.callAdress);
-        call.latitude = coordinates.Item1;
-        call.longitude = coordinates.Item2;
-
-        if (!CallManager.isValidMaxTime(call.maxTime))
-        {
-            throw new ArgumentException("Invalid Maximum time.");
-        }
-
-        // Create a DO.Call object from BO.Call
-        var doCall = new DO.Call
-        {
-            Id = call.callId,
-            TypeOfCall = (DO.TypeOfCall)call.typeOfCall,
-            Description = call.description,
-            Adress = call.callAdress,
-            Latitude = call.latitude,
-            Longtitude = call.longitude,
-            OpeningTime = call.openingTime,
-            MaxTime = call.maxTime
-        };
-
         try
         {
-            // Attempt to update the call in the data layer
-            _dal.Call.Update(doCall);
+            // Validate the address and update latitude and longitude
+            if (!Tools.isValidAddress(call.callAdress))
+            {
+                throw new BlInvalidValueException("Invalid address.");
+            }
+            (double, double) coordinates = Tools.GeocodeAddress(call.callAdress);
+            call.latitude = coordinates.Item1;
+            call.longitude = coordinates.Item2;
+
+            if (!CallManager.isValidMaxTime(call.maxTime))
+            {
+                throw new BlInvalidValueException("Invalid Maximum time.");
+            }
+
+            // Create a DO.Call object from BO.Call
+            var doCall = new DO.Call
+            {
+                Id = call.callId,
+                TypeOfCall = (DO.TypeOfCall)call.typeOfCall,
+                Description = call.description,
+                Adress = call.callAdress,
+                Latitude = call.latitude,
+                Longtitude = call.longitude,
+                OpeningTime = call.openingTime,
+                MaxTime = call.maxTime
+            };
+
+            try
+            {
+                // Attempt to update the call in the data layer
+                _dal.Call.Update(doCall);
+            }
+            catch (DO.DalDoesNotExistException ex)
+            {
+                // Rethrow a suitable exception towards the display layer
+                throw new BlDoesNotExistException($"Call with ID {call.callId} not found.", ex);
+            }
         }
-        catch (KeyNotFoundException ex)
+        catch (BlInvalidValueException ex)
         {
-            // Rethrow a suitable exception towards the display layer
-            throw new KeyNotFoundException($"Call with ID {call.callId} not found.", ex);
+            throw new BlInvalidValueException("An error occurred while validating the call data.", ex);
+        }
+        catch (BlDoesNotExistException ex)
+        {
+            throw new BlInvalidOperationException("An unexpected error occurred while updating the call.", ex);
         }
     }
     public void deleteCall(int id)
     {
-        var call = _dal.Call.Read(id) ?? throw new KeyNotFoundException("Call not found.");
-        var callStatusIsOpen = _dal.Call.ReadAll().Any(call =>
-            _dal.Assignment.Read(a => a.CallId == id && CallManager.CalculateCallStatus(call) == BO.CallStatus.Open) != null);
-        var neverWasAssigned = _dal.Assignment.ReadAll().Any(assignment =>
-        _dal.Assignment.Read(a => a.CallId == id) == null);
-        if (!neverWasAssigned || !callStatusIsOpen)
-            throw new InvalidOperationException("Cannot delete call that isn't currently open or never was assigned");
         try
         {
-            _dal.Call.Delete(id);
+            var call = _dal.Call.Read(id) ?? throw new BlDoesNotExistException("Call not found.");
+            var callStatusIsOpen = _dal.Call.ReadAll().Any(call =>
+                _dal.Assignment.Read(a => a.CallId == id && CallManager.CalculateCallStatus(call) == BO.CallStatus.Open) != null);
+            var neverWasAssigned = _dal.Assignment.ReadAll().Any(assignment =>
+            _dal.Assignment.Read(a => a.CallId == id) == null);
+            if (!neverWasAssigned || !callStatusIsOpen)
+                throw new BlInvalidOperationException("Cannot delete call that isn't currently open or never was assigned");
+            try
+            {
+                _dal.Call.Delete(id);
+            }
+            catch (DO.DalDoesNotExistException ex)
+            {
+                throw new BlInvalidOperationException("Failed to delete call.", ex);
+            }
         }
-        catch (Exception ex)
+        catch (BlDoesNotExistException ex)
         {
-            throw new InvalidOperationException("Failed to delete call.", ex);
+            throw new BlInvalidOperationException("An unexpected error occurred while deleting the call.", ex);
+        }
+        catch (BlInvalidOperationException ex)
+        {
+            throw new BlInvalidOperationException(ex.Message);
         }
     }
     public void addCall(BO.Call call)
     {
-        // Validate the address and update latitude and longitude
-        if (!Tools.isValidAddress(call.callAdress))
-        {
-            throw new ArgumentException("Invalid address.");
-        }
-        (double, double) coordinates = Tools.GeocodeAddress(call.callAdress);
-        call.latitude = coordinates.Item1;
-        call.longitude = coordinates.Item2;
-
-        if (!CallManager.isValidMaxTime(call.maxTime))
-        {
-            throw new ArgumentException("Invalid Maximum time.");
-        }
-        var newCall = new DO.Call
-        {
-            Id = call.callId,
-            TypeOfCall = (DO.TypeOfCall)call.typeOfCall,
-            Description = call.description,
-            Adress = call.callAdress,
-            Latitude = call.latitude,
-            Longtitude = call.longitude,
-            OpeningTime = call.openingTime,
-            MaxTime = call.maxTime
-        };
         try
         {
+            // Validate the address and update latitude and longitude
+            if (!Tools.isValidAddress(call.callAdress))
+            {
+                throw new BlInvalidValueException("Invalid address.");
+            }
+            (double, double) coordinates = Tools.GeocodeAddress(call.callAdress);
+            call.latitude = coordinates.Item1;
+            call.longitude = coordinates.Item2;
+
+            if (!CallManager.isValidMaxTime(call.maxTime))
+            {
+                throw new BlInvalidValueException("Invalid Maximum time.");
+            }
+            var newCall = new DO.Call
+            {
+                Id = call.callId,
+                TypeOfCall = (DO.TypeOfCall)call.typeOfCall,
+                Description = call.description,
+                Adress = call.callAdress,
+                Latitude = call.latitude,
+                Longtitude = call.longitude,
+                OpeningTime = call.openingTime,
+                MaxTime = call.maxTime
+            };
             _dal.Call.Create(newCall);
         }
-        catch (Exception ex)
+        catch (BlInvalidValueException ex)
         {
-            throw new InvalidOperationException("Failed to create call.", ex);
+            throw new BlInvalidOperationException("Failed to create call.", ex);
         }
 
     }
@@ -245,17 +267,17 @@ internal class CallImplementation : BlApi.ICall
     {
         var volunteer = _dal.Volunteer.Read(volunteerId);
         var openCalls = _dal.Call.ReadAll()
-            .Where(call => _dal.Assignment.ReadAll(a => a.CallId == call.Id && a.VolunteerId == volunteerId && 
-             (CallManager.CalculateCallStatus(call)==BO.CallStatus.Open|| CallManager.CalculateCallStatus(call)==BO.CallStatus.OpenInRisk)).Any())
+            .Where(call => _dal.Assignment.ReadAll(a => a.CallId == call.Id && a.VolunteerId == volunteerId &&
+             (CallManager.CalculateCallStatus(call) == BO.CallStatus.Open || CallManager.CalculateCallStatus(call) == BO.CallStatus.OpenInRisk)).Any())
             .Select(call => new BO.OpenCallInList
             {
-               Id=call.Id,
-               typeOfCall= (BO.TypeOfCall)call.TypeOfCall,
-               description=call.Description,
-               callAdress= call.Adress,
-               openingTime= call.OpeningTime,
-               maxTime=call.MaxTime,
-               callDistance=Tools.GetDistanceType(volunteer.TypeOfDistance,volunteer.Address,call.Adress)
+                Id = call.Id,
+                typeOfCall = (BO.TypeOfCall)call.TypeOfCall,
+                description = call.Description,
+                callAdress = call.Adress,
+                openingTime = call.OpeningTime,
+                maxTime = call.MaxTime,
+                callDistance = Tools.GetDistanceType(volunteer.TypeOfDistance, volunteer.Address, call.Adress)
             });
 
         if (filterByProperty.HasValue)
@@ -284,19 +306,19 @@ internal class CallImplementation : BlApi.ICall
         var assignment = _dal.Assignment.Read(assignmentId);
         if (assignment == null)
         {
-            throw new KeyNotFoundException($"Assignment with ID {assignmentId} not found.");
+            throw new BlDoesNotExistException($"Assignment with ID {assignmentId} not found.");
         }
 
         // Check if the requester is the volunteer for whom the assignment is registered
         if (assignment.VolunteerId != volunteerId)
         {
-            throw new UnauthorizedAccessException("Volunteer does not have permission to end this assignment.");
+            throw new BlUnauthorizedAccessException("Volunteer does not have permission to end this assignment.");
         }
 
         // Check if the assignment is open
         if (assignment.EndTime.HasValue || assignment.TypeOfEnd.HasValue)
         {
-            throw new InvalidOperationException("Assignment is already closed or canceled.");
+            throw new BlInvalidOperationException("Assignment is already closed or canceled.");
         }
 
         // Update the assignment with end time and status
@@ -314,29 +336,38 @@ internal class CallImplementation : BlApi.ICall
             // Attempt to update the assignment in the data layer
             _dal.Assignment.Update(newAssignment);
         }
-        catch (KeyNotFoundException ex)
+        catch (BlDoesNotExistException ex)
         {
             // Rethrow a suitable exception towards the display layer
-            throw new KeyNotFoundException($"Assignment with ID {assignmentId} not found.", ex);
+            throw new BlDoesNotExistException("Failed to create assignment.", ex);
+        }
+        catch (BlUnauthorizedAccessException ex)
+        {
+            throw new BlUnauthorizedAccessException("Volunteer does not have permission to end this assignment.");
+        }
+        catch (BlInvalidOperationException ex)
+        {
+            // Rethrow a suitable exception towards the display layer
+            throw new BlInvalidOperationException("Failed to create assignment.", ex);
         }
     }
     public void canceledCallUpdate(int volunteerId, int assignmentId)
     {
-        var volunteer=_dal.Volunteer.Read(volunteerId);
+        var volunteer = _dal.Volunteer.Read(volunteerId);
         var assignment = _dal.Assignment.Read(assignmentId);
         if (assignment == null)
         {
-            throw new KeyNotFoundException($"Assignment with ID {assignmentId} not found.");
+            throw new BlDoesNotExistException($"Assignment with ID {assignmentId} not found.");
         }
 
         // Check if the requester is the volunteer for whom the assignment is registered
-        if (assignment.VolunteerId != volunteerId && volunteer.Role!=DO.Role.Admin )
+        if (assignment.VolunteerId != volunteerId && volunteer.Role != DO.Role.Admin)
         {
-            throw new UnauthorizedAccessException("Volunteer does not have permission to end this assignment.");
+            throw new BlUnauthorizedAccessException("Volunteer does not have permission to end this assignment.");
         }
         if (assignment.EndTime.HasValue || assignment.TypeOfEnd.HasValue)
         {
-            throw new InvalidOperationException("Assignment is already closed or canceled.");
+            throw new BlInvalidOperationException("Assignment is already closed or canceled.");
         }
         var newAssignment = new DO.Assignment
         {
@@ -352,55 +383,78 @@ internal class CallImplementation : BlApi.ICall
             // Attempt to update the assignment in the data layer
             _dal.Assignment.Update(newAssignment);
         }
-        catch (KeyNotFoundException ex)
+        catch (DO.DalDoesNotExistException ex)
         {
             // Rethrow a suitable exception towards the display layer
-            throw new KeyNotFoundException($"Assignment with ID {assignmentId} not found.", ex);
+            throw new BlDoesNotExistException($"Assignment with ID {assignmentId} not found.", ex);
         }
-
-
+        catch (BlDoesNotExistException ex)
+        {
+            // Rethrow a suitable exception towards the display layer
+            throw new BlDoesNotExistException("Failed to create assignment.");
+        }
+        catch (BlInvalidOperationException ex)
+        {
+            // Rethrow a suitable exception towards the display layer
+            throw new BlInvalidOperationException("Failed to create assignment.", ex);
+        }
+        catch (BlUnauthorizedAccessException ex)
+        {
+            throw new BlUnauthorizedAccessException("Volunteer does not have permission to end this assignment.");
+        }
     }
     public void chosenCall(int volunteerId, int callId)
     {
-        // Fetch the call from the data layer
-        var call = _dal.Call.Read(callId);
-        if (call == null)
-        {
-            throw new KeyNotFoundException($"Call with ID {callId} not found.");
-        }
-
-        // Check if the call has expired
-        if (call.MaxTime.HasValue && call.MaxTime.Value < ClockManager.Now)
-        {
-            throw new InvalidOperationException("Cannot handle an expired call.");
-        }
-
-        // Check if the call is already being handled
-        var openAssignments = _dal.Assignment.ReadAll(a => a.CallId == callId && !a.EndTime.HasValue && !a.TypeOfEnd.HasValue);
-        if (openAssignments.Any())
-        {
-            throw new InvalidOperationException("Call is already being handled by another volunteer.");
-        }
-
-        // Create a new assignment entity
-        var newAssignment = new DO.Assignment
-        {
-            Id = _dal.Config.NextAssignmentId,
-            CallId = callId,
-            VolunteerId = volunteerId,
-            EntryTime = ClockManager.Now,
-            EndTime = null,
-            TypeOfEnd = null
-        };
-
         try
         {
-            // Attempt to add the new assignment to the data layer
-            _dal.Assignment.Create(newAssignment);
+            // Fetch the call from the data layer
+            var call = _dal.Call.Read(callId);
+            if (call == null)
+            {
+                throw new BlDoesNotExistException($"Call with ID {callId} not found.");
+            }
+
+            // Check if the call has expired
+            if (call.MaxTime.HasValue && call.MaxTime.Value < ClockManager.Now)
+            {
+                throw new BlInvalidOperationException("Cannot handle an expired call.");
+            }
+
+            // Check if the call is already being handled
+            var openAssignments = _dal.Assignment.ReadAll(a => a.CallId == callId && !a.EndTime.HasValue && !a.TypeOfEnd.HasValue);
+            if (openAssignments.Any())
+            {
+                throw new BlInvalidOperationException("Call is already being handled by another volunteer.");
+            }
+
+            // Create a new assignment entity
+            var newAssignment = new DO.Assignment
+            {
+                Id = _dal.Config.NextAssignmentId,
+                CallId = callId,
+                VolunteerId = volunteerId,
+                EntryTime = ClockManager.Now,
+                EndTime = null,
+                TypeOfEnd = null
+            };
+
+            try
+            {
+                // Attempt to add the new assignment to the data layer
+                _dal.Assignment.Create(newAssignment);
+            }
+            catch (DO.DalAlreadyExistsException ex)
+            {
+                throw new BlAlreadyExistsException("Failed to create call.", ex);
+            }
         }
-        catch (Exception ex)
+        catch (BlDoesNotExistException ex)
         {
-            throw new InvalidOperationException("Failed to create assignment.", ex);
+            throw new BlDoesNotExistException("Failed to create call.", ex);
+        }
+        catch (BlInvalidOperationException ex)
+        {
+            throw new BlInvalidOperationException("Failed to create call.", ex);
         }
     }
 }
