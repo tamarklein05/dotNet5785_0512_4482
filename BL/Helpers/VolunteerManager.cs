@@ -56,19 +56,19 @@ internal static class VolunteerManager
     {
         if(!isValidId(volunteer.Id))
             throw new BlFormatException ("Id format is unvalid");
-        if(!isValidPhoneNumber(volunteer.phoneNumber))
+        if(!isValidPhoneNumber(volunteer.PhoneNumber))
             throw new BlFormatException("Phone Number format is unvalid");
-        if (!isValidEmail(volunteer.email))
+        if (!isValidEmail(volunteer.Email))
             throw new BlFormatException("Email format is unvalid");
-        if(!isValidPassword(volunteer.password))
+        if(!isValidPassword(volunteer.Password))
             throw new BlFormatException("Password format is unvalid");
         return true;
     }
     internal static bool VolunteerLogicValidation(BO.Volunteer volunteer)
     {
-        if (!Tools.isValidAddress(volunteer.address))
+        if (!Tools.isValidAddress(volunteer.Address))
              throw new BlLogicException("address doesn't exists");
-        if(!isValidMaxDistance(volunteer.maxDistance,volunteer.address,))
+        if(!isValidMaxDistance(volunteer.MaxDistance,volunteer.Address,))
         return true;
     }
     internal static bool isValidId(int id)

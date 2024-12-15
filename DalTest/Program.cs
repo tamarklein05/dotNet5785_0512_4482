@@ -431,7 +431,7 @@ internal class Program
         Console.Write("Enter an opening time: ");
         if (!DateTime.TryParse(Console.ReadLine(), out DateTime openingTime))
             throw new InvalidInputException("Invalid opening time");
-        DateTime? nullableOpeningTime = openingTime;
+       
 
         Console.Write("Enter maximum time: ");
         if (!DateTime.TryParse(Console.ReadLine(), out DateTime maxTime))
@@ -439,7 +439,7 @@ internal class Program
        DateTime? nullableMaxTime = maxTime;
 
         Call call = new Call(id, (TypeOfCall)typeOfCall, description, address, latitude, longtitude,
-        nullableOpeningTime, nullableMaxTime);
+        openingTime, nullableMaxTime);
         s_dal.Call.Create(call);
     }
 
@@ -464,7 +464,6 @@ internal class Program
         Console.Write("Enter opening time: ");
         if (!DateTime.TryParse(Console.ReadLine(), out DateTime timeOfCall))
             throw new InvalidInputException("Invalid opening time");
-        DateTime? nullableTimeOfCall = timeOfCall;
 
         Console.Write("Enter end time: ");
         if (!DateTime.TryParse(Console.ReadLine(), out DateTime endOfCall))
@@ -479,7 +478,7 @@ internal class Program
         if (!int.TryParse(Console.ReadLine(), out int typeOfEnd))
             throw new InvalidInputException("Invalid tupe of call");
 
-        s_dal.Assignment.Create(new(id, callId, volunteerId, nullableTimeOfCall, nullableEndOfCall, (TerminationStatus)typeOfEnd));
+        s_dal.Assignment.Create(new(id, callId, volunteerId, timeOfCall, nullableEndOfCall, (TerminationStatus)typeOfEnd));
 
     }
     

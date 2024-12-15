@@ -81,27 +81,27 @@ internal class VolunteerImplementation : BlApi.IVolunteer
             return new BO.Volunteer
             {
                 Id = volunteer.Id,
-                fullName = volunteer.Name,
-                email = volunteer.Email,
-                password = Tools.Decrypt(volunteer.Password),
-                phoneNumber = volunteer.PhoneNumber,
-                isActive = volunteer.IsActive,
-                role = (BO.Role)volunteer.Role,
-                treatedCallCount = VolunteerManager.getTreatedCallsCount(volunteerId),
-                canceledCallCount = VolunteerManager.getCanceledCallsCount(volunteerId),
-                expiredCallCount = VolunteerManager.getExpiredCallsCount(volunteerId),
-                callInProgress = call != null ? new BO.CallInProgress
+                FullName = volunteer.Name,
+                Email = volunteer.Email,
+                Password = Tools.Decrypt(volunteer.Password),
+                PhoneNumber = volunteer.PhoneNumber,
+                IsActive = volunteer.IsActive,
+                Role = (BO.Role)volunteer.Role,
+                TreatedCallCount = VolunteerManager.getTreatedCallsCount(volunteerId),
+                CanceledCallCount = VolunteerManager.getCanceledCallsCount(volunteerId),
+                ExpiredCallCount = VolunteerManager.getExpiredCallsCount(volunteerId),
+                CallInProgress = call != null ? new BO.CallInProgress
                 {
                     Id = assignment.Id,
-                    callId = assignment.CallId,
-                    typeOfCall = (BO.TypeOfCall)call.TypeOfCall,
-                    description = call.Description,
-                    callAddress = call.Adress,
-                    openingTime = call.OpeningTime,
-                    maxTime = call.MaxTime,
-                    callEntryTime = assignment.EntryTime,
-                    callDistance = Tools.GetDistanceType(volunteer.TypeOfDistance, volunteer.Address, call.Adress),
-                    callStatus = CallManager.CalculateCurrentStatus(call),
+                    CallId = assignment.CallId,
+                    TypeOfCall = (BO.TypeOfCall)call.TypeOfCall,
+                    Description = call.Description,
+                    CallAddress = call.Adress,
+                    OpeningTime = call.OpeningTime,
+                    MaxTime = call.MaxTime,
+                    CallEntryTime = assignment.EntryTime,
+                    CallDistance = Tools.GetDistanceType(volunteer.TypeOfDistance, volunteer.Address, call.Adress),
+                    CallStatus = CallManager.CalculateCurrentStatus(call),
                 } : null
             };
         }
@@ -127,7 +127,7 @@ internal class VolunteerImplementation : BlApi.IVolunteer
             var existingVolunteer = _dal.Volunteer.Read(volunteerId) ?? throw new BlDoesNotExistException("Volunteer not found.");
 
             // Check which fields have changed and if they are allowed to be changed
-            if ((int)requester.Role != (int)BO.Role.Admin && (int)existingVolunteer.Role != (int)volunteer.role)
+            if ((int)requester.Role != (int)BO.Role.Admin && (int)existingVolunteer.Role != (int)volunteer.Role)
             {
                 throw new BlUnauthorizedAccessException("Only an administrator can update the volunteer's role.");
             }
@@ -136,17 +136,17 @@ internal class VolunteerImplementation : BlApi.IVolunteer
             var updatedVolunteer = new DO.Volunteer
             {
                 Id = volunteer.Id,
-                Name = volunteer.fullName,
-                PhoneNumber = volunteer.phoneNumber,
-                Email = volunteer.email,
-                Password = Tools.Encrypt(volunteer.password),
-                Address = volunteer.address,
-                Latitude = volunteer.latitude,
-                Longitude = volunteer.longitude,
-                Role = (DO.Role)volunteer.role,
-                IsActive = volunteer.isActive,
-                MaxDistance = volunteer.maxDistance,
-                TypeOfDistance = (DO.TypeOfDistance)volunteer.typeOfDistance
+                Name = volunteer.FullName,
+                PhoneNumber = volunteer.PhoneNumber,
+                Email = volunteer.Email,
+                Password = Tools.Encrypt(volunteer.Password),
+                Address = volunteer.Address,
+                Latitude = volunteer.Latitude,
+                Longitude = volunteer.Longitude,
+                Role = (DO.Role)volunteer.Role,
+                IsActive = volunteer.IsActive,
+                MaxDistance = volunteer.MaxDistance,
+                TypeOfDistance = (DO.TypeOfDistance)volunteer.TypeOfDistance
             };
 
             // Attempt to update the volunteer in the data layer
@@ -208,17 +208,17 @@ internal class VolunteerImplementation : BlApi.IVolunteer
             var newVolunteer = new DO.Volunteer
             {
                 Id = volunteer.Id,
-                Name = volunteer.fullName,
-                PhoneNumber = volunteer.phoneNumber,
-                Email = volunteer.email,
-                Password = Tools.Encrypt(volunteer.password),
-                Address = volunteer.address,
-                Latitude = Tools.GeocodeAddress(volunteer.address).Item1,
-                Longitude = Tools.GeocodeAddress(volunteer.address).Item2,
-                Role = (DO.Role)volunteer.role,
-                IsActive = volunteer.isActive,
-                MaxDistance = volunteer.maxDistance,
-                TypeOfDistance = (DO.TypeOfDistance)volunteer.typeOfDistance
+                Name = volunteer.FullName,
+                PhoneNumber = volunteer.PhoneNumber,
+                Email = volunteer.Email,
+                Password = Tools.Encrypt(volunteer.Password),
+                Address = volunteer.Address,
+                Latitude = Tools.GeocodeAddress(volunteer.Address).Item1,
+                Longitude = Tools.GeocodeAddress(volunteer.Address).Item2,
+                Role = (DO.Role)volunteer.Role,
+                IsActive = volunteer.IsActive,
+                MaxDistance = volunteer.MaxDistance,
+                TypeOfDistance = (DO.TypeOfDistance)volunteer.TypeOfDistance
             };
 
             // Attempt to add the new volunteer to the data layer

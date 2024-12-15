@@ -21,7 +21,7 @@ public enum TypeOfCall
 };
 public enum CurrentStatus
 {
-    Treatment,
+    Treatment=1,
     TreatmantInRisk
 };
 public enum TerminationStatus
@@ -33,7 +33,7 @@ public enum TerminationStatus
 };
 public enum CallStatus
 {
-    Open,
+    Open=1,
     InTreatment,
     Close,
     Expired,
@@ -91,3 +91,21 @@ public enum OpenCallInListProperties
     MaxTime,
     CallDistance
 };
+public enum Menu
+{
+    Exit,
+    Volunteer,
+    Call,
+    Admin
+};
+public enum SubMenu
+{
+    Exit,
+    Create,
+    Read,
+    ReadAll,
+    Update,
+    Delete,
+    DeleteAll
+};
+
