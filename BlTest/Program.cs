@@ -269,7 +269,7 @@ internal class Program
         Console.Write("Enter an opening time: ");
         if (!DateTime.TryParse(Console.ReadLine(), out DateTime openingTime))
             throw new BlInvalidValueException("Invalid opening time");
-    
+
         Console.Write("Enter maximum time: ");
         if (!DateTime.TryParse(Console.ReadLine(), out DateTime maxTime))
             throw new BlInvalidValueException("Invalid maximum time");
@@ -308,9 +308,9 @@ internal class Program
             ExpiredCallCount = expiredCallCount,
             CallInProgress = new BO.CallInProgress
             {
-                Id =assignmentId,
-                CallId =callId,
-                TypeOfCall =(BO.TypeOfCall)typeOfCall,
+                Id = assignmentId,
+                CallId = callId,
+                TypeOfCall = (BO.TypeOfCall)typeOfCall,
                 Description = description,
                 CallAddress = callAddress,
                 OpeningTime = openingTime,
@@ -325,6 +325,7 @@ internal class Program
     }
     private static void createCall()
     {
+        List<BO.CallAssignInList> callAssignments = new List<BO.CallAssignInList>();
         Console.Write("Please enter Call's id: ");
         if (!int.TryParse(Console.ReadLine(), out int id))
             throw new InvalidInputException("Invalid Id");
@@ -371,7 +372,62 @@ internal class Program
         Console.WriteLine("6.Treatmant in risk ");
         if (!int.TryParse(Console.ReadLine(), out int callStatus))
             throw new InvalidInputException("Invalid call status");
-
+        int numAssignments = 1;
+        Console.WriteLine("Please enter 1 to create call assignment, enter 0 to stop:");
+        if (!int.TryParse(Console.ReadLine(), out int numChoice))
+            throw new BlInvalidValueException("Invalid input");
+        
+        bool choice = (numChoice != 0);
+        while (choice)
+        {
+            Console.WriteLine($"Enter details for assignment {numAssignments}:");
+            Console.Write("Please enter Volunteer's id: ");
+            if (!int.TryParse(Console.ReadLine(), out int volunteerId))
+                throw new InvalidInputException("Invalid Id");
+            Console.Write("Please enter Volunteers's name: ");
+            string volunteerName = Console.ReadLine() ?? "";
+            Console.Write("Please enter an entry time: ");
+            if (!DateTime.TryParse(Console.ReadLine(), out DateTime entryTime))
+                throw new InvalidInputException("Invalid opening time");
+            Console.Write("please enter an end time: ");
+            if (!DateTime.TryParse(Console.ReadLine(), out DateTime endTime))
+                throw new InvalidInputException("Invalid maximum time");
+            DateTime? nullableEndTime = endTime;
+            Console.WriteLine("Enter call status:");
+            Console.WriteLine("1. Treated");
+            Console.WriteLine("2. Self Canceled");
+            Console.WriteLine("2. Admin Canceled");
+            Console.WriteLine("2. Expired");
+            if (!int.TryParse(Console.ReadLine(), out int terminationStatus))
+                throw new InvalidInputException("Invalid termination status");
+            BO.CallAssignInList callAssignment = new BO.CallAssignInList
+            {
+                VolunteerId = volunteerId,
+                VolunteerName = volunteerName,
+                EntryTime = entryTime,
+                EndTime = nullableEndTime,
+                TerminationStatus = (BO.TerminationStatus)terminationStatus
+            };
+            callAssignments.Add(callAssignment);
+            numAssignments++;
+            Console.WriteLine("Please enter 1 to create call assignments, enter 0 to stop:");
+            if (!int.TryParse(Console.ReadLine(), out int _numChoice))
+                throw new BlInvalidValueException("Invalid input");
+            choice = (numChoice != 0);
+        }
+        BO.Call call = new BO.Call
+        {
+            CallId = id,
+            TypeOfCall = (BO.TypeOfCall)typeOfCall,
+            Description = description,
+            CallAddress = address,
+            Latitude = latitude,
+            Longitude = longtitude,
+            OpeningTime = openingTime,
+            MaxTime = nullableMaxTime,
+            CallStatus = (BO.CallStatus)callStatus,
+            CallAssigmentList = callAssignments
+        };
     }
 }
 

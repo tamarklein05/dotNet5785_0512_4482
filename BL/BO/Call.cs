@@ -4,16 +4,16 @@ namespace BO;
 
 public class Call
 {
-    public int callId { get; init; }
-    public TypeOfCall typeOfCall { get; init; }
-    public string? description { get; set; }
-    public string callAdress { get; set; }
-    public double latitude { get; set; }
-    public double longitude { get; set; }
-    public DateTime openingTime { get; init; }
-    public DateTime? maxTime { get; set; }
-    public CallStatus callStatus { get; set; }
-    public List <BO.CallAssignInList>? callAssigmentList { get; set; }
+    public int CallId { get; init; }
+    public TypeOfCall TypeOfCall { get; init; }
+    public string? Description { get; set; }
+    public string CallAddress { get; set; }
+    public double Latitude { get; set; }
+    public double Longitude { get; set; }
+    public DateTime OpeningTime { get; init; }
+    public DateTime? MaxTime { get; set; }
+    public CallStatus CallStatus { get; set; }
+    public List <BO.CallAssignInList>? CallAssigmentList { get; set; }
     public override string ToString() => this.ToStringProperty();
 
 }

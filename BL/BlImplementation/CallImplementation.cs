@@ -84,26 +84,26 @@ internal class CallImplementation : BlApi.ICall
             var assignments = _dal.Assignment.ReadAll(a => a.CallId == callId)
                 .Select(a => new BO.CallAssignInList
                 {
-                    volunteerId = a.VolunteerId,
-                    volunteerName = CallManager.GetVolunteerNameByAssignmentId(a.Id),
-                    entryTime = a.EntryTime,
-                    endTime = a.EndTime,
-                    terminationStatus = (BO.TerminationStatus?)a.TypeOfEnd
+                    VolunteerId = a.VolunteerId,
+                    VolunteerName = CallManager.GetVolunteerNameByAssignmentId(a.Id),
+                    EntryTime = a.EntryTime,
+                    EndTime = a.EndTime,
+                    TerminationStatus = (BO.TerminationStatus?)a.TypeOfEnd
                 }).ToList();
 
 
             return new BO.Call
             {
-                callId = call.Id,
-                typeOfCall = (BO.TypeOfCall)call.TypeOfCall,
-                description = call.Description,
-                callAdress = call.Adress,
-                latitude = call.Latitude,
-                longitude = call.Longtitude,
-                openingTime = call.OpeningTime,
-                maxTime = call.MaxTime,
-                callStatus = CallManager.CalculateCallStatus(call),
-                callAssigmentList = assignments
+                CallId = call.Id,
+                TypeOfCall = (BO.TypeOfCall)call.TypeOfCall,
+                Description = call.Description,
+                CallAddress = call.Adress,
+                Latitude = call.Latitude,
+                Longitude = call.Longtitude,
+                OpeningTime = call.OpeningTime,
+                MaxTime = call.MaxTime,
+                CallStatus = CallManager.CalculateCallStatus(call),
+                CallAssigmentList = assignments
 
             };
         }
@@ -117,15 +117,15 @@ internal class CallImplementation : BlApi.ICall
         try
         {
             // Validate the address and update latitude and longitude
-            if (!Tools.isValidAddress(call.callAdress))
+            if (!Tools.isValidAddress(call.CallAddress))
             {
                 throw new BlInvalidValueException("Invalid address.");
             }
-            (double, double) coordinates = Tools.GeocodeAddress(call.callAdress);
-            call.latitude = coordinates.Item1;
-            call.longitude = coordinates.Item2;
+            (double, double) coordinates = Tools.GeocodeAddress(call.CallAddress);
+            call.Latitude = coordinates.Item1;
+            call.Longitude = coordinates.Item2;
 
-            if (!CallManager.isValidMaxTime(call.maxTime))
+            if (!CallManager.isValidMaxTime(call.MaxTime))
             {
                 throw new BlInvalidValueException("Invalid Maximum time.");
             }
@@ -133,14 +133,14 @@ internal class CallImplementation : BlApi.ICall
             // Create a DO.Call object from BO.Call
             var doCall = new DO.Call
             {
-                Id = call.callId,
-                TypeOfCall = (DO.TypeOfCall)call.typeOfCall,
-                Description = call.description,
-                Adress = call.callAdress,
-                Latitude = call.latitude,
-                Longtitude = call.longitude,
-                OpeningTime = call.openingTime,
-                MaxTime = call.maxTime
+                Id = call.CallId,
+                TypeOfCall = (DO.TypeOfCall)call.TypeOfCall,
+                Description = call.Description,
+                Adress = call.CallAddress,
+                Latitude = call.Latitude,
+                Longtitude = call.Longitude,
+                OpeningTime = call.OpeningTime,
+                MaxTime = call.MaxTime
             };
 
             try
@@ -151,7 +151,7 @@ internal class CallImplementation : BlApi.ICall
             catch (DO.DalDoesNotExistException ex)
             {
                 // Rethrow a suitable exception towards the display layer
-                throw new BlDoesNotExistException($"Call with ID {call.callId} not found.", ex);
+                throw new BlDoesNotExistException($"Call with ID {call.CallId} not found.", ex);
             }
         }
         catch (BlInvalidValueException ex)
@@ -186,28 +186,28 @@ internal class CallImplementation : BlApi.ICall
         try
         {
             // Validate the address and update latitude and longitude
-            if (!Tools.isValidAddress(call.callAdress))
+            if (!Tools.isValidAddress(call.CallAddress))
             {
                 throw new BlInvalidValueException("Invalid address.");
             }
-            (double, double) coordinates = Tools.GeocodeAddress(call.callAdress);
-            call.latitude = coordinates.Item1;
-            call.longitude = coordinates.Item2;
+            (double, double) coordinates = Tools.GeocodeAddress(call.CallAddress);
+            call.Latitude = coordinates.Item1;
+            call.Longitude = coordinates.Item2;
 
-            if (!CallManager.isValidMaxTime(call.maxTime))
+            if (!CallManager.isValidMaxTime(call.MaxTime))
             {
                 throw new BlInvalidValueException("Invalid Maximum time.");
             }
             var newCall = new DO.Call
             {
-                Id = call.callId,
-                TypeOfCall = (DO.TypeOfCall)call.typeOfCall,
-                Description = call.description,
-                Adress = call.callAdress,
-                Latitude = call.latitude,
-                Longtitude = call.longitude,
-                OpeningTime = call.openingTime,
-                MaxTime = call.maxTime
+                Id = call.CallId,
+                TypeOfCall = (DO.TypeOfCall)call.TypeOfCall,
+                Description = call.Description,
+                Adress = call.CallAddress,
+                Latitude = call.Latitude,
+                Longtitude = call.Longitude,
+                OpeningTime = call.OpeningTime,
+                MaxTime = call.MaxTime
             };
             _dal.Call.Create(newCall);
         }
