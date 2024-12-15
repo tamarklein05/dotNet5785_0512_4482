@@ -14,7 +14,7 @@ public interface ICall
     IEnumerable<BO.ClosedCallInList> listOfClosedCalls (int volunteerId, TypeOfCall? filterByproperty, BO.ClosedCallInListProperties? sortByproperty);
     IEnumerable<BO.OpenCallInList> listOfOpenCalls(int volunteerId, TypeOfCall? filterByProperty, BO.OpenCallInListProperties? sortByproperty);
     void endedCallUpdate(int volunteerId, int assignmentId);
-    void canceledCallUpdate(int id, int assignmentId);
+    void canceledCallUpdate(int volunteerId, int assignmentId);
     void chosenCall(int id, int callId);
 
 

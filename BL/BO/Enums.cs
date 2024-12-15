@@ -124,3 +124,13 @@ public enum CallSubMenu
     ListOfOpenCalls,
 
 };
+public enum AdminSunMenu
+{
+    Exit,
+    ClockRequest,
+    IncrementClock,
+    RiskRangeTimeRequirement,
+    RiskRangeTimeDefinition,
+    DatabaseReset,
+    DatabaseInitialization
+};
