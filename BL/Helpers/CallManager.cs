@@ -97,6 +97,6 @@ internal static class CallManager
             return BO.CurrentStatus.Treatment;
         }
 
-        throw new NotImplementedException("The call isn't in treatment at all");
+        throw new BlNotImplementedException("The call isn't in treatment at all");
     }
 }

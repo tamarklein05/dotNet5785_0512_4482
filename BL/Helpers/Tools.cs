@@ -1,4 +1,5 @@
 ﻿
+using BO;
 using Newtonsoft.Json.Linq;
 using System.Net.Mail;
 using System.Security.Cryptography;
@@ -41,7 +42,7 @@ internal static class Tools
 
             if (json["status"].ToString() != "OK")
             {
-                throw new ArgumentException("Invalid address or unable to geocode address.");
+                throw new BlInvalidValueException("Invalid address or unable to geocode address.");
             }
 
             double latitude = (double)json["results"][0]["geometry"]["location"]["lat"];

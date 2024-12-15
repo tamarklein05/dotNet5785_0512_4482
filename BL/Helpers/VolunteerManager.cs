@@ -3,6 +3,7 @@ using DalApi;
 using Newtonsoft.Json.Linq;
 using System.Net.Mail;
 using System.Text.RegularExpressions;
+using BO;
 
 internal static class VolunteerManager
 {
@@ -54,19 +55,19 @@ internal static class VolunteerManager
     internal static bool VolunteerformatValidation(BO.Volunteer volunteer)
     {
         if(!isValidId(volunteer.Id))
-            throw new FormatException ("Id format is unvalid");
+            throw new BlFormatException ("Id format is unvalid");
         if(!isValidPhoneNumber(volunteer.phoneNumber))
-            throw new FormatException("Phone Number format is unvalid");
+            throw new BlFormatException("Phone Number format is unvalid");
         if (!isValidEmail(volunteer.email))
-            throw new FormatException("Email format is unvalid");
+            throw new BlFormatException("Email format is unvalid");
         if(!isValidPassword(volunteer.password))
-            throw new FormatException("Password format is unvalid");
+            throw new BlFormatException("Password format is unvalid");
         return true;
     }
     internal static bool VolunteerLogicValidation(BO.Volunteer volunteer)
     {
         if (!Tools.isValidAddress(volunteer.address))
-             throw new FormatException("address doesn't exists");
+             throw new BlLogicException("address doesn't exists");
         if(!isValidMaxDistance(volunteer.maxDistance,volunteer.address,))
         return true;
     }

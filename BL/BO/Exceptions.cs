@@ -40,3 +40,24 @@ public class BlUnauthorizedAccessException : Exception
     public BlUnauthorizedAccessException(string message, Exception innerException)
             : base(message, innerException) { }
 }
+[Serializable]
+public class BlNotImplementedException : Exception
+{
+    public BlNotImplementedException(string? message) : base(message) { }
+    public BlNotImplementedException(string message, Exception innerException)
+            : base(message, innerException) { }
+}
+[Serializable]
+public class BlFormatException : Exception
+{
+    public BlFormatException(string? message) : base(message) { }
+    public BlFormatException(string message, Exception innerException)
+            : base(message, innerException) { }
+}
+[Serializable]
+public class BlLogicException : Exception
+{
+    public BlLogicException(string? message) : base(message) { }
+    public BlLogicException(string message, Exception innerException)
+            : base(message, innerException) { }
+}
