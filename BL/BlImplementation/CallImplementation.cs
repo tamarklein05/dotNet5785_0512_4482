@@ -109,7 +109,7 @@ internal class CallImplementation : BlApi.ICall
         }
         catch (BlDoesNotExistException ex)
         {
-            throw new BlInvalidOperationException("An error occurred while fetching call details.", ex);
+            throw new BlDoesNotExistException("An error occurred while fetching call details.", ex);
         }
     }
     public void updateCall(BO.Call call)
@@ -165,31 +165,20 @@ internal class CallImplementation : BlApi.ICall
     }
     public void deleteCall(int id)
     {
+        var call = _dal.Call.Read(id) ?? throw new BlDoesNotExistException("Call not found.");
+        var callStatusIsOpen = _dal.Call.ReadAll().Any(call =>
+            _dal.Assignment.Read(a => a.CallId == id && CallManager.CalculateCallStatus(call) == BO.CallStatus.Open) != null);
+        var neverWasAssigned = _dal.Assignment.ReadAll().Any(assignment =>
+        _dal.Assignment.Read(a => a.CallId == id) == null);
+        if (!neverWasAssigned || !callStatusIsOpen)
+            throw new BlInvalidOperationException("Cannot delete call that isn't currently open or never was assigned");
         try
         {
-            var call = _dal.Call.Read(id) ?? throw new BlDoesNotExistException("Call not found.");
-            var callStatusIsOpen = _dal.Call.ReadAll().Any(call =>
-                _dal.Assignment.Read(a => a.CallId == id && CallManager.CalculateCallStatus(call) == BO.CallStatus.Open) != null);
-            var neverWasAssigned = _dal.Assignment.ReadAll().Any(assignment =>
-            _dal.Assignment.Read(a => a.CallId == id) == null);
-            if (!neverWasAssigned || !callStatusIsOpen)
-                throw new BlInvalidOperationException("Cannot delete call that isn't currently open or never was assigned");
-            try
-            {
-                _dal.Call.Delete(id);
-            }
-            catch (DO.DalDoesNotExistException ex)
-            {
-                throw new BlInvalidOperationException("Failed to delete call.", ex);
-            }
+            _dal.Call.Delete(id);
         }
-        catch (BlDoesNotExistException ex)
+        catch (DO.DalDoesNotExistException ex)
         {
-            throw new BlInvalidOperationException("An unexpected error occurred while deleting the call.", ex);
-        }
-        catch (BlInvalidOperationException ex)
-        {
-            throw new BlInvalidOperationException(ex.Message);
+            throw new BlDoesNotExistException("Failed to delete call.", ex);
         }
     }
     public void addCall(BO.Call call)
@@ -224,9 +213,12 @@ internal class CallImplementation : BlApi.ICall
         }
         catch (BlInvalidValueException ex)
         {
+            throw new BlInvalidValueException("Failed to create call.", ex);
+        }
+        catch (BlInvalidOperationException ex)
+        {
             throw new BlInvalidOperationException("Failed to create call.", ex);
         }
-
     }
     public IEnumerable<BO.ClosedCallInList> listOfClosedCalls(int volunteerId, BO.TypeOfCall? filterByProperty, BO.ClosedCallInListProperties? sortByproperty)
     {
@@ -336,19 +328,9 @@ internal class CallImplementation : BlApi.ICall
             // Attempt to update the assignment in the data layer
             _dal.Assignment.Update(newAssignment);
         }
-        catch (BlDoesNotExistException ex)
+        catch (DO.DalAlreadyExistsException ex)
         {
-            // Rethrow a suitable exception towards the display layer
-            throw new BlDoesNotExistException("Failed to create assignment.", ex);
-        }
-        catch (BlUnauthorizedAccessException ex)
-        {
-            throw new BlUnauthorizedAccessException("Volunteer does not have permission to end this assignment.");
-        }
-        catch (BlInvalidOperationException ex)
-        {
-            // Rethrow a suitable exception towards the display layer
-            throw new BlInvalidOperationException("Failed to create assignment.", ex);
+            throw new BlAlreadyExistsException("Failed to update assignment.", ex);
         }
     }
     public void canceledCallUpdate(int volunteerId, int assignmentId)
@@ -386,75 +368,50 @@ internal class CallImplementation : BlApi.ICall
         catch (DO.DalDoesNotExistException ex)
         {
             // Rethrow a suitable exception towards the display layer
-            throw new BlDoesNotExistException($"Assignment with ID {assignmentId} not found.", ex);
-        }
-        catch (BlDoesNotExistException ex)
-        {
-            // Rethrow a suitable exception towards the display layer
-            throw new BlDoesNotExistException("Failed to create assignment.");
-        }
-        catch (BlInvalidOperationException ex)
-        {
-            // Rethrow a suitable exception towards the display layer
-            throw new BlInvalidOperationException("Failed to create assignment.", ex);
-        }
-        catch (BlUnauthorizedAccessException ex)
-        {
-            throw new BlUnauthorizedAccessException("Volunteer does not have permission to end this assignment.");
+            throw new BlDoesNotExistException($"Failed to update assignment.", ex);
         }
     }
     public void chosenCall(int volunteerId, int callId)
     {
+        // Fetch the call from the data layer
+        var call = _dal.Call.Read(callId);
+        if (call == null)
+        {
+            throw new BlDoesNotExistException($"Call with ID {callId} not found.");
+        }
+
+        // Check if the call has expired
+        if (call.MaxTime.HasValue && call.MaxTime.Value < ClockManager.Now)
+        {
+            throw new BlInvalidOperationException("Cannot handle an expired call.");
+        }
+
+        // Check if the call is already being handled
+        var openAssignments = _dal.Assignment.ReadAll(a => a.CallId == callId && !a.EndTime.HasValue && !a.TypeOfEnd.HasValue);
+        if (openAssignments.Any())
+        {
+            throw new BlInvalidOperationException("Call is already being handled by another volunteer.");
+        }
+
+        // Create a new assignment entity
+        var newAssignment = new DO.Assignment
+        {
+            Id = _dal.Config.NextAssignmentId,
+            CallId = callId,
+            VolunteerId = volunteerId,
+            EntryTime = ClockManager.Now,
+            EndTime = null,
+            TypeOfEnd = null
+        };
+
         try
         {
-            // Fetch the call from the data layer
-            var call = _dal.Call.Read(callId);
-            if (call == null)
-            {
-                throw new BlDoesNotExistException($"Call with ID {callId} not found.");
-            }
-
-            // Check if the call has expired
-            if (call.MaxTime.HasValue && call.MaxTime.Value < ClockManager.Now)
-            {
-                throw new BlInvalidOperationException("Cannot handle an expired call.");
-            }
-
-            // Check if the call is already being handled
-            var openAssignments = _dal.Assignment.ReadAll(a => a.CallId == callId && !a.EndTime.HasValue && !a.TypeOfEnd.HasValue);
-            if (openAssignments.Any())
-            {
-                throw new BlInvalidOperationException("Call is already being handled by another volunteer.");
-            }
-
-            // Create a new assignment entity
-            var newAssignment = new DO.Assignment
-            {
-                Id = _dal.Config.NextAssignmentId,
-                CallId = callId,
-                VolunteerId = volunteerId,
-                EntryTime = ClockManager.Now,
-                EndTime = null,
-                TypeOfEnd = null
-            };
-
-            try
-            {
-                // Attempt to add the new assignment to the data layer
-                _dal.Assignment.Create(newAssignment);
-            }
-            catch (DO.DalAlreadyExistsException ex)
-            {
-                throw new BlAlreadyExistsException("Failed to create call.", ex);
-            }
+            // Attempt to add the new assignment to the data layer
+            _dal.Assignment.Create(newAssignment);
         }
-        catch (BlDoesNotExistException ex)
+        catch (DO.DalAlreadyExistsException ex)
         {
-            throw new BlDoesNotExistException("Failed to create call.", ex);
-        }
-        catch (BlInvalidOperationException ex)
-        {
-            throw new BlInvalidOperationException("Failed to create call.", ex);
+            throw new BlAlreadyExistsException("Failed to create call.", ex);
         }
     }
 }

@@ -51,7 +51,6 @@ internal static class Tools
             return (latitude, longitude);
         }
     }
-    
     private static double CalculateAirDistance(string address1, string address2)
     {
         // Simulate geocoding logic to convert addresses to latitude and longitude
@@ -97,7 +96,7 @@ internal static class Tools
 
             if (json["status"].ToString() != "OK")
             {
-                throw new ArgumentException("Invalid addresses or unable to calculate walking distance.");
+                throw new BlInvalidValueException("Invalid addresses or unable to calculate walking distance.");
             }
 
             double distanceMeters = (double)json["routes"][0]["legs"][0]["distance"]["value"];
@@ -125,13 +124,13 @@ internal static class Tools
 
             if (json["status"].ToString() != "OK")
             {
-                throw new ArgumentException("Invalid addresses or unable to calculate distance.");
+                throw new BlInvalidValueException("Invalid addresses or unable to calculate distance.");
             }
 
             JToken element = json["rows"][0]["elements"][0];
             if (element["status"].ToString() != "OK")
             {
-                throw new ArgumentException("Unable to calculate driving distance between the provided addresses.");
+                throw new BlInvalidOperationException("Unable to calculate driving distance between the provided addresses.");
             }
 
             double distanceInMeters = (double)element["distance"]["value"];
@@ -151,7 +150,7 @@ internal static class Tools
             case DO.TypeOfDistance.DrivingDistance:
                 return CalculateDrivingDistance(volunteerAdress, callAdress);
             default:
-                throw new ArgumentException("Invalid type of distance.");
+                return CalculateAirDistance(volunteerAdress, callAdress);
         }
     }
     private static double DegreesToRadians(double degrees)
@@ -162,7 +161,7 @@ internal static class Tools
     {
         if (string.IsNullOrWhiteSpace(address))
         {
-            throw new ArgumentException("Address cannot be null, empty, or whitespace.");
+            throw new BlInvalidValueException("Address cannot be null, empty, or whitespace.");
         }
 
         string apiKey = $"AIzaSyDcQ2plHZNO6Lw-D1SsBeZXgXB0qF7qbhA";
@@ -175,7 +174,7 @@ internal static class Tools
 
             if (!response.IsSuccessStatusCode)
             {
-                throw new Exception($"Error connecting to Google Maps API: {response.StatusCode}");
+                throw new BlInvalidOperationException($"Error connecting to Google Maps API: {response.StatusCode}");
             }
 
             string responseBody = response.Content.ReadAsStringAsync().Result;
@@ -187,11 +186,11 @@ internal static class Tools
             {
                 if (status == "ZERO_RESULTS")
                 {
-                    throw new ArgumentException("Address not found.");
+                    throw new BlDoesNotExistException("Address not found.");
                 }
                 else
                 {
-                    throw new Exception($"Error from Google Maps API: {status}");
+                    throw new BlInvalidOperationException($"Error from Google Maps API: {status}");
                 }
             }
 
