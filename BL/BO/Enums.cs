@@ -98,7 +98,7 @@ public enum Menu
     Call,
     Admin
 };
-public enum SubMenu
+public enum VolunteerSubMenu
 {
     Exit,
     Create,
@@ -106,6 +106,21 @@ public enum SubMenu
     ReadAll,
     Update,
     Delete,
-    DeleteAll
+    Login
 };
+public enum CallSubMenu
+{
+    Exit,
+    Create,
+    Read,
+    ReadAll,
+    Update,
+    Delete,
+    EndedCallUpdate,
+    CanceledCallUpdate,
+    ChosenCall,
+    GetCallsByStatus,
+    ListOfClosedCalls,
+    ListOfOpenCalls,
 
+};

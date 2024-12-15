@@ -89,7 +89,7 @@ internal class Program
     {
         try
         {
-            SubMenu choice;
+            CallSubMenu choice;
             bool exit = false;
             while (exit == false)
             {
@@ -104,31 +104,31 @@ internal class Program
                 Console.Write("Please choose an option:");
                 if (!int.TryParse(Console.ReadLine(), out int numChoice))
                     throw new InvalidInputException("Invalid choice");
-                choice = (SubMenu)numChoice;
+                choice = (CallSubMenu)numChoice;
                 switch (choice)
                 {
-                    case SubMenu.Create:
+                    case CallSubMenu.Create:
                         createVolunteer();
                         break;
-                    case SubMenu.Read:
+                    case CallSubMenu.Read:
                         readVolunteer();
                         break;
-                    case SubMenu.ReadAll:
+                    case CallSubMenu.ReadAll:
                         displayVolunteer();
                         break;
-                    case SubMenu.Update:
+                    case CallSubMenu.Update:
                         updateVolunteer();
                         break;
-                    case SubMenu.Delete:
+                    case CallSubMenu.Delete:
                         Console.WriteLine("Please enter a volunteer id:");
                         if (!int.TryParse(Console.ReadLine(), out int id))
                             throw new InvalidInputException("Id is invalid!");
                         s_dal.Volunteer.Delete(id);
                         break;
-                    case SubMenu.DeleteAll:
+                    case CallSubMenu.DeleteAll:
                         s_dal.Volunteer.DeleteAll();
                         break;
-                    case SubMenu.Exit:
+                    case CallSubMenu.Exit:
                         exit = true;
                         break;
                     default:
@@ -151,7 +151,7 @@ internal class Program
     {
         try
         {
-            SubMenu choice;
+            CallSubMenu choice;
             bool exit = false;
             while (exit == false)
             {
@@ -168,30 +168,30 @@ internal class Program
                 if (!int.TryParse(Console.ReadLine(), out int numChoice))
                     throw new InvalidInputException("Invalid choice");
 
-                choice = (SubMenu)numChoice;
+                choice = (CallSubMenu)numChoice;
                 switch (choice)
                 {
-                    case SubMenu.Create:
+                    case CallSubMenu.Create:
                         createCall();
                         break;
-                    case SubMenu.Read:
+                    case CallSubMenu.Read:
                         readCall();
                         break;
-                    case SubMenu.ReadAll:
+                    case CallSubMenu.ReadAll:
                         Console.WriteLine(s_dal.Call.ReadAll());
                         break;
-                    case SubMenu.Update:
+                    case CallSubMenu.Update:
                         updateCall();
                         break;
-                    case SubMenu.Delete:
+                    case CallSubMenu.Delete:
                         Console.WriteLine("Please enter a volunteer id:");
                         if (!int.TryParse(Console.ReadLine(), out int id))
                             throw new InvalidInputException("Id is invalid!");
                         break;
-                    case SubMenu.DeleteAll:
+                    case CallSubMenu.DeleteAll:
                         s_dal.Call.DeleteAll();
                         break;
-                    case SubMenu.Exit:
+                    case CallSubMenu.Exit:
                         exit = true;
                         break;
                     default:
@@ -214,7 +214,7 @@ internal class Program
     {
         try
         {
-            SubMenu choice;
+            CallSubMenu choice;
             bool exit = false;
             while (exit == false)
             {
@@ -230,30 +230,30 @@ internal class Program
 
                 if (!int.TryParse(Console.ReadLine(), out int numChoice))
                     throw new InvalidInputException("Invalid choice");
-                choice = (SubMenu)numChoice;
+                choice = (CallSubMenu)numChoice;
                 switch (choice)
                 {
-                    case SubMenu.Create:
+                    case CallSubMenu.Create:
                         createAssignment();
                         break;
-                    case SubMenu.Read:
+                    case CallSubMenu.Read:
                         readAssignment();
                         break;
-                    case SubMenu.ReadAll:
+                    case CallSubMenu.ReadAll:
                         Console.WriteLine(s_dal.Assignment.ReadAll());
                         break;
-                    case SubMenu.Update:
+                    case CallSubMenu.Update:
                         updateAssignment();
                         break;
-                    case SubMenu.Delete:
+                    case CallSubMenu.Delete:
                         Console.WriteLine("Please enter an Assignment id:");
                         int id = int.Parse(Console.ReadLine());
                         s_dal.Assignment.Delete(id);
                         break;
-                    case SubMenu.DeleteAll:
+                    case CallSubMenu.DeleteAll:
                         s_dal.Assignment.DeleteAll();
                         break;
-                    case SubMenu.Exit:
+                    case CallSubMenu.Exit:
                         exit = true;
                         break;
                     default:

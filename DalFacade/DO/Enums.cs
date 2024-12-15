@@ -29,7 +29,7 @@ public enum Menu
 /// <summary>
 /// Enum representing the sub-menu options.
 /// </summary>
-public enum SubMenu
+public enum CallSubMenu
 {
     Exit,
     Create,
