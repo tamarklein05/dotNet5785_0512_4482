@@ -23,10 +23,14 @@ internal static class CallManager
     }
     internal static BO.CallStatus CalculateCallStatus(DO.Call call)
     {
-        var lastAssignment = s_dal.Assignment.ReadAll().Where(a => a.CallId == call.Id).OrderByDescending(a => a.EntryTime).FirstOrDefault();
+        var assignments =
+              from assignment in s_dal.Assignment.ReadAll()
+              where assignment.CallId == call.Id
+              orderby assignment.EntryTime descending
+              select assignment;
+        var lastAssignment = assignments.FirstOrDefault();
         var isInCare = lastAssignment != null && !lastAssignment.EndTime.HasValue;
         var isExpired = call.MaxTime.HasValue && call.MaxTime.Value < ClockManager.Now;
-
         if (isInCare)
         {
             if (call.MaxTime.HasValue && call.MaxTime.Value - ClockManager.Now <= s_dal.Config.RiskRange)
@@ -73,11 +77,13 @@ internal static class CallManager
     }
     internal static BO.CurrentStatus CalculateCurrentStatus(DO.Call call)
     {
-        var lastAssignment = s_dal.Assignment.ReadAll()
-            .Where(a => a.CallId == call.Id)
-            .OrderByDescending(a => a.EntryTime)
-            .FirstOrDefault();
+            var assignments =
+               from assignment in s_dal.Assignment.ReadAll()
+               where assignment.CallId== call.Id
+               orderby assignment.EntryTime descending
+               select assignment;
 
+        var lastAssignment = assignments.FirstOrDefault();
         var isInCare = lastAssignment != null && !lastAssignment.EndTime.HasValue;
 
         if (isInCare)

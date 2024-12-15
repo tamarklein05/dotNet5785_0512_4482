@@ -78,30 +78,39 @@ internal class CallImplementation : BlApi.ICall
         {
             throw new KeyNotFoundException($"Call with ID {callId} not found.");
         }
-
-        var assignments = _dal.Assignment.ReadAll(a => a.CallId == callId)
-            .Select(a => new BO.CallAssignInList
-            {
-                volunteerId = a.VolunteerId,
-                volunteerName = CallManager.GetVolunteerNameByAssignmentId(a.Id),
-                entryTime = a.EntryTime,
-                endTime = a.EndTime,
-                terminationStatus = (BO.TerminationStatus?)a.TypeOfEnd
-            }).ToList();
-
-        return new BO.Call
+        try
         {
-            callId = call.Id,
-            typeOfCall = (BO.TypeOfCall)call.TypeOfCall,
-            description = call.Description,
-            callAdress = call.Adress,
-            latitude = call.Latitude,
-            longitude = call.Longtitude,
-            openingTime = call.OpeningTime,
-            maxTime = call.MaxTime,
-            callStatus = CallManager.CalculateCallStatus(call),
-            callAssigmentList = assignments
-        };
+            var assignments = _dal.Assignment.ReadAll(a => a.CallId == callId)
+                .Select(a => new BO.CallAssignInList
+                {
+                    volunteerId = a.VolunteerId,
+                    volunteerName = CallManager.GetVolunteerNameByAssignmentId(a.Id),
+                    entryTime = a.EntryTime,
+                    endTime = a.EndTime,
+                    terminationStatus = (BO.TerminationStatus?)a.TypeOfEnd
+                }).ToList();
+
+
+            return new BO.Call
+            {
+                callId = call.Id,
+                typeOfCall = (BO.TypeOfCall)call.TypeOfCall,
+                description = call.Description,
+                callAdress = call.Adress,
+                latitude = call.Latitude,
+                longitude = call.Longtitude,
+                openingTime = call.OpeningTime,
+                maxTime = call.MaxTime,
+                callStatus = CallManager.CalculateCallStatus(call),
+                callAssigmentList = assignments
+
+            };
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+       
     }
     public void updateCall(BO.Call call)
     {

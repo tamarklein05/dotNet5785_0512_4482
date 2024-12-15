@@ -9,25 +9,48 @@ internal static class VolunteerManager
     private static IDal s_dal = Factory.Get;
     internal static int getTreatedCallsCount(int id)
     {
-        return s_dal.Assignment.ReadAll().Where(a => a.VolunteerId == id && a.TypeOfEnd == DO.TerminationStatus.Treated).Count();
+        var assignments=
+            from assignment in s_dal.Assignment.ReadAll()
+            where assignment.VolunteerId == id && assignment.TypeOfEnd == DO.TerminationStatus.Treated
+            select assignment;
+        var callCount = assignments.Count();
+        return callCount; 
     }
 
     internal static int getCanceledCallsCount(int id)
     {
-        return s_dal.Assignment.ReadAll().Where(a => a.VolunteerId == id && (a.TypeOfEnd == DO.TerminationStatus.SelfCancel || a.TypeOfEnd == DO.TerminationStatus.ManagerCancel)).Count();
+        var assignments =
+            from assignment in s_dal.Assignment.ReadAll()
+            where assignment.VolunteerId == id && assignment.TypeOfEnd == DO.TerminationStatus.SelfCancel
+            select assignment;
+        var callCount = assignments.Count();
+        return callCount;
+       
     }
 
     internal static int getExpiredCallsCount(int id)
     {
-        return s_dal.Assignment.ReadAll().Where(a => a.VolunteerId == id && a.TypeOfEnd == DO.TerminationStatus.Expired).Count();
+        var assignments =
+            from assignment in s_dal.Assignment.ReadAll()
+            where assignment.VolunteerId == id && assignment.TypeOfEnd == DO.TerminationStatus.Expired
+            select assignment;
+        var callCount = assignments.Count();
+        return callCount;
     }
     internal static int getCurrentCallId(int id)
     {
-        return s_dal.Assignment.ReadAll().Where(a => a.VolunteerId == id && a.TypeOfEnd == null).FirstOrDefault().CallId
-            ?? throw new Exception("No current call found"); // TODO: Create a custom exception
+        var assignment = s_dal.Assignment.ReadAll()
+       .Where(a => a.VolunteerId == id && a.TypeOfEnd == null)
+       .FirstOrDefault();
 
+        if (assignment == null)
+        {
+            throw new Exception("No current call found");
+        }
+
+        return assignment.CallId;
     }
-  
+
     internal static bool VolunteerformatValidation(BO.Volunteer volunteer)
     {
         if(!isValidId(volunteer.Id))
