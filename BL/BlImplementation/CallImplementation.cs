@@ -41,35 +41,35 @@ internal class CallImplementation : BlApi.ICall
                           {
                               assignmentId = lastAssignment == null ? null : lastAssignment.Id,
                               callId = call.Id,
-                              typeOfCall = (BO.TypeOfCall)call.CallType,
-                              entryTime = call.CreateTime,
-                              timeUntilEnd = call.Deadline - DateTime.Now,
+                              typeOfCall = (BO.TypeOfCall)call.TypeOfCall,
+                              entryTime = call.OpeningTime,
+                              timeUntilEnd = call.MaxTime - DateTime.Now,
                               lastVolunteer = lastAssignment == null ? null : _dal.Volunteer.Read(lastAssignment.VolunteerId)?.Name,
-                              totalCallTime = lastAssignment == null ? null : lastAssignment.EndTime - call.CreateTime,
+                              totalCallTime = lastAssignment == null ? null : lastAssignment.EndTime - call.OpeningTime,
                               status = CallManager.CalculateCallStatus(call),
                               totalAssignments = _dal.Assignment.ReadAll(item => item.CallId == call.Id).Count()
                           };
 
         callsInList = filterByProperty switch
         {
-            BO.CallInListProperties.typeOfCall => callsInList.Where(call => call.CallType == (BO.TypeOfCall?)obj),
-            BO.CallInListProperties.timeUntilEnd => callsInList.Where(call => call.RemainingTime == (TimeSpan?)obj),
-            BO.CallInListProperties.lastVolunteer => callsInList.Where(call => call.LastVolunteerName == (string?)obj),
-            BO.CallInListProperties.totalCallTime => callsInList.Where(call => call.Duration == (TimeSpan?)obj),
-            BO.CallInListProperties.status => callsInList.Where(call => call.Status == (BO.CallStatus?)obj),
-            BO.CallInListProperties.totalOfAssinments => callsInList.Where(call => call.NumOfAssignments == (int?)obj),
+            BO.CallInListProperties.typeOfCall => callsInList.Where(call => call.typeOfCall == (BO.TypeOfCall?)obj),
+            BO.CallInListProperties.timeUntilEnd => callsInList.Where(call => call.timeUntilEnd == (TimeSpan?)obj),
+            BO.CallInListProperties.lastVolunteer => callsInList.Where(call => call.lastVolunteer == (string?)obj),
+            BO.CallInListProperties.totalCallTime => callsInList.Where(call => call.totalCallTime == (TimeSpan?)obj),
+            BO.CallInListProperties.status => callsInList.Where(call => call.status == (BO.CallStatus?)obj),
+            BO.CallInListProperties.totalOfAssinments => callsInList.Where(call => call.totalAssignments == (int?)obj),
             _ => callsInList
         };
 
         callsInList = sortByproperty switch
         {
-            BO.CallInListProperties.callId => callsInList.OrderBy(call => call.Id),
-            BO.CallInListProperties.entryTime => callsInList.OrderBy(call => call.CreateTime),
-            BO.CallInListProperties.timeUntilEnd => callsInList.OrderBy(call => call.RemainingTime),
-            BO.CallInListProperties.lastVolunteer => callsInList.OrderBy(call => call.LastVolunteerName),
-            BO.CallInListProperties.totalCallTime => callsInList.OrderBy(call => call.Duration),
-            BO.CallInListProperties.totalOfAssinments => callsInList.OrderBy(call => call.NumOfAssignments),
-            _ => callsInList.OrderBy(call => call.CallId),
+            BO.CallInListProperties.callId => callsInList.OrderBy(call => call.callId),
+            BO.CallInListProperties.entryTime => callsInList.OrderBy(call => call.entryTime),
+            BO.CallInListProperties.timeUntilEnd => callsInList.OrderBy(call => call.timeUntilEnd),
+            BO.CallInListProperties.lastVolunteer => callsInList.OrderBy(call => call.lastVolunteer),
+            BO.CallInListProperties.totalCallTime => callsInList.OrderBy(call => call.totalCallTime),
+            BO.CallInListProperties.totalOfAssinments => callsInList.OrderBy(call => call.totalAssignments),
+            _ => callsInList.OrderBy(call => call.callId),
         };
 
         return callsInList;

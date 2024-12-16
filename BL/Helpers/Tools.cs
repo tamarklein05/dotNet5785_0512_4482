@@ -13,19 +13,21 @@ internal static class Tools
         if (t == null)
             return "null";
 
-        string result = "";
+        StringBuilder result = new StringBuilder();
         foreach (var prop in t.GetType().GetProperties())
         {
+            var value = prop.GetValue(t);
             if (prop.PropertyType.IsPrimitive == false && prop.PropertyType != typeof(string))
             {
-                result += $"{prop.Name}:\n{ToStringProperty(prop.GetValue(t))}";
+                result.AppendLine($"{prop.Name}:");
+                result.AppendLine(ToStringProperty(value));
             }
             else
             {
-                result += $"{prop.Name}: {prop.GetValue(t)}\n";
+                result.AppendLine($"{prop.Name}: {value}");
             }
         }
-        return result;
+        return result.ToString();
     }
     internal static bool isValidAddress(string address)
     {

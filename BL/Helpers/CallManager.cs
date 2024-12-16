@@ -164,7 +164,7 @@ internal static class CallManager
             throw new Exception("An error occurred while processing the geocode response.", ex);
         }
     }
-    internal static double CalculateAirDistance(string address1, string address2)
+    private static double CalculateAirDistance(string address1, string address2)
     {
         if (string.IsNullOrWhiteSpace(address1))
         {
@@ -226,7 +226,7 @@ internal static class CallManager
             throw new Exception("An error occurred while processing the distance response.", ex);
         }
     }
-    internal static int CalculateWalkingDistance(string address1, string address2)
+    private static int CalculateWalkingDistance(string address1, string address2)
     {
         if (string.IsNullOrWhiteSpace(address1) || string.IsNullOrWhiteSpace(address2))
         {
@@ -392,5 +392,13 @@ internal static class CallManager
                 });
             }
         }
+    }
+    internal static DO.Assignment FindLastAssignment(int id)
+    {
+        var assignments = s_dal.Assignment.ReadAll()
+            .Where(a => a.CallId == id)
+            .OrderByDescending(a => a.EntryTime);
+
+        return assignments.FirstOrDefault();
     }
 }

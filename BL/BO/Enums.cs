@@ -102,8 +102,8 @@ public enum VolunteerSubMenu
 {
     Exit,
     Create,
-    Read,
     ReadAll,
+    Read,
     Update,
     Delete,
     Login

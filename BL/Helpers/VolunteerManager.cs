@@ -64,10 +64,12 @@ internal static class VolunteerManager
     {
         if (!Tools.isValidAddress(volunteer.Address))
             throw new BlLogicException("address doesn't exists");
-        if (!isValidMaxDistance(volunteer.MaxDistance, volunteer.Address, volunteer.CallInProgress.CallAddress, (DO.TypeOfDistance)volunteer.TypeOfDistance))
-            return false;
-        return true;
 
+        string callAddress = volunteer.CallInProgress?.CallAddress ?? string.Empty;
+        if (!isValidMaxDistance(volunteer.MaxDistance, volunteer.Address, callAddress, (DO.TypeOfDistance)volunteer.TypeOfDistance))
+            return false;
+
+        return true;
     }
     internal static bool isValidId(int id)
     {

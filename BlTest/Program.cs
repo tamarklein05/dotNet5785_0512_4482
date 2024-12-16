@@ -74,10 +74,10 @@ internal class Program
                         createVolunteer();
                         break;
                     case BO.VolunteerSubMenu.ReadAll:
-                        readAllWIthFilterVolunteer().ToString();
+                        readAllWIthFilterVolunteer();
                         break;
                     case BO.VolunteerSubMenu.Read:
-                        detailsOfVolunteer().ToString();
+                        Console.WriteLine(detailsOfVolunteer().ToString());
                         break;
                     case BO.VolunteerSubMenu.Update:
                         updateVolunteer();
@@ -420,9 +420,8 @@ internal class Program
         };
         s_bl.Call.addCall(call);
     }
-    private static IEnumerable<BO.VolunteerInList> readAllWIthFilterVolunteer()
+    private static void readAllWIthFilterVolunteer()
     {
-
         Console.WriteLine("Enter Activness status: ");
         Console.WriteLine("0. Active");
         Console.WriteLine("1. Not active");
@@ -431,17 +430,22 @@ internal class Program
         bool? isActiveStatus = (isActive == 0);
 
         Console.WriteLine("Please choose a volunteer property:");
-        Console.WriteLine("1.Id");
-        Console.WriteLine("2.Full Name");
-        Console.WriteLine("3.Is Active");
-        Console.WriteLine("4.Total Treated Calls");
-        Console.WriteLine("5.Total Canceled Calls");
-        Console.WriteLine("6.Total Expired Calls");
-        Console.WriteLine("7.Current Call Id");
-        Console.WriteLine("8.Type Of Current Call");
+        Console.WriteLine("1. Id");
+        Console.WriteLine("2. Full Name");
+        Console.WriteLine("3. Is Active");
+        Console.WriteLine("4. Total Treated Calls");
+        Console.WriteLine("5. Total Canceled Calls");
+        Console.WriteLine("6. Total Expired Calls");
+        Console.WriteLine("7. Current Call Id");
+        Console.WriteLine("8. Type Of Current Call");
         if (!int.TryParse(Console.ReadLine(), out int choice))
             throw new BlInvalidValueException("Invalid input ");
-        return s_bl.Volunteer.readAll(isActiveStatus, (BO.VolunteerInListProperties?)choice);
+
+        var volunteers = s_bl.Volunteer.readAll(isActiveStatus, (BO.VolunteerInListProperties?)choice);
+        foreach (var volunteer in volunteers)
+        {
+            Console.WriteLine(volunteer.ToString());
+        }
     }
     private static BO.Volunteer detailsOfVolunteer()
     {
