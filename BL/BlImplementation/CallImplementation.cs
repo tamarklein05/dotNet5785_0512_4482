@@ -34,18 +34,20 @@ internal class CallImplementation : BlApi.ICall
     }
     public IEnumerable<BO.CallInList> listOfCalls(BO.CallInListProperties? filterByProperty, object? obj, BO.CallInListProperties? sortByproperty)
     {
-        var calls = _dal.Call.ReadAll().Select(call => new BO.CallInList
-        {
-            assignmentId = _dal.Assignment.ReadAll().Where(a => a.CallId == call.Id).FirstOrDefault().Id,
-            callId = call.Id,
-            typeOfCall = (BO.TypeOfCall)call.TypeOfCall,
-            entryTime = call.OpeningTime,
-            timeUntilEnd = call.MaxTime.HasValue ? call.MaxTime.Value - ClockManager.Now : (TimeSpan?)null,
-            lastVolunteer = CallManager.GetVolunteerNameByAssignmentId(_dal.Assignment.ReadAll().Where(a => a.CallId == call.Id).FirstOrDefault().Id),
-            totalCallTime = CallManager.CalculateTotalCallTime(call),
-            status = CallManager.CalculateCallStatus(call),
-            totalAssignments = _dal.Assignment.ReadAll().Where(a => a.CallId == call.Id).Count(),
-        });
+        var calls = from call in _dal.Call.ReadAll()
+                    let assignment = _dal.Assignment.ReadAll().FirstOrDefault(a => a.CallId == call.Id)
+                    select new BO.CallInList
+                    {
+                        assignmentId = assignment.Id,
+                        callId = call.Id,
+                        typeOfCall = (BO.TypeOfCall)call.TypeOfCall,
+                        entryTime = call.OpeningTime,
+                        timeUntilEnd = call.MaxTime.HasValue ? call.MaxTime.Value - ClockManager.Now : (TimeSpan?)null,
+                        lastVolunteer = CallManager.GetVolunteerNameByAssignmentId(assignment.Id),
+                        totalCallTime = CallManager.CalculateTotalCallTime(call),
+                        status = CallManager.CalculateCallStatus(call),
+                        totalAssignments = _dal.Assignment.ReadAll().Count(a => a.CallId == call.Id)
+                    };
 
         if (filterByProperty.HasValue && obj != null)
         {

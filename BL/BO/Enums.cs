@@ -61,7 +61,7 @@ public enum VolunteerInListProperties
 };
 public enum CallInListProperties
 {
-    callId,
+    callId=1,
     typeOfCall,
     entryTime,
     status,

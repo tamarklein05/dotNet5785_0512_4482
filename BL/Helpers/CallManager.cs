@@ -2,7 +2,8 @@
 using DalApi;
 using Dal;
 using BO;
-using Newtonsoft.Json.Linq;
+using System.Net;
+using System.Xml;
 
 internal static class CallManager
 {
@@ -100,116 +101,244 @@ internal static class CallManager
 
         throw new BlNotImplementedException("The call isn't in treatment at all");
     }
-    internal static (double, double) GeocodeAddress(string address)
+    internal static (double Latitude, double Longitude) GeocodeAddress(string address)
     {
-        string apiKey = $"AIzaSyDcQ2plHZNO6Lw - D1SsBeZXgXB0qF7qbhA";
-        string url = $"https://maps.googleapis.com/maps/api/geocode/json?address={Uri.EscapeDataString(address)}&key={apiKey}";
-
-        using (HttpClient client = new HttpClient())
+        if (string.IsNullOrWhiteSpace(address))
         {
-            HttpResponseMessage response = client.GetAsync(url).Result;
-            response.EnsureSuccessStatusCode();
+            throw new ArgumentException("Address cannot be null or empty", nameof(address));
+        }
 
-            string responseBody = response.Content.ReadAsStringAsync().Result;
-            JObject json = JObject.Parse(responseBody);
+        string apiKey = $"AIzaSyDcQ2plHZNO6Lw - D1SsBeZXgXB0qF7qbhA"; 
 
-            if (json["status"].ToString() != "OK")
+        // Format the URL for the Google Geocoding API
+        string url = $"https://maps.googleapis.com/maps/api/geocode/xml?address={Uri.EscapeDataString(address)}&key={apiKey}";
+
+        try
+        {
+            // Create an HTTP request to the URL
+            HttpWebRequest request = (HttpWebRequest)WebRequest.Create(url);
+            request.Method = "GET";
+
+            // Get the response from the server
+            using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
+            using (Stream responseStream = response.GetResponseStream())
+            using (StreamReader reader = new StreamReader(responseStream))
             {
-                throw new BlInvalidValueException("Invalid address or unable to geocode address.");
+                // Load the response into an XML document
+                XmlDocument xmlDoc = new XmlDocument();
+                xmlDoc.Load(reader);
+
+                // Check for a valid response status
+                XmlNode statusNode = xmlDoc.SelectSingleNode("//status");
+                if (statusNode == null || statusNode.InnerText != "OK")
+                {
+                    throw new Exception("Error in response from Google Geocoding API: " + (statusNode?.InnerText ?? "Unknown error"));
+                }
+
+                // Extract the latitude and longitude from the XML document
+                XmlNode latNode = xmlDoc.SelectSingleNode("//location/lat");
+                XmlNode lngNode = xmlDoc.SelectSingleNode("//location/lng");
+
+                if (latNode == null || lngNode == null)
+                {
+                    throw new Exception("Unable to find latitude or longitude in the response.");
+                }
+
+                // Convert the latitude and longitude from strings to doubles
+                double latitude = double.Parse(latNode.InnerText);
+                double longitude = double.Parse(lngNode.InnerText);
+
+                // Convert latitude and longitude to radians
+                latitude = DegreesToRadians(latitude);
+                longitude = DegreesToRadians(longitude);
+
+                return (latitude, longitude);
             }
-
-            double latitude = (double)json["results"][0]["geometry"]["location"]["lat"];
-            double longitude = (double)json["results"][0]["geometry"]["location"]["lng"];
-
-            return (latitude, longitude);
+        }
+        catch (WebException webEx)
+        {
+            throw new Exception("A web exception occurred while trying to reach the Geocoding API.", webEx);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("An error occurred while processing the geocode response.", ex);
         }
     }
-    private static double CalculateAirDistance(string address1, string address2)
+    internal static double CalculateAirDistance(string address1, string address2)
     {
-        // Simulate geocoding logic to convert addresses to latitude and longitude
-        (double latitude1, double longitude1) = GeocodeAddress(address1);
-        (double latitude2, double longitude2) = GeocodeAddress(address2);
-
-        const double EarthRadiusKm = 6371.0; // Radius of the Earth in kilometers
-
-        // Convert latitude and longitude from degrees to radians
-        double lat1Rad = DegreesToRadians(latitude1);
-        double lon1Rad = DegreesToRadians(longitude1);
-        double lat2Rad = DegreesToRadians(latitude2);
-        double lon2Rad = DegreesToRadians(longitude2);
-
-        // Haversine formula
-        double deltaLat = lat2Rad - lat1Rad;
-        double deltaLon = lon2Rad - lon1Rad;
-
-        double a = Math.Sin(deltaLat / 2) * Math.Sin(deltaLat / 2) +
-                   Math.Cos(lat1Rad) * Math.Cos(lat2Rad) *
-                   Math.Sin(deltaLon / 2) * Math.Sin(deltaLon / 2);
-
-        double c = 2 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1 - a));
-        double distance = EarthRadiusKm * c;
-
-        return distance;
-    }
-    private static double CalculateWalkingDistance(string address1, string address2)
-    {
-        (double latitude1, double longitude1) = GeocodeAddress(address1);
-        (double latitude2, double longitude2) = GeocodeAddress(address2);
-
-        string apiKey = $"AIzaSyDcQ2plHZNO6Lw-D1SsBeZXgXB0qF7qbhA";
-        string url = $"https://maps.googleapis.com/maps/api/directions/json?origin={latitude1},{longitude1}&destination={latitude2},{longitude2}&mode=walking&key={apiKey}";
-
-        using (HttpClient client = new HttpClient())
+        if (string.IsNullOrWhiteSpace(address1))
         {
-            HttpResponseMessage response = client.GetAsync(url).Result;
-            response.EnsureSuccessStatusCode();
+            throw new BlInvalidOperationException("Origin cannot be null or empty");
+        }
 
-            string responseBody = response.Content.ReadAsStringAsync().Result;
-            JObject json = JObject.Parse(responseBody);
+        if (string.IsNullOrWhiteSpace(address2))
+        {
+            throw new BlInvalidOperationException("Destination cannot be null or empty");
+        }
 
-            if (json["status"].ToString() != "OK")
+        string apiKey = $"AIzaSyDcQ2plHZNO6Lw - D1SsBeZXgXB0qF7qbhA"; 
+
+        // Format the URL for the Google Distance Matrix API
+        string url = $"https://maps.googleapis.com/maps/api/distancematrix/xml?origins={Uri.EscapeDataString(address1)}&destinations={Uri.EscapeDataString(address2)}&key={apiKey}";
+
+        try
+        {
+            // Create an HTTP request to the URL
+            HttpWebRequest request = (HttpWebRequest)WebRequest.Create(url);
+            request.Method = "GET";
+
+            // Get the response from the server
+            using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
+            using (Stream responseStream = response.GetResponseStream())
+            using (StreamReader reader = new StreamReader(responseStream))
             {
-                throw new BlInvalidValueException("Invalid addresses or unable to calculate walking distance.");
+                // Load the response into an XML document
+                XmlDocument xmlDoc = new XmlDocument();
+                xmlDoc.Load(reader);
+
+                // Check for a valid response status
+                XmlNode statusNode = xmlDoc.SelectSingleNode("//status");
+                if (statusNode == null || statusNode.InnerText != "OK")
+                {
+                    throw new Exception("Error in response from Google Distance Matrix API: " + (statusNode?.InnerText ?? "Unknown error"));
+                }
+
+                // Extract the distance from the XML document
+                XmlNode distanceNode = xmlDoc.SelectSingleNode("//distance/value");
+
+                if (distanceNode == null)
+                {
+                    throw new BlInvalidOperationException("Unable to find distance in the response.");
+                }
+
+                // Convert the distance from string to double (distance is in meters)
+                double distanceInMeters = double.Parse(distanceNode.InnerText);
+
+                return distanceInMeters;
             }
+        }
+        catch (WebException webEx)
+        {
+            throw new Exception("A web exception occurred while trying to reach the Distance Matrix API.", webEx);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("An error occurred while processing the distance response.", ex);
+        }
+    }
+    internal static int CalculateWalkingDistance(string address1, string address2)
+    {
+        if (string.IsNullOrWhiteSpace(address1) || string.IsNullOrWhiteSpace(address2))
+        {
+            throw new BlInvalidOperationException("Origin and destination cannot be null or empty");
+        }
 
-            double distanceMeters = (double)json["routes"][0]["legs"][0]["distance"]["value"];
-            double distanceKm = distanceMeters / 1000.0; // Convert meters to kilometers
+        string apiKey = $"AIzaSyDcQ2plHZNO6Lw - D1SsBeZXgXB0qF7qbhA";
 
-            return distanceKm;
+
+        // Format the URL for the Google Distance Matrix API
+        string url = $"https://maps.googleapis.com/maps/api/distancematrix/xml?origins={Uri.EscapeDataString(address1)}&destinations={Uri.EscapeDataString(address2)}&mode=walking&key={apiKey}";
+
+        try
+        {
+            // Create an HTTP request to the URL
+            HttpWebRequest request = (HttpWebRequest)WebRequest.Create(url);
+            request.Method = "GET";
+
+            // Get the response from the server
+            using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
+            using (Stream responseStream = response.GetResponseStream())
+            using (StreamReader reader = new StreamReader(responseStream))
+            {
+                // Load the response into an XML document
+                XmlDocument xmlDoc = new XmlDocument();
+                xmlDoc.Load(reader);
+
+                // Check for a valid response status
+                XmlNode statusNode = xmlDoc.SelectSingleNode("//status");
+                if (statusNode == null || statusNode.InnerText != "OK")
+                {
+                    throw new Exception("Error in response from Google Distance Matrix API: " + (statusNode?.InnerText ?? "Unknown error"));
+                }
+
+                // Extract the distance value from the XML document
+                XmlNode distanceNode = xmlDoc.SelectSingleNode("//distance/value");
+
+                if (distanceNode == null)
+                {
+                    throw new BlInvalidOperationException("Unable to find distance value in the response.");
+                }
+
+                // Convert the distance from string to integer (meters)
+                int distance = int.Parse(distanceNode.InnerText);
+
+                return distance;
+            }
+        }
+        catch (WebException webEx)
+        {
+            throw new Exception("A web exception occurred while trying to reach the Distance Matrix API.", webEx);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("An error occurred while processing the distance matrix response.", ex);
         }
     }
     private static double CalculateDrivingDistance(string address1, string address2)
     {
-        // Get the latitude and longitude for each address
-        (double latitude1, double longitude1) = GeocodeAddress(address1);
-        (double latitude2, double longitude2) = GeocodeAddress(address2);
-
-        string apiKey = $"AIzaSyDcQ2plHZNO6Lw-D1SsBeZXgXB0qF7qbhA";
-        string url = $"https://maps.googleapis.com/maps/api/distancematrix/json?origins={latitude1},{longitude1}&destinations={latitude2},{longitude2}&key={apiKey}";
-
-        using (HttpClient client = new HttpClient())
+        if (string.IsNullOrWhiteSpace(address1) || string.IsNullOrWhiteSpace(address2))
         {
-            HttpResponseMessage response = client.GetAsync(url).Result;
-            response.EnsureSuccessStatusCode();
+            throw new ArgumentException("Addresses cannot be null or empty");
+        }
 
-            string responseBody = response.Content.ReadAsStringAsync().Result;
-            JObject json = JObject.Parse(responseBody);
+        string apiKey = $"AIzaSyDcQ2plHZNO6Lw - D1SsBeZXgXB0qF7qbhA";
 
-            if (json["status"].ToString() != "OK")
+        // Format the URL for the Google Distance Matrix API
+        string url = $"https://maps.googleapis.com/maps/api/distancematrix/xml?origins={Uri.EscapeDataString(address1)}&destinations={Uri.EscapeDataString(address2)}&key={apiKey}";
+
+        try
+        {
+            // Create an HTTP request to the URL
+            HttpWebRequest request = (HttpWebRequest)WebRequest.Create(url);
+            request.Method = "GET";
+
+            // Get the response from the server
+            using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
+            using (Stream responseStream = response.GetResponseStream())
+            using (StreamReader reader = new StreamReader(responseStream))
             {
-                throw new BlInvalidValueException("Invalid addresses or unable to calculate distance.");
+                // Load the response into an XML document
+                XmlDocument xmlDoc = new XmlDocument();
+                xmlDoc.Load(reader);
+
+                // Check for a valid response status
+                XmlNode statusNode = xmlDoc.SelectSingleNode("//status");
+                if (statusNode == null || statusNode.InnerText != "OK")
+                {
+                    throw new Exception("Error in response from Google Distance Matrix API: " + (statusNode?.InnerText ?? "Unknown error"));
+                }
+
+                // Extract the distance value from the XML document
+                XmlNode distanceNode = xmlDoc.SelectSingleNode("//distance/value");
+
+                if (distanceNode == null)
+                {
+                    throw new Exception("Unable to find distance in the response.");
+                }
+
+                // Convert the distance from string to double
+                double distance = double.Parse(distanceNode.InnerText);
+
+                return distance;
             }
-
-            JToken element = json["rows"][0]["elements"][0];
-            if (element["status"].ToString() != "OK")
-            {
-                throw new BlInvalidOperationException("Unable to calculate driving distance between the provided addresses.");
-            }
-
-            double distanceInMeters = (double)element["distance"]["value"];
-            double distanceInKilometers = distanceInMeters / 1000.0;
-
-            return distanceInKilometers;
+        }
+        catch (WebException webEx)
+        {
+            throw new Exception("A web exception occurred while trying to reach the Distance Matrix API.", webEx);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("An error occurred while processing the distance response.", ex);
         }
     }
     internal static double GetDistanceType(BO.TypeOfDistance typeOfDistance, string volunteerAdress, string callAdress)

@@ -619,29 +619,27 @@ internal class Program
     }
     private static IEnumerable<BO.CallInList> listOfCalls()
     {
-        Console.WriteLine("Please choose a call property to filter by:");
-        Console.WriteLine("1. Assignment Id");
-        Console.WriteLine("2. Call Id");
-        Console.WriteLine("3. Type Of Call");
-        Console.WriteLine("4. Entry Time");
-        Console.WriteLine("5. Time Until End");
-        Console.WriteLine("6. Last Volunteer");
-        Console.WriteLine("7. Total Call Time");
-        Console.WriteLine("8. Status");
-        Console.WriteLine("9. Total Assignments");
+        Console.WriteLine("Please choose a call property to sort by:");
+        Console.WriteLine("1. Call Id");
+        Console.WriteLine("2. Type Of Call");
+        Console.WriteLine("3. Entry Time");
+        Console.WriteLine("5.Status");
+        Console.WriteLine("6.Total Assignments");
+        Console.WriteLine("7. Last Volunteer");
+        Console.WriteLine("8. Time Until End");
+        Console.WriteLine("9. Total Call Time");
         if (!int.TryParse(Console.ReadLine(), out int filterChoice))
             throw new BlInvalidValueException("Invalid input");
 
         Console.WriteLine("Please choose a call property to sort by:");
-        Console.WriteLine("1. Assignment Id");
-        Console.WriteLine("2. Call Id");
-        Console.WriteLine("3. Type Of Call");
-        Console.WriteLine("4. Entry Time");
-        Console.WriteLine("5. Time Until End");
-        Console.WriteLine("6. Last Volunteer");
-        Console.WriteLine("7. Total Call Time");
-        Console.WriteLine("8. Status");
-        Console.WriteLine("9. Total Assignments");
+        Console.WriteLine("1. Call Id");
+        Console.WriteLine("2. Type Of Call");
+        Console.WriteLine("3. Entry Time");
+        Console.WriteLine("5.Status");
+        Console.WriteLine("6.Total Assignments");
+        Console.WriteLine("7. Last Volunteer");
+        Console.WriteLine("8. Time Until End");
+        Console.WriteLine("9. Total Call Time");
         if (!int.TryParse(Console.ReadLine(), out int sortChoice))
             throw new BlInvalidValueException("Invalid input");
 
