@@ -34,44 +34,45 @@ internal class CallImplementation : BlApi.ICall
     }
     public IEnumerable<BO.CallInList> readAll(BO.CallInListProperties? filterByProperty, object? obj, BO.CallInListProperties? sortByproperty)
     {
-        var calls = from call in _dal.Call.ReadAll()
-                    let assignment = _dal.Assignment.ReadAll().FirstOrDefault(a => a.CallId == call.Id)
-                    select new BO.CallInList
-                    {
-                        assignmentId = assignment.Id,
-                        callId = call.Id,
-                        typeOfCall = (BO.TypeOfCall)call.TypeOfCall,
-                        entryTime = call.OpeningTime,
-                        timeUntilEnd = call.MaxTime.HasValue ? call.MaxTime.Value - ClockManager.Now : (TimeSpan?)null,
-                        lastVolunteer = CallManager.GetVolunteerNameByAssignmentId(assignment.Id),
-                        totalCallTime = CallManager.CalculateTotalCallTime(call),
-                        status = CallManager.CalculateCallStatus(call),
-                        totalAssignments = _dal.Assignment.ReadAll().Count(a => a.CallId == call.Id)
-                    };
+        var calls = _dal.Call.ReadAll();
+        var callsInList = from call in calls
+                          let lastAssignment = CallManager.FindLastAssignment(call.Id)
+                          select new BO.CallInList()
+                          {
+                              assignmentId = lastAssignment == null ? null : lastAssignment.Id,
+                              callId = call.Id,
+                              typeOfCall = (BO.TypeOfCall)call.CallType,
+                              entryTime = call.CreateTime,
+                              timeUntilEnd = call.Deadline - DateTime.Now,
+                              lastVolunteer = lastAssignment == null ? null : _dal.Volunteer.Read(lastAssignment.VolunteerId)?.Name,
+                              totalCallTime = lastAssignment == null ? null : lastAssignment.EndTime - call.CreateTime,
+                              status = CallManager.CalculateCallStatus(call),
+                              totalAssignments = _dal.Assignment.ReadAll(item => item.CallId == call.Id).Count()
+                          };
 
-        if (filterByProperty.HasValue && obj != null)
+        callsInList = filterByProperty switch
         {
-            calls = calls.Where(call =>
-            {
-                var property = typeof(BO.CallInList).GetProperty(filterByProperty.Value.ToString());
-                return property != null && property.GetValue(call)?.Equals(obj) == true;
-            });
-        }
+            BO.CallInListProperties.typeOfCall => callsInList.Where(call => call.CallType == (BO.TypeOfCall?)obj),
+            BO.CallInListProperties.timeUntilEnd => callsInList.Where(call => call.RemainingTime == (TimeSpan?)obj),
+            BO.CallInListProperties.lastVolunteer => callsInList.Where(call => call.LastVolunteerName == (string?)obj),
+            BO.CallInListProperties.totalCallTime => callsInList.Where(call => call.Duration == (TimeSpan?)obj),
+            BO.CallInListProperties.status => callsInList.Where(call => call.Status == (BO.CallStatus?)obj),
+            BO.CallInListProperties.totalOfAssinments => callsInList.Where(call => call.NumOfAssignments == (int?)obj),
+            _ => callsInList
+        };
 
-        if (sortByproperty.HasValue)
+        callsInList = sortByproperty switch
         {
-            calls = calls.OrderBy(call =>
-            {
-                var property = typeof(BO.CallInList).GetProperty(sortByproperty.Value.ToString());
-                return property?.GetValue(call);
-            });
-        }
-        else
-        {
-            calls = calls.OrderBy(call => call.callId);
-        }
+            BO.CallInListProperties.callId => callsInList.OrderBy(call => call.Id),
+            BO.CallInListProperties.entryTime => callsInList.OrderBy(call => call.CreateTime),
+            BO.CallInListProperties.timeUntilEnd => callsInList.OrderBy(call => call.RemainingTime),
+            BO.CallInListProperties.lastVolunteer => callsInList.OrderBy(call => call.LastVolunteerName),
+            BO.CallInListProperties.totalCallTime => callsInList.OrderBy(call => call.Duration),
+            BO.CallInListProperties.totalOfAssinments => callsInList.OrderBy(call => call.NumOfAssignments),
+            _ => callsInList.OrderBy(call => call.CallId),
+        };
 
-        return calls;
+        return callsInList;
     }
     public BO.Call callDetails(int callId)
     {
