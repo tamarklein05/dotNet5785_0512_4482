@@ -308,7 +308,7 @@ internal class Program
             CanceledCallCount = 0,
             ExpiredCallCount = 0,
             CallInProgress = null
-            
+
         };
         s_bl.Volunteer.createVolunteer(volunteer);
 
@@ -441,13 +441,13 @@ internal class Program
         Console.WriteLine("8.Type Of Current Call");
         if (!int.TryParse(Console.ReadLine(), out int choice))
             throw new BlInvalidValueException("Invalid input ");
-        return s_bl.Volunteer.listOfVolunteers(isActiveStatus, (BO.VolunteerInListProperties?)choice);
+        return s_bl.Volunteer.readAll(isActiveStatus, (BO.VolunteerInListProperties?)choice);
     }
     private static BO.Volunteer detailsOfVolunteer()
     {
         if (!int.TryParse(Console.ReadLine(), out int id))
             throw new BlInvalidValueException("Invalid input ");
-        return s_bl.Volunteer.volunteerDetails(id);
+        return s_bl.Volunteer.read(id);
     }
     private static void updateVolunteer()
     {
@@ -623,8 +623,8 @@ internal class Program
         Console.WriteLine("1. Call Id");
         Console.WriteLine("2. Type Of Call");
         Console.WriteLine("3. Entry Time");
-        Console.WriteLine("5.Status");
-        Console.WriteLine("6.Total Assignments");
+        Console.WriteLine("5. Status");
+        Console.WriteLine("6. Total Assignments");
         Console.WriteLine("7. Last Volunteer");
         Console.WriteLine("8. Time Until End");
         Console.WriteLine("9. Total Call Time");
@@ -635,8 +635,8 @@ internal class Program
         Console.WriteLine("1. Call Id");
         Console.WriteLine("2. Type Of Call");
         Console.WriteLine("3. Entry Time");
-        Console.WriteLine("5.Status");
-        Console.WriteLine("6.Total Assignments");
+        Console.WriteLine("5. Status");
+        Console.WriteLine("6. Total Assignments");
         Console.WriteLine("7. Last Volunteer");
         Console.WriteLine("8. Time Until End");
         Console.WriteLine("9. Total Call Time");
@@ -647,7 +647,7 @@ internal class Program
         string filterObjectInput = Console.ReadLine();
         object? filterObject = string.IsNullOrEmpty(filterObjectInput) ? null : filterObjectInput;
 
-        return s_bl.Call.listOfCalls((BO.CallInListProperties?)filterChoice, filterObject, (BO.CallInListProperties?)sortChoice);
+        return s_bl.Call.readAll((BO.CallInListProperties?)filterChoice, filterObject, (BO.CallInListProperties?)sortChoice);
     }
     private static void updateCall()
     {

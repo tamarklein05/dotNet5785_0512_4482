@@ -19,7 +19,7 @@ internal class VolunteerImplementation : BlApi.IVolunteer
         return (BO.Role)volunteer.Role;
     }
 
-    public IEnumerable<BO.VolunteerInList> listOfVolunteers(bool? isActive, BO.VolunteerInListProperties? volunteerProperties)
+    public IEnumerable<BO.VolunteerInList> readAll(bool? isActive, BO.VolunteerInListProperties? volunteerProperties)
     {
         var volunteers = _dal.Volunteer.ReadAll();
         if (isActive != null)
@@ -69,7 +69,7 @@ internal class VolunteerImplementation : BlApi.IVolunteer
         });
     }
 
-    public BO.Volunteer volunteerDetails(int volunteerId)
+    public BO.Volunteer read(int volunteerId)
     {
         try
         {

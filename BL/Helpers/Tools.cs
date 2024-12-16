@@ -1,9 +1,9 @@
 ﻿
 using BO;
-using Newtonsoft.Json.Linq;
 using System.Net.Mail;
 using System.Security.Cryptography;
 using System.Text;
+using System.Xml;
 
 namespace Helpers;
 internal static class Tools
@@ -12,11 +12,11 @@ internal static class Tools
     {
         if (t == null)
             return "null";
-       
+
         string result = "";
         foreach (var prop in t.GetType().GetProperties())
         {
-            if(prop.PropertyType.IsPrimitive == false && prop.PropertyType != typeof(string))
+            if (prop.PropertyType.IsPrimitive == false && prop.PropertyType != typeof(string))
             {
                 result += $"{prop.Name}:\n{ToStringProperty(prop.GetValue(t))}";
             }
@@ -27,58 +27,68 @@ internal static class Tools
         }
         return result;
     }
-    
     internal static bool isValidAddress(string address)
     {
-        if (string.IsNullOrWhiteSpace(address))
         {
-            throw new BlInvalidValueException("Address cannot be null, empty, or whitespace.");
-        }
-
-        string apiKey = $"AIzaSyDcQ2plHZNO6Lw-D1SsBeZXgXB0qF7qbhA";
-        string url = $"https://maps.googleapis.com/maps/api/geocode/json?address={Uri.EscapeDataString(address)}&key={apiKey}";
-
-        using (HttpClient client = new HttpClient())
-        {
-            // Synchronous HTTP request
-            HttpResponseMessage response = client.GetAsync(url).Result;
-
-            if (!response.IsSuccessStatusCode)
+            if (string.IsNullOrWhiteSpace(address))
             {
-                throw new BlInvalidOperationException($"Error connecting to Google Maps API: {response.StatusCode}");
+                throw new BlInvalidValueException("Address cannot be null, empty, or whitespace.");
             }
 
-            string responseBody = response.Content.ReadAsStringAsync().Result;
-            JObject json = JObject.Parse(responseBody);
+            string apiKey = "AIzaSyDcQ2plHZNO6Lw-D1SsBeZXgXB0qF7qbhA";
+            string url = $"https://maps.googleapis.com/maps/api/geocode/xml?address={Uri.EscapeDataString(address)}&key={apiKey}";
 
-            // Check if the API response indicates success
-            string status = json["status"].ToString();
-            if (status != "OK")
+            using (HttpClient client = new HttpClient())
             {
-                if (status == "ZERO_RESULTS")
+                // Synchronous HTTP request
+                HttpResponseMessage response = client.GetAsync(url).Result;
+
+                if (!response.IsSuccessStatusCode)
                 {
-                    throw new BlDoesNotExistException("Address not found.");
+                    throw new BlInvalidOperationException($"Error connecting to Google Maps API: {response.StatusCode}");
+                }
+
+                string responseBody = response.Content.ReadAsStringAsync().Result;
+
+                // Load the XML response
+                XmlDocument xmlDoc = new XmlDocument();
+                xmlDoc.LoadXml(responseBody);
+
+                // Check if the API response indicates success
+                XmlNode statusNode = xmlDoc.SelectSingleNode("/GeocodeResponse/status");
+                if (statusNode == null)
+                {
+                    throw new BlInvalidOperationException("Invalid response from Google Maps API.");
+                }
+
+                string status = statusNode.InnerText;
+                if (status != "OK")
+                {
+                    if (status == "ZERO_RESULTS")
+                    {
+                        throw new BlDoesNotExistException("Address not found.");
+                    }
+                    else
+                    {
+                        throw new BlInvalidOperationException($"Error from Google Maps API: {status}");
+                    }
+                }
+
+                // Check if the "result" node exists
+                XmlNodeList results = xmlDoc.SelectNodes("/GeocodeResponse/result");
+                if (results != null && results.Count > 0)
+                {
+                    return true; // Address exists
                 }
                 else
                 {
-                    throw new BlInvalidOperationException($"Error from Google Maps API: {status}");
+                    return false; // Address does not exist
                 }
-            }
-
-            // Check if the "results" array contains at least one entry
-            JToken results = json["results"];
-            if (results != null && results.HasValues)
-            {
-                return true; // Address exists
-            }
-            else
-            {
-                return false; // Address does not exist
             }
         }
     }
     // Encrypt a string using AES
-    public static string Encrypt(string plainText, string key= $"AES - 192")
+    public static string Encrypt(string plainText, string key = $"AES - 192")
     {
         try
         {
@@ -106,7 +116,7 @@ internal static class Tools
         }
     }
     // Decrypt a string using AES
-    public static string Decrypt(string cipherText, string key= $"AES - 192")
+    public static string Decrypt(string cipherText, string key = $"AES - 192")
     {
         try
         {

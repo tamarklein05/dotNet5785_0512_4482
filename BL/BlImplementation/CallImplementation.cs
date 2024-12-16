@@ -32,7 +32,7 @@ internal class CallImplementation : BlApi.ICall
 
         return statusCounts;
     }
-    public IEnumerable<BO.CallInList> listOfCalls(BO.CallInListProperties? filterByProperty, object? obj, BO.CallInListProperties? sortByproperty)
+    public IEnumerable<BO.CallInList> readAll(BO.CallInListProperties? filterByProperty, object? obj, BO.CallInListProperties? sortByproperty)
     {
         var calls = from call in _dal.Call.ReadAll()
                     let assignment = _dal.Assignment.ReadAll().FirstOrDefault(a => a.CallId == call.Id)

@@ -1,6 +1,5 @@
 ﻿namespace Helpers;
 using DalApi;
-using Newtonsoft.Json.Linq;
 using System.Net.Mail;
 using System.Text.RegularExpressions;
 using BO;
@@ -17,7 +16,6 @@ internal static class VolunteerManager
         var callCount = assignments.Count();
         return callCount;
     }
-
     internal static int getCanceledCallsCount(int id)
     {
         var assignments =
@@ -28,7 +26,6 @@ internal static class VolunteerManager
         return callCount;
 
     }
-
     internal static int getExpiredCallsCount(int id)
     {
         var assignments =
@@ -46,12 +43,11 @@ internal static class VolunteerManager
 
         if (assignment == null)
         {
-            throw new Exception("No current call found");
+            throw new BlDoesNotExistException("No current call found");
         }
 
         return assignment.CallId;
     }
-
     internal static bool VolunteerformatValidation(BO.Volunteer volunteer)
     {
         if (!isValidId(volunteer.Id))
