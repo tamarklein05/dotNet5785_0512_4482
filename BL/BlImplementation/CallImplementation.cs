@@ -121,7 +121,7 @@ internal class CallImplementation : BlApi.ICall
             {
                 throw new BlInvalidValueException("Invalid address.");
             }
-            (double, double) coordinates = Tools.GeocodeAddress(call.CallAddress);
+            (double, double) coordinates = CallManager.GeocodeAddress(call.CallAddress);
             call.Latitude = coordinates.Item1;
             call.Longitude = coordinates.Item2;
 
@@ -190,7 +190,7 @@ internal class CallImplementation : BlApi.ICall
             {
                 throw new BlInvalidValueException("Invalid address.");
             }
-            (double, double) coordinates = Tools.GeocodeAddress(call.CallAddress);
+            (double, double) coordinates = CallManager.GeocodeAddress(call.CallAddress);
             call.Latitude = coordinates.Item1;
             call.Longitude = coordinates.Item2;
 
@@ -269,7 +269,7 @@ internal class CallImplementation : BlApi.ICall
                 callAdress = call.Adress,
                 openingTime = call.OpeningTime,
                 maxTime = call.MaxTime,
-                callDistance = Tools.GetDistanceType(volunteer.TypeOfDistance, volunteer.Address, call.Adress)
+                callDistance = CallManager.GetDistanceType((BO.TypeOfDistance)volunteer.TypeOfDistance, volunteer.Address, call.Adress)
             });
 
         if (filterByProperty.HasValue)

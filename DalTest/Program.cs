@@ -561,7 +561,7 @@ internal class Program
         Console.WriteLine("1. volunteer");
         if (!int.TryParse(Console.ReadLine(), out int role))
             throw new InvalidInputException("Invalid input");
-        Role?_role = (Role)role;
+        Role _role = (Role)role;
         if (_role ==null)
         {
             _role = (Role)s_dal.Volunteer.Read(id).Role;
@@ -599,7 +599,7 @@ internal class Program
         Console.WriteLine("3. drivingDistance");
         if (!int.TryParse(Console.ReadLine(), out int type))
             throw new InvalidInputException("Invalid input ");
-        TypeOfDistance? typeOfDistance=(TypeOfDistance)type;
+        TypeOfDistance typeOfDistance=(TypeOfDistance)type;
         if (typeOfDistance == null)
         {
             typeOfDistance = s_dal.Volunteer.Read(id).TypeOfDistance;
@@ -640,7 +640,7 @@ internal class Program
         Console.WriteLine("5. Laundry Preparation");
         if (!int.TryParse(Console.ReadLine(), out int typeOfCall))
             throw new Exception("Invalid tupe of call");
-        TypeOfCall? type = (TypeOfCall)typeOfCall;
+        TypeOfCall type = (TypeOfCall)typeOfCall;
         if (type == null)
         {
             type = (TypeOfCall)s_dal.Call.Read(id).TypeOfCall;
@@ -685,10 +685,9 @@ internal class Program
         Console.Write("Enter an opening time: ");
         if (!DateTime.TryParse(Console.ReadLine(), out DateTime openingTime))
             throw new Exception("Invalid opening time");
-        DateTime? nullableOpeningTime = openingTime;
-        if(nullableOpeningTime == null)
+        if(openingTime == null)
         {
-            nullableOpeningTime = s_dal.Call.Read(id).OpeningTime;
+            openingTime = s_dal.Call.Read(id).OpeningTime;
         }
 
 
@@ -703,7 +702,7 @@ internal class Program
 
 
         Call call = new Call(id, type, description, address, latitude, longtitude,
-        nullableOpeningTime, nullableMaxTime);
+        openingTime, nullableMaxTime);
         s_dal.Call.Update(call);
     }
     
@@ -768,29 +767,26 @@ internal class Program
         Console.Write("Enter a call Id: ");
         if (!int.TryParse(Console.ReadLine(), out int callId))
             throw new InvalidInputException("Invalid Id");
-        int? nullableCallId = callId;
-        if (nullableCallId==null)
+        if (callId==null)
         {
-            nullableCallId = s_dal.Assignment.Read(id).CallId;
+            callId = s_dal.Assignment.Read(id).CallId;
         }
 
         Console.Write("Enter a Volunteer Id: ");
-        if (!int.TryParse(Console.ReadLine(), out int volunteerlId))
+        if (!int.TryParse(Console.ReadLine(), out int volunteerId))
             throw new InvalidInputException("Invalid Id");
-        int? nullableVolunteerId = volunteerlId;
-        if (nullableVolunteerId == null)
+        if (volunteerId == null)
         {
-            nullableVolunteerId = s_dal.Assignment.Read(id).VolunteerId;
+            volunteerId = s_dal.Assignment.Read(id).VolunteerId;
         }
 
 
         Console.Write("Enter a time of call: ");
-        if (!DateTime.TryParse(Console.ReadLine(), out DateTime timeofcall))
+        if (!DateTime.TryParse(Console.ReadLine(), out DateTime timeOfCall))
             throw new InvalidInputException("Invalid input");
-        DateTime? nullableTimeOfCall = timeofcall;
-        if (nullableTimeOfCall == null)
+        if (timeOfCall == null)
         {
-            nullableTimeOfCall = s_dal.Assignment.Read(id).EntryTime;
+            timeOfCall = s_dal.Assignment.Read(id).EntryTime;
         }
 
 
@@ -818,7 +814,7 @@ internal class Program
         }
 
 
-        s_dal.Assignment.Update(new(id, nullableCallId, nullableVolunteerId, nullableTimeOfCall,nullableEndOfCall, type));
+        s_dal.Assignment.Update(new(id, callId, volunteerId, timeOfCall,nullableEndOfCall, type));
 
 
     }

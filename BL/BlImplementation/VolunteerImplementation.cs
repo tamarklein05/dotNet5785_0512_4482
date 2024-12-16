@@ -11,7 +11,7 @@ internal class VolunteerImplementation : BlApi.IVolunteer
     private readonly DalApi.IDal _dal = DalApi.Factory.Get;
     public BO.Role systemLogin(string userName, string password)
     {
-        var volunteer = _dal.Volunteer.Read(v => v.Email == userName && v.Password == password);
+        var volunteer = _dal.Volunteer.Read(v => (v.Email == userName || v.Name == userName) && v.Password == password);
         if (volunteer == null)
         {
             throw new BlUnauthorizedAccessException("Invalid username or password.");
@@ -100,7 +100,7 @@ internal class VolunteerImplementation : BlApi.IVolunteer
                     OpeningTime = call.OpeningTime,
                     MaxTime = call.MaxTime,
                     CallEntryTime = assignment.EntryTime,
-                    CallDistance = Tools.GetDistanceType(volunteer.TypeOfDistance, volunteer.Address, call.Adress),
+                    CallDistance = CallManager.GetDistanceType((BO.TypeOfDistance)volunteer.TypeOfDistance, volunteer.Address, call.Adress),
                     CallStatus = CallManager.CalculateCurrentStatus(call),
                 } : null
             };
@@ -213,8 +213,8 @@ internal class VolunteerImplementation : BlApi.IVolunteer
                 Email = volunteer.Email,
                 Password = Tools.Encrypt(volunteer.Password),
                 Address = volunteer.Address,
-                Latitude = Tools.GeocodeAddress(volunteer.Address).Item1,
-                Longitude = Tools.GeocodeAddress(volunteer.Address).Item2,
+                Latitude = CallManager.GeocodeAddress(volunteer.Address).Item1,
+                Longitude = CallManager.GeocodeAddress(volunteer.Address).Item2,
                 Role = (DO.Role)volunteer.Role,
                 IsActive = volunteer.IsActive,
                 MaxDistance = volunteer.MaxDistance,

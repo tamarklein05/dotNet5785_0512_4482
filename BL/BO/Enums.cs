@@ -112,8 +112,8 @@ public enum CallSubMenu
 {
     Exit,
     Create,
-    Read,
     ReadAll,
+    Read,
     Update,
     Delete,
     EndedCallUpdate,
@@ -124,7 +124,7 @@ public enum CallSubMenu
     ListOfOpenCalls,
 
 };
-public enum AdminSunMenu
+public enum AdminSubMenu
 {
     Exit,
     ClockRequest,

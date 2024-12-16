@@ -99,6 +99,7 @@ internal class AssignmentImplementation : IAssignment
         {
             DataSource.Assignments.Remove(Read(item.Id));
             DataSource.Assignments.Add(item);
+            return;
         }
         throw new DalDoesNotExistException($"Assignment with ID={item.Id} doesn't exist");
     }

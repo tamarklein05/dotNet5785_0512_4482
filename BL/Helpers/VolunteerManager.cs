@@ -10,12 +10,12 @@ internal static class VolunteerManager
     private static IDal s_dal = Factory.Get;
     internal static int getTreatedCallsCount(int id)
     {
-        var assignments=
+        var assignments =
             from assignment in s_dal.Assignment.ReadAll()
             where assignment.VolunteerId == id && assignment.TypeOfEnd == DO.TerminationStatus.Treated
             select assignment;
         var callCount = assignments.Count();
-        return callCount; 
+        return callCount;
     }
 
     internal static int getCanceledCallsCount(int id)
@@ -26,7 +26,7 @@ internal static class VolunteerManager
             select assignment;
         var callCount = assignments.Count();
         return callCount;
-       
+
     }
 
     internal static int getExpiredCallsCount(int id)
@@ -54,22 +54,24 @@ internal static class VolunteerManager
 
     internal static bool VolunteerformatValidation(BO.Volunteer volunteer)
     {
-        if(!isValidId(volunteer.Id))
-            throw new BlFormatException ("Id format is unvalid");
-        if(!isValidPhoneNumber(volunteer.PhoneNumber))
+        if (!isValidId(volunteer.Id))
+            throw new BlFormatException("Id format is unvalid");
+        if (!isValidPhoneNumber(volunteer.PhoneNumber))
             throw new BlFormatException("Phone Number format is unvalid");
         if (!isValidEmail(volunteer.Email))
             throw new BlFormatException("Email format is unvalid");
-        if(!isValidPassword(volunteer.Password))
+        if (!isValidPassword(volunteer.Password))
             throw new BlFormatException("Password format is unvalid");
         return true;
     }
     internal static bool VolunteerLogicValidation(BO.Volunteer volunteer)
     {
         if (!Tools.isValidAddress(volunteer.Address))
-             throw new BlLogicException("address doesn't exists");
-        if(!isValidMaxDistance(volunteer.MaxDistance,volunteer.Address,))
+            throw new BlLogicException("address doesn't exists");
+        if (!isValidMaxDistance(volunteer.MaxDistance, volunteer.Address, volunteer.CallInProgress.CallAddress, (DO.TypeOfDistance)volunteer.TypeOfDistance))
+            return false;
         return true;
+
     }
     internal static bool isValidId(int id)
     {
@@ -143,8 +145,8 @@ internal static class VolunteerManager
 
         return password.Length >= minLength && hasUpperCase && hasLowerCase && hasDigit && hasSpecialChar;
     }
-    public static bool isValidMaxDistance(double maxDistance,string volunteerAddress,string callAddress,DO.TypeOfDistance typeOfDistance)
+    public static bool isValidMaxDistance(double? maxDistance, string volunteerAddress, string callAddress, DO.TypeOfDistance typeOfDistance)
     {
-        return (Tools.GetDistanceType(typeOfDistance, volunteerAddress, callAddress) <= maxDistance);
+        return (CallManager.GetDistanceType((BO.TypeOfDistance)typeOfDistance, volunteerAddress, callAddress) <= maxDistance);
     }
 }
