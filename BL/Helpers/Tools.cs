@@ -1,6 +1,7 @@
 ﻿
 using BO;
 using System.Net.Mail;
+using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
 using System.Xml;
@@ -8,19 +9,31 @@ using System.Xml;
 namespace Helpers;
 internal static class Tools
 {
-    public static string ToStringProperty<T>(this T t)
+    public static string ToStringProperty<T>(this T obj)
     {
-        if (t == null)
+        if (obj == null)
             return "null";
-
-        StringBuilder result = new StringBuilder();
-        foreach (var prop in t.GetType().GetProperties())
+        var propeties = obj.GetType().GetProperties();
+        var sb = new StringBuilder($"{obj.GetType().Name} Properties:");
+        foreach (var prop in propeties)
         {
-            var value = prop.GetValue(t);
+            var value = prop.GetValue(obj);
+            if (value is System.Collections.IEnumerable enumerable && !(value is string))
             {
-                result.AppendLine($"{prop.Name}:");
-                result.AppendLine(ToStringProperty(value));
+                sb.Append($"\n{prop.Name}: ");
+                foreach (var item in enumerable)
+                {
+                    sb.Append($"\n\t{item?.ToStringProperty()}");
+                }
             }
+            else
+            {
+                sb.Append($"\n{prop.Name}: {value}");
+            }
+        }
+        return sb.ToString();
+
+    }
     internal static bool isValidAddress(string address)
     {
         {
@@ -81,16 +94,26 @@ internal static class Tools
             }
         }
     }
+    
     // Encrypt a string using AES
-    public static string Encrypt(string plainText, string key = $"AES - 192")
+    /// <summary>
+    /// Encrypts the plainText (password) using AES-192 with a fixed key "AES - 192"
+    /// </summary>
+    /// <param name="plainText">The password or plain text to encrypt</param>
+    /// <returns>The encrypted base64 string</returns>
+    public static string Encrypt(string plainText)
     {
         try
         {
-            byte[] keyBytes = Encoding.UTF8.GetBytes(key);
+            // Step 1: Generate a 192-bit (24-byte) key from the fixed string "AES - 192"
+            string key = "AES - 192";
+            byte[] keyBytes = SHA256.Create().ComputeHash(Encoding.UTF8.GetBytes(key)).Take(24).ToArray(); // 24 bytes for AES-192
+
             using (Aes aes = Aes.Create())
             {
                 aes.Key = keyBytes;
-                aes.IV = new byte[16]; // Initialize IV with zeros (not recommended for production)
+                aes.GenerateIV(); // Generate a random IV
+                byte[] iv = aes.IV; // Save the IV for decryption
 
                 using (MemoryStream memoryStream = new MemoryStream())
                 {
@@ -98,8 +121,17 @@ internal static class Tools
                     {
                         byte[] plainBytes = Encoding.UTF8.GetBytes(plainText);
                         cryptoStream.Write(plainBytes, 0, plainBytes.Length);
+                        cryptoStream.FlushFinalBlock();
                     }
-                    return Convert.ToBase64String(memoryStream.ToArray());
+
+                    byte[] encryptedBytes = memoryStream.ToArray();
+
+                    // Combine IV and ciphertext so decryption can separate them
+                    byte[] result = new byte[iv.Length + encryptedBytes.Length];
+                    Buffer.BlockCopy(iv, 0, result, 0, iv.Length);
+                    Buffer.BlockCopy(encryptedBytes, 0, result, iv.Length, encryptedBytes.Length);
+
+                    return Convert.ToBase64String(result);
                 }
             }
         }
@@ -109,25 +141,43 @@ internal static class Tools
             return null;
         }
     }
-    // Decrypt a string using AES
-    public static string Decrypt(string cipherText, string key = $"AES - 192")
+
+    /// <summary>
+    /// Decrypts an encrypted text using AES-192 with a fixed key "AES - 192"
+    /// </summary>
+    /// <param name="encryptedText">The encrypted base64 string</param>
+    /// <returns>The decrypted plain text</returns>
+    public static string Decrypt(string encryptedText)
     {
         try
         {
-            byte[] keyBytes = Encoding.UTF8.GetBytes(key);
-            byte[] cipherBytes = Convert.FromBase64String(cipherText);
+            // Step 1: Generate a 192-bit (24-byte) key from the fixed string "AES - 192"
+            string key = "AES - 192";
+            byte[] keyBytes = SHA256.Create().ComputeHash(Encoding.UTF8.GetBytes(key)).Take(24).ToArray(); // 24 bytes for AES-192
+
+            byte[] encryptedBytesWithIv = Convert.FromBase64String(encryptedText);
 
             using (Aes aes = Aes.Create())
             {
                 aes.Key = keyBytes;
-                aes.IV = new byte[16]; // Same IV used in encryption
+
+                // Extract the IV (first 16 bytes) from the encrypted data
+                byte[] iv = new byte[16];
+                byte[] encryptedBytes = new byte[encryptedBytesWithIv.Length - 16];
+
+                Buffer.BlockCopy(encryptedBytesWithIv, 0, iv, 0, 16);
+                Buffer.BlockCopy(encryptedBytesWithIv, 16, encryptedBytes, 0, encryptedBytes.Length);
+
+                aes.IV = iv;
 
                 using (MemoryStream memoryStream = new MemoryStream())
                 {
                     using (CryptoStream cryptoStream = new CryptoStream(memoryStream, aes.CreateDecryptor(), CryptoStreamMode.Write))
                     {
-                        cryptoStream.Write(cipherBytes, 0, cipherBytes.Length);
+                        cryptoStream.Write(encryptedBytes, 0, encryptedBytes.Length);
+                        cryptoStream.FlushFinalBlock();
                     }
+
                     return Encoding.UTF8.GetString(memoryStream.ToArray());
                 }
             }

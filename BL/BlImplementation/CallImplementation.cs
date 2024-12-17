@@ -32,7 +32,7 @@ internal class CallImplementation : BlApi.ICall
 
         return statusCounts;
     }
-    public IEnumerable<BO.CallInList> readAll(BO.CallInListProperties? filterByProperty, object? obj, BO.CallInListProperties? sortByproperty)
+    public IEnumerable<BO.CallInList> readAll(BO.FilterCallInListProperties? filterByProperty, object? obj, BO.SortCallInListProperties? sortByproperty)
     {
         var calls = _dal.Call.ReadAll();
         var callsInList = from call in calls
@@ -52,23 +52,22 @@ internal class CallImplementation : BlApi.ICall
 
         callsInList = filterByProperty switch
         {
-            BO.CallInListProperties.typeOfCall => callsInList.Where(call => call.typeOfCall == (BO.TypeOfCall?)obj),
-            BO.CallInListProperties.timeUntilEnd => callsInList.Where(call => call.timeUntilEnd == (TimeSpan?)obj),
-            BO.CallInListProperties.lastVolunteer => callsInList.Where(call => call.lastVolunteer == (string?)obj),
-            BO.CallInListProperties.totalCallTime => callsInList.Where(call => call.totalCallTime == (TimeSpan?)obj),
-            BO.CallInListProperties.status => callsInList.Where(call => call.status == (BO.CallStatus?)obj),
-            BO.CallInListProperties.totalOfAssinments => callsInList.Where(call => call.totalAssignments == (int?)obj),
+            BO.FilterCallInListProperties.typeOfCall => callsInList.Where(call => call.typeOfCall == (BO.TypeOfCall?)obj),
+            BO.FilterCallInListProperties.timeUntilEnd => callsInList.Where(call => call.timeUntilEnd == (TimeSpan?)obj),
+            BO.FilterCallInListProperties.lastVolunteer => callsInList.Where(call => call.lastVolunteer == (string?)obj),
+            BO.FilterCallInListProperties.totalCallTime => callsInList.Where(call => call.totalCallTime == (TimeSpan?)obj),
+            BO.FilterCallInListProperties.status => callsInList.Where(call => call.status == (BO.CallStatus?)obj),
+            BO.FilterCallInListProperties.totalOfAssinments => callsInList.Where(call => call.totalAssignments == (int?)obj),
             _ => callsInList
         };
 
         callsInList = sortByproperty switch
         {
-            BO.CallInListProperties.callId => callsInList.OrderBy(call => call.callId),
-            BO.CallInListProperties.entryTime => callsInList.OrderBy(call => call.entryTime),
-            BO.CallInListProperties.timeUntilEnd => callsInList.OrderBy(call => call.timeUntilEnd),
-            BO.CallInListProperties.lastVolunteer => callsInList.OrderBy(call => call.lastVolunteer),
-            BO.CallInListProperties.totalCallTime => callsInList.OrderBy(call => call.totalCallTime),
-            BO.CallInListProperties.totalOfAssinments => callsInList.OrderBy(call => call.totalAssignments),
+            BO.SortCallInListProperties.entryTime => callsInList.OrderBy(call => call.entryTime),
+            BO.SortCallInListProperties.timeUntilEnd => callsInList.OrderBy(call => call.timeUntilEnd),
+            BO.SortCallInListProperties.lastVolunteer => callsInList.OrderBy(call => call.lastVolunteer),
+            BO.SortCallInListProperties.totalCallTime => callsInList.OrderBy(call => call.totalCallTime),
+            BO.SortCallInListProperties.totalOfAssinments => callsInList.OrderBy(call => call.totalAssignments),
             _ => callsInList.OrderBy(call => call.callId),
         };
 
@@ -203,7 +202,6 @@ internal class CallImplementation : BlApi.ICall
             }
             var newCall = new DO.Call
             {
-                Id = call.CallId,
                 TypeOfCall = (DO.TypeOfCall)call.TypeOfCall,
                 Description = call.Description,
                 Adress = call.CallAddress,
@@ -216,11 +214,11 @@ internal class CallImplementation : BlApi.ICall
         }
         catch (BlInvalidValueException ex)
         {
-            throw new BlInvalidValueException("Failed to create call.", ex);
+            throw new BlInvalidValueException($"Failed to create call: {ex.Message}");
         }
         catch (BlInvalidOperationException ex)
         {
-            throw new BlInvalidOperationException("Failed to create call.", ex);
+            throw new BlInvalidOperationException($"Failed to create call: {ex.Message}");
         }
     }
     public IEnumerable<BO.ClosedCallInList> listOfClosedCalls(int volunteerId, BO.TypeOfCall? filterByProperty, BO.ClosedCallInListProperties? sortByproperty)

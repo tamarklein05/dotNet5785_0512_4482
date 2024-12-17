@@ -226,18 +226,18 @@ internal class VolunteerImplementation : BlApi.IVolunteer
             {
                 _dal.Volunteer.Create(newVolunteer);
             }
-            catch (Exception ex)
+            catch (DO.DalAlreadyExistsException ex)
             {
-                throw new InvalidOperationException("Failed to create volunteer.", ex);
+                throw new BlAlreadyExistsException($"Failed to create volunteer; {ex.Message}");
             }
         }
         catch (BlFormatException ex)
         {
-            throw new BlFormatException("Property format is unvalid", ex);
+            throw new BlFormatException($"Property format is unvalid: {ex.Message}");
         }
         catch (BlLogicException ex)
         {
-            throw new BlLogicException("Property logic is unvalid", ex);
+            throw new BlLogicException($"Property logic is unvalid: {ex.Message}");
         }
         catch (BlInvalidValueException ex)
         {

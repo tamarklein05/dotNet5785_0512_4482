@@ -50,7 +50,7 @@ public enum TimeUnit
 };
 public enum VolunteerInListProperties
 {
-    Id,
+    Id = 1,
     FullName,
     IsActive,
     TotalTreatedCalls,
@@ -59,9 +59,9 @@ public enum VolunteerInListProperties
     CurrentCallId,
     TypeOfCurrentCall
 };
-public enum CallInListProperties
+public enum SortCallInListProperties
 {
-    callId=1,
+    Id = 1,
     typeOfCall,
     entryTime,
     status,
@@ -70,10 +70,19 @@ public enum CallInListProperties
     timeUntilEnd,
     totalCallTime
 };
+public enum FilterCallInListProperties
+{
+    typeOfCall = 1,
+    status,
+    entryTime,
+    totalOfAssinments,
+    lastVolunteer,
+    timeUntilEnd,
+    totalCallTime
+};
 public enum  ClosedCallInListProperties
 {
-    CallId,
-    TypeOfCall,
+    TypeOfCall = 1,
     CallAdress,
     OpeningTime,
     EntryTime,
@@ -83,8 +92,7 @@ public enum  ClosedCallInListProperties
 
 public enum OpenCallInListProperties
 {
-    Id,
-    TypeOfCall,
+    TypeOfCall = 1,
     Description,
     CallAdress,
     OpeningTime,

@@ -1,5 +1,4 @@
 ﻿namespace BlImplementation;
-using BL;
 using BlApi;
 
 internal class Bl : BlApi.IBl

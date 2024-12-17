@@ -24,7 +24,7 @@ internal class AssignmentImplementation : IAssignment
             CallId = element.ToIntNullable("CallId") ?? throw new DO.FormatException("can't convert call id"),
             VolunteerId = element.ToIntNullable("VolunteerId") ?? throw new DO.FormatException("can't convert volunteer id"),
             EntryTime = element.ToDateTimeNullable("TimeOfCall") ?? throw new DO.FormatException("can't convert time of call"),
-            EndTime = element.ToDateTimeNullable("EndOfCall") ,
+            EndTime = element.ToDateTimeNullable("EndOfCall"),
             TypeOfEnd = element.ToEnumNullable<TerminationStatus>("TypeOfEnd") ?? throw new DO.FormatException("can't convert end of call")
         };
 

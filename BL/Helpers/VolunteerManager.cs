@@ -65,7 +65,9 @@ internal static class VolunteerManager
         if (!Tools.isValidAddress(volunteer.Address))
             throw new BlLogicException("address doesn't exists");
 
-        string callAddress = volunteer.CallInProgress?.CallAddress ?? string.Empty;
+        string callAddress = volunteer.CallInProgress?.CallAddress ?? null;
+        if(callAddress == null)
+            return true;
         if (!isValidMaxDistance(volunteer.MaxDistance, volunteer.Address, callAddress, (DO.TypeOfDistance)volunteer.TypeOfDistance))
             return false;
 
