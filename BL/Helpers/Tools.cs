@@ -17,18 +17,10 @@ internal static class Tools
         foreach (var prop in t.GetType().GetProperties())
         {
             var value = prop.GetValue(t);
-            if (prop.PropertyType.IsPrimitive == false && prop.PropertyType != typeof(string))
             {
                 result.AppendLine($"{prop.Name}:");
                 result.AppendLine(ToStringProperty(value));
             }
-            else
-            {
-                result.AppendLine($"{prop.Name}: {value}");
-            }
-        }
-        return result.ToString();
-    }
     internal static bool isValidAddress(string address)
     {
         {
