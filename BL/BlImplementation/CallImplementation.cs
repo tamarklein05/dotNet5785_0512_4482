@@ -16,8 +16,7 @@ internal class CallImplementation : BlApi.ICall
         var groupedCalls = assignments
             .GroupBy(assignment => assignment.TypeOfEnd)
             .OrderBy(group => group.Key)
-            .Select(group => new { Status = group.Key, Count = group.Count() })
-            .ToList();
+            .Select(group => new { Status = group.Key, Count = group.Count() });
 
         int maxStatus = Enum.GetValues(typeof(DO.TerminationStatus)).Cast<int>().Max();
         int[] statusCounts = new int[maxStatus + 1];
@@ -384,7 +383,7 @@ internal class CallImplementation : BlApi.ICall
         // Check if the call has expired
         if (call.MaxTime.HasValue && call.MaxTime.Value < ClockManager.Now)
         {
-            throw new BlInvalidOperationException("Cannot handle an expired call.");
+            throw new BlInvalidOperationException("Cannot handle an already closed call.");
         }
 
         // Check if the call is already being handled
@@ -397,7 +396,7 @@ internal class CallImplementation : BlApi.ICall
         // Create a new assignment entity
         var newAssignment = new DO.Assignment
         {
-            Id =0,
+            Id = _dal.Config.NextAssignmentId,
             CallId = callId,
             VolunteerId = volunteerId,
             EntryTime = ClockManager.Now,

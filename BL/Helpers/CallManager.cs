@@ -103,67 +103,36 @@ internal static class CallManager
     }
     internal static (double Latitude, double Longitude) GeocodeAddress(string address)
     {
-        if (string.IsNullOrWhiteSpace(address))
+        using (var client = new HttpClient())
         {
-            throw new ArgumentException("Address cannot be null or empty", nameof(address));
-        }
+            string apiKey =  $"AIzaSyDcQ2plHZNO6Lw - D1SsBeZXgXB0qF7qbhA";
+            string requestUri = $"https://maps.googleapis.com/maps/api/geocode/xml?address={Uri.EscapeDataString(address)}&key={apiKey}";
 
-        string apiKey = $"AIzaSyDcQ2plHZNO6Lw - D1SsBeZXgXB0qF7qbhA"; 
-
-        // Format the URL for the Google Geocoding API
-        string url = $"https://maps.googleapis.com/maps/api/geocode/xml?address={Uri.EscapeDataString(address)}&key={apiKey}";
-
-        try
-        {
-            // Create an HTTP request to the URL
-            HttpWebRequest request = (HttpWebRequest)WebRequest.Create(url);
-            request.Method = "GET";
-
-            // Get the response from the server
-            using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
-            using (Stream responseStream = response.GetResponseStream())
-            using (StreamReader reader = new StreamReader(responseStream))
+            var response = client.GetAsync(requestUri).Result;
+            if (response.IsSuccessStatusCode)
             {
-                // Load the response into an XML document
-                XmlDocument xmlDoc = new XmlDocument();
-                xmlDoc.Load(reader);
-
-                // Check for a valid response status
-                XmlNode statusNode = xmlDoc.SelectSingleNode("//status");
-                if (statusNode == null || statusNode.InnerText != "OK")
+                var content = response.Content.ReadAsStringAsync().Result;
+                var xmlDoc = new System.Xml.XmlDocument();
+                xmlDoc.LoadXml(content);
+                var locationNode = xmlDoc.SelectSingleNode("//GeocodeResponse/result/geometry/location");
+                if (locationNode != null)
                 {
-                    throw new Exception("Error in response from Google Geocoding API: " + (statusNode?.InnerText ?? "Unknown error"));
+                    double latitude = double.Parse(locationNode.SelectSingleNode("lat").InnerText);
+                    double longitude = double.Parse(locationNode.SelectSingleNode("lng").InnerText);
+                    return (latitude, longitude);
                 }
-
-                // Extract the latitude and longitude from the XML document
-                XmlNode latNode = xmlDoc.SelectSingleNode("//location/lat");
-                XmlNode lngNode = xmlDoc.SelectSingleNode("//location/lng");
-
-                if (latNode == null || lngNode == null)
+                else
                 {
-                    throw new Exception("Unable to find latitude or longitude in the response.");
+                    throw new Exception("Unable to get coordinates from Google Maps API.");
                 }
-
-                // Convert the latitude and longitude from strings to doubles
-                double latitude = double.Parse(latNode.InnerText);
-                double longitude = double.Parse(lngNode.InnerText);
-
-                // Convert latitude and longitude to radians
-                latitude = DegreesToRadians(latitude);
-                longitude = DegreesToRadians(longitude);
-
-                return (latitude, longitude);
+            }
+            else
+            {
+                throw new Exception("Unable to get coordinates from Google Maps API.");
             }
         }
-        catch (WebException webEx)
-        {
-            throw new Exception("A web exception occurred while trying to reach the Geocoding API.", webEx);
-        }
-        catch (Exception ex)
-        {
-            throw new Exception("An error occurred while processing the geocode response.", ex);
-        }
     }
+
     private static double CalculateAirDistance(string address1, string address2)
     {
         if (string.IsNullOrWhiteSpace(address1))

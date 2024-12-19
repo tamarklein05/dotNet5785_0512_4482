@@ -660,4 +660,14 @@
     <OpeningTime>2024-12-18T14:03:15</OpeningTime>
     <MaxTime>2024-12-18T18:00:00</MaxTime>
   </Call>
+  <Call>
+    <Id>67</Id>
+    <TypeOfCall>ProvidingCompanionship</TypeOfCall>
+    <Description>Making salad</Description>
+    <Adress>8, Amiel, Bnei Brak, Israel</Adress>
+    <Latitude>32.084932</Latitude>
+    <Longtitude>34.835226</Longtitude>
+    <OpeningTime>2024-12-18T14:03:15</OpeningTime>
+    <MaxTime>2024-12-19T13:30:00</MaxTime>
+  </Call>
 </ArrayOfCall>

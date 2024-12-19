@@ -329,15 +329,6 @@ internal class Program
             throw new BlInvalidValueException("Invalid maximum time");
         DateTime? nullableMaxTime = maxTime;
 
-        Console.WriteLine("Please enter call status:");
-        Console.WriteLine("1.Open");
-        Console.WriteLine("2.In treatment");
-        Console.WriteLine("3.Close");
-        Console.WriteLine("4.Expired ");
-        Console.WriteLine("5.Open in risk ");
-        Console.WriteLine("6.Treatmant in risk ");
-        if (!int.TryParse(Console.ReadLine(), out int callStatus))
-            throw new BlInvalidValueException("Invalid call status");
         
         BO.Call call = new BO.Call
         {
@@ -346,7 +337,7 @@ internal class Program
             CallAddress = address,
             OpeningTime = s_bl.Admin.clockRequest(),
             MaxTime = nullableMaxTime,
-            CallStatus = (BO.CallStatus)callStatus,
+            CallStatus = BO.CallStatus.Open,
         };
         s_bl.Call.addCall(call);
     }
@@ -431,67 +422,6 @@ internal class Program
         Console.WriteLine("3. drivingDistance");
         if (!int.TryParse(Console.ReadLine(), out int typeOfDistance))
             throw new BlInvalidValueException("Invalid input ");
-
-        //Console.Write("Please enter the number of treated calls: ");
-        //if (!int.TryParse(Console.ReadLine(), out int treatedCallCount))
-        //    throw new BlInvalidValueException("Invalid input");
-
-        //Console.Write("Please enter the number of canceled calls: ");
-        //if (!int.TryParse(Console.ReadLine(), out int canceledCallCount))
-        //    throw new BlInvalidValueException("Invalid input");
-
-        //Console.Write("Please enter the number of expired calls: ");
-        //if (!int.TryParse(Console.ReadLine(), out int expiredCallCount))
-        //    throw new BlInvalidValueException("Invalid input");
-
-        //Console.WriteLine("Please enter call in progress detailes:");
-
-        //Console.Write("Enter Assignment's id: ");
-        //if (!int.TryParse(Console.ReadLine(), out int assignmentId))
-        //    throw new BlInvalidValueException("Invalid Id");
-
-        //Console.Write("Enter Call's id: ");
-        //if (!int.TryParse(Console.ReadLine(), out int callId))
-        //    throw new BlInvalidValueException("Invalid Id");
-
-        //Console.WriteLine("Enter Type Of Call:");
-        //Console.WriteLine("1. Preparing Meals");
-        //Console.WriteLine("2. Providing Companionship");
-        //Console.WriteLine("3. Technological Help");
-        //Console.WriteLine("4. Home Maintenance");
-        //Console.WriteLine("5. Laundry Preparation");
-        //if (!int.TryParse(Console.ReadLine(), out int typeOfCall))
-        //    throw new BlInvalidValueException("Invalid tupe of call");
-
-        //Console.Write("Enter Description: ");
-        //string description = Console.ReadLine() ?? "";
-
-        //Console.Write("Enter call address: ");
-        //string callAddress = Console.ReadLine() ?? "";
-
-        //Console.Write("Enter an opening time: ");
-        //if (!DateTime.TryParse(Console.ReadLine(), out DateTime openingTime))
-        //    throw new BlInvalidValueException("Invalid opening time");
-
-        //Console.Write("Enter maximum time: ");
-        //if (!DateTime.TryParse(Console.ReadLine(), out DateTime maxTime))
-        //    throw new BlInvalidValueException("Invalid maximum time");
-        //DateTime? nullableMaxTime = maxTime;
-
-        //Console.Write("Enter an opening time: ");
-        //if (!DateTime.TryParse(Console.ReadLine(), out DateTime entryTime))
-        //    throw new BlInvalidValueException("Invalid entry time");
-
-        //Console.Write("Enter call distance: ");
-        //if (!double.TryParse(Console.ReadLine(), out double callDistance))
-        //    throw new BlInvalidValueException("Invalid distance");
-
-        //Console.WriteLine("Enter call status:");
-        //Console.WriteLine("1. Treated");
-        //Console.WriteLine("2. Treated in risk");
-        //if (!int.TryParse(Console.ReadLine(), out int callStatus))
-        //    throw new BlInvalidValueException("Invalid call status");
-
         BO.Volunteer volunteer = new BO.Volunteer
         {
             Id = id,
@@ -505,19 +435,7 @@ internal class Program
             MaxDistance = maxDistance,
             TypeOfDistance = (BO.TypeOfDistance)typeOfDistance,
             CallInProgress =  null
-            //new BO.CallInProgress
-            //{
-            //    Id = assignmentId,
-            //    CallId = callId,
-            //    TypeOfCall = (BO.TypeOfCall)typeOfCall,
-            //    Description = description,
-            //    CallAddress = callAddress,
-            //    OpeningTime = openingTime,
-            //    MaxTime = nullableMaxTime,
-            //    CallEntryTime = entryTime,
-            //    CallDistance = callDistance,
-            //    CallStatus = (BO.CurrentStatus)callStatus,
-            //}
+            
         };
         s_bl.Volunteer.updateVolunteer(volunteer.Id, volunteer);
 
@@ -529,6 +447,7 @@ internal class Program
         Console.Write("Please enter password:");
         string password = Console.ReadLine() ?? "";
         s_bl.Volunteer.systemLogin(username, password);
+        Console.WriteLine("Logged in successfully");
     }
     private static BO.Call callDetails()
     {
@@ -841,10 +760,12 @@ internal class Program
     private static void GetCallsByStatus()
     {
         var calls = s_bl.Call.GetCallsByStatus();
+        int i = 1;
         foreach (var call in calls)
         {
-            BO.TerminationStatus status = (BO.TerminationStatus)call;
-            Console.WriteLine($"Status: {status}has {call}calls");
+            BO.TerminationStatus status = (BO.TerminationStatus)i;
+            Console.WriteLine($"Status: {status} has {call} calls");
+            i++;
         }
     }
     private static void IncrementClock()

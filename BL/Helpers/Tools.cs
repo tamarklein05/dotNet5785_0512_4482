@@ -39,7 +39,7 @@ internal static class Tools
         {
             if (string.IsNullOrWhiteSpace(address))
             {
-                return false;
+                return true;
             }
 
             string apiKey = "AIzaSyDcQ2plHZNO6Lw-D1SsBeZXgXB0qF7qbhA";
@@ -94,7 +94,7 @@ internal static class Tools
             }
         }
     }
-    
+
     // Encrypt a string using AES
     /// <summary>
     /// Encrypts the plainText (password) using AES-192 with a fixed key "AES - 192"
@@ -103,45 +103,36 @@ internal static class Tools
     /// <returns>The encrypted base64 string</returns>
     public static string Encrypt(string plainText)
     {
-        try
+        if (string.IsNullOrEmpty(plainText))
         {
-            // Step 1: Generate a 192-bit (24-byte) key from the fixed string "AES - 192"
-            string key = "AES - 192";
-            byte[] keyBytes = SHA256.Create().ComputeHash(Encoding.UTF8.GetBytes(key)).Take(24).ToArray(); // 24 bytes for AES-192
-
-            using (Aes aes = Aes.Create())
-            {
-                aes.Key = keyBytes;
-                aes.GenerateIV(); // Generate a random IV
-                byte[] iv = aes.IV; // Save the IV for decryption
-
-                using (MemoryStream memoryStream = new MemoryStream())
-                {
-                    using (CryptoStream cryptoStream = new CryptoStream(memoryStream, aes.CreateEncryptor(), CryptoStreamMode.Write))
-                    {
-                        byte[] plainBytes = Encoding.UTF8.GetBytes(plainText);
-                        cryptoStream.Write(plainBytes, 0, plainBytes.Length);
-                        cryptoStream.FlushFinalBlock();
-                    }
-
-                    byte[] encryptedBytes = memoryStream.ToArray();
-
-                    // Combine IV and ciphertext so decryption can separate them
-                    byte[] result = new byte[iv.Length + encryptedBytes.Length];
-                    Buffer.BlockCopy(iv, 0, result, 0, iv.Length);
-                    Buffer.BlockCopy(encryptedBytes, 0, result, iv.Length, encryptedBytes.Length);
-
-                    return Convert.ToBase64String(result);
-                }
-            }
+            throw new ArgumentException("Password cannot be null or empty", nameof(plainText));
         }
-        catch (Exception ex)
+
+        byte[] key = Encoding.UTF8.GetBytes("1234567890123456"); // 16-byte key for AES encryption
+
+        using (Aes aes = Aes.Create())
         {
-            Console.WriteLine("Error during encryption: " + ex.Message);
-            return null;
+            aes.Key = key;
+            aes.GenerateIV(); // Generate a new IV for each encryption
+
+            ICryptoTransform encryptor = aes.CreateEncryptor(aes.Key, aes.IV);
+            byte[] passwordBytes = Encoding.UTF8.GetBytes(plainText);
+            byte[] encryptedBytes;
+
+            using (var ms = new System.IO.MemoryStream())
+            {
+                ms.Write(aes.IV, 0, aes.IV.Length); // Prepend the IV to the encrypted data
+                using (var cs = new CryptoStream(ms, encryptor, CryptoStreamMode.Write))
+                {
+                    cs.Write(passwordBytes, 0, passwordBytes.Length);
+                }
+                encryptedBytes = ms.ToArray();
+            }
+
+            return Convert.ToBase64String(encryptedBytes);
+
         }
     }
-
     /// <summary>
     /// Decrypts an encrypted text using AES-192 with a fixed key "AES - 192"
     /// </summary>
@@ -149,43 +140,33 @@ internal static class Tools
     /// <returns>The decrypted plain text</returns>
     public static string Decrypt(string encryptedText)
     {
-        try
+        if (string.IsNullOrEmpty(encryptedText))
         {
-            // Step 1: Generate a 192-bit (24-byte) key from the fixed string "AES - 192"
-            string key = "AES - 192";
-            byte[] keyBytes = SHA256.Create().ComputeHash(Encoding.UTF8.GetBytes(key)).Take(24).ToArray(); // 24 bytes for AES-192
-
-            byte[] encryptedBytesWithIv = Convert.FromBase64String(encryptedText);
-
-            using (Aes aes = Aes.Create())
-            {
-                aes.Key = keyBytes;
-
-                // Extract the IV (first 16 bytes) from the encrypted data
-                byte[] iv = new byte[16];
-                byte[] encryptedBytes = new byte[encryptedBytesWithIv.Length - 16];
-
-                Buffer.BlockCopy(encryptedBytesWithIv, 0, iv, 0, 16);
-                Buffer.BlockCopy(encryptedBytesWithIv, 16, encryptedBytes, 0, encryptedBytes.Length);
-
-                aes.IV = iv;
-
-                using (MemoryStream memoryStream = new MemoryStream())
-                {
-                    using (CryptoStream cryptoStream = new CryptoStream(memoryStream, aes.CreateDecryptor(), CryptoStreamMode.Write))
-                    {
-                        cryptoStream.Write(encryptedBytes, 0, encryptedBytes.Length);
-                        cryptoStream.FlushFinalBlock();
-                    }
-
-                    return Encoding.UTF8.GetString(memoryStream.ToArray());
-                }
-            }
+            throw new ArgumentException("Encrypted password cannot be null or empty", nameof(encryptedText));
         }
-        catch (Exception ex)
+
+        byte[] key = Encoding.UTF8.GetBytes("1234567890123456"); // 16-byte key for AES encryption
+        byte[] encryptedBytes = Convert.FromBase64String(encryptedText);
+
+        using (Aes aes = Aes.Create())
         {
-            Console.WriteLine("Error during decryption: " + ex.Message);
-            return null;
+            aes.Key = key;
+            byte[] iv = new byte[16];
+            Array.Copy(encryptedBytes, 0, iv, 0, iv.Length);
+            aes.IV = iv;
+
+            ICryptoTransform decryptor = aes.CreateDecryptor(aes.Key, aes.IV);
+
+            using (var ms = new System.IO.MemoryStream(encryptedBytes, 16, encryptedBytes.Length - 16))
+            using (var cs = new CryptoStream(ms, decryptor, CryptoStreamMode.Read))
+            using (var reader = new System.IO.StreamReader(cs))
+            {
+                string decryptedPassword = reader.ReadToEnd();
+                return decryptedPassword;
+            }
         }
     }
 }
+
+
+

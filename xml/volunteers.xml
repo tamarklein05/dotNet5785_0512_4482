@@ -252,4 +252,18 @@
     <MaxDistance>9</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
+  <Volunteer>
+    <Id>327704482</Id>
+    <Name>Tamar</Name>
+    <PhoneNumber>0559739011</PhoneNumber>
+    <Email>TR@gmail.com</Email>
+    <Password>lwuGQtEupj2JYFRl1GXGs9fA+ikT8O88fZ14pEQxMtk=</Password>
+    <Address>1, Amiel,Bnei Brak, Israel</Address>
+    <Latitude xsi:nil="true" />
+    <Longitude xsi:nil="true" />
+    <Role>Volunteer</Role>
+    <IsActive>true</IsActive>
+    <MaxDistance>22</MaxDistance>
+    <TypeOfDistance>WalkingDistance</TypeOfDistance>
+  </Volunteer>
 </ArrayOfVolunteer>

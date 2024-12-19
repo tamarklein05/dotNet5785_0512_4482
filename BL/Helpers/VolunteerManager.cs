@@ -53,11 +53,11 @@ internal static class VolunteerManager
     {
         if (!isValidId(volunteer.Id) && !(volunteer.Id==null))
             throw new BlFormatException("Id format is unvalid");
-        if (!isValidPhoneNumber(volunteer.PhoneNumber) && !(volunteer.PhoneNumber == null))
+        if (!isValidPhoneNumber(volunteer.PhoneNumber) && (!(volunteer.PhoneNumber == null) )) 
             throw new BlFormatException("Phone Number format is unvalid");
-        if (!isValidEmail(volunteer.Email) && !(volunteer.Email == null))
+        if (!isValidEmail(volunteer.Email) && (!(volunteer.Email == null) )) 
             throw new BlFormatException("Email format is unvalid");
-        if (!isValidPassword(volunteer.Password) && !(volunteer.Password == null))
+        if (!isValidPassword(volunteer.Password) && (!(volunteer.Password == null) ))
             throw new BlFormatException("Password format is unvalid");
         return true;
     }

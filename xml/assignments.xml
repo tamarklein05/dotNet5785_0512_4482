@@ -207,12 +207,6 @@
     <EntryTime>2024-12-10T21:03:15</EntryTime>
   </Assignment>
   <Assignment>
-    <Id>27</Id>
-    <CallId>27</CallId>
-    <VolunteerId>321460298</VolunteerId>
-    <EntryTime>2024-12-12T09:25:49</EntryTime>
-  </Assignment>
-  <Assignment>
     <Id>28</Id>
     <CallId>28</CallId>
     <VolunteerId>323825387</VolunteerId>
@@ -389,5 +383,15 @@
     <EntryTime>2024-12-11T19:20:20</EntryTime>
     <TypeOfEnd>Treated</TypeOfEnd>
     <EndTime>2025-01-28T01:20:20</EndTime>
+  </Assignment>
+  <Assignment>
+    <Assignment>
+      <Id>27</Id>
+      <CallId>27</CallId>
+      <VolunteerId>321460298</VolunteerId>
+      <EntryTime>2024-12-12T09:25:49</EntryTime>
+      <TypeOfEnd>SelfCancel</TypeOfEnd>
+      <EndTime>2024-12-18T14:03:15</EndTime>
+    </Assignment>
   </Assignment>
 </ArrayOfAssignment>

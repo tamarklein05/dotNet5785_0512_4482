@@ -11,7 +11,7 @@ internal class VolunteerImplementation : BlApi.IVolunteer
     private readonly DalApi.IDal _dal = DalApi.Factory.Get;
     public BO.Role systemLogin(string userName, string password)
     {
-        var volunteer = _dal.Volunteer.Read(v => (v.Email == userName || v.Name == userName) && v.Password == password);
+        var volunteer = _dal.Volunteer.Read(v => (v.Email == userName || v.Name == userName) && Tools.Decrypt(v.Password) ==(password));
         if (volunteer == null)
         {
             throw new BlUnauthorizedAccessException("Invalid username or password.");
