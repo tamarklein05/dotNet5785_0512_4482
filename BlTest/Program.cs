@@ -329,12 +329,14 @@ internal class Program
             throw new BlInvalidValueException("Invalid maximum time");
         DateTime? nullableMaxTime = maxTime;
 
-        
+
         BO.Call call = new BO.Call
         {
             TypeOfCall = (BO.TypeOfCall)typeOfCall,
             Description = description,
             CallAddress = address,
+            Latitude=CallManager.
+            Lotitude = 0,
             OpeningTime = s_bl.Admin.clockRequest(),
             MaxTime = nullableMaxTime,
             CallStatus = BO.CallStatus.Open,

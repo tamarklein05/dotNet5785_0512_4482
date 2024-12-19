@@ -396,7 +396,7 @@ internal class CallImplementation : BlApi.ICall
         // Create a new assignment entity
         var newAssignment = new DO.Assignment
         {
-            Id = _dal.Config.NextAssignmentId,
+            Id =0,
             CallId = callId,
             VolunteerId = volunteerId,
             EntryTime = ClockManager.Now,

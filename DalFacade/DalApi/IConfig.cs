@@ -17,4 +17,5 @@ public interface IConfig
     /// Resets configuration values to their default states.
     /// </summary>
     void Reset();
+   
 }
