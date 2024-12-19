@@ -16,16 +16,16 @@ internal class AssignmentImplementation : IAssignment
     /// <param name="element">The XElement representing an assignment.</param>
     /// <returns>An Assignment object.</returns>
     /// <exception cref="DO.FormatException">Thrown if required fields cannot be converted.</exception>
-    static Assignment getAssignment (XElement element)
+    static Assignment getAssignment(XElement element)
     {
         return new DO.Assignment()
         {
             Id = element.ToIntNullable("Id") ?? throw new DO.FormatException("can't convert id"),
             CallId = element.ToIntNullable("CallId") ?? throw new DO.FormatException("can't convert call id"),
             VolunteerId = element.ToIntNullable("VolunteerId") ?? throw new DO.FormatException("can't convert volunteer id"),
-            EntryTime = element.ToDateTimeNullable("TimeOfCall") ?? throw new DO.FormatException("can't convert time of call"),
-            EndTime = element.ToDateTimeNullable("EndOfCall"),
-            TypeOfEnd = element.ToEnumNullable<TerminationStatus>("TypeOfEnd") ?? throw new DO.FormatException("can't convert end of call")
+            EntryTime = element.ToDateTimeNullable("EntryTime") ?? throw new DO.FormatException("can't convert time of call"),
+            EndTime = element.ToDateTimeNullable("EndTime"),
+            TypeOfEnd = element.ToEnumNullable<DO.TerminationStatus>("TypeOfEnd")
         };
 
     }
@@ -41,11 +41,11 @@ internal class AssignmentImplementation : IAssignment
             new XElement("Id", assignment.Id),
             new XElement("CallId", assignment.CallId),
             new XElement("VolunteerId", assignment.VolunteerId),
-            new XElement("TimeOfCall", assignment.EntryTime));
+            new XElement("EntryTime", assignment.EntryTime));
         if (assignment.TypeOfEnd is not null)
-            element.Add(new XElement("EndTime", assignment.TypeOfEnd));
+            element.Add(new XElement("TypeOfEnd", assignment.TypeOfEnd));
         if (assignment.EndTime is not null)
-            element.Add(new XElement("EndOfCall", assignment.EndTime));
+            element.Add(new XElement("EndTime", assignment.EndTime));
         return element;
 
     }
@@ -73,9 +73,9 @@ internal class AssignmentImplementation : IAssignment
     {
         XElement? AssignmentElem =
         XMLTools.LoadListFromXMLElement(Config.s_assignments_xml).Elements().FirstOrDefault(asm => (int?)asm.Element("Id") == id);
-        if(AssignmentElem is null)
+        if (AssignmentElem is null)
         {
-           throw new DalDoesNotExistException($"Assignment with ID={id} doesn't exist");
+            throw new DalDoesNotExistException($"Assignment with ID={id} doesn't exist");
         }
         else
         {
@@ -123,9 +123,10 @@ internal class AssignmentImplementation : IAssignment
     /// <param name="filter">An optional filter function.</param>
     /// <returns>An IEnumerable of matching assignments.</returns>
     public IEnumerable<Assignment> ReadAll(Func<Assignment, bool>? filter = null)
-    {
-        return XMLTools.LoadListFromXMLElement(Config.s_assignments_xml).Elements().Select(s => getAssignment(s)).Where(filter ?? (a => true));
-    }
+        => filter == null ?
+            XMLTools.LoadListFromXMLElement(Config.s_assignments_xml).Elements().Select(s => getAssignment(s)) :
+            XMLTools.LoadListFromXMLElement(Config.s_assignments_xml).Elements().Select(s => getAssignment(s)).Where(filter);
+
 
     /// <summary>
     /// Updates an existing assignment.

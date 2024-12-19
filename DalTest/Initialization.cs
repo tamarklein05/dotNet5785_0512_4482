@@ -196,9 +196,9 @@ public static class Initialization
             double Latitude = latitudes[i];
             double Longtitude = longtitudes[i];
             DateTime OpeningTime = s_dal!.Config.Clock.AddHours(-s_rand.Next(1, 300));
-            DateTime? MaxTime = OpeningTime.AddHours(s_rand.Next(0,6));
+            DateTime? MaxTime = OpeningTime.AddHours(s_rand.Next(0,20));
             
-            s_dal!.Call?.Create(new (s_dal!.Config.NextCallId,TypeOfCall, Description, Adress, Latitude,
+            s_dal!.Call?.Create(new (1,TypeOfCall, Description, Adress, Latitude,
             Longtitude, OpeningTime, MaxTime));
 
 
@@ -211,13 +211,13 @@ public static class Initialization
     /// </summary>
     private static void createAssignments()
     {
-        var calls = s_dal!.Call.ReadAll().ToList();
-        var volunteers = s_dal!.Volunteer?.ReadAll().ToList();
-        for(int i = 0; i < calls?.Count() - 15; i++)
+        var calls = s_dal!.Call.ReadAll();
+        var volunteers = s_dal!.Volunteer?.ReadAll();
+        for(int i = 0; i < calls.Count() - 15; i++)
         {
-            Call currentCall = calls[i];
+            Call currentCall = calls.ElementAt(i);
             int callId = currentCall.Id;
-            int volunteerId = volunteers[s_rand.Next(volunteers.Count())].Id;
+            int volunteerId = volunteers.ElementAt(s_rand.Next(volunteers.Count())).Id;
             // Calculate start and end times based on random ranges
             int range = (int)(currentCall.MaxTime?.Subtract((DateTime)currentCall.OpeningTime).TotalSeconds ?? 0);
             if(currentCall.MaxTime > s_dal!.Config?.Clock)
@@ -238,22 +238,22 @@ public static class Initialization
             {
                 status = TerminationStatus.ManagerCancel;
             }
-            if (i>10 && i<15)
+            if (i>9 && i<15)
             {
                 status = TerminationStatus.SelfCancel;
             }
-            if (i > 15 && i < 25)
+            if (i > 14 && i < 25)
             {
                 status = TerminationStatus.Expired;
                 end = currentCall.MaxTime?.AddSeconds(s_rand.Next(Math.Max(1, (int)(s_dal.Config.Clock.Subtract(currentCall.MaxTime ??s_dal!.Config.Clock).TotalSeconds)))); // ChatGPT
             }
-            if(i > 25 && i < 30)
+            if(i > 24 && i < 30)
             {
                 status = null;
                 end = null;
             }
 
-            s_dal!.Assignment.Create(new(s_dal.Config.NextAssignmentId, callId, volunteerId, start, end, status));
+            s_dal!.Assignment.Create(new Assignment(1, callId, volunteerId, start, end, status));
         }
     }
 

@@ -370,7 +370,7 @@ internal static class CallManager
             {
                 s_dal.Assignment.Create(new DO.Assignment
                 {
-                    Id = s_dal.Config.NextAssignmentId, // check if this is the right way to get the next id
+                    Id =0, // check if this is the right way to get the next id
                     CallId = call.Id,
                     VolunteerId = 0,
                     EntryTime = ClockManager.Now,
@@ -393,12 +393,9 @@ internal static class CallManager
             }
         }
     }
-    internal static DO.Assignment FindLastAssignment(int id)
+    internal static DO.Assignment? FindLastAssignment(int id)
     {
-        var assignments = s_dal.Assignment.ReadAll()
-            .Where(a => a.CallId == id)
-            .OrderByDescending(a => a.EntryTime);
-
-        return assignments.FirstOrDefault();
+        var assignments = s_dal.Assignment.ReadAll(a => a.CallId == id);
+            return assignments?.OrderByDescending(a => a.Id)?.FirstOrDefault();
     }
 }

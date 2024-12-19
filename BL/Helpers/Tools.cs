@@ -39,7 +39,7 @@ internal static class Tools
         {
             if (string.IsNullOrWhiteSpace(address))
             {
-                throw new BlInvalidValueException("Address cannot be null, empty, or whitespace.");
+                return false;
             }
 
             string apiKey = "AIzaSyDcQ2plHZNO6Lw-D1SsBeZXgXB0qF7qbhA";

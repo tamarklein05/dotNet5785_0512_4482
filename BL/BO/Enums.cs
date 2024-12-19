@@ -61,24 +61,22 @@ public enum VolunteerInListProperties
 };
 public enum SortCallInListProperties
 {
-    Id = 1,
-    typeOfCall,
+    assignmentId = 1,
+    callId,
     entryTime,
-    status,
-    totalOfAssinments,
-    lastVolunteer,
     timeUntilEnd,
-    totalCallTime
+    lastVolunteer,
+    totalCallTime,
+    totalAssignments,
 };
 public enum FilterCallInListProperties
 {
     typeOfCall = 1,
-    status,
-    entryTime,
-    totalOfAssinments,
-    lastVolunteer,
     timeUntilEnd,
-    totalCallTime
+    lastVolunteer,
+    totalCallTime,
+    status,
+    totalOfAssinments,
 };
 public enum  ClosedCallInListProperties
 {

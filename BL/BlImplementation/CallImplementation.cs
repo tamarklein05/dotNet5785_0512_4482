@@ -32,7 +32,7 @@ internal class CallImplementation : BlApi.ICall
 
         return statusCounts;
     }
-    public IEnumerable<BO.CallInList> readAll(BO.FilterCallInListProperties? filterByProperty, object? obj, BO.SortCallInListProperties? sortByproperty)
+    public IEnumerable<BO.CallInList> readAll(BO.FilterCallInListProperties? filterByProperty, object? filterValue, BO.SortCallInListProperties? sortByproperty)
     {
         var calls = _dal.Call.ReadAll();
         var callsInList = from call in calls
@@ -52,12 +52,12 @@ internal class CallImplementation : BlApi.ICall
 
         callsInList = filterByProperty switch
         {
-            BO.FilterCallInListProperties.typeOfCall => callsInList.Where(call => call.typeOfCall == (BO.TypeOfCall?)obj),
-            BO.FilterCallInListProperties.timeUntilEnd => callsInList.Where(call => call.timeUntilEnd == (TimeSpan?)obj),
-            BO.FilterCallInListProperties.lastVolunteer => callsInList.Where(call => call.lastVolunteer == (string?)obj),
-            BO.FilterCallInListProperties.totalCallTime => callsInList.Where(call => call.totalCallTime == (TimeSpan?)obj),
-            BO.FilterCallInListProperties.status => callsInList.Where(call => call.status == (BO.CallStatus?)obj),
-            BO.FilterCallInListProperties.totalOfAssinments => callsInList.Where(call => call.totalAssignments == (int?)obj),
+            BO.FilterCallInListProperties.typeOfCall => callsInList.Where(call => call.typeOfCall == (BO.TypeOfCall?)filterValue),
+            BO.FilterCallInListProperties.timeUntilEnd => callsInList.Where(call => call.timeUntilEnd == (TimeSpan?)filterValue),
+            BO.FilterCallInListProperties.lastVolunteer => callsInList.Where(call => call.lastVolunteer == (string?)filterValue),
+            BO.FilterCallInListProperties.totalCallTime => callsInList.Where(call => call.totalCallTime == (TimeSpan?)filterValue),
+            BO.FilterCallInListProperties.status => callsInList.Where(call => call.status == (BO.CallStatus?)filterValue),
+            BO.FilterCallInListProperties.totalOfAssinments => callsInList.Where(call => call.totalAssignments == (int?)filterValue),
             _ => callsInList
         };
 
@@ -67,7 +67,7 @@ internal class CallImplementation : BlApi.ICall
             BO.SortCallInListProperties.timeUntilEnd => callsInList.OrderBy(call => call.timeUntilEnd),
             BO.SortCallInListProperties.lastVolunteer => callsInList.OrderBy(call => call.lastVolunteer),
             BO.SortCallInListProperties.totalCallTime => callsInList.OrderBy(call => call.totalCallTime),
-            BO.SortCallInListProperties.totalOfAssinments => callsInList.OrderBy(call => call.totalAssignments),
+            BO.SortCallInListProperties.totalAssignments => callsInList.OrderBy(call => call.totalAssignments),
             _ => callsInList.OrderBy(call => call.callId),
         };
 
@@ -397,7 +397,7 @@ internal class CallImplementation : BlApi.ICall
         // Create a new assignment entity
         var newAssignment = new DO.Assignment
         {
-            Id = _dal.Config.NextAssignmentId,
+            Id =0,
             CallId = callId,
             VolunteerId = volunteerId,
             EntryTime = ClockManager.Now,

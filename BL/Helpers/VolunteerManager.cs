@@ -3,6 +3,7 @@ using DalApi;
 using System.Net.Mail;
 using System.Text.RegularExpressions;
 using BO;
+using DO;
 
 internal static class VolunteerManager
 {
@@ -35,28 +36,28 @@ internal static class VolunteerManager
         var callCount = assignments.Count();
         return callCount;
     }
-    internal static int getCurrentCallId(int id)
+    internal static DO.Call? getCurrentCall(int id)
     {
         var assignment = s_dal.Assignment.ReadAll()
        .Where(a => a.VolunteerId == id && a.TypeOfEnd == null)
        .FirstOrDefault();
 
-        if (assignment == null)
-        {
-            throw new BlDoesNotExistException("No current call found");
-        }
+        //if (assignment == null)
+        //{
+        //    throw new BlDoesNotExistException("No current call found");
+        //}
 
-        return assignment.CallId;
+        return assignment == null ? null : s_dal.Call.Read(assignment.CallId);
     }
     internal static bool VolunteerformatValidation(BO.Volunteer volunteer)
     {
-        if (!isValidId(volunteer.Id))
+        if (!isValidId(volunteer.Id) && !(volunteer.Id==null))
             throw new BlFormatException("Id format is unvalid");
-        if (!isValidPhoneNumber(volunteer.PhoneNumber))
+        if (!isValidPhoneNumber(volunteer.PhoneNumber) && !(volunteer.PhoneNumber == null))
             throw new BlFormatException("Phone Number format is unvalid");
-        if (!isValidEmail(volunteer.Email))
+        if (!isValidEmail(volunteer.Email) && !(volunteer.Email == null))
             throw new BlFormatException("Email format is unvalid");
-        if (!isValidPassword(volunteer.Password))
+        if (!isValidPassword(volunteer.Password) && !(volunteer.Password == null))
             throw new BlFormatException("Password format is unvalid");
         return true;
     }

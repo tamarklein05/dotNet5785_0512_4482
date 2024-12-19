@@ -36,15 +36,6 @@ internal static class Config
     }
 
     /// <summary>
-    /// Gets the next chosen call ID and increments it in the configuration file.
-    /// </summary>
-    internal static int NextChosenCallId
-    {
-        get => XMLTools.GetAndIncreaseConfigIntVal(s_data_config_xml, "NextChosenCallId");
-        private set => XMLTools.SetConfigIntVal(s_data_config_xml, "NextChosenCallId", value);
-    }
-
-    /// <summary>
     /// Gets or sets the clock value from the configuration file.
     /// </summary>
     internal static DateTime Clock

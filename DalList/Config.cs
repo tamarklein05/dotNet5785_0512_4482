@@ -7,24 +7,24 @@ internal static class Config
     /// <summary>
     /// The starting ID for calls.
     /// </summary>
-    internal const int startCallId = 0;
+    internal const int startCallId = 1;
     private static int nextCallId = startCallId;
     
     /// <summary>
     /// Gets the next available unique ID for a call, and increments it.
     /// </summary>
-    internal static int NextCallId { get => nextCallId++; }
+    internal static int NextCallId  => nextCallId++; 
 
     /// <summary>
     /// The starting ID for assignments.
     /// </summary>
-    internal const int startAssignmentId = 0;
+    internal const int startAssignmentId = 1;
     private static int nextAssignmentId = startAssignmentId;
 
     /// <summary>
     /// Gets the next available unique ID for an assignment, and increments it.
     /// </summary>
-    internal static int NextAssignmentId { get => nextAssignmentId++; }
+    internal static int NextAssignmentId  => nextAssignmentId++; 
 
     /// <summary>
     /// The current system clock, defaulting to the current time.
@@ -34,7 +34,7 @@ internal static class Config
     /// <summary>
     /// A time range used for risk calculations, defaulting to zero.
     /// </summary>
-    internal static TimeSpan RiskRange { get; set; } = TimeSpan.Zero;
+    internal static TimeSpan RiskRange { get; set; } 
     
     /// <summary>
     /// Resets all configuration values to their default states.
@@ -43,7 +43,6 @@ internal static class Config
     {
         nextCallId = startCallId;
         nextAssignmentId = startAssignmentId;
-        Clock = DateTime.Now;
         RiskRange = TimeSpan.Zero;
     }
 
