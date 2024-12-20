@@ -14,6 +14,23 @@ using System.Threading.Channels;
 internal class Program
 {
     static readonly BlApi.IBl s_bl = BlApi.Factory.Get();
+    static void Main(string[] args)
+    {
+        try
+        {
+            // Initialize the DAL (Data Access Layer) and populate the database with sample data.
+            MainMenu();
+        }
+
+        catch (Exception e)
+        {
+            Console.WriteLine(e.Message); // Catches and displays exceptions that occur during program execution
+        }
+    }
+    
+    /// <summary>
+    /// Displays the main menu and handles user input to navigate to different submenus.
+    /// </summary>
     public static void MainMenu()
     {
         BO.Menu choice;
@@ -27,18 +44,18 @@ internal class Program
             Console.WriteLine("0. Exit Menu");
             Console.Write("Please choose an option: ");
             if (!int.TryParse(Console.ReadLine(), out int numChoice))
-                throw new InvalidInputException("Invalid choice");
+                throw new BlInvalidValueException("Invalid choice");
             choice = (BO.Menu)numChoice;
             switch (choice)
             {
                 case BO.Menu.Volunteer:
-                    subMenuVolunteer();
+                    VolunteerSubMenu();
                     break;
                 case BO.Menu.Call:
-                    subMenuCall();
+                    CallSubMenu();
                     break;
                 case BO.Menu.Admin:
-                    subMenuAdmin();
+                    AdminSubMenu();
                     break;
                 case BO.Menu.Exit:
                     exit = true;
@@ -49,7 +66,11 @@ internal class Program
             }
         }
     }
-    private static void subMenuVolunteer()
+    
+    /// <summary>
+    /// Displays the Volunteer submenu and handles user input to navigate through various volunteer-related operations.
+    /// </summary>
+    private static void VolunteerSubMenu()
     {
         try
         {
@@ -67,30 +88,38 @@ internal class Program
                 Console.WriteLine("0. Exit");
                 Console.Write("Please choose an option:");
                 if (!int.TryParse(Console.ReadLine(), out int numChoice))
-                    throw new InvalidInputException("Invalid choice");
+                    throw new BlInvalidValueException("Invalid choice");
                 choice = (BO.VolunteerSubMenu)numChoice;
                 switch (choice)
                 {
                     case BO.VolunteerSubMenu.Create:
-                        createVolunteer();
+                        CreateVolunteer();
                         break;
                     case BO.VolunteerSubMenu.ReadAll:
-                        readAllWIthFilterVolunteer();
+                        ReadAllVolunteers();
                         break;
                     case BO.VolunteerSubMenu.Read:
-                        Console.WriteLine(detailsOfVolunteer().ToString());
+                        Console.Write("Please enter a volunteer ID: ");
+                        if (!int.TryParse(Console.ReadLine(), out int id))
+                            throw new BlInvalidValueException("Invalid input ");
+                        Console.WriteLine(s_bl.Volunteer.Read(id));
                         break;
                     case BO.VolunteerSubMenu.Update:
-                        updateVolunteer();
+                        UpdateVolunteer();
                         break;
                     case BO.VolunteerSubMenu.Delete:
                         Console.WriteLine("Please enter a volunteer id:");
-                        if (!int.TryParse(Console.ReadLine(), out int id))
-                            throw new InvalidInputException("Id is invalid!");
-                        s_bl.Volunteer.deleteVolunteer(id);
+                        if (!int.TryParse(Console.ReadLine(), out int _id))
+                            throw new BlInvalidValueException("Id is invalid!");
+                        s_bl.Volunteer.Delete(_id);
                         break;
                     case BO.VolunteerSubMenu.Login:
-                        systemLogIn();
+                        Console.Write("Please enter username:");
+                        string username = Console.ReadLine() ?? "";
+                        Console.Write("Please enter password:");
+                        string password = Console.ReadLine() ?? "";
+                        s_bl.Volunteer.SystemLogin(username, password);
+                        Console.WriteLine("Logged in successfully");
                         break;
                     case BO.VolunteerSubMenu.Exit:
                         exit = true;
@@ -105,9 +134,12 @@ internal class Program
         {
             Console.WriteLine(e.Message);
         }
-
     }
-    private static void subMenuCall()
+    
+    /// <summary>
+    /// Displays the Call submenu and handles user input to navigate through various volunteer-related operations.
+    /// </summary>
+    private static void CallSubMenu()
     {
         try
         {
@@ -118,40 +150,44 @@ internal class Program
                 Console.WriteLine("==== Call Menu ====");
                 Console.WriteLine("1. Create");
                 Console.WriteLine("2. Read All");
-                Console.WriteLine("3. Read ");
+                Console.WriteLine("3. Read");
                 Console.WriteLine("4. Update");
-                Console.WriteLine("5. Delete ");
-                Console.WriteLine("6. Ended Call Update");
-                Console.WriteLine("7. Canceled Call Update");
-                Console.WriteLine("8. Chosen Call");
-                Console.WriteLine("9. Get Calls By Status ");
-                Console.WriteLine("10. List Of Closed Calls ");
-                Console.WriteLine("11. List Of Open Calls ");
+                Console.WriteLine("5. Delete");
+                Console.WriteLine("6. Update Ended Call");
+                Console.WriteLine("7. Update Canceled Call");
+                Console.WriteLine("8. Assign Call");
+                Console.WriteLine("9. Get Calls By Status");
+                Console.WriteLine("10. Get List Of Closed Calls");
+                Console.WriteLine("11. Get List Of Open Calls");
                 Console.WriteLine("0. Exit");
                 Console.Write("Please choose an option: ");
 
                 if (!int.TryParse(Console.ReadLine(), out int numChoice))
-                    throw new InvalidInputException("Invalid choice");
+                    throw new BlInvalidValueException("Invalid choice");
 
                 choice = (BO.CallSubMenu)numChoice;
                 switch (choice)
                 {
                     case BO.CallSubMenu.Create:
-                        createCall();
+                        CreateCall();
                         break;
                     case BO.CallSubMenu.ReadAll:
-                        listOfCalls();
+                        ReadAllCalls();
                         break;
                     case BO.CallSubMenu.Read:
-                        Console.WriteLine(callDetails());
+                        Console.Write("Please enter the call ID: ");
+                        if (!int.TryParse(Console.ReadLine(), out int id))
+                            throw new BlInvalidValueException("Invalid input");
+                        Console.WriteLine(s_bl.Call.Read(id));
                         break;
                     case BO.CallSubMenu.Update:
-                        updateCall();
+                        UpdateCall();
                         break;
                     case BO.CallSubMenu.Delete:
                         Console.WriteLine("Please enter a call id:");
-                        if (!int.TryParse(Console.ReadLine(), out int id))
-                            throw new InvalidInputException("Id is invalid!");
+                        if (!int.TryParse(Console.ReadLine(), out int _id))
+                            throw new BlInvalidValueException("Id is invalid!");
+                        s_bl.Call.Delete(_id);
                         break;
                     case BO.CallSubMenu.EndedCallUpdate:
                         EndedCallUpdate();
@@ -160,10 +196,23 @@ internal class Program
                         CanceledCallUpdate();
                         break;
                     case BO.CallSubMenu.ChosenCall:
-                        ChosenCall();
+                        Console.Write("Please enter volunteer id:");
+                        if (!int.TryParse(Console.ReadLine(), out int volunteerId))
+                            throw new BlInvalidValueException("Invalid input ");
+                        Console.Write("Please enter call id:");
+                        if (!int.TryParse(Console.ReadLine(), out int callId))
+                            throw new BlInvalidValueException("Invalid input ");
+                        s_bl.Call.AssignCall(volunteerId, callId);
                         break;
                     case BO.CallSubMenu.GetCallsByStatus:
-                        GetCallsByStatus();
+                        var calls = s_bl.Call.GetCallsByStatus();
+                        int statusIndex = 1;
+                        foreach (var call in calls)
+                        {
+                            BO.TerminationStatus status = (BO.TerminationStatus)statusIndex;
+                            Console.WriteLine($"Status: {status} has {call} calls");
+                            statusIndex++;
+                        }
                         break;
                     case BO.CallSubMenu.ListOfClosedCalls:
                         ListOfClosedCalls();
@@ -186,7 +235,11 @@ internal class Program
         }
 
     }
-    public static void subMenuAdmin()
+
+    /// <summary>
+    /// Displays the Admin submenu and handles user input to navigate through various volunteer-related operations.
+    /// </summary>
+    public static void AdminSubMenu()
     {
         try
         {
@@ -195,7 +248,7 @@ internal class Program
             while (exit == false)
             {
                 Console.WriteLine("==== Admin Menu ====");
-                Console.WriteLine("1.  Clock Request");
+                Console.WriteLine("1. Clock Request");
                 Console.WriteLine("2. Increment Clock");
                 Console.WriteLine("3. Risk Range Time Requirement");
                 Console.WriteLine("4. Risk Range Time Definition");
@@ -205,27 +258,32 @@ internal class Program
                 Console.Write("Please choose an option: ");
 
                 if (!int.TryParse(Console.ReadLine(), out int numChoice))
-                    throw new InvalidInputException("Invalid choice");
+                    throw new BlInvalidValueException("Invalid choice");
 
                 choice = (BO.AdminSubMenu)numChoice;
                 switch (choice)
                 {
                     case BO.AdminSubMenu.ClockRequest:
-                        Console.WriteLine(s_bl.Admin.clockRequest().ToString());
+                        Console.WriteLine(s_bl.Admin.ClockRequest().ToString());
                         break;
                     case BO.AdminSubMenu.IncrementClock:
                         IncrementClock();
                         break;
                     case BO.AdminSubMenu.RiskRangeTimeRequirement:
-                        RiskRangeTimeRequirement();
+                        TimeSpan riskRange = s_bl.Admin.GetRiskRangeTime();
+                        Console.WriteLine($"Current risk range time requirement: {riskRange}");
                         break;
                     case BO.AdminSubMenu.RiskRangeTimeDefinition:
+                        Console.Write("Please enter the risk range time requirement: ");
+                        if (!TimeSpan.TryParse(Console.ReadLine(), out TimeSpan _riskRange))
+                            throw new BlInvalidValueException("Invalid risk range");
+                        s_bl.Admin.SetRiskRangeTime(_riskRange);
                         break;
                     case BO.AdminSubMenu.DatabaseReset:
-                        s_bl.Admin.databaseReset();
+                        s_bl.Admin.ResetDatabase();
                         break;
                     case BO.AdminSubMenu.DatabaseInitialization:
-                        s_bl.Admin.databaseInitialization();
+                        s_bl.Admin.InitializeDatabase();
                         break;
                     case BO.AdminSubMenu.Exit:
                         exit = true;
@@ -241,7 +299,109 @@ internal class Program
             Console.WriteLine(e.Message);
         }
     }
-    private static void createVolunteer()
+
+    ///<summary>
+    /// Creates a new volunteer by collecting necessary details from the user.
+    /// </summary>
+    /// <exception cref="BlInvalidValueException">Thrown when the provided input is invalid.</exception>
+    private static void CreateVolunteer()
+    {
+        Console.Write("Please enter volunteer's Id: ");
+        if (!int.TryParse(Console.ReadLine(), out int id))
+            throw new BlInvalidValueException("Invalid Id");
+
+        Console.Write("Please enter volunteer's name: ");
+        string name = Console.ReadLine() ?? "";
+
+        Console.Write("Please enter phone number: ");
+        string phoneNumber = Console.ReadLine() ?? "";
+
+        Console.Write("Please enter email address: ");
+        string email = Console.ReadLine() ?? "";
+
+        Console.Write("Please enter password: ");
+        string? password = Console.ReadLine() ?? "";
+
+        Console.Write("Please enter address: ");
+        string? address = Console.ReadLine() ?? "";
+
+        Console.WriteLine("Enter role:");
+        Console.WriteLine("0. Admin");
+        Console.WriteLine("1. volunteer");
+        if (!int.TryParse(Console.ReadLine(), out int role))
+            throw new BlInvalidValueException("Invalid role");
+
+        Console.WriteLine("Enter Activness status: ");
+        Console.WriteLine("0. Active");
+        Console.WriteLine("1. Not active");
+        if (!int.TryParse(Console.ReadLine(), out int isActive))
+            throw new BlInvalidValueException("Invalid input");
+        bool isActiveStatus = (isActive == 0);
+
+        Console.Write("Enter maximum distance: ");
+        if (!double.TryParse(Console.ReadLine(), out double maxDistance))
+            throw new BlInvalidValueException("Invalid input");
+
+        Console.WriteLine("Enter type of distance:");
+        Console.WriteLine("1.Air Distance");
+        Console.WriteLine("2.Walking Distance ");
+        Console.WriteLine("3. drivingDistance");
+        if (!int.TryParse(Console.ReadLine(), out int typeOfDistance))
+            throw new BlInvalidValueException("Invalid input ");
+
+        BO.Volunteer volunteer = new BO.Volunteer
+        {
+            Id = id,
+            FullName = name,
+            PhoneNumber = phoneNumber,
+            Email = email,
+            Password = password,
+            Address = address,
+            Role = (BO.Role)role,
+            IsActive = isActiveStatus,
+            MaxDistance = maxDistance,
+            TypeOfDistance = (BO.TypeOfDistance)typeOfDistance,
+        };
+        s_bl.Volunteer.Create(volunteer);
+    }
+    
+    /// <summary>
+    /// Reads all volunteers based on their active status and a specified property.
+    /// </summary>
+    /// <exception cref="BlInvalidValueException">Thrown when the provided input is invalid.</exception>
+    private static void ReadAllVolunteers()
+    {
+        Console.WriteLine("Enter Activness status: ");
+        Console.WriteLine("0. Active");
+        Console.WriteLine("1. Not active");
+        if (!int.TryParse(Console.ReadLine(), out int isActive))
+            throw new BlInvalidValueException("Invalid input");
+        bool? isActiveStatus = (isActive == 0);
+
+        Console.WriteLine("Please choose a volunteer property:");
+        Console.WriteLine("1. Id");
+        Console.WriteLine("2. Full Name");
+        Console.WriteLine("3. Is Active");
+        Console.WriteLine("4. Total Treated Calls");
+        Console.WriteLine("5. Total Canceled Calls");
+        Console.WriteLine("6. Total Expired Calls");
+        Console.WriteLine("7. Current Call Id");
+        Console.WriteLine("8. Type Of Current Call");
+        if (!int.TryParse(Console.ReadLine(), out int choice))
+            throw new BlInvalidValueException("Invalid input ");
+
+        var volunteers = s_bl.Volunteer.ReadAll(isActiveStatus, (BO.VolunteerInListProperties?)choice);
+        foreach (var volunteer in volunteers)
+        {
+            Console.WriteLine(volunteer.ToString());
+        }
+    }
+
+    /// <summary>
+    /// Updates an existing volunteer by collecting necessary details from the user.
+    /// </summary>
+    /// <exception cref="BlInvalidValueException"></exception>
+    private static void UpdateVolunteer()
     {
         Console.Write("Please enter volunteer's Id: ");
         if (!int.TryParse(Console.ReadLine(), out int id))
@@ -282,15 +442,12 @@ internal class Program
         if (!double.TryParse(Console.ReadLine(), out double maxDistance))
             throw new BlInvalidValueException("Invalid input");
 
-
-
         Console.WriteLine("Enter type of distance:");
         Console.WriteLine("1.Air Distance");
         Console.WriteLine("2.Walking Distance ");
         Console.WriteLine("3. drivingDistance");
         if (!int.TryParse(Console.ReadLine(), out int typeOfDistance))
             throw new BlInvalidValueException("Invalid input ");
-
         BO.Volunteer volunteer = new BO.Volunteer
         {
             Id = id,
@@ -303,11 +460,18 @@ internal class Program
             IsActive = isActiveStatus,
             MaxDistance = maxDistance,
             TypeOfDistance = (BO.TypeOfDistance)typeOfDistance,
+            CallInProgress = null
+
         };
-        s_bl.Volunteer.createVolunteer(volunteer);
+        s_bl.Volunteer.Update(volunteer.Id, volunteer);
 
     }
-    private static void createCall()
+
+    /// <summary>
+    /// Creates a new call by collecting necessary details from the user.
+    /// </summary>
+    /// <exception cref="BlInvalidValueException">Thrown when the provided input is invalid.</exception>
+    private static void CreateCall()
     {
         Console.WriteLine("Please enter Type Of Call:");
         Console.WriteLine("1. Preparing Meals");
@@ -335,130 +499,18 @@ internal class Program
             TypeOfCall = (BO.TypeOfCall)typeOfCall,
             Description = description,
             CallAddress = address,
-            Latitude=CallManager.
-            Lotitude = 0,
-            OpeningTime = s_bl.Admin.clockRequest(),
+            OpeningTime = s_bl.Admin.ClockRequest(),
             MaxTime = nullableMaxTime,
             CallStatus = BO.CallStatus.Open,
         };
-        s_bl.Call.addCall(call);
+        s_bl.Call.Create(call);
     }
-    private static void readAllWIthFilterVolunteer()
-    {
-        Console.WriteLine("Enter Activness status: ");
-        Console.WriteLine("0. Active");
-        Console.WriteLine("1. Not active");
-        if (!int.TryParse(Console.ReadLine(), out int isActive))
-            throw new BlInvalidValueException("Invalid input");
-        bool? isActiveStatus = (isActive == 0);
-
-        Console.WriteLine("Please choose a volunteer property:");
-        Console.WriteLine("1. Id");
-        Console.WriteLine("2. Full Name");
-        Console.WriteLine("3. Is Active");
-        Console.WriteLine("4. Total Treated Calls");
-        Console.WriteLine("5. Total Canceled Calls");
-        Console.WriteLine("6. Total Expired Calls");
-        Console.WriteLine("7. Current Call Id");
-        Console.WriteLine("8. Type Of Current Call");
-        if (!int.TryParse(Console.ReadLine(), out int choice))
-            throw new BlInvalidValueException("Invalid input ");
-
-        var volunteers = s_bl.Volunteer.readAll(isActiveStatus, (BO.VolunteerInListProperties?)choice);
-        foreach (var volunteer in volunteers)
-        {
-            Console.WriteLine(volunteer.ToString());
-        }
-    }
-    private static BO.Volunteer detailsOfVolunteer()
-    {
-        Console.Write("Please enter a volunteer ID: ");
-        if (!int.TryParse(Console.ReadLine(), out int id))
-            throw new BlInvalidValueException("Invalid input ");
-        return s_bl.Volunteer.read(id);
-    }
-    private static void updateVolunteer()
-    {
-        Console.Write("Please enter volunteer's Id: ");
-        if (!int.TryParse(Console.ReadLine(), out int id))
-            throw new BlInvalidValueException("Invalid Id");
-
-        Console.Write("Please enter volunteer's name: ");
-        string name = Console.ReadLine() ?? "";
-
-
-        Console.Write("Please enter phone number: ");
-        string phoneNumber = Console.ReadLine() ?? "";
-
-        Console.Write("Please enter email address: ");
-        string email = Console.ReadLine() ?? "";
-
-        Console.Write("Please enter password: ");
-        string? password = Console.ReadLine() ?? "";
-
-        Console.Write("Please enter address: ");
-        string? address = Console.ReadLine() ?? "";
-
-        Console.WriteLine("Enter role:");
-        Console.WriteLine("0. Admin");
-        Console.WriteLine("1. volunteer");
-        if (!int.TryParse(Console.ReadLine(), out int role))
-            throw new BlInvalidValueException("Invalid role");
-
-
-        Console.WriteLine("Enter Activness status: ");
-        Console.WriteLine("0. Active");
-        Console.WriteLine("1. Not active");
-        if (!int.TryParse(Console.ReadLine(), out int isActive))
-            throw new BlInvalidValueException("Invalid input");
-        bool isActiveStatus = (isActive == 0);
-
-
-        Console.Write("Enter maximum distance: ");
-        if (!double.TryParse(Console.ReadLine(), out double maxDistance))
-            throw new BlInvalidValueException("Invalid input");
-
-        Console.WriteLine("Enter type of distance:");
-        Console.WriteLine("1.Air Distance");
-        Console.WriteLine("2.Walking Distance ");
-        Console.WriteLine("3. drivingDistance");
-        if (!int.TryParse(Console.ReadLine(), out int typeOfDistance))
-            throw new BlInvalidValueException("Invalid input ");
-        BO.Volunteer volunteer = new BO.Volunteer
-        {
-            Id = id,
-            FullName = name,
-            PhoneNumber = phoneNumber,
-            Email = email,
-            Password = password,
-            Address = address,
-            Role = (BO.Role)role,
-            IsActive = isActiveStatus,
-            MaxDistance = maxDistance,
-            TypeOfDistance = (BO.TypeOfDistance)typeOfDistance,
-            CallInProgress =  null
-            
-        };
-        s_bl.Volunteer.updateVolunteer(volunteer.Id, volunteer);
-
-    }
-    private static void systemLogIn()
-    {
-        Console.Write("Please enter username:");
-        string username = Console.ReadLine() ?? "";
-        Console.Write("Please enter password:");
-        string password = Console.ReadLine() ?? "";
-        s_bl.Volunteer.systemLogin(username, password);
-        Console.WriteLine("Logged in successfully");
-    }
-    private static BO.Call callDetails()
-    {
-        Console.Write("Please enter the call ID: ");
-        if (!int.TryParse(Console.ReadLine(), out int id))
-            throw new BlInvalidValueException("Invalid input");
-        return s_bl.Call.callDetails(id);
-    }
-    private static void listOfCalls()
+    
+    /// <summary>
+    /// Reads all calls with optional filtering and sorting based on user input.
+    /// </summary>
+    /// <exception cref="BlFormatException">Thrown when the provided input is invalid.</exception>
+    private static void ReadAllCalls()
     {
         Console.WriteLine("Please choose a call property to filter by:");
         Console.WriteLine("1. Type Of Call");
@@ -467,18 +519,18 @@ internal class Program
         Console.WriteLine("4. Total Call Time");
         Console.WriteLine("5. Status");
         Console.WriteLine("6. Total of assignments");
-        string? filterChoice=Console.ReadLine();
+        string? filterChoice = Console.ReadLine();
         BO.FilterCallInListProperties? filter = null;
-        if(!string.IsNullOrEmpty(filterChoice))
+        if (!string.IsNullOrEmpty(filterChoice))
         {
             if (!int.TryParse(filterChoice, out int filterField))
                 throw new BlFormatException("Invalid input");
             filter = (FilterCallInListProperties)filterField;
         }
-        object?filterValue = null;
-        switch(filter)
+        object? filterValue = null;
+        switch (filter)
         {
-            case FilterCallInListProperties.typeOfCall:
+            case FilterCallInListProperties.TypeOfCall:
                 Console.WriteLine("Please enter Type Of Call:");
                 Console.WriteLine("1. Preparing Meals");
                 Console.WriteLine("2. Providing Companionship");
@@ -489,17 +541,17 @@ internal class Program
                     throw new BlInvalidValueException("Invalid type of call");
                 filterValue = typeOfCall;
                 break;
-            case FilterCallInListProperties.timeUntilEnd:
+            case FilterCallInListProperties.TimeRemaining:
                 Console.Write("Please enter the remaining time: ");
                 if (!TimeSpan.TryParse(Console.ReadLine(), out TimeSpan timeUntilEnd))
                     throw new BlInvalidValueException("Invalid time until end");
-                filterValue = timeUntilEnd; 
+                filterValue = timeUntilEnd;
                 break;
-            case FilterCallInListProperties.lastVolunteer:
+            case FilterCallInListProperties.LastVolunteer:
                 Console.Write("Please enter the last volunteer's name: ");
                 filterValue = Console.ReadLine();
                 break;
-            case FilterCallInListProperties.totalCallTime:
+            case FilterCallInListProperties.TotalCallDuration:
                 Console.Write("Please enter total call time: ");
                 if (!TimeSpan.TryParse(Console.ReadLine(), out TimeSpan totalCallTime))
                     throw new BlFormatException("invalid total call time");
@@ -513,11 +565,11 @@ internal class Program
                 Console.WriteLine("4. Expired");
                 Console.WriteLine("5. Open In Risk");
                 Console.WriteLine("6. Treated In Risk");
-                if(!Enum.TryParse(Console.ReadLine(), out BO.CallStatus status))
+                if (!Enum.TryParse(Console.ReadLine(), out BO.CallStatus status))
                     throw new BlFormatException("Invalid status");
                 filterValue = status;
                 break;
-            case FilterCallInListProperties.totalOfAssinments:
+            case FilterCallInListProperties.TotalAssignments:
                 Console.Write("Please enter the number of assignments: ");
                 if (!int.TryParse(Console.ReadLine(), out int totalOfAssignments))
                     throw new BlFormatException("Invalid number of assignments");
@@ -527,7 +579,6 @@ internal class Program
                 if (filter is not null)
                     throw new BlFormatException("Invalid input");
                 break;
-
         }
 
         Console.WriteLine("Please choose a call property to sort by:");
@@ -540,20 +591,25 @@ internal class Program
         Console.WriteLine("7. Number of Assignments");
         string? sortChoice = Console.ReadLine();
         BO.SortCallInListProperties? sort = null;
-        if(!string.IsNullOrEmpty(sortChoice))
+        if (!string.IsNullOrEmpty(sortChoice))
         {
             if (!int.TryParse(sortChoice, out int sortField))
                 throw new BlFormatException("Invalid input");
             sort = (SortCallInListProperties)sortField;
         }
-        
-        var calls = s_bl.Call.readAll(filter, filterValue, sort);
-        foreach(var call in calls)
+
+        var calls = s_bl.Call.ReadAll(filter, filterValue, sort);
+        foreach (var call in calls)
         {
             Console.WriteLine(call);
         }
     }
-    private static void updateCall()
+    
+    ///<summary>
+    /// Updates an existing call by collecting necessary details from the user.
+    /// </summary>
+    /// <exception cref="BlInvalidValueException">Thrown when the provided input is invalid.</exception>
+    private static void UpdateCall()
     {
         List<BO.CallAssignInList> callAssignments = new List<BO.CallAssignInList>();
         Console.Write("Please enter Call's id: ");
@@ -567,7 +623,7 @@ internal class Program
         Console.WriteLine("4. Home Maintenance");
         Console.WriteLine("5. Laundry Preparation");
         if (!int.TryParse(Console.ReadLine(), out int typeOfCall))
-            throw new BlInvalidValueException("Invalid tupe of call");
+            throw new BlInvalidValueException("Invalid type of call");
 
         Console.Write("Please enter Description: ");
         string description = Console.ReadLine() ?? "";
@@ -579,14 +635,13 @@ internal class Program
         if (!double.TryParse(Console.ReadLine(), out double latitude))
             throw new BlInvalidValueException("Invalid latitude");
 
-        Console.Write("Please enter longtitude: ");
-        if (!double.TryParse(Console.ReadLine(), out double longtitude))
-            throw new BlInvalidValueException("Invalid longtitude");
+        Console.Write("Please enter longitude: ");
+        if (!double.TryParse(Console.ReadLine(), out double longitude))
+            throw new BlInvalidValueException("Invalid longitude");
 
         Console.Write("Please enter an opening time: ");
         if (!DateTime.TryParse(Console.ReadLine(), out DateTime openingTime))
             throw new BlInvalidValueException("Invalid opening time");
-
 
         Console.Write("Please enter maximum time: ");
         if (!DateTime.TryParse(Console.ReadLine(), out DateTime maxTime))
@@ -594,14 +649,15 @@ internal class Program
         DateTime? nullableMaxTime = maxTime;
 
         Console.WriteLine("Please enter call status:");
-        Console.WriteLine("1.Open");
-        Console.WriteLine("2.In treatment");
-        Console.WriteLine("3.Close");
-        Console.WriteLine("4.Expired ");
-        Console.WriteLine("5.Open in risk ");
-        Console.WriteLine("6.Treatmant in risk ");
+        Console.WriteLine("1. Open");
+        Console.WriteLine("2. In treatment");
+        Console.WriteLine("3. Close");
+        Console.WriteLine("4. Expired");
+        Console.WriteLine("5. Open in risk");
+        Console.WriteLine("6. Treatment in risk");
         if (!int.TryParse(Console.ReadLine(), out int callStatus))
             throw new BlInvalidValueException("Invalid call status");
+
         int numAssignments = 1;
         Console.WriteLine("Please enter 1 to create call assignment, enter 0 to stop:");
         if (!int.TryParse(Console.ReadLine(), out int numChoice))
@@ -614,20 +670,20 @@ internal class Program
             Console.Write("Please enter Volunteer's id: ");
             if (!int.TryParse(Console.ReadLine(), out int volunteerId))
                 throw new BlInvalidValueException("Invalid Id");
-            Console.Write("Please enter Volunteers's name: ");
+            Console.Write("Please enter Volunteer's name: ");
             string volunteerName = Console.ReadLine() ?? "";
             Console.Write("Please enter an entry time: ");
             if (!DateTime.TryParse(Console.ReadLine(), out DateTime entryTime))
-                throw new BlInvalidValueException("Invalid opening time");
-            Console.Write("please enter an end time: ");
+                throw new BlInvalidValueException("Invalid entry time");
+            Console.Write("Please enter an end time: ");
             if (!DateTime.TryParse(Console.ReadLine(), out DateTime endTime))
-                throw new BlInvalidValueException("Invalid maximum time");
+                throw new BlInvalidValueException("Invalid end time");
             DateTime? nullableEndTime = endTime;
             Console.WriteLine("Enter call status:");
             Console.WriteLine("1. Treated");
             Console.WriteLine("2. Self Canceled");
-            Console.WriteLine("2. Admin Canceled");
-            Console.WriteLine("2. Expired");
+            Console.WriteLine("3. Admin Canceled");
+            Console.WriteLine("4. Expired");
             if (!int.TryParse(Console.ReadLine(), out int terminationStatus))
                 throw new BlInvalidValueException("Invalid termination status");
             BO.CallAssignInList callAssignment = new BO.CallAssignInList
@@ -643,7 +699,7 @@ internal class Program
             Console.WriteLine("Please enter 1 to create call assignments, enter 0 to stop:");
             if (!int.TryParse(Console.ReadLine(), out int _numChoice))
                 throw new BlInvalidValueException("Invalid input");
-            choice = (numChoice != 0);
+            choice = (_numChoice != 0);
         }
         BO.Call call = new BO.Call
         {
@@ -652,17 +708,19 @@ internal class Program
             Description = description,
             CallAddress = address,
             Latitude = latitude,
-            Longitude = longtitude,
+            Longitude = longitude,
             OpeningTime = openingTime,
             MaxTime = nullableMaxTime,
             CallStatus = (BO.CallStatus)callStatus,
             CallAssigmentList = callAssignments
         };
-        s_bl.Call.updateCall(call);
-
-
-
+        s_bl.Call.Update(call);
     }
+    
+    /// <summary>
+    /// Updates a call as completed by collecting the volunteer ID and assignment ID from the user.
+    /// </summary>
+    /// <exception cref="BlInvalidValueException">Thrown when the provided input is invalid.</exception>
     private static void EndedCallUpdate()
     {
         Console.Write("Please enter volunteer id:");
@@ -671,8 +729,13 @@ internal class Program
         Console.Write("Please enter assignment id:");
         if (!int.TryParse(Console.ReadLine(), out int assignmentId))
             throw new BlInvalidValueException("Invalid input ");
-        s_bl.Call.endedCallUpdate(volunteerId, assignmentId);
+        s_bl.Call.CompletedCallUpdate(volunteerId, assignmentId);
     }
+    
+    /// <summary>
+    /// Updates a call as canceled by collecting the volunteer ID and assignment ID from the user.
+    /// </summary>
+    /// <exception cref="BlInvalidValueException">Thrown when the provided input is invalid.</exception>
     private static void CanceledCallUpdate()
     {
         Console.Write("Please enter volunteer id:");
@@ -681,121 +744,124 @@ internal class Program
         Console.Write("Please enter assignment id:");
         if (!int.TryParse(Console.ReadLine(), out int assignmentId))
             throw new BlInvalidValueException("Invalid input ");
-        s_bl.Call.canceledCallUpdate(volunteerId, assignmentId);
+        s_bl.Call.CanceledCallUpdate(volunteerId, assignmentId);
     }
-    private static void ChosenCall()
-    {
-        Console.Write("Please enter volunteer id:");
-        if (!int.TryParse(Console.ReadLine(), out int volunteerId))
-            throw new BlInvalidValueException("Invalid input ");
-        Console.Write("Please enter call id:");
-        if (!int.TryParse(Console.ReadLine(), out int callId))
-            throw new BlInvalidValueException("Invalid input ");
-        s_bl.Call.chosenCall(volunteerId, callId);
-    }
+
+    /// <summary>
+    /// Lists all closed calls for a specific volunteer with optional filtering and sorting.
+    /// </summary>
+    /// <exception cref="BlInvalidValueException">Thrown when the provided volunteer ID is invalid.</exception>
+    /// <exception cref="BlInvalidValueException">Thrown when the provided type of call or sort choice is invalid.</exception>
     private static void ListOfClosedCalls()
     {
-        Console.WriteLine("Please enter a volunteer id:");
+        Console.Write("Please enter a volunteer id: ");
         if (!int.TryParse(Console.ReadLine(), out int volunteerId))
-            throw new InvalidInputException("Id is invalid!");
+            throw new BlInvalidValueException("Id is invalid!");
 
-        Console.WriteLine("Please choose a type of call to filter by:");
-        Console.WriteLine("1.Preparing Meals ");
-        Console.WriteLine("2.Providing Companionship ");
-        Console.WriteLine("3.Technological Help ");
-        Console.WriteLine("4.Home Maintenance ");
-        Console.WriteLine("5.Laundry Preparation ");
-        Console.WriteLine("6.None");
-        if (!int.TryParse(Console.ReadLine(), out int filterChoice))
-            throw new BlInvalidValueException("Invalid input");
-
-        Console.WriteLine("Please choose a call property to sort by:");
-        Console.WriteLine("1. Call Id");
-        Console.WriteLine("2. Type Of Call");
-        Console.WriteLine("3. Call Address");
-        Console.WriteLine("4. Opening Time");
-        Console.WriteLine("5. Entry Time");
-        Console.WriteLine("6. End Time");
-        Console.WriteLine("7. Call Status");
-        if (!int.TryParse(Console.ReadLine(), out int sortChoice))
-            throw new BlInvalidValueException("Invalid input");
-
-        var closedCalls = s_bl.Call.listOfClosedCalls(volunteerId, (BO.TypeOfCall?)filterChoice, (BO.ClosedCallInListProperties?)sortChoice);
-        foreach (var call in closedCalls)
+        Console.WriteLine("Please enter a Type Of Call to filter by (or press Enter to skip):");
+        Console.WriteLine("1. Preparing Meals");
+        Console.WriteLine("2. Providing Companionship");
+        Console.WriteLine("3. Technological Help");
+        Console.WriteLine("4. Home Maintenance");
+        Console.WriteLine("5. Laundry Preparation");
+        string? typeOfCallInput = Console.ReadLine();
+        BO.TypeOfCall? filterChoice = null;
+        if (!string.IsNullOrEmpty(typeOfCallInput))
         {
-            Console.WriteLine(call.ToString());
+            if (!Enum.TryParse(typeOfCallInput, out BO.TypeOfCall typeOfCall))
+                throw new BlInvalidValueException("Invalid type of call");
+            filterChoice = typeOfCall;
         }
-    }
-    private static void ListOfOpenCalls()
-    {
-        Console.WriteLine("Please enter a volunteer id:");
-        if (!int.TryParse(Console.ReadLine(), out int volunteerId))
-            throw new InvalidInputException("Id is invalid!");
 
-        Console.WriteLine("Please choose a type of call to filter by:");
-        Console.WriteLine("1.Preparing Meals ");
-        Console.WriteLine("2.Providing Companionship ");
-        Console.WriteLine("3.Technological Help ");
-        Console.WriteLine("4.Home Maintenance ");
-        Console.WriteLine("5.Laundry Preparation ");
-        Console.WriteLine("6.None");
-        if (!int.TryParse(Console.ReadLine(), out int filterChoice))
-            throw new BlInvalidValueException("Invalid input");
+        Console.WriteLine("Please choose a call property to sort by (or press Enter to skip):");
+        Console.WriteLine("1. Type Of Call");
+        Console.WriteLine("2. Call Address");
+        Console.WriteLine("3. Opening Time");
+        Console.WriteLine("4. Entry Time");
+        Console.WriteLine("5. End Time");
+        Console.WriteLine("6. Call Status");
 
-        Console.WriteLine("Please choose a call property to sort by:");
-        Console.WriteLine("1.Id");
-        Console.WriteLine("2.Type Of Call");
-        Console.WriteLine("3.Description");
-        Console.WriteLine("4.CallAdress ");
-        Console.WriteLine("5.Opening Time");
-        Console.WriteLine("6.Max Time");
-        Console.WriteLine("6.CallDistance");
-        if (!int.TryParse(Console.ReadLine(), out int sortChoice))
-            throw new BlInvalidValueException("Invalid input");
-
-        var openCalls = s_bl.Call.listOfOpenCalls(volunteerId, (BO.TypeOfCall?)filterChoice, (BO.OpenCallInListProperties?)sortChoice);
+        string? sortChoice = Console.ReadLine();
+        BO.ClosedCallInListProperties? sort = null;
+        if (!string.IsNullOrEmpty(sortChoice))
+        {
+            if (!int.TryParse(sortChoice, out int sortField))
+                throw new BlFormatException("Invalid input");
+            sort = (ClosedCallInListProperties)sortField;
+        }
+        IEnumerable<ClosedCallInList> openCalls = s_bl.Call.GetClosedCalls(volunteerId, filterChoice, sort);
         foreach (var call in openCalls)
         {
-            Console.WriteLine(call.ToString());
+            Console.WriteLine(call);
         }
     }
-    private static void GetCallsByStatus()
+    
+    /// <summary>
+    /// Lists all open calls for a specific volunteer with optional filtering and sorting.
+    /// </summary>
+    /// <exception cref="BlInvalidValueException">Thrown when the provided volunteer ID or type of call is invalid.</exception>
+    private static void ListOfOpenCalls()
     {
-        var calls = s_bl.Call.GetCallsByStatus();
-        int i = 1;
-        foreach (var call in calls)
+        Console.Write("Please enter a volunteer id: ");
+        if (!int.TryParse(Console.ReadLine(), out int volunteerId))
+            throw new BlInvalidValueException("Id is invalid!");
+
+        Console.WriteLine("Please enter a Type Of Call to filter by (or press Enter to skip):");
+        Console.WriteLine("1. Preparing Meals");
+        Console.WriteLine("2. Providing Companionship");
+        Console.WriteLine("3. Technological Help");
+        Console.WriteLine("4. Home Maintenance");
+        Console.WriteLine("5. Laundry Preparation");
+        string? typeOfCallInput = Console.ReadLine();
+        BO.TypeOfCall? filterChoice = null;
+        if (!string.IsNullOrEmpty(typeOfCallInput))
         {
-            BO.TerminationStatus status = (BO.TerminationStatus)i;
-            Console.WriteLine($"Status: {status} has {call} calls");
-            i++;
+            if (!Enum.TryParse(typeOfCallInput, out BO.TypeOfCall typeOfCall))
+                throw new BlInvalidValueException("Invalid type of call");
+            filterChoice = typeOfCall;
+        }
+
+        Console.WriteLine("Please choose a call property to sort by (or press Enter to skip):");
+        Console.WriteLine("1. Type Of Call");
+        Console.WriteLine("2. Call Address");
+        Console.WriteLine("3. Opening Time");
+        Console.WriteLine("4. Max Time");
+        Console.WriteLine("5. End Time");
+        Console.WriteLine("6. Call Distance");
+
+        string? sortChoice = Console.ReadLine();
+        BO.OpenCallInListProperties? sort = null;
+        if (!string.IsNullOrEmpty(sortChoice))
+        {
+            if (!int.TryParse(sortChoice, out int sortField))
+                throw new BlFormatException("Invalid input");
+            sort = (OpenCallInListProperties)sortField;
+        }
+        IEnumerable<OpenCallInList> openCalls = s_bl.Call.GetOpenCalls(volunteerId, filterChoice, sort);
+        foreach (var call in openCalls)
+        {
+            Console.WriteLine(call);
         }
     }
+    
+    /// <summary>
+    /// Increments the clock by a specified time unit.
+    /// </summary>
+    /// <exception cref="BlInvalidValueException">Thrown when the provided time unit is invalid.</exception>
     private static void IncrementClock()
     {
-        Console.Write("Please enter the time unit to increment: ");
+        Console.WriteLine("Please enter the time unit to increment: ");
+        Console.WriteLine("1. Minute");
+        Console.WriteLine("2. Hour");
+        Console.WriteLine("3. Day");
+        Console.WriteLine("4. Month");
+        Console.WriteLine("5. Year");
         string timeUnitInput = Console.ReadLine() ?? "";
         if (!Enum.TryParse<BO.TimeUnit>(timeUnitInput, true, out var timeUnit))
             throw new BO.BlInvalidValueException("Invalid time unit");
 
-        s_bl.Admin.incrementClock(timeUnit);
-    }
-    private static void RiskRangeTimeRequirement()
-    {
-        TimeSpan riskRange = s_bl.Admin.riskRangeTimeRequirement();
-        Console.WriteLine($"Current risk range time requirement: {riskRange}");
-    }
-    static void Main(string[] args)
-    {
-        try
-        {
-            // Initialize the DAL (Data Access Layer) and populate the database with sample data.
-            MainMenu();
-        }
-
-        catch (Exception e)
-        {
-            Console.WriteLine(e.Message); // Catches and displays exceptions that occur during program execution
-        }
+        s_bl.Admin.ClockIncrementation(timeUnit);
+        Console.WriteLine("Clock incremented successfully");
     }
 }
 

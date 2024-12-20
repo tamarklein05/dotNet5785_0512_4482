@@ -1,4 +1,4 @@
-﻿
+﻿namespace Helpers;
 using BO;
 using System.Net.Mail;
 using System.Reflection;
@@ -6,9 +6,15 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Xml;
 
-namespace Helpers;
 internal static class Tools
 {
+    /// <summary>
+    /// This method is implemented with the help of GitHub Copilot
+    /// Converts the properties of an object to a string representation.
+    /// </summary>
+    /// <typeparam name="T">The type of the object.</typeparam>
+    /// <param name="obj">The object whose properties are to be converted to string.</param>
+    /// <returns>A string representation of the object's properties.</returns>
     public static string ToStringProperty<T>(this T obj)
     {
         if (obj == null)
@@ -32,75 +38,82 @@ internal static class Tools
             }
         }
         return sb.ToString();
-
     }
+
+    /// <summary>
+    /// This method is implemented with the help of GitHub Copilot
+    /// Validates if the given address exists using Google Maps API.
+    /// </summary>
+    /// <param name="address">The address to validate.</param>
+    /// <returns>True if the address exists, otherwise false.</returns>
+    /// <exception cref="BlInvalidOperationException">Thrown when there is an error connecting to Google Maps API or an invalid response is received.</exception>
+    /// <exception cref="BlDoesNotExistException">Thrown when the address is not found.</exception>
     internal static bool isValidAddress(string address)
     {
+        if (string.IsNullOrWhiteSpace(address))
         {
-            if (string.IsNullOrWhiteSpace(address))
+            return true;
+        }
+
+        string apiKey = "AIzaSyDcQ2plHZNO6Lw-D1SsBeZXgXB0qF7qbhA";
+        string url = $"https://maps.googleapis.com/maps/api/geocode/xml?address={Uri.EscapeDataString(address)}&key={apiKey}";
+
+        using (HttpClient client = new HttpClient())
+        {
+            // Synchronous HTTP request
+            HttpResponseMessage response = client.GetAsync(url).Result;
+
+            if (!response.IsSuccessStatusCode)
             {
-                return true;
+                throw new BlInvalidOperationException($"Error connecting to Google Maps API: {response.StatusCode}");
             }
 
-            string apiKey = "AIzaSyDcQ2plHZNO6Lw-D1SsBeZXgXB0qF7qbhA";
-            string url = $"https://maps.googleapis.com/maps/api/geocode/xml?address={Uri.EscapeDataString(address)}&key={apiKey}";
+            string responseBody = response.Content.ReadAsStringAsync().Result;
 
-            using (HttpClient client = new HttpClient())
+            // Load the XML response
+            XmlDocument xmlDoc = new XmlDocument();
+            xmlDoc.LoadXml(responseBody);
+
+            // Check if the API response indicates success
+            XmlNode statusNode = xmlDoc.SelectSingleNode("/GeocodeResponse/status");
+            if (statusNode == null)
             {
-                // Synchronous HTTP request
-                HttpResponseMessage response = client.GetAsync(url).Result;
+                throw new BlInvalidOperationException("Invalid response from Google Maps API.");
+            }
 
-                if (!response.IsSuccessStatusCode)
+            string status = statusNode.InnerText;
+            if (status != "OK")
+            {
+                if (status == "ZERO_RESULTS")
                 {
-                    throw new BlInvalidOperationException($"Error connecting to Google Maps API: {response.StatusCode}");
-                }
-
-                string responseBody = response.Content.ReadAsStringAsync().Result;
-
-                // Load the XML response
-                XmlDocument xmlDoc = new XmlDocument();
-                xmlDoc.LoadXml(responseBody);
-
-                // Check if the API response indicates success
-                XmlNode statusNode = xmlDoc.SelectSingleNode("/GeocodeResponse/status");
-                if (statusNode == null)
-                {
-                    throw new BlInvalidOperationException("Invalid response from Google Maps API.");
-                }
-
-                string status = statusNode.InnerText;
-                if (status != "OK")
-                {
-                    if (status == "ZERO_RESULTS")
-                    {
-                        throw new BlDoesNotExistException("Address not found.");
-                    }
-                    else
-                    {
-                        throw new BlInvalidOperationException($"Error from Google Maps API: {status}");
-                    }
-                }
-
-                // Check if the "result" node exists
-                XmlNodeList results = xmlDoc.SelectNodes("/GeocodeResponse/result");
-                if (results != null && results.Count > 0)
-                {
-                    return true; // Address exists
+                    throw new BlDoesNotExistException("Address not found.");
                 }
                 else
                 {
-                    return false; // Address does not exist
+                    throw new BlInvalidOperationException($"Error from Google Maps API: {status}");
                 }
+            }
+
+            // Check if the "result" node exists
+            XmlNodeList results = xmlDoc.SelectNodes("/GeocodeResponse/result");
+            if (results != null && results.Count > 0)
+            {
+                return true; // Address exists
+            }
+            else
+            {
+                return false; // Address does not exist
             }
         }
     }
 
-    // Encrypt a string using AES
     /// <summary>
-    /// Encrypts the plainText (password) using AES-192 with a fixed key "AES - 192"
+    /// This method is implemented with the help of GitHub Copilot
+    /// Encrypts the given plain text using AES encryption.
     /// </summary>
-    /// <param name="plainText">The password or plain text to encrypt</param>
-    /// <returns>The encrypted base64 string</returns>
+    /// <param name="plainText">The plain text to encrypt.</param>
+    /// <returns>The encrypted text in Base64 format.</returns>
+    /// <exception cref="ArgumentException">Thrown when the plain text is null or empty.</exception>
     public static string Encrypt(string plainText)
     {
         if (string.IsNullOrEmpty(plainText))
@@ -130,14 +143,16 @@ internal static class Tools
             }
 
             return Convert.ToBase64String(encryptedBytes);
-
         }
     }
+
     /// <summary>
-    /// Decrypts an encrypted text using AES-192 with a fixed key "AES - 192"
+    /// This method is implemented with the help of GitHub Copilot
+    /// Decrypts the given encrypted text using AES decryption.
     /// </summary>
-    /// <param name="encryptedText">The encrypted base64 string</param>
-    /// <returns>The decrypted plain text</returns>
+    /// <param name="encryptedText">The encrypted text in Base64 format.</param>
+    /// <returns>The decrypted plain text.</returns>
+    /// <exception cref="ArgumentException">Thrown when the encrypted text is null or empty.</exception>
     public static string Decrypt(string encryptedText)
     {
         if (string.IsNullOrEmpty(encryptedText))

@@ -8,7 +8,13 @@ using DO;
 internal static class VolunteerManager
 {
     private static IDal s_dal = Factory.Get;
-    internal static int getTreatedCallsCount(int id)
+
+    /// <summary>
+    /// Gets the count of treated calls for a specific volunteer.
+    /// </summary>
+    /// <param name="id">The ID of the volunteer.</param>
+    /// <returns>The count of treated calls.</returns>
+    internal static int GetTreatedCallsCount(int id)
     {
         var assignments =
             from assignment in s_dal.Assignment.ReadAll()
@@ -17,7 +23,13 @@ internal static class VolunteerManager
         var callCount = assignments.Count();
         return callCount;
     }
-    internal static int getCanceledCallsCount(int id)
+
+    /// <summary>
+    /// Gets the count of canceled calls for a specific volunteer.
+    /// </summary>
+    /// <param name="id">The ID of the volunteer.</param>
+    /// <returns>The count of canceled calls.</returns>
+    internal static int GetCanceledCallsCount(int id)
     {
         var assignments =
             from assignment in s_dal.Assignment.ReadAll()
@@ -25,9 +37,14 @@ internal static class VolunteerManager
             select assignment;
         var callCount = assignments.Count();
         return callCount;
-
     }
-    internal static int getExpiredCallsCount(int id)
+
+    /// <summary>
+    /// Gets the count of expired calls for a specific volunteer.
+    /// </summary>
+    /// <param name="id">The ID of the volunteer.</param>
+    /// <returns>The count of expired calls.</returns>
+    internal static int GetExpiredCallsCount(int id)
     {
         var assignments =
             from assignment in s_dal.Assignment.ReadAll()
@@ -36,56 +53,73 @@ internal static class VolunteerManager
         var callCount = assignments.Count();
         return callCount;
     }
-    internal static DO.Call? getCurrentCall(int id)
+
+    /// <summary>
+    /// Gets the current call for a specific volunteer.
+    /// </summary>
+    /// <param name="id">The ID of the volunteer.</param>
+    /// <returns>The current call or null if no current call exists.</returns>
+    internal static DO.Call? GetCurrentCall(int id)
     {
         var assignment = s_dal.Assignment.ReadAll()
        .Where(a => a.VolunteerId == id && a.TypeOfEnd == null)
        .FirstOrDefault();
 
-        //if (assignment == null)
-        //{
-        //    throw new BlDoesNotExistException("No current call found");
-        //}
-
         return assignment == null ? null : s_dal.Call.Read(assignment.CallId);
     }
+
+    /// <summary>
+    /// Validates the format of a volunteer's details.
+    /// </summary>
+    /// <param name="volunteer">The volunteer to validate.</param>
+    /// <returns>True if the format is valid, otherwise throws an exception.</returns>
     internal static bool VolunteerformatValidation(BO.Volunteer volunteer)
     {
-        if (!isValidId(volunteer.Id) && !(volunteer.Id==null))
+        if (!IsValidId(volunteer.Id) && !(volunteer.Id == null))
             throw new BlFormatException("Id format is unvalid");
-        if (!isValidPhoneNumber(volunteer.PhoneNumber) && (!(volunteer.PhoneNumber == null) )) 
+        if (!IsValidPhoneNumber(volunteer.PhoneNumber) && (!(volunteer.PhoneNumber == null)))
             throw new BlFormatException("Phone Number format is unvalid");
-        if (!isValidEmail(volunteer.Email) && (!(volunteer.Email == null) )) 
+        if (!IsValidEmail(volunteer.Email) && (!(volunteer.Email == null)))
             throw new BlFormatException("Email format is unvalid");
-        if (!isValidPassword(volunteer.Password) && (!(volunteer.Password == null) ))
+        if (!IsValidPassword(volunteer.Password) && (!(volunteer.Password == null)))
             throw new BlFormatException("Password format is unvalid");
         return true;
     }
+
+    /// <summary>
+    /// Validates the logic of a volunteer's details.
+    /// </summary>
+    /// <param name="volunteer">The volunteer to validate.</param>
+    /// <returns>True if the logic is valid, otherwise throws an exception.</returns>
     internal static bool VolunteerLogicValidation(BO.Volunteer volunteer)
     {
         if (!Tools.isValidAddress(volunteer.Address))
             throw new BlLogicException("address doesn't exists");
 
         string callAddress = volunteer.CallInProgress?.CallAddress ?? null;
-        if(callAddress == null)
+        if (callAddress == null)
             return true;
-        if (!isValidMaxDistance(volunteer.MaxDistance, volunteer.Address, callAddress, (DO.TypeOfDistance)volunteer.TypeOfDistance))
+        if (!IsValidMaxDistance(volunteer.MaxDistance, volunteer.Address, callAddress, (DO.TypeOfDistance)volunteer.TypeOfDistance))
             return false;
 
         return true;
     }
-    internal static bool isValidId(int id)
+
+    /// <summary>
+    /// This method is implemented with the help of GitHub Copilot
+    /// Validates the format of an ID.
+    /// </summary>
+    /// <param name="id">The ID to validate.</param>
+    /// <returns>True if the ID is valid, otherwise false.</returns>
+    internal static bool IsValidId(int id)
     {
-        // Convert the ID to a string
         string idStr = id.ToString();
 
-        // Check if the ID length is 9 digits
         if (idStr.Length != 9)
         {
             return false;
         }
 
-        // Calculate the check digit
         int sum = 0;
         for (int i = 0; i < 9; i++)
         {
@@ -101,17 +135,22 @@ internal static class VolunteerManager
             }
         }
 
-        // Valid ID if the sum is divisible by 10
         return sum % 10 == 0;
     }
-    internal static bool isValidPhoneNumber(string phoneNumber)
+
+    /// <summary>
+    /// This method is implemented with the help of GitHub Copilot
+    /// Validates the format of a phone number.
+    /// </summary>
+    /// <param name="phoneNumber">The phone number to validate.</param>
+    /// <returns>True if the phone number is valid, otherwise false.</returns>
+    internal static bool IsValidPhoneNumber(string phoneNumber)
     {
-        // Check if the phone number is 10 digits long
         if (phoneNumber.Length != 10)
         {
             return false;
         }
-        // Check if the phone number contains only digits
+
         foreach (char c in phoneNumber)
         {
             if (!char.IsDigit(c))
@@ -121,7 +160,14 @@ internal static class VolunteerManager
         }
         return true;
     }
-    internal static bool isValidEmail(string email)
+
+    /// <summary>
+    /// This method is implemented with the help of GitHub Copilot
+    /// Validates the format of an email address.
+    /// </summary>
+    /// <param name="email">The email address to validate.</param>
+    /// <returns>True if the email address is valid, otherwise false.</returns>
+    internal static bool IsValidEmail(string email)
     {
         try
         {
@@ -133,11 +179,17 @@ internal static class VolunteerManager
             return false;
         }
     }
-    public static bool isValidPassword(string password)
+
+    /// <summary>
+    /// This method is implemented with the help of GitHub Copilot
+    /// Validates the format of a password.
+    /// </summary>
+    /// <param name="password">The password to validate.</param>
+    /// <returns>True if the password is valid, otherwise false.</returns>
+    public static bool IsValidPassword(string password)
     {
         if (string.IsNullOrEmpty(password)) return false;
 
-        // Password strength requirements
         int minLength = 8;
         bool hasUpperCase = Regex.IsMatch(password, "[A-Z]");
         bool hasLowerCase = Regex.IsMatch(password, "[a-z]");
@@ -146,7 +198,16 @@ internal static class VolunteerManager
 
         return password.Length >= minLength && hasUpperCase && hasLowerCase && hasDigit && hasSpecialChar;
     }
-    public static bool isValidMaxDistance(double? maxDistance, string volunteerAddress, string callAddress, DO.TypeOfDistance typeOfDistance)
+
+    /// <summary>
+    /// Validates the maximum distance a volunteer is willing to travel.
+    /// </summary>
+    /// <param name="maxDistance">The maximum distance.</param>
+    /// <param name="volunteerAddress">The address of the volunteer.</param>
+    /// <param name="callAddress">The address of the call.</param>
+    /// <param name="typeOfDistance">The type of distance measurement.</param>
+    /// <returns>True if the distance is valid, otherwise false.</returns>
+    public static bool IsValidMaxDistance(double? maxDistance, string volunteerAddress, string callAddress, DO.TypeOfDistance typeOfDistance)
     {
         return (CallManager.GetDistanceType((BO.TypeOfDistance)typeOfDistance, volunteerAddress, callAddress) <= maxDistance);
     }

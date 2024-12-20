@@ -1,15 +1,24 @@
 ﻿namespace BO;
+/// <summary>
+/// Represents the role of a user.
+/// </summary>
 public enum Role
 {
     Admin,
     Volunteer
 };
+/// <summary>
+/// Represents the type of distance.
+/// </summary>
 public enum TypeOfDistance
 {
     AirDistance = 1,
     WalkingDistance,
     DrivingDistance
 };
+/// <summary>
+/// Represents the type of call.
+/// </summary>
 public enum TypeOfCall
 {
     PreparingMeals,
@@ -19,11 +28,17 @@ public enum TypeOfCall
     LaundryPreparation,
     None
 };
+/// <summary>
+/// Represents the current status of a call.
+/// </summary>
 public enum CurrentStatus
 {
-    Treatment=1,
+    Treatment = 1,
     TreatmantInRisk
 };
+/// <summary>
+/// Represents the termination status of a call.
+/// </summary>
 public enum TerminationStatus
 {
     Treated = 1,
@@ -31,23 +46,32 @@ public enum TerminationStatus
     ManagerCancel,
     Expired
 };
+/// <summary>
+/// Represents the status of a call.
+/// </summary>
 public enum CallStatus
 {
-    Open=1,
+    Open = 1,
     InTreatment,
     Close,
     Expired,
     OpenInRisk,
     TreatmantInRisk
 };
+/// <summary>
+/// Represents the unit of time.
+/// </summary>
 public enum TimeUnit
 {
-    Minute,
+    Minute = 1,
     Hour,
     Day,
     Month,
     Year
 };
+/// <summary>
+/// Represents the properties of a volunteer in a list.
+/// </summary>
 public enum VolunteerInListProperties
 {
     Id = 1,
@@ -59,44 +83,58 @@ public enum VolunteerInListProperties
     CurrentCallId,
     TypeOfCurrentCall
 };
+/// <summary>
+/// Represents the properties to sort calls in a list.
+/// </summary>
 public enum SortCallInListProperties
 {
-    assignmentId = 1,
-    callId,
-    entryTime,
-    timeUntilEnd,
-    lastVolunteer,
-    totalCallTime,
-    totalAssignments,
+    AssignmentId = 1,
+    CallId,
+    EntryTime,
+    TimeRemaining,
+    LastVolunteer,
+    TotalCallDuration,
+    TotalAssignments,
 };
+/// <summary>
+/// Represents the properties to filter calls in a list.
+/// </summary>
 public enum FilterCallInListProperties
 {
-    typeOfCall = 1,
-    timeUntilEnd,
-    lastVolunteer,
-    totalCallTime,
-    status,
-    totalOfAssinments,
+    TypeOfCall = 1,
+    TimeRemaining,
+    LastVolunteer,
+    TotalCallDuration,
+    CallStatus,
+    TotalAssignments,
 };
-public enum  ClosedCallInListProperties
+/// <summary>
+/// Represents the properties of a closed call in a list.
+/// </summary>
+public enum ClosedCallInListProperties
 {
     TypeOfCall = 1,
     CallAdress,
     OpeningTime,
     EntryTime,
     EndTime,
-    callStatus
+    CallStatus
 };
 
+/// <summary>
+/// Represents the properties of an open call in a list.
+/// </summary>
 public enum OpenCallInListProperties
 {
     TypeOfCall = 1,
-    Description,
     CallAdress,
     OpeningTime,
     MaxTime,
     CallDistance
 };
+/// <summary>
+/// Represents the main menu options.
+/// </summary>
 public enum Menu
 {
     Exit,
@@ -104,6 +142,9 @@ public enum Menu
     Call,
     Admin
 };
+/// <summary>
+/// Represents the submenu options for volunteers.
+/// </summary>
 public enum VolunteerSubMenu
 {
     Exit,
@@ -114,6 +155,9 @@ public enum VolunteerSubMenu
     Delete,
     Login
 };
+/// <summary>
+/// Represents the submenu options for calls.
+/// </summary>
 public enum CallSubMenu
 {
     Exit,
@@ -128,8 +172,10 @@ public enum CallSubMenu
     GetCallsByStatus,
     ListOfClosedCalls,
     ListOfOpenCalls,
-
 };
+/// <summary>
+/// Represents the submenu options for admins.
+/// </summary>
 public enum AdminSubMenu
 {
     Exit,

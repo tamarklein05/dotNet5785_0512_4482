@@ -9,9 +9,16 @@ using System.Net.Mail;
 internal class VolunteerImplementation : BlApi.IVolunteer
 {
     private readonly DalApi.IDal _dal = DalApi.Factory.Get;
-    public BO.Role systemLogin(string userName, string password)
+
+    /// <summary>
+    /// Logs in a user to the system.
+    /// </summary>
+    /// <param name="userName">The username of the user.</param>
+    /// <param name="password">The password of the user.</param>
+    /// <returns>The role of the user.</returns>
+    public BO.Role SystemLogin(string userName, string password)
     {
-        var volunteer = _dal.Volunteer.Read(v => (v.Email == userName || v.Name == userName) && Tools.Decrypt(v.Password) ==(password));
+        var volunteer = _dal.Volunteer.Read(v => (v.Email == userName || v.Name == userName) && Tools.Decrypt(v.Password) == (password));
         if (volunteer == null)
         {
             throw new BlUnauthorizedAccessException("Invalid username or password.");
@@ -19,7 +26,13 @@ internal class VolunteerImplementation : BlApi.IVolunteer
         return (BO.Role)volunteer.Role;
     }
 
-    public IEnumerable<BO.VolunteerInList> readAll(bool? isActive, BO.VolunteerInListProperties? volunteerProperties)
+    /// <summary>
+    /// Reads all volunteers based on their active status and properties.
+    /// </summary>
+    /// <param name="isActive">Filter by active status.</param>
+    /// <param name="volunteerProperties">Filter by volunteer properties.</param>
+    /// <returns>A list of volunteers.</returns>
+    public IEnumerable<BO.VolunteerInList> ReadAll(bool? isActive, BO.VolunteerInListProperties? volunteerProperties)
     {
         var volunteers = _dal.Volunteer.ReadAll();
         if (isActive != null)
@@ -29,13 +42,13 @@ internal class VolunteerImplementation : BlApi.IVolunteer
         var boVolunteers = volunteers.Select(v => new BO.VolunteerInList()
         {
             Id = v.Id,
-            fullName = v.Name,
-            isActive = v.IsActive,
-            totalTreatedCalls = VolunteerManager.getTreatedCallsCount(v.Id),
-            totalCanceledCalls = VolunteerManager.getCanceledCallsCount(v.Id),
-            totalExpiredCalls = VolunteerManager.getExpiredCallsCount(v.Id),
-            currentCallId = VolunteerManager.getCurrentCall(v.Id)?.Id,
-            typeOfCurrentCall = ((BO.TypeOfCall?)VolunteerManager.getCurrentCall(v.Id)?.TypeOfCall) ?? BO.TypeOfCall.None
+            FullName = v.Name,
+            IsActive = v.IsActive,
+            TotalTreatedCalls = VolunteerManager.GetTreatedCallsCount(v.Id),
+            TotalCanceledCalls = VolunteerManager.GetCanceledCallsCount(v.Id),
+            TotalExpiredCalls = VolunteerManager.GetExpiredCallsCount(v.Id),
+            CurrentCallId = VolunteerManager.GetCurrentCall(v.Id)?.Id,
+            TypeOfCurrentCall = ((BO.TypeOfCall?)VolunteerManager.GetCurrentCall(v.Id)?.TypeOfCall) ?? BO.TypeOfCall.None
         });
 
         switch (volunteerProperties)
@@ -44,42 +57,43 @@ internal class VolunteerImplementation : BlApi.IVolunteer
                 boVolunteers = boVolunteers.OrderBy(v => v.Id);
                 break;
             case VolunteerInListProperties.FullName:
-                boVolunteers = boVolunteers.OrderBy(v => v.fullName);
+                boVolunteers = boVolunteers.OrderBy(v => v.FullName);
                 break;
             case VolunteerInListProperties.IsActive:
-                boVolunteers = boVolunteers.OrderBy(v => v.isActive);
+                boVolunteers = boVolunteers.OrderBy(v => v.IsActive);
                 break;
             case VolunteerInListProperties.TotalTreatedCalls:
-                boVolunteers = boVolunteers.OrderBy(v => v.totalTreatedCalls);
+                boVolunteers = boVolunteers.OrderBy(v => v.TotalTreatedCalls);
                 break;
             case VolunteerInListProperties.TotalCanceledCalls:
-                boVolunteers = boVolunteers.OrderBy(v => v.totalCanceledCalls);
+                boVolunteers = boVolunteers.OrderBy(v => v.TotalCanceledCalls);
                 break;
             case VolunteerInListProperties.TotalExpiredCalls:
-                boVolunteers = boVolunteers.OrderBy(v => v.totalExpiredCalls);
+                boVolunteers = boVolunteers.OrderBy(v => v.TotalExpiredCalls);
                 break;
             case VolunteerInListProperties.CurrentCallId:
-                boVolunteers = boVolunteers.OrderBy(v => v.currentCallId);
+                boVolunteers = boVolunteers.OrderBy(v => v.CurrentCallId);
                 break;
             case VolunteerInListProperties.TypeOfCurrentCall:
-                boVolunteers = boVolunteers.OrderBy(v => v.typeOfCurrentCall);
+                boVolunteers = boVolunteers.OrderBy(v => v.TypeOfCurrentCall);
                 break;
             default:
                 boVolunteers = boVolunteers.OrderBy(v => v.Id);
                 break;
         }
         return boVolunteers;
-
-
     }
 
-    public BO.Volunteer read(int volunteerId)
+    /// <summary>
+    /// Reads a volunteer by ID.
+    /// </summary>
+    /// <param name="volunteerId">The ID of the volunteer.</param>
+    /// <returns>The volunteer details.</returns>
+    public BO.Volunteer Read(int volunteerId)
     {
-
         var volunteer = _dal.Volunteer.Read(volunteerId) ?? throw new BlDoesNotExistException("Volunteer not found.");
         var assignment = _dal.Assignment.Read(a => a.VolunteerId == volunteerId);
-        var call = VolunteerManager.getCurrentCall(volunteerId);
-
+        var call = VolunteerManager.GetCurrentCall(volunteerId);
 
         return new BO.Volunteer()
         {
@@ -94,9 +108,9 @@ internal class VolunteerImplementation : BlApi.IVolunteer
             IsActive = volunteer.IsActive,
             Role = (BO.Role)volunteer.Role,
             MaxDistance = volunteer.MaxDistance,
-            TreatedCallCount = VolunteerManager.getTreatedCallsCount(volunteerId),
-            CanceledCallCount = VolunteerManager.getCanceledCallsCount(volunteerId),
-            ExpiredCallCount = VolunteerManager.getExpiredCallsCount(volunteerId),
+            TreatedCallCount = VolunteerManager.GetTreatedCallsCount(volunteerId),
+            CanceledCallCount = VolunteerManager.GetCanceledCallsCount(volunteerId),
+            ExpiredCallCount = VolunteerManager.GetExpiredCallsCount(volunteerId),
             CallInProgress = assignment == null || call == null ? null : new BO.CallInProgress()
             {
                 Id = assignment.Id,
@@ -108,12 +122,17 @@ internal class VolunteerImplementation : BlApi.IVolunteer
                 MaxTime = call.MaxTime,
                 CallEntryTime = assignment.EntryTime,
                 CallDistance = CallManager.GetDistanceType((BO.TypeOfDistance)volunteer.TypeOfDistance, volunteer.Address, call.Adress),
-                CallStatus = CallManager.CalculateCurrentStatus(call),
+                CallStatus = CallManager.GetCurrentStatus(call),
             }
         };
     }
 
-    public void updateVolunteer(int volunteerId, BO.Volunteer volunteer)
+    /// <summary>
+    /// Updates a volunteer's details.
+    /// </summary>
+    /// <param name="volunteerId">The ID of the volunteer.</param>
+    /// <param name="volunteer">The updated volunteer details.</param>
+    public void Update(int volunteerId, BO.Volunteer volunteer)
     {
         try
         {
@@ -171,7 +190,11 @@ internal class VolunteerImplementation : BlApi.IVolunteer
         }
     }
 
-    public void deleteVolunteer(int id)
+    /// <summary>
+    /// Deletes a volunteer by ID.
+    /// </summary>
+    /// <param name="id">The ID of the volunteer.</param>
+    public void Delete(int id)
     {
         // Check if the volunteer exists
         var volunteer = _dal.Volunteer.Read(id) ?? throw new BlDoesNotExistException("Volunteer not found.");
@@ -199,7 +222,11 @@ internal class VolunteerImplementation : BlApi.IVolunteer
         }
     }
 
-    public void createVolunteer(BO.Volunteer volunteer)
+    /// <summary>
+    /// Creates a new volunteer.
+    /// </summary>
+    /// <param name="volunteer">The volunteer details.</param>
+    public void Create(BO.Volunteer volunteer)
     {
         try
         {
@@ -246,5 +273,4 @@ internal class VolunteerImplementation : BlApi.IVolunteer
             throw new BlInvalidValueException("Invalid address or unable to geocode address.", ex);
         }
     }
-
 }

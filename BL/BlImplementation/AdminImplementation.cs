@@ -5,26 +5,44 @@ using DalTest;
 using Helpers;
 using System;
 
+/// <summary>
+/// Implementation of the IAdmin interface for administrative operations.
+/// </summary>
 internal class AdminImplementation : IAdmin
 {
     private readonly DalApi.IDal _dal = DalApi.Factory.Get;
-    public DateTime clockRequest()
+
+    /// <summary>
+    /// Requests the current clock time.
+    /// </summary>
+    /// <returns>The current DateTime.</returns>
+    public DateTime ClockRequest()
     {
         return ClockManager.Now;
     }
 
-    public void databaseInitialization()
+    /// <summary>
+    /// Initializes the database.
+    /// </summary>
+    public void InitializeDatabase()
     {
         Initialization.Do();
         ClockManager.UpdateClock(ClockManager.Now);
     }
 
-    public void databaseReset()
+    /// <summary>
+    /// Resets the database to its initial state.
+    /// </summary>
+    public void ResetDatabase()
     {
         _dal.ResetDB();
     }
 
-    public void incrementClock(TimeUnit incrementation)
+    /// <summary>
+    /// Increments the clock by a specified time unit.
+    /// </summary>
+    /// <param name="incrementation">The time unit to increment by.</param>
+    public void ClockIncrementation(TimeUnit incrementation)
     {
         switch (incrementation)
         {
@@ -48,12 +66,20 @@ internal class AdminImplementation : IAdmin
         }
     }
 
-    public void riskRangeTimeDefinition(TimeSpan riskRange)
+    /// <summary>
+    /// Sets the risk range time.
+    /// </summary>
+    /// <param name="riskRange">The TimeSpan to set as the risk range time.</param>
+    public void SetRiskRangeTime(TimeSpan riskRange)
     {
-        _dal.Config.RiskRange=riskRange;
+        _dal.Config.RiskRange = riskRange;
     }
 
-    public TimeSpan riskRangeTimeRequirement()
+    /// <summary>
+    /// Gets the risk range time.
+    /// </summary>
+    /// <returns>The TimeSpan representing the risk range time.</returns>
+    public TimeSpan GetRiskRangeTime()
     {
         return _dal.Config.RiskRange;
     }

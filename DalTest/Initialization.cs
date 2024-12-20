@@ -18,7 +18,7 @@ public static class Initialization
     /// <summary>
     /// Creates mock data for Volunteers and adds them to the DAL.
     /// </summary>
-    private static void createVolunteers()
+    private static void CreateVolunteers()
     {
         string[] VolunteerNames =
         { "Dani Levy", "Eli Amar", "Yair Cohen", "Ariela Levin", "Dina Klein",
@@ -117,7 +117,7 @@ public static class Initialization
     /// <summary>
     /// Creates mock data for Calls and adds them to the DAL.
     /// </summary>
-    private static void createCalls()
+    private static void CreateCalls()
     {
         string[] Descriptions =
         {
@@ -209,7 +209,7 @@ public static class Initialization
     /// <summary>
     /// Creates mock data for Assignments and adds them to the DAL.
     /// </summary>
-    private static void createAssignments()
+    private static void CreateAssignments()
     {
         var calls = s_dal!.Call.ReadAll();
         var volunteers = s_dal!.Volunteer?.ReadAll();
@@ -247,11 +247,11 @@ public static class Initialization
                 status = TerminationStatus.Expired;
                 end = currentCall.MaxTime?.AddSeconds(s_rand.Next(Math.Max(1, (int)(s_dal.Config.Clock.Subtract(currentCall.MaxTime ??s_dal!.Config.Clock).TotalSeconds)))); // ChatGPT
             }
-            if(i > 24 && i < 30)
-            {
-                status = null;
-                end = null;
-            }
+            //if(i > 24 && i < 30)
+            //{
+            //    status = null;
+            //    end = null;
+            //}
 
             s_dal!.Assignment.Create(new Assignment(1, callId, volunteerId, start, end, status));
         }
@@ -270,13 +270,13 @@ public static class Initialization
         s_dal.ResetDB();
 
         Console.WriteLine("Initializing Volunteers list");
-        createVolunteers();
+        CreateVolunteers();
 
         Console.WriteLine("Initializing Calls list");
-        createCalls();
+        CreateCalls();
 
         Console.WriteLine("Initializing Assignments list");
-        createAssignments();
+        CreateAssignments();
 
 
     }
