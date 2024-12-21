@@ -46,6 +46,7 @@ internal class CallImplementation : BlApi.ICall
                 MaxTime = call.MaxTime
             };
             _dal.Call.Create(newCall);
+            
         }
         catch (BlInvalidValueException ex)
         {
@@ -78,6 +79,7 @@ internal class CallImplementation : BlApi.ICall
         {
             throw new BlDoesNotExistException("Failed to delete call.", ex);
         }
+       
     }
 
     /// <summary>
@@ -156,7 +158,7 @@ internal class CallImplementation : BlApi.ICall
             BO.FilterCallInListProperties.TimeRemaining => callsInList.Where(call => call.TimeRemaining == (TimeSpan?)filterValue),
             BO.FilterCallInListProperties.LastVolunteer => callsInList.Where(call => call.LastVolunteer == (string?)filterValue),
             BO.FilterCallInListProperties.TotalCallDuration => callsInList.Where(call => call.TotalCallDuration == (TimeSpan?)filterValue),
-            BO.FilterCallInListProperties.status => callsInList.Where(call => call.CallStatus == (BO.CallStatus?)filterValue),
+            BO.FilterCallInListProperties.CallStatus => callsInList.Where(call => call.CallStatus == (BO.CallStatus?)filterValue),
             BO.FilterCallInListProperties.TotalAssignments => callsInList.Where(call => call.TotalAssignments == (int?)filterValue),
             _ => callsInList
         };
@@ -219,6 +221,7 @@ internal class CallImplementation : BlApi.ICall
                 // Rethrow a suitable exception towards the display layer
                 throw new BlDoesNotExistException($"Call with ID {call.CallId} not found.", ex);
             }
+           
         }
         catch (BlInvalidValueException ex)
         {
@@ -388,6 +391,7 @@ internal class CallImplementation : BlApi.ICall
         {
             throw new BlAlreadyExistsException("Failed to update assignment.", ex);
         }
+       
     }
 
     /// <summary>
@@ -432,6 +436,7 @@ internal class CallImplementation : BlApi.ICall
             // Rethrow a suitable exception towards the display layer
             throw new BlDoesNotExistException($"Failed to update assignment.", ex);
         }
+       
     }
 
     /// <summary>
@@ -481,6 +486,7 @@ internal class CallImplementation : BlApi.ICall
         {
             throw new BlAlreadyExistsException("Failed to create call.", ex);
         }
+        
     }
 }
 

@@ -10,6 +10,7 @@ using System.Xml;
 /// </summary>
 internal static class CallManager
 {
+    
     private static IDal s_dal = Factory.Get;
 
     /// <summary>
@@ -156,7 +157,9 @@ internal static class CallManager
                     TypeOfEnd = DO.TerminationStatus.Expired,
                 });
             }
+           
         }
+       
     }
 
     /// <summary>

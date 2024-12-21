@@ -1,6 +1,6 @@
-﻿namespace Helpers;
-using BlImplementation;
+﻿using BlImplementation;
 using BO;
+namespace Helpers;
 
 /// <summary>
 /// Internal BL manager for all Application's Clock logic policies
@@ -30,8 +30,6 @@ internal static class ClockManager //stage 4
     {
         var oldClock = _dal.Config.Clock; //stage 4
         _dal.Config.Clock = newClock; //stage 4
-
-        // Updates the expired calls based on the new clock value
         CallManager.UpdateExpiredCalls();
 
         //Calling all the observers of clock update

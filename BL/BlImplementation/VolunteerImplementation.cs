@@ -9,7 +9,6 @@ using System.Net.Mail;
 internal class VolunteerImplementation : BlApi.IVolunteer
 {
     private readonly DalApi.IDal _dal = DalApi.Factory.Get;
-
     /// <summary>
     /// Logs in a user to the system.
     /// </summary>
@@ -179,6 +178,7 @@ internal class VolunteerImplementation : BlApi.IVolunteer
             {
                 throw new BlInvalidOperationException($"Failed to update volunteer: {ex.Message}");
             }
+           
         }
         catch (BlFormatException ex)
         {
@@ -188,6 +188,7 @@ internal class VolunteerImplementation : BlApi.IVolunteer
         {
             throw new BlLogicException($"Property logic is unvalid: {ex.Message}");
         }
+       
     }
 
     /// <summary>
@@ -259,6 +260,7 @@ internal class VolunteerImplementation : BlApi.IVolunteer
             {
                 throw new BlAlreadyExistsException($"Failed to create volunteer; {ex.Message}");
             }
+           
         }
         catch (BlFormatException ex)
         {
