@@ -14,19 +14,6 @@ using System.Threading.Channels;
 internal class Program
 {
     static readonly BlApi.IBl s_bl = BlApi.Factory.Get();
-    static void Main(string[] args)
-    {
-        try
-        {
-            // Initialize the DAL (Data Access Layer) and populate the database with sample data.
-            MainMenu();
-        }
-
-        catch (Exception e)
-        {
-            Console.WriteLine(e.Message); // Catches and displays exceptions that occur during program execution
-        }
-    }
     
     /// <summary>
     /// Displays the main menu and handles user input to navigate to different submenus.
@@ -862,6 +849,19 @@ internal class Program
 
         s_bl.Admin.ClockIncrementation(timeUnit);
         Console.WriteLine("Clock incremented successfully");
+    }
+    static void Main(string[] args)
+    {
+        try
+        {
+            // Initialize the DAL (Data Access Layer) and populate the database with sample data.
+            MainMenu();
+        }
+
+        catch (Exception e)
+        {
+            Console.WriteLine(e.Message); // Catches and displays exceptions that occur during program execution
+        }
     }
 }
 
