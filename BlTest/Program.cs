@@ -557,7 +557,7 @@ internal class Program
                     throw new BlFormatException("invalid total call time");
                 filterValue = Console.ReadLine();
                 break;
-            case FilterCallInListProperties.status:
+            case FilterCallInListProperties.CallStatus:
                 Console.WriteLine("Please enter the status: ");
                 Console.WriteLine("1. Opened");
                 Console.WriteLine("2. In Progress");
