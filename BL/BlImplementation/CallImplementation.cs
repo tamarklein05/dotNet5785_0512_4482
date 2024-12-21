@@ -156,7 +156,7 @@ internal class CallImplementation : BlApi.ICall
             BO.FilterCallInListProperties.TimeRemaining => callsInList.Where(call => call.TimeRemaining == (TimeSpan?)filterValue),
             BO.FilterCallInListProperties.LastVolunteer => callsInList.Where(call => call.LastVolunteer == (string?)filterValue),
             BO.FilterCallInListProperties.TotalCallDuration => callsInList.Where(call => call.TotalCallDuration == (TimeSpan?)filterValue),
-            BO.FilterCallInListProperties.status => callsInList.Where(call => call.CallStatus == (BO.CallStatus?)filterValue),
+            BO.FilterCallInListProperties.CallStatus => callsInList.Where(call => call.CallStatus == (BO.CallStatus?)filterValue),
             BO.FilterCallInListProperties.TotalAssignments => callsInList.Where(call => call.TotalAssignments == (int?)filterValue),
             _ => callsInList
         };
