@@ -10,7 +10,7 @@ using System.Xml;
 /// </summary>
 internal static class CallManager
 {
-    
+    internal static ObserverManager Observers = new();
     private static IDal s_dal = Factory.Get;
 
     /// <summary>
@@ -50,10 +50,10 @@ internal static class CallManager
               select assignment;
         var lastAssignment = assignments.FirstOrDefault();
         var isInCare = lastAssignment != null && !lastAssignment.EndTime.HasValue;
-        var isExpired = call.MaxTime.HasValue && call.MaxTime.Value < ClockManager.Now;
+        var isExpired = call.MaxTime.HasValue && call.MaxTime.Value < AdminManager.Now;
         if (isInCare)
         {
-            if (call.MaxTime.HasValue && call.MaxTime.Value - ClockManager.Now <= s_dal.Config.RiskRange)
+            if (call.MaxTime.HasValue && call.MaxTime.Value - AdminManager.Now <= s_dal.Config.RiskRange)
             {
                 return BO.CallStatus.TreatmantInRisk;
             }
@@ -69,7 +69,7 @@ internal static class CallManager
             {
                 return BO.CallStatus.Expired;
             }
-            else if (call.MaxTime.HasValue && call.MaxTime.Value - ClockManager.Now <= s_dal.Config.RiskRange)
+            else if (call.MaxTime.HasValue && call.MaxTime.Value - AdminManager.Now <= s_dal.Config.RiskRange)
             {
                 return BO.CallStatus.OpenInRisk;
             }
@@ -112,7 +112,7 @@ internal static class CallManager
 
         if (isInCare)
         {
-            if (call.MaxTime.HasValue && call.MaxTime.Value - ClockManager.Now <= s_dal.Config.RiskRange)
+            if (call.MaxTime.HasValue && call.MaxTime.Value - AdminManager.Now <= s_dal.Config.RiskRange)
             {
                 return BO.CurrentStatus.TreatmantInRisk;
             }
@@ -127,7 +127,8 @@ internal static class CallManager
     /// </summary>
     internal static void UpdateExpiredCalls()
     {
-        var expiredCalls = s_dal.Call.ReadAll().Where(c => c.MaxTime < ClockManager.Now);
+
+        var expiredCalls = s_dal.Call.ReadAll().Where(c => c.MaxTime < AdminManager.Now);
         foreach (var call in expiredCalls)
         {
             var assignments = s_dal.Assignment.ReadAll(a => a.CallId == call.Id);
@@ -139,8 +140,8 @@ internal static class CallManager
                     Id = 0,
                     CallId = call.Id,
                     VolunteerId = 0,
-                    EntryTime = ClockManager.Now,
-                    EndTime = ClockManager.Now,
+                    EntryTime = AdminManager.Now,
+                    EndTime = AdminManager.Now,
                     TypeOfEnd = DO.TerminationStatus.Expired
                 });
             }
@@ -153,13 +154,13 @@ internal static class CallManager
                     CallId = assignmentInProgress.CallId,
                     VolunteerId = assignmentInProgress.VolunteerId,
                     EntryTime = assignmentInProgress.EntryTime,
-                    EndTime = ClockManager.Now,
+                    EndTime = AdminManager.Now,
                     TypeOfEnd = DO.TerminationStatus.Expired,
                 });
             }
-           
+            Observers.NotifyItemUpdated(call.Id);
         }
-       
+        Observers.NotifyListUpdated();
     }
 
     /// <summary>
@@ -174,7 +175,7 @@ internal static class CallManager
             return false;
         }
 
-        return maxTime.Value > ClockManager.Now;
+        return maxTime.Value > AdminManager.Now;
     }
 
     /// <summary>

@@ -13,7 +13,14 @@ using System.ComponentModel.DataAnnotations;
 internal class CallImplementation : BlApi.ICall
 {
     private readonly DalApi.IDal _dal = DalApi.Factory.Get;
-
+    public void AddObserver(Action listObserver) =>
+    CallManager.Observers.AddListObserver(listObserver); //stage 5
+    public void AddObserver(int id, Action observer) =>
+    CallManager.Observers.AddObserver(id, observer); //stage 5
+    public void RemoveObserver(Action listObserver) =>
+    CallManager.Observers.RemoveListObserver(listObserver); //stage 5
+    public void RemoveObserver(int id, Action observer) =>
+    CallManager.Observers.RemoveObserver(id, observer); //stage 5
     /// <summary>
     /// Creates a new call.
     /// </summary>
@@ -46,7 +53,7 @@ internal class CallImplementation : BlApi.ICall
                 MaxTime = call.MaxTime
             };
             _dal.Call.Create(newCall);
-            
+            CallManager.Observers.NotifyListUpdated();
         }
         catch (BlInvalidValueException ex)
         {
@@ -79,7 +86,7 @@ internal class CallImplementation : BlApi.ICall
         {
             throw new BlDoesNotExistException("Failed to delete call.", ex);
         }
-       
+        CallManager.Observers.NotifyListUpdated();
     }
 
     /// <summary>
@@ -221,7 +228,8 @@ internal class CallImplementation : BlApi.ICall
                 // Rethrow a suitable exception towards the display layer
                 throw new BlDoesNotExistException($"Call with ID {call.CallId} not found.", ex);
             }
-           
+            CallManager.Observers.NotifyItemUpdated(doCall.Id); 
+            CallManager.Observers.NotifyListUpdated();
         }
         catch (BlInvalidValueException ex)
         {
@@ -379,7 +387,7 @@ internal class CallImplementation : BlApi.ICall
             CallId = assignment.CallId,
             VolunteerId = assignment.VolunteerId,
             EntryTime = assignment.EntryTime,
-            EndTime = ClockManager.Now,
+            EndTime =AdminManager.Now,
             TypeOfEnd = DO.TerminationStatus.Treated
         };
         try
@@ -391,7 +399,8 @@ internal class CallImplementation : BlApi.ICall
         {
             throw new BlAlreadyExistsException("Failed to update assignment.", ex);
         }
-       
+        CallManager.Observers.NotifyItemUpdated(newAssignment.Id);  
+        CallManager.Observers.NotifyListUpdated(); 
     }
 
     /// <summary>
@@ -423,7 +432,7 @@ internal class CallImplementation : BlApi.ICall
             CallId = assignment.CallId,
             VolunteerId = assignment.VolunteerId,
             EntryTime = assignment.EntryTime,
-            EndTime = ClockManager.Now,
+            EndTime = AdminManager.Now,
             TypeOfEnd = (assignment.VolunteerId == volunteerId) ? DO.TerminationStatus.SelfCancel : DO.TerminationStatus.ManagerCancel,
         };
         try
@@ -436,7 +445,8 @@ internal class CallImplementation : BlApi.ICall
             // Rethrow a suitable exception towards the display layer
             throw new BlDoesNotExistException($"Failed to update assignment.", ex);
         }
-       
+        CallManager.Observers.NotifyItemUpdated(newAssignment.Id);  
+        CallManager.Observers.NotifyListUpdated();  
     }
 
     /// <summary>
@@ -454,7 +464,7 @@ internal class CallImplementation : BlApi.ICall
         }
 
         // Check if the call has expired
-        if (call.MaxTime.HasValue && call.MaxTime.Value < ClockManager.Now)
+        if (call.MaxTime.HasValue && call.MaxTime.Value < AdminManager.Now)
         {
             throw new BlInvalidOperationException("Cannot handle an already closed call.");
         }
@@ -472,7 +482,7 @@ internal class CallImplementation : BlApi.ICall
             Id = 0,
             CallId = callId,
             VolunteerId = volunteerId,
-            EntryTime = ClockManager.Now,
+            EntryTime = AdminManager.Now,
             EndTime = null,
             TypeOfEnd = null
         };

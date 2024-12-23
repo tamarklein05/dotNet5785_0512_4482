@@ -11,6 +11,16 @@ using System;
 internal class AdminImplementation : IAdmin
 {
     private readonly DalApi.IDal _dal = DalApi.Factory.Get;
+    #region Stage 5
+    public void AddClockObserver(Action clockObserver) =>
+    AdminManager.ClockUpdatedObservers += clockObserver;
+    public void RemoveClockObserver(Action clockObserver) =>
+    AdminManager.ClockUpdatedObservers -= clockObserver;
+    public void AddConfigObserver(Action configObserver) =>
+   AdminManager.ConfigUpdatedObservers += configObserver;
+    public void RemoveConfigObserver(Action configObserver) =>
+    AdminManager.ConfigUpdatedObservers -= configObserver;
+    #endregion Stage 5
 
     /// <summary>
     /// Requests the current clock time.
@@ -18,7 +28,7 @@ internal class AdminImplementation : IAdmin
     /// <returns>The current DateTime.</returns>
     public DateTime ClockRequest()
     {
-        return ClockManager.Now;
+        return AdminManager.Now;
     }
 
     /// <summary>
@@ -26,8 +36,11 @@ internal class AdminImplementation : IAdmin
     /// </summary>
     public void InitializeDatabase()
     {
-        Initialization.Do();
-        ClockManager.UpdateClock(ClockManager.Now);
+        DalTest.Initialization.Do();
+        AdminManager.UpdateClock(AdminManager.Now);
+        AdminManager.RiskRange = AdminManager.RiskRange;
+
+
     }
 
     /// <summary>
@@ -36,6 +49,8 @@ internal class AdminImplementation : IAdmin
     public void ResetDatabase()
     {
         _dal.ResetDB();
+        AdminManager.UpdateClock(AdminManager.Now);
+        AdminManager.RiskRange = AdminManager.RiskRange;
     }
 
     /// <summary>
@@ -47,19 +62,19 @@ internal class AdminImplementation : IAdmin
         switch (incrementation)
         {
             case TimeUnit.Minute:
-                ClockManager.UpdateClock(ClockManager.Now.AddMinutes(1));
+                AdminManager.UpdateClock(AdminManager.Now.AddMinutes(1));
                 break;
             case TimeUnit.Hour:
-                ClockManager.UpdateClock(ClockManager.Now.AddHours(1));
+                AdminManager.UpdateClock(AdminManager.Now.AddHours(1));
                 break;
             case TimeUnit.Day:
-                ClockManager.UpdateClock(ClockManager.Now.AddDays(1));
+                AdminManager.UpdateClock(AdminManager.Now.AddDays(1));
                 break;
             case TimeUnit.Month:
-                ClockManager.UpdateClock(ClockManager.Now.AddMonths(1));
+                AdminManager.UpdateClock(AdminManager.Now.AddMonths(1));
                 break;
             case TimeUnit.Year:
-                ClockManager.UpdateClock(ClockManager.Now.AddYears(1));
+                AdminManager.UpdateClock(AdminManager.Now.AddYears(1));
                 break;
             default:
                 throw new BlInvalidValueException("Invalid incremetation unit");
@@ -72,7 +87,7 @@ internal class AdminImplementation : IAdmin
     /// <param name="riskRange">The TimeSpan to set as the risk range time.</param>
     public void SetRiskRangeTime(TimeSpan riskRange)
     {
-        _dal.Config.RiskRange = riskRange;
+        AdminManager.RiskRange = riskRange;
     }
 
     /// <summary>
@@ -81,7 +96,7 @@ internal class AdminImplementation : IAdmin
     /// <returns>The TimeSpan representing the risk range time.</returns>
     public TimeSpan GetRiskRangeTime()
     {
-        return _dal.Config.RiskRange;
+        return AdminManager.RiskRange;
     }
 }
 

@@ -9,6 +9,14 @@ using System.Net.Mail;
 internal class VolunteerImplementation : BlApi.IVolunteer
 {
     private readonly DalApi.IDal _dal = DalApi.Factory.Get;
+    public void AddObserver(Action listObserver) =>
+    VolunteerManager.Observers.AddListObserver(listObserver); //stage 5
+    public void AddObserver(int id, Action observer) =>
+    VolunteerManager.Observers.AddObserver(id, observer); //stage 5
+    public void RemoveObserver(Action listObserver) =>
+    VolunteerManager.Observers.RemoveListObserver(listObserver); //stage 5
+    public void RemoveObserver(int id, Action observer) =>
+    VolunteerManager.Observers.RemoveObserver(id, observer); //stage 5
     /// <summary>
     /// Logs in a user to the system.
     /// </summary>
@@ -178,7 +186,8 @@ internal class VolunteerImplementation : BlApi.IVolunteer
             {
                 throw new BlInvalidOperationException($"Failed to update volunteer: {ex.Message}");
             }
-           
+            VolunteerManager.Observers.NotifyItemUpdated(updatedVolunteer.Id);
+            VolunteerManager.Observers.NotifyListUpdated();
         }
         catch (BlFormatException ex)
         {
@@ -221,6 +230,7 @@ internal class VolunteerImplementation : BlApi.IVolunteer
         {
             throw new BlInvalidOperationException($"Failed to delete volunteer: {ex.Message}");
         }
+         VolunteerManager.Observers.NotifyListUpdated();
     }
 
     /// <summary>
@@ -260,7 +270,7 @@ internal class VolunteerImplementation : BlApi.IVolunteer
             {
                 throw new BlAlreadyExistsException($"Failed to create volunteer; {ex.Message}");
             }
-           
+            VolunteerManager.Observers.NotifyListUpdated();
         }
         catch (BlFormatException ex)
         {

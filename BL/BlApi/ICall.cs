@@ -4,7 +4,7 @@ using BO;
 /// <summary>
 /// Interface for managing calls.
 /// </summary>
-public interface ICall 
+public interface ICall : IObservable
 {
     /// <summary>
     /// Gets the status of calls.

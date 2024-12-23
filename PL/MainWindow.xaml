@@ -1,0 +1,36 @@
+﻿<Window x:Class="PL.MainWindow"
+         DataContext="{Binding RelativeSource={RelativeSource Mode=Self}}"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PL"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200*"/>
+            <ColumnDefinition Width="200*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="60"/>
+        </Grid.RowDefinitions>
+        <Label Content="{Binding CurrentTime}" HorizontalAlignment="Left" Margin="181,0,0,0"/>
+        <Button Content="Add One minute"  Grid.Row="1" Grid.Column="2" HorizontalAlignment="Center" Width="120" Height="20" Margin="0,40,0,0" Click="btnAddOneMinute_Click" />
+        <Button Content="Add One Hour"  Grid.Row="2" Grid.Column="2" HorizontalAlignment="Center"  Width="120" Height="20" Margin="0,12,0,28" Click="btnAddOneHour_Click" />
+        <Button Content="Add One Day"  Grid.Row="2" Grid.Column="2" HorizontalAlignment="Center" Width="120" Height="20" Margin="0,44,0,56" Grid.RowSpan="2" Click="btnAddOneDay_Click" />
+        <Button Content="Add One Month"  Grid.Row="3" Grid.Column="2"  HorizontalAlignment="Center" Width="120" Height="20" Margin="0,14,0,26" Click="btnAddOneMonth_Click"/>
+        <Button Content="Add One Year"  Grid.Row="3" Grid.Column="2" HorizontalAlignment="Center" Width="120" Height="20" Margin="0,44,0,56" Grid.RowSpan="2"  Click="btnAddOneYear_Click" />
+        <TextBox TextWrapping="Wrap" Text="RiskRange" Margin="367,0,367,0" Grid.Row="5" Height="40" VerticalAlignment="Top" RenderTransformOrigin="0.367,0.509" TextChanged="Text" Grid.ColumnSpan="2"/>
+        <Button Content="Display Volunteers" HorizontalAlignment="Center"  Grid.Row="1" VerticalAlignment="Top" Height="25" Margin="0,35,0,0" Width="123"/>
+        <Button Content="Database Initialization " HorizontalAlignment="Center" Grid.Row="2" Margin="0,6,0,30"  Height="25" />
+        <Button  Content="Reset Database" HorizontalAlignment="Center" Grid.Row="2" VerticalAlignment="Top" Height="23" Click="Button_Click_9" Margin="0,37,0,0" Width="124" />
+        <Button Content="Button"  HorizontalAlignment="Center"  Grid.Row="3" VerticalAlignment="Top" Height="23" Margin="0,7,0,0" Width="124"/>
+
+    </Grid>
+</Window>

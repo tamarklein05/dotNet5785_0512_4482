@@ -8,7 +8,7 @@ using DO;
 internal static class VolunteerManager
 {
     private static IDal s_dal = Factory.Get;
-
+    internal static ObserverManager Observers = new();
     /// <summary>
     /// Gets the count of treated calls for a specific volunteer.
     /// </summary>

@@ -2,7 +2,7 @@
 /// <summary>
 /// Interface for Volunteer operations
 /// </summary>
-public interface IVolunteer 
+public interface IVolunteer : IObservable
 {
     /// <summary>
     /// Logs in a user to the system.
