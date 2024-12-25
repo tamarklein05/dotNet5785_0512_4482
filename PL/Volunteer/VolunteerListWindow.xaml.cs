@@ -59,5 +59,12 @@ namespace PL.Volunteer
         {
 
         }
+
+        
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            var volunteerWindow = new VolunteerWindow();
+            volunteerWindow.Show();
+        }
     }
 }
