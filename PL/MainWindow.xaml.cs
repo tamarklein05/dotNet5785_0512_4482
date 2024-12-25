@@ -8,6 +8,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using PL.Volunteer;
 
 namespace PL
 {
@@ -21,64 +22,15 @@ namespace PL
         public MainWindow()
         {
             InitializeComponent();
+            Loaded += MainWindow_Loaded;
+            Closed += MainWindow_Closed;
         }
-
-        private void Button_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
-        private void Button_Click_1(object sender, RoutedEventArgs e)
-        {
-
-        }
-
-        private void Button_Click_2(object sender, RoutedEventArgs e)
-        {
-
-        }
-
-        private void Button_Click_3(object sender, RoutedEventArgs e)
-        {
-
-        }
-
-        private void Button_Click_4(object sender, RoutedEventArgs e)
-        {
-
-        }
-
-        private void Button_Click_5(object sender, RoutedEventArgs e)
-        {
-
-        }
-
         private void TextBox_TextChanged(object sender, TextChangedEventArgs e)
         {
 
         }
 
         private void TextBox_TextChanged_1(object sender, TextChangedEventArgs e)
-        {
-
-        }
-
-        private void Button_Click_6(object sender, RoutedEventArgs e)
-        {
-
-        }
-
-        private void Button_Click_7(object sender, RoutedEventArgs e)
-        {
-
-        }
-
-        private void Button_Click_8(object sender, RoutedEventArgs e)
-        {
-
-        }
-
-        private void Button_Click_9(object sender, RoutedEventArgs e)
         {
 
         }
@@ -109,21 +61,98 @@ namespace PL
         {
             s_bl.Admin.ClockIncrementation(BO.TimeUnit.Year);
         }
+        public TimeSpan RiskRange
+        {
+            get { return (TimeSpan)GetValue(RiskRangeProperty); }
+            set { SetValue(RiskRangeProperty, value); }
+        }
         public static readonly DependencyProperty Clock =
             DependencyProperty.Register("Clock", typeof(DateTime), typeof(MainWindow));
-        public static readonly DependencyProperty RiskRange =
+        public static readonly DependencyProperty RiskRangeProperty =
             DependencyProperty.Register(" RiskRange", typeof(TimeSpan), typeof(MainWindow));
-        private void init_Click(object sender, RoutedEventArgs e)
+
+        private void btnUpdateRiskRange_Click(object sender, RoutedEventArgs e)
         {
-            s_bl.Admin.InitializeDatabase();
+            s_bl.Admin.SetRiskRangeTime(RiskRange);
         }
-        private void Reset_Click(object sender, RoutedEventArgs e)
+
+        private void clockObserver()
         {
-            s_bl.Admin.ResetDatabase();
+            CurrentTime = s_bl.Admin.ClockRequest();
         }
-        private void display_Click(object sender, RoutedEventArgs e)
+        private void configObserver()
         {
-            s_bl.Volunteer.;
+            RiskRange = s_bl.Admin.GetRiskRangeTime();
+        }
+
+        private void MainWindow_Loaded(object sender, RoutedEventArgs e)
+        {
+            // Set the current value of the system clock
+            CurrentTime = s_bl.Admin.ClockRequest();
+
+            // Set the value of the configuration variable
+            RiskRange = s_bl.Admin.GetRiskRangeTime();
+
+            // Add observers
+            s_bl.Admin.AddClockObserver(clockObserver);
+            s_bl.Admin.AddConfigObserver(configObserver);
+        }
+
+        private void MainWindow_Closed(object sender, EventArgs e)
+        {
+            // Remove observers
+            s_bl.Admin.RemoveClockObserver(clockObserver);
+            s_bl.Admin.RemoveConfigObserver(configObserver);
+        }
+
+        private void btnDisplayVolunteers_Click(object sender, RoutedEventArgs e)
+        {
+            new VolunteerListWindow().Show();
+        }
+
+        private void btnInitializeDatabase_Click(object sender, RoutedEventArgs e)
+        {
+            if (MessageBox.Show("Are you sure you want to initialize the database?", "Confirmation", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+            {
+                Mouse.OverrideCursor = Cursors.Wait;
+                try
+                {
+                    CloseAllWindowsExceptMain();
+                    s_bl.Admin.InitializeDatabase();
+                }
+                finally
+                {
+                    Mouse.OverrideCursor = null;
+                }
+            }
+        }
+
+        private void btnResetDatabase_Click(object sender, RoutedEventArgs e)
+        {
+            if (MessageBox.Show("Are you sure you want to reset the database?", "Confirmation", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+            {
+                Mouse.OverrideCursor = Cursors.Wait;
+                try
+                {
+                    CloseAllWindowsExceptMain();
+                    s_bl.Admin.ResetDatabase();
+                }
+                finally
+                {
+                    Mouse.OverrideCursor = null;
+                }
+            }
+        }
+
+        private void CloseAllWindowsExceptMain()
+        {
+            foreach (Window window in Application.Current.Windows)
+            {
+                if (window != this)
+                {
+                    window.Close();
+                }
+            }
         }
     }
 }

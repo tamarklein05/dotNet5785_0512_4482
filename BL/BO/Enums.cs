@@ -83,6 +83,16 @@ public enum VolunteerInListProperties
     CurrentCallId,
     TypeOfCurrentCall
 };
+
+public enum FilterAndSortVolunteerInListProperties
+{
+    FullName = 1,
+    IsActive,
+    TotalTreatedCalls,
+    TotalCanceledCalls,
+    TotalExpiredCalls,
+    TypeOfCurrentCall
+};
 /// <summary>
 /// Represents the properties to sort calls in a list.
 /// </summary>

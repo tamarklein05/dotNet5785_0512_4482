@@ -92,6 +92,52 @@ internal class VolunteerImplementation : BlApi.IVolunteer
     }
 
     /// <summary>
+    /// Retrieves a list of volunteers with optional filtering and sorting.
+    /// </summary>
+    /// <param name="filterByProperty">The property to filter by (e.g., FullName, IsActive, etc.).</param>
+    /// <param name="filterValue">The value to filter by.</param>
+    /// <param name="sortByproperty">The property to sort by (e.g., FullName, IsActive, etc.).</param>
+    /// <returns>A list of volunteers that match the filter and sort criteria.</returns>
+    public IEnumerable<BO.VolunteerInList> ListOfVolunteers(BO.TypeOfCall? filterByProperty, object? filterValue, BO.FilterAndSortVolunteerInListProperties? sortByproperty)
+    {
+        var volunteers = _dal.Volunteer.ReadAll();
+        var volunteersInList = volunteers.Select(v => new BO.VolunteerInList()
+        {
+            Id = v.Id,
+            FullName = v.Name,
+            IsActive = v.IsActive,
+            TotalTreatedCalls = VolunteerManager.GetTreatedCallsCount(v.Id),
+            TotalCanceledCalls = VolunteerManager.GetCanceledCallsCount(v.Id),
+            TotalExpiredCalls = VolunteerManager.GetExpiredCallsCount(v.Id),
+            CurrentCallId = VolunteerManager.GetCurrentCall(v.Id)?.Id,
+            TypeOfCurrentCall = ((BO.TypeOfCall?)VolunteerManager.GetCurrentCall(v.Id)?.TypeOfCall) ?? BO.TypeOfCall.None
+        });
+        volunteersInList = filterByProperty switch
+        {
+            BO.TypeOfCall.PreparingMeals => volunteersInList.Where(volunteer => volunteer.TypeOfCurrentCall == (BO.TypeOfCall?)filterValue),
+            BO.TypeOfCall.ProvidingCompanionship => volunteersInList.Where(volunteer => volunteer.TypeOfCurrentCall == (BO.TypeOfCall?)filterValue),
+            BO.TypeOfCall.TechnologicalHelp => volunteersInList.Where(volunteer => volunteer.TypeOfCurrentCall == (BO.TypeOfCall?)filterValue),
+            BO.TypeOfCall.HomeMaintenance => volunteersInList.Where(volunteer => volunteer.TypeOfCurrentCall == (BO.TypeOfCall?)filterValue),
+            BO.TypeOfCall.LaundryPreparation => volunteersInList.Where(volunteer => volunteer.TypeOfCurrentCall == (BO.TypeOfCall?)filterValue),
+            BO.TypeOfCall.None => volunteersInList.Where(volunteer => volunteer.TypeOfCurrentCall == (BO.TypeOfCall?)filterValue),
+            _ => volunteersInList
+        };
+
+        volunteersInList = sortByproperty switch
+        {
+            BO.FilterAndSortVolunteerInListProperties.FullName => volunteersInList.OrderBy(volunteer => volunteer.FullName),
+            BO.FilterAndSortVolunteerInListProperties.IsActive => volunteersInList.OrderBy(volunteer => volunteer.IsActive),
+            BO.FilterAndSortVolunteerInListProperties.TotalTreatedCalls => volunteersInList.OrderBy(volunteer => volunteer.TotalTreatedCalls),
+            BO.FilterAndSortVolunteerInListProperties.TotalCanceledCalls => volunteersInList.OrderBy(volunteer => volunteer.TotalCanceledCalls),
+            BO.FilterAndSortVolunteerInListProperties.TotalExpiredCalls => volunteersInList.OrderBy(volunteer => volunteer.TotalExpiredCalls),
+            BO.FilterAndSortVolunteerInListProperties.TypeOfCurrentCall => volunteersInList.OrderBy(volunteer => volunteer.TypeOfCurrentCall),
+            _ => volunteersInList.OrderBy(volunteer => volunteer.Id),
+        };
+
+        return volunteersInList;
+    }
+
+    /// <summary>
     /// Reads a volunteer by ID.
     /// </summary>
     /// <param name="volunteerId">The ID of the volunteer.</param>
