@@ -76,10 +76,8 @@
         <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Password}" Grid.Row="6" />
         <Label Style="{StaticResource labelStyle}" Content="Address:" Grid.Row="7" Margin="0,0,0,23" Grid.RowSpan="2" Width="48" Grid.Column="1" HorizontalAlignment="Left"/>
         <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Address}" Grid.Row="7"/>
-        <Label Style="{StaticResource labelStyle}" Content="Latitude:" Grid.Row="8"  Margin="0,0,0,22" Grid.RowSpan="2" Width="48" Grid.Column="1" HorizontalAlignment="Left"/>
-        <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Latitude}" Grid.Row="8"/>
-        <Label Style="{StaticResource labelStyle}" Content="Longitude:" Grid.Row="9"  Width="57" Grid.Column="1" HorizontalAlignment="Left"/>
-        <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Longitude}" Grid.Row="9"/>
+       
+        
         <Label Style="{StaticResource labelStyle}" Content="Role:" Grid.Row="9"  Margin="0,22,0,0" Grid.RowSpan="2" Width="31" Grid.Column="1" HorizontalAlignment="Left"/>
         <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource RoleCollectionKey}}" Grid.Row="10" />
         <Label Style="{StaticResource labelStyle}" Content="Is Active:" Grid.Row="10"  Margin="0,23,0,0" Grid.RowSpan="2" Width="49" Grid.Column="1" HorizontalAlignment="Left"/>
@@ -88,13 +86,6 @@
         <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.MaxDistance}" Grid.Row="12"/>
         <Label Style="{StaticResource labelStyle}" Content="Type Of Distance:" Grid.Row="13"  Margin="0,0,0,23" Grid.RowSpan="2" Width="87" Grid.Column="1" HorizontalAlignment="Left"/>
         <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource DistanceCollectionKey}}" Grid.Row="13"  />
-        <Label Style="{StaticResource labelStyle}" Content="Treated Call Count:" Grid.Row="14"  Margin="0,0,0,23" Grid.RowSpan="2" Width="93" Grid.Column="1" HorizontalAlignment="Left"/>
-        <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.TreatedCallCount}" Grid.Row="14" />
-        <Label Style="{StaticResource labelStyle}" Content="Canceled Call Count:" Grid.Row="15" Margin="0,3,0,18" Grid.RowSpan="2" Width="100" Grid.Column="1" HorizontalAlignment="Left"/>
-        <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CanceledCallCount}" Grid.Row="15" />
-        <Label Style="{StaticResource labelStyle}" Content="Expired Call Count:" Grid.Row="16"  Width="93" Grid.Column="1" HorizontalAlignment="Left"/>
-        <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.ExpiredCallCount}" Grid.Row="16" />
-        <Label Style="{StaticResource labelStyle}" Content="Call In Progress:" Grid.Row="16"  Margin="0,22,0,0" Grid.RowSpan="2" Width="80" Grid.Column="1" HorizontalAlignment="Left"/>
         <Button Content="{Binding ButtonText}" Click="btnAddUpdate_Click" Grid.Row="17" Grid.Column="1" Grid.ColumnSpan="2" Margin="160,18,320,5" Grid.RowSpan="2"/>
 
     </Grid>

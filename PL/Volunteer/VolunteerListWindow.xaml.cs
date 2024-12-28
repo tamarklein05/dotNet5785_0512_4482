@@ -20,10 +20,14 @@ namespace PL.Volunteer
     public partial class VolunteerListWindow : Window
     {
         static readonly BlApi.IBl s_bl = BlApi.Factory.Get();
+        public BO.VolunteerInList? SelectedVolunteer { get; set; }
+
         public VolunteerListWindow()
         {
             InitializeComponent();
+            Loaded += Window_Loaded;
         }
+
         public IEnumerable<BO.VolunteerInList> VolunteersList
         {
             get { return (IEnumerable<BO.VolunteerInList>)GetValue(VolunteerListProperty); }
@@ -31,7 +35,7 @@ namespace PL.Volunteer
         }
 
         public static readonly DependencyProperty VolunteerListProperty =
-            DependencyProperty.Register("VolunteerList", typeof(IEnumerable<BO.VolunteerInList>), typeof(VolunteerListWindow), new PropertyMetadata(null));
+            DependencyProperty.Register("VolunteersList", typeof(IEnumerable<BO.VolunteerInList>), typeof(VolunteerListWindow), new PropertyMetadata(null));
 
         public BO.TypeOfCall Call { get; set; } = BO.TypeOfCall.None;
 
@@ -47,24 +51,24 @@ namespace PL.Volunteer
         private void RefreshVolunteersList()
         {
             VolunteersList = (Call == BO.TypeOfCall.None) ?
-                s_bl?.Volunteer.ListOfVolunteers(null, null, null)! : s_bl?.Volunteer.ListOfVolunteers(Call, null, null)!;
+                s_bl?.Volunteer.ReadAll2(null)! : s_bl?.Volunteer.ReadAll2(Call)!;
         }
+
         private void Window_Loaded(object sender, RoutedEventArgs e)
-    => s_bl.Volunteer.AddObserver(ViewChangesToList);
+            => s_bl.Volunteer.AddObserver(ViewChangesToList);
 
         private void Window_Closed(object sender, EventArgs e)
             => s_bl.Volunteer.RemoveObserver(ViewChangesToList);
 
-        private void DataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-
-        }
-
-        
         private void Button_Click(object sender, RoutedEventArgs e)
         {
             var volunteerWindow = new VolunteerWindow();
             volunteerWindow.Show();
+        }
+        private void lsvVolunteersList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            if (SelectedVolunteer != null)
+                new VolunteerWindow(SelectedVolunteer.Id).Show();
         }
     }
 }

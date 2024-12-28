@@ -5,7 +5,7 @@
              StartupUri="MainWindow.xaml">
     <Application.Resources>
         <local:CallsCollection x:Key="CallsCollectionKey" />
-        <local:RoleCollection x:Key="RoleCollectionKey" />
+        <local:RoleCollection x:Key="RolesCollectionKey" />
         <local:DistanceCollection x:Key="DistanceCollectionKey" />
     </Application.Resources>
 </Application>

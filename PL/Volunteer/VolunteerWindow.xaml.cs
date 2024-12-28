@@ -44,8 +44,32 @@ namespace PL.Volunteer
                 CanceledCallCount = 0,
                 ExpiredCallCount = 0,
                 CallInProgress = null
-
             };
+
+            Loaded += VolunteerWindow_Loaded;
+            Unloaded += VolunteerWindow_Unloaded;
+        }
+        public VolunteerWindow(int id)
+        {
+        }
+
+        private void VolunteerWindow_Loaded(object sender, RoutedEventArgs e)
+        {
+            if (CurrentVolunteer!.Id != 0)
+                s_bl.Volunteer.AddObserver(CurrentVolunteer!.Id, VolunteerObserver);
+        }
+
+        private void VolunteerWindow_Unloaded(object sender, RoutedEventArgs e)
+        {
+            if (CurrentVolunteer!.Id != 0)
+                s_bl.Volunteer.RemoveObserver(CurrentVolunteer!.Id, VolunteerObserver);
+        }
+
+        private void VolunteerObserver()
+        {
+            int id = CurrentVolunteer!.Id;
+            CurrentVolunteer = null;
+            CurrentVolunteer = s_bl.Volunteer.Read(id);
         }
 
         public string ButtonText
@@ -55,6 +79,7 @@ namespace PL.Volunteer
         }
         public static readonly DependencyProperty ButtonTextProperty =
             DependencyProperty.Register("ButtonText", typeof(string), typeof(VolunteerWindow));
+
         public int id
         {
             get { return (int)GetValue(idProperty); }
@@ -62,13 +87,29 @@ namespace PL.Volunteer
         }
         public static readonly DependencyProperty idProperty =
             DependencyProperty.Register("Id", typeof(int), typeof(VolunteerWindow));
+
         private void btnAddUpdate_Click(object sender, RoutedEventArgs e)
         {
-            if (ButtonText == "Add")
-                s_bl.Volunteer.Create(CurrentVolunteer!);
-            else
-                s_bl.Volunteer.Update(id,CurrentVolunteer!);
+            try
+            {
+                if (ButtonText == "Add")
+                {
+                    s_bl.Volunteer.Create(CurrentVolunteer!);
+                    MessageBox.Show("Volunteer added successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+                else
+                {
+                    s_bl.Volunteer.Update(CurrentVolunteer!.Id, CurrentVolunteer!);
+                    MessageBox.Show("Volunteer updated successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+                this.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"An error occurred: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
+
         public BO.Volunteer? CurrentVolunteer
         {
             get { return (BO.Volunteer?)GetValue(CurrentVolunteerProperty); }
@@ -76,17 +117,7 @@ namespace PL.Volunteer
         }
 
         public static readonly DependencyProperty CurrentVolunteerProperty =
-            DependencyProperty.Register("CurrentCourse", typeof(BO.Volunteer), typeof(VolunteerWindow), new PropertyMetadata(null));
-        private void volunteerObserver()
-        {
-           
-            int id = CurrentVolunteer!.Id;
-            CurrentVolunteer = null;
-            CurrentVolunteer = s_bl.Volunteer.Read(id);
-            if (CurrentVolunteer!.Id != 0)
-                s_bl.Volunteer.AddObserver(CurrentVolunteer!.Id, volunteerObserver);
-
-        }
+            DependencyProperty.Register("CurrentVolunteer", typeof(BO.Volunteer), typeof(VolunteerWindow), new PropertyMetadata(null));
     }
 
 }
