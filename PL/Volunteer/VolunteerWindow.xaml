@@ -11,17 +11,18 @@
         <Style x:Key="commonStyle" TargetType="Control">
             <Setter Property="BorderBrush" Value="Black" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="FontSize" Value="10" />
-            <Setter Property="HorizontalAlignment" Value="Left" />
-            <Setter Property="Grid.Column" Value="2" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="Margin" Value="3" />
-            <Setter Property="Width" Value="70" />
-            <Setter Property="Height" Value="10" />
+            <Setter Property="Width" Value="100" />
+            <Setter Property="Height" Value="20" />
         </Style>
         <Style x:Key="labelStyle" TargetType="Label">
-            <Setter Property="FontSize" Value="10" />
-            <Setter Property="HorizontalAlignment" Value="Left" />
-            <Setter Property="Grid.Column" Value="1" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="2" />
         </Style>
         <Style x:Key="textBoxStyle" TargetType="TextBox"
             BasedOn="{StaticResource commonStyle}">
@@ -36,62 +37,98 @@
             BasedOn="{StaticResource commonStyle}">
         </Style>
     </Window.Resources>
-    <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="25*"/>
-            <RowDefinition Height="25*"/>
-            <RowDefinition Height="25*"/>
-            <RowDefinition Height="25*"/>
-            <RowDefinition Height="25*"/>
-            <RowDefinition Height="25*"/>
-            <RowDefinition Height="25*"/>
-            <RowDefinition Height="25*"/>
-            <RowDefinition Height="25*"/>
-            <RowDefinition Height="25*"/>
-            <RowDefinition Height="25*"/>
-            <RowDefinition Height="25*"/>
-            <RowDefinition Height="25*"/>
-            <RowDefinition Height="25*"/>
-            <RowDefinition Height="25*"/>
-            <RowDefinition Height="25*"/>
-            <RowDefinition Height="25*"/>
-            <RowDefinition Height="25*"/>
-            <RowDefinition Height="25*"/>
-        </Grid.RowDefinitions>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="40*"/>
-            <ColumnDefinition Width="69*"/>
-            <ColumnDefinition Width="91*"/>
-        </Grid.ColumnDefinitions>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
 
-        <Label Style="{StaticResource labelStyle}"  Content="Id:" Grid.Row="2"  Margin="0,0,0,22" Grid.RowSpan="2" Width="21" Grid.Column="1" HorizontalAlignment="Left"/>
-        <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Id}" Grid.Row="2" />
-        <Label Style="{StaticResource labelStyle}" Content="Name:" Grid.Row="3"  Width="39" Grid.Column="1" HorizontalAlignment="Left"/>
-        <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.FullName}" Grid.Row="3" />
-        <Label Style="{StaticResource labelStyle}" Content="Phone Number:" Grid.Row="3"  Margin="0,22,0,0" Grid.RowSpan="2" Width="79" Grid.Column="1" HorizontalAlignment="Left"/>
-        <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.PhoneNumber}" Grid.Row="4"  />
-        <Label Style="{StaticResource labelStyle}" Content="Email:" Grid.Row="4"  Margin="0,23,0,0" Grid.RowSpan="2" Width="36" Grid.Column="1" HorizontalAlignment="Left"/>
-        <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Email}" Grid.Row="5"/>
-        <Label Style="{StaticResource labelStyle}" Content="Password:" Grid.Row="5"  Margin="0,23,0,23" Grid.RowSpan="3" Width="53" Grid.Column="1" HorizontalAlignment="Left"/>
-        <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Password}" Grid.Row="6" />
-        <Label Style="{StaticResource labelStyle}" Content="Address:" Grid.Row="7" Margin="0,0,0,23" Grid.RowSpan="2" Width="48" Grid.Column="1" HorizontalAlignment="Left"/>
-        <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Address}" Grid.Row="7"/>
-       
-        
-        <Label Style="{StaticResource labelStyle}" Content="Role:" Grid.Row="9"  Margin="0,22,0,0" Grid.RowSpan="2" Width="31" Grid.Column="1" HorizontalAlignment="Left"/>
-        <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource RolesCollectionKey}}" Grid.Row="10" />
-        <Label Style="{StaticResource labelStyle}" Content="Is Active:" Grid.Row="10"  Margin="0,23,0,0" Grid.RowSpan="2" Width="49" Grid.Column="1" HorizontalAlignment="Left"/>
-        <CheckBox Style="{StaticResource checkBoxStyle}" Grid.Row="11" />
-        <Label Style="{StaticResource labelStyle}" Content="Max Distance:" Grid.Row="11"  Margin="0,23,0,23" Grid.RowSpan="3" Width="71" Grid.Column="1" HorizontalAlignment="Left"/>
-        <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.MaxDistance}" Grid.Row="12"/>
-        <Label Style="{StaticResource labelStyle}" Content="Type Of Distance:" Grid.Row="13"  Margin="0,0,0,23" Grid.RowSpan="2" Width="87" Grid.Column="1" HorizontalAlignment="Left"/>
-        <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource DistanceCollectionKey}}" Grid.Row="13"  />
-        <Label Style="{StaticResource labelStyle}" Content="Call In Progress:"  Grid.Row="14" />
-        <StackPanel
-             
+            <Label Style="{StaticResource labelStyle}" Content="Id:" Grid.Row="0" Grid.Column="0"/>
+            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Id}" Grid.Row="0" Grid.Column="1"/>
 
-           
-        <Button Content="{Binding ButtonText}" Click="btnAddUpdate_Click" Grid.Row="17" Grid.Column="1" Grid.ColumnSpan="2" Margin="160,18,320,5" Grid.RowSpan="2"/>
-         
-    </Grid>
+            <Label Style="{StaticResource labelStyle}" Content="Name:" Grid.Row="1" Grid.Column="0"/>
+            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.FullName}" Grid.Row="1" Grid.Column="1"/>
+
+            <Label Style="{StaticResource labelStyle}" Content="Phone Number:" Grid.Row="2" Grid.Column="0"/>
+            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.PhoneNumber}" Grid.Row="2" Grid.Column="1"/>
+
+            <Label Style="{StaticResource labelStyle}" Content="Email:" Grid.Row="3" Grid.Column="0"/>
+            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Email}" Grid.Row="3" Grid.Column="1"/>
+
+            <Label Style="{StaticResource labelStyle}" Content="Password:" Grid.Row="4" Grid.Column="0"/>
+            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Password}" Grid.Row="4" Grid.Column="1"/>
+
+            <Label Style="{StaticResource labelStyle}" Content="Address:" Grid.Row="5" Grid.Column="0"/>
+            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Address}" Grid.Row="5" Grid.Column="1"/>
+
+            <Label Style="{StaticResource labelStyle}" Content="Role:" Grid.Row="6" Grid.Column="0"/>
+            <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource RolesCollectionKey}}" Grid.Row="6" Grid.Column="1"/>
+
+            <Label Style="{StaticResource labelStyle}" Content="Is Active:" Grid.Row="7" Grid.Column="0"/>
+            <CheckBox Style="{StaticResource checkBoxStyle}" IsChecked="{Binding CurrentVolunteer.IsActive}" Grid.Row="7" Grid.Column="1"/>
+
+            <Label Style="{StaticResource labelStyle}" Content="Max Distance:" Grid.Row="8" Grid.Column="0"/>
+            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.MaxDistance}" Grid.Row="8" Grid.Column="1"/>
+
+            <Label Style="{StaticResource labelStyle}" Content="Type Of Distance:" Grid.Row="9" Grid.Column="0"/>
+            <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource DistanceCollectionKey}}" Grid.Row="9" Grid.Column="1"/>
+
+            <Label Style="{StaticResource labelStyle}" Content="Call In Progress:" Grid.Row="10" Grid.Column="0" VerticalAlignment="Top"/>
+            <Border Grid.Row="10" Grid.Column="1" BorderBrush="Black" BorderThickness="1" Margin="5">
+                <StackPanel Orientation="Vertical">
+                    <Label Style="{StaticResource labelStyle}" Content="Id:"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.Id}"/>
+
+                    <Label Style="{StaticResource labelStyle}" Content="CallId:"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.CallId}"/>
+
+                    <Label Style="{StaticResource labelStyle}" Content="TypeOfCall:"/>
+                    <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource CallsCollectionKey}}" SelectedItem="{Binding CurrentVolunteer.CallInProgress.TypeOfCall}"/>
+
+                    <Label Style="{StaticResource labelStyle}" Content="Description:"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.Description}"/>
+
+                    <Label Style="{StaticResource labelStyle}" Content="CallAddress:"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.CallAddress}"/>
+
+                    <Label Style="{StaticResource labelStyle}" Content="OpeningTime:"/>
+                    <DatePicker Style="{StaticResource datePickerStyle}" SelectedDate="{Binding CurrentVolunteer.CallInProgress.OpeningTime}"/>
+
+                    <Label Style="{StaticResource labelStyle}" Content="MaxTime:"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.MaxTime}"/>
+
+                    <Label Style="{StaticResource labelStyle}" Content="CallEntryTime:"/>
+                    <DatePicker Style="{StaticResource datePickerStyle}" SelectedDate="{Binding CurrentVolunteer.CallInProgress.CallEntryTime}"/>
+
+                    <Label Style="{StaticResource labelStyle}" Content="CallDistance:"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.CallDistance}"/>
+
+                    <Label Style="{StaticResource labelStyle}" Content="CallStatus:"/>
+                    <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource CallsCollectionKey}}" SelectedItem="{Binding CurrentVolunteer.CallInProgress.CallStatus}"/>
+                </StackPanel>
+            </Border>
+
+            <Button Content="{Binding ButtonText}" Click="btnAddUpdate_Click" Grid.Row="11" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,18,0,5" Width="100" HorizontalAlignment="Center"/>
+        </Grid>
+    </ScrollViewer>
 </Window>
