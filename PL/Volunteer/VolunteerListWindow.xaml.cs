@@ -26,6 +26,7 @@ namespace PL.Volunteer
         {
             InitializeComponent();
             Loaded += Window_Loaded;
+
         }
 
         public IEnumerable<BO.VolunteerInList> VolunteersList
@@ -36,7 +37,7 @@ namespace PL.Volunteer
 
         public static readonly DependencyProperty VolunteerListProperty =
             DependencyProperty.Register("VolunteersList", typeof(IEnumerable<BO.VolunteerInList>), typeof(VolunteerListWindow), new PropertyMetadata(null));
-
+      
         public BO.TypeOfCall Call { get; set; } = BO.TypeOfCall.None;
 
         private void ComboBox_TypeOfCallSelection(object sender, SelectionChangedEventArgs e)
@@ -62,8 +63,9 @@ namespace PL.Volunteer
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            var volunteerWindow = new VolunteerWindow();
-            volunteerWindow.Show();
+
+            new VolunteerWindow().Show();
+            
         }
         private void lsvVolunteersList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {

@@ -21,37 +21,41 @@ namespace PL.Volunteer
     public partial class VolunteerWindow : Window
     {
         static readonly BlApi.IBl s_bl = BlApi.Factory.Get();
-        public VolunteerWindow()
+        public VolunteerWindow(int id=0)
         {
-            int id = 0;
-            ButtonText = id == 0 ? "Add" : "Update";
-            InitializeComponent();
-            CurrentVolunteer = (id != 0) ? s_bl.Volunteer.Read(id)! : new BO.Volunteer()
+            try
             {
-                Id = 0,
-                FullName = "",
-                PhoneNumber = "",
-                Email = "",
-                Password = "",
-                Address = "",
-                Latitude = 0,
-                Longitude = 0,
-                Role = BO.Role.Volunteer,
-                IsActive = true,
-                MaxDistance = 0,
-                TypeOfDistance = BO.TypeOfDistance.AirDistance,
-                TreatedCallCount = 0,
-                CanceledCallCount = 0,
-                ExpiredCallCount = 0,
-                CallInProgress = null
-            };
-
-            Loaded += VolunteerWindow_Loaded;
-            Unloaded += VolunteerWindow_Unloaded;
+                ButtonText = id == 0 ? "Add" : "Update";
+                CurrentVolunteer = (id != 0) ? s_bl.Volunteer.Read(id)! : new BO.Volunteer()
+                {
+                    Id = 0,
+                    FullName = "",
+                    PhoneNumber = "",
+                    Email = "",
+                    Password = "",
+                    Address = "",
+                    Latitude = 0,
+                    Longitude = 0,
+                    Role = BO.Role.Volunteer,
+                    IsActive = true,
+                    MaxDistance = 0,
+                    TypeOfDistance = BO.TypeOfDistance.AirDistance,
+                    TreatedCallCount = 0,
+                    CanceledCallCount = 0,
+                    ExpiredCallCount = 0,
+                    CallInProgress = null
+                };
+                InitializeComponent();
+                Loaded += VolunteerWindow_Loaded;
+                Unloaded += VolunteerWindow_Unloaded;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message );
+            }
+           
         }
-        public VolunteerWindow(int id)
-        {
-        }
+      
 
         private void VolunteerWindow_Loaded(object sender, RoutedEventArgs e)
         {

@@ -852,7 +852,6 @@ internal class Program
     }
     static void Main(string[] args)
     {
-        Console.WriteLine(s_bl.Volunteer.ReadAll2(BO.TypeOfCall.PreparingMeals));
         try
         {
             // Initialize the DAL (Data Access Layer) and populate the database with sample data.

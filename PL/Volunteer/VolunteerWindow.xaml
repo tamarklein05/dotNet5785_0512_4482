@@ -20,7 +20,7 @@
         </Style>
         <Style x:Key="labelStyle" TargetType="Label">
             <Setter Property="FontSize" Value="10" />
-            <Setter Property="HorizontalAlignment" Value="Right" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
             <Setter Property="Grid.Column" Value="1" />
         </Style>
         <Style x:Key="textBoxStyle" TargetType="TextBox"
@@ -67,7 +67,7 @@
         <Label Style="{StaticResource labelStyle}"  Content="Id:" Grid.Row="2"  Margin="0,0,0,22" Grid.RowSpan="2" Width="21" Grid.Column="1" HorizontalAlignment="Left"/>
         <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Id}" Grid.Row="2" />
         <Label Style="{StaticResource labelStyle}" Content="Name:" Grid.Row="3"  Width="39" Grid.Column="1" HorizontalAlignment="Left"/>
-        <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Name}" Grid.Row="3" />
+        <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.FullName}" Grid.Row="3" />
         <Label Style="{StaticResource labelStyle}" Content="Phone Number:" Grid.Row="3"  Margin="0,22,0,0" Grid.RowSpan="2" Width="79" Grid.Column="1" HorizontalAlignment="Left"/>
         <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.PhoneNumber}" Grid.Row="4"  />
         <Label Style="{StaticResource labelStyle}" Content="Email:" Grid.Row="4"  Margin="0,23,0,0" Grid.RowSpan="2" Width="36" Grid.Column="1" HorizontalAlignment="Left"/>
@@ -79,14 +79,19 @@
        
         
         <Label Style="{StaticResource labelStyle}" Content="Role:" Grid.Row="9"  Margin="0,22,0,0" Grid.RowSpan="2" Width="31" Grid.Column="1" HorizontalAlignment="Left"/>
-        <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource RoleCollectionKey}}" Grid.Row="10" />
+        <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource RolesCollectionKey}}" Grid.Row="10" />
         <Label Style="{StaticResource labelStyle}" Content="Is Active:" Grid.Row="10"  Margin="0,23,0,0" Grid.RowSpan="2" Width="49" Grid.Column="1" HorizontalAlignment="Left"/>
         <CheckBox Style="{StaticResource checkBoxStyle}" Grid.Row="11" />
         <Label Style="{StaticResource labelStyle}" Content="Max Distance:" Grid.Row="11"  Margin="0,23,0,23" Grid.RowSpan="3" Width="71" Grid.Column="1" HorizontalAlignment="Left"/>
         <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.MaxDistance}" Grid.Row="12"/>
         <Label Style="{StaticResource labelStyle}" Content="Type Of Distance:" Grid.Row="13"  Margin="0,0,0,23" Grid.RowSpan="2" Width="87" Grid.Column="1" HorizontalAlignment="Left"/>
         <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource DistanceCollectionKey}}" Grid.Row="13"  />
-        <Button Content="{Binding ButtonText}" Click="btnAddUpdate_Click" Grid.Row="17" Grid.Column="1" Grid.ColumnSpan="2" Margin="160,18,320,5" Grid.RowSpan="2"/>
+        <Label Style="{StaticResource labelStyle}" Content="Call In Progress:"  Grid.Row="14" />
+        <StackPanel
+             
 
+           
+        <Button Content="{Binding ButtonText}" Click="btnAddUpdate_Click" Grid.Row="17" Grid.Column="1" Grid.ColumnSpan="2" Margin="160,18,320,5" Grid.RowSpan="2"/>
+         
     </Grid>
 </Window>
