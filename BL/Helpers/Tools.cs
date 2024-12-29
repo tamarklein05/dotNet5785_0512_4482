@@ -121,31 +121,30 @@ internal static class Tools
             throw new ArgumentException("Password cannot be null or empty", nameof(plainText));
         }
 
-        byte[] key = Encoding.UTF8.GetBytes("1234567890123456"); // 16-byte key for AES encryption
-
         using (Aes aes = Aes.Create())
         {
-            aes.Key = key;
+            aes.GenerateKey(); // Automatically generate a random key
             aes.GenerateIV(); // Generate a new IV for each encryption
 
-            ICryptoTransform encryptor = aes.CreateEncryptor(aes.Key, aes.IV);
-            byte[] passwordBytes = Encoding.UTF8.GetBytes(plainText);
-            byte[] encryptedBytes;
+            byte[] key = aes.Key; // Use the generated key
+            ICryptoTransform encryptor = aes.CreateEncryptor(key, aes.IV);
+            byte[] plainBytes = Encoding.UTF8.GetBytes(plainText);
 
-            using (var ms = new System.IO.MemoryStream())
+            using (var ms = new MemoryStream())
             {
+                ms.Write(BitConverter.GetBytes(key.Length), 0, sizeof(int)); // Store key length
+                ms.Write(key, 0, key.Length); // Prepend the key to the encrypted data
                 ms.Write(aes.IV, 0, aes.IV.Length); // Prepend the IV to the encrypted data
                 using (var cs = new CryptoStream(ms, encryptor, CryptoStreamMode.Write))
                 {
-                    cs.Write(passwordBytes, 0, passwordBytes.Length);
+                    cs.Write(plainBytes, 0, plainBytes.Length);
                 }
-                encryptedBytes = ms.ToArray();
+
+                return Convert.ToBase64String(ms.ToArray());
             }
-
-            return Convert.ToBase64String(encryptedBytes);
         }
-    }
 
+    }
     /// <summary>
     /// This method is implemented with the help of GitHub Copilot
     /// Decrypts the given encrypted text using AES decryption.
@@ -160,28 +159,39 @@ internal static class Tools
             throw new ArgumentException("Encrypted password cannot be null or empty", nameof(encryptedText));
         }
 
-        byte[] key = Encoding.UTF8.GetBytes("1234567890123456"); // 16-byte key for AES encryption
         byte[] encryptedBytes = Convert.FromBase64String(encryptedText);
 
-        using (Aes aes = Aes.Create())
+        using (var ms = new MemoryStream(encryptedBytes))
         {
-            aes.Key = key;
-            byte[] iv = new byte[16];
-            Array.Copy(encryptedBytes, 0, iv, 0, iv.Length);
-            aes.IV = iv;
+            byte[] keyLengthBytes = new byte[sizeof(int)];
+            ms.Read(keyLengthBytes, 0, sizeof(int));
+            int keyLength = BitConverter.ToInt32(keyLengthBytes, 0);
 
-            ICryptoTransform decryptor = aes.CreateDecryptor(aes.Key, aes.IV);
+            byte[] key = new byte[keyLength];
+            ms.Read(key, 0, key.Length);
 
-            using (var ms = new System.IO.MemoryStream(encryptedBytes, 16, encryptedBytes.Length - 16))
-            using (var cs = new CryptoStream(ms, decryptor, CryptoStreamMode.Read))
-            using (var reader = new System.IO.StreamReader(cs))
+            byte[] iv = new byte[16]; // AES block size
+            ms.Read(iv, 0, iv.Length);
+
+            using (Aes aes = Aes.Create())
             {
-                string decryptedPassword = reader.ReadToEnd();
-                return decryptedPassword;
+                aes.Key = key;
+                aes.IV = iv;
+                ICryptoTransform decryptor = aes.CreateDecryptor(aes.Key, aes.IV);
+
+                using (var cs = new CryptoStream(ms, decryptor, CryptoStreamMode.Read))
+                using (var reader = new StreamReader(cs))
+                {
+                    return reader.ReadToEnd();
+                }
             }
         }
     }
 }
+
+
+
+
 
 
 
