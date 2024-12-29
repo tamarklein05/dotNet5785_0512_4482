@@ -25,7 +25,7 @@ internal class VolunteerImplementation : BlApi.IVolunteer
     /// <returns>The role of the user.</returns>
     public BO.Role SystemLogin(string userName, string password)
     {
-        var volunteer = _dal.Volunteer.Read(v => (v.Email == userName || v.Name == userName) && Tools.Decrypt(v.Password) == (password));
+        var volunteer = _dal.Volunteer.Read(v => (v.Email == userName || v.Name == userName) && v.Password == (password));
         if (volunteer == null)
         {
             throw new BlUnauthorizedAccessException("Invalid username or password.");
@@ -134,7 +134,7 @@ internal class VolunteerImplementation : BlApi.IVolunteer
             FullName = volunteer.Name,
             PhoneNumber = volunteer.PhoneNumber,
             Email = volunteer.Email,
-            Password = Tools.Decrypt(volunteer.Password),
+            Password = volunteer.Password,
             Address = volunteer.Address,
             Latitude = volunteer.Latitude,
             Longitude = volunteer.Longitude,
@@ -193,7 +193,7 @@ internal class VolunteerImplementation : BlApi.IVolunteer
                 Name = volunteer.FullName,
                 PhoneNumber = volunteer.PhoneNumber,
                 Email = volunteer.Email,
-                Password = Tools.Encrypt(volunteer.Password),
+                Password = volunteer.Password,
                 Address = volunteer.Address,
                 Latitude = volunteer.Latitude,
                 Longitude = volunteer.Longitude,
@@ -277,7 +277,7 @@ internal class VolunteerImplementation : BlApi.IVolunteer
                 Name = volunteer.FullName,
                 PhoneNumber = volunteer.PhoneNumber,
                 Email = volunteer.Email,
-                Password = Tools.Encrypt(volunteer.Password),
+                Password = volunteer.Password,
                 Address = volunteer.Address,
                 Latitude = CallManager.GeocodeAddress(volunteer.Address).Item1,
                 Longitude = CallManager.GeocodeAddress(volunteer.Address).Item2,

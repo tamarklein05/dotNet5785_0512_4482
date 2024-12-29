@@ -72,5 +72,24 @@ namespace PL.Volunteer
             if (SelectedVolunteer != null)
                 new VolunteerWindow(SelectedVolunteer.Id).Show();
         }
-    }
+        private void DeleteButton_Click(object sender, RoutedEventArgs e)
+        {
+            var button = sender as Button;
+            var volunteer = button.DataContext as BO.VolunteerInList;
+
+            var result = MessageBox.Show($"Are you sure you want to delete {volunteer.FullName}?", "Confirm Delete", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+            if (result == MessageBoxResult.Yes)
+            {
+                try
+                {
+                    // Call the delete method in BL
+                    s_bl.Volunteer.Delete(volunteer.Id);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Failed to delete volunteer: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
+        }
 }

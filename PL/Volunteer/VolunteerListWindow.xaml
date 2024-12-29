@@ -54,6 +54,13 @@
                 <DataGridTextColumn Binding="{Binding TotalTreatedCalls}" Header="Treated Calls" Width="Auto"/>
                 <DataGridTextColumn Binding="{Binding TotalCanceledCalls}" Header="Canceled Calls" Width="Auto"/>
                 <DataGridTextColumn Binding="{Binding TotalExpiredCalls}" Header="Expired Calls" Width="Auto"/>
+                <DataGridTemplateColumn Header="Actions" Width="Auto">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="Delete" Click="DeleteButton_Click" DataContext="{Binding}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
             </DataGrid.Columns>
         </DataGrid>
         <Button Content="Add" 
