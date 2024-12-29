@@ -4,8 +4,11 @@
              xmlns:local="clr-namespace:PL"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
+        <!-- Collection of calls -->
         <local:CallsCollection x:Key="CallsCollectionKey" />
+        <!-- Collection of roles -->
         <local:RoleCollection x:Key="RolesCollectionKey" />
+        <!-- Collection of distances -->
         <local:DistanceCollection x:Key="DistanceCollectionKey" />
     </Application.Resources>
 </Application>

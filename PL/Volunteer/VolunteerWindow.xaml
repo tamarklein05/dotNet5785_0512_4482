@@ -40,22 +40,29 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
         <Grid>
             <Grid.RowDefinitions>
+                <!-- Row for Id -->
                 <RowDefinition Height="Auto"/>
+                <!-- Row for Name -->
                 <RowDefinition Height="Auto"/>
+                <!-- Row for Phone Number -->
                 <RowDefinition Height="Auto"/>
+                <!-- Row for Email -->
                 <RowDefinition Height="Auto"/>
+                <!-- Row for Password -->
                 <RowDefinition Height="Auto"/>
+                <!-- Row for Address -->
                 <RowDefinition Height="Auto"/>
+                <!-- Row for Role -->
                 <RowDefinition Height="Auto"/>
+                <!-- Row for Is Active -->
                 <RowDefinition Height="Auto"/>
+                <!-- Row for Max Distance -->
                 <RowDefinition Height="Auto"/>
+                <!-- Row for Type Of Distance -->
                 <RowDefinition Height="Auto"/>
+                <!-- Row for Call In Progress -->
                 <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
+                <!-- Row for Button -->
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
@@ -63,71 +70,93 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
+            <!-- Label and TextBox for Id -->
             <Label Style="{StaticResource labelStyle}" Content="Id:" Grid.Row="0" Grid.Column="0"/>
             <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Id}" Grid.Row="0" Grid.Column="1"/>
 
+            <!-- Label and TextBox for Name -->
             <Label Style="{StaticResource labelStyle}" Content="Name:" Grid.Row="1" Grid.Column="0"/>
             <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.FullName}" Grid.Row="1" Grid.Column="1"/>
 
+            <!-- Label and TextBox for Phone Number -->
             <Label Style="{StaticResource labelStyle}" Content="Phone Number:" Grid.Row="2" Grid.Column="0"/>
             <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.PhoneNumber}" Grid.Row="2" Grid.Column="1"/>
 
+            <!-- Label and TextBox for Email -->
             <Label Style="{StaticResource labelStyle}" Content="Email:" Grid.Row="3" Grid.Column="0"/>
             <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Email}" Grid.Row="3" Grid.Column="1"/>
 
+            <!-- Label and TextBox for Password -->
             <Label Style="{StaticResource labelStyle}" Content="Password:" Grid.Row="4" Grid.Column="0"/>
             <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Password}" Grid.Row="4" Grid.Column="1"/>
 
+            <!-- Label and TextBox for Address -->
             <Label Style="{StaticResource labelStyle}" Content="Address:" Grid.Row="5" Grid.Column="0"/>
             <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Address}" Grid.Row="5" Grid.Column="1"/>
 
+            <!-- Label and ComboBox for Role -->
             <Label Style="{StaticResource labelStyle}" Content="Role:" Grid.Row="6" Grid.Column="0"/>
             <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource RolesCollectionKey}}" Grid.Row="6" Grid.Column="1"/>
 
+            <!-- Label and CheckBox for Is Active -->
             <Label Style="{StaticResource labelStyle}" Content="Is Active:" Grid.Row="7" Grid.Column="0"/>
             <CheckBox Style="{StaticResource checkBoxStyle}" IsChecked="{Binding CurrentVolunteer.IsActive}" Grid.Row="7" Grid.Column="1"/>
 
+            <!-- Label and TextBox for Max Distance -->
             <Label Style="{StaticResource labelStyle}" Content="Max Distance:" Grid.Row="8" Grid.Column="0"/>
             <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.MaxDistance}" Grid.Row="8" Grid.Column="1"/>
 
+            <!-- Label and ComboBox for Type Of Distance -->
             <Label Style="{StaticResource labelStyle}" Content="Type Of Distance:" Grid.Row="9" Grid.Column="0"/>
             <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource DistanceCollectionKey}}" Grid.Row="9" Grid.Column="1"/>
 
+            <!-- Label and Border for Call In Progress -->
             <Label Style="{StaticResource labelStyle}" Content="Call In Progress:" Grid.Row="10" Grid.Column="0" VerticalAlignment="Top"/>
             <Border Grid.Row="10" Grid.Column="1" BorderBrush="Black" BorderThickness="1" Margin="5">
                 <StackPanel Orientation="Vertical">
+                    <!-- Label and TextBox for Call In Progress Id -->
                     <Label Style="{StaticResource labelStyle}" Content="Id:"/>
                     <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.Id}"/>
 
+                    <!-- Label and TextBox for Call In Progress CallId -->
                     <Label Style="{StaticResource labelStyle}" Content="CallId:"/>
                     <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.CallId}"/>
 
+                    <!-- Label and ComboBox for Call In Progress TypeOfCall -->
                     <Label Style="{StaticResource labelStyle}" Content="TypeOfCall:"/>
                     <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource CallsCollectionKey}}" SelectedItem="{Binding CurrentVolunteer.CallInProgress.TypeOfCall}"/>
 
+                    <!-- Label and TextBox for Call In Progress Description -->
                     <Label Style="{StaticResource labelStyle}" Content="Description:"/>
                     <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.Description}"/>
 
+                    <!-- Label and TextBox for Call In Progress CallAddress -->
                     <Label Style="{StaticResource labelStyle}" Content="CallAddress:"/>
                     <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.CallAddress}"/>
 
+                    <!-- Label and DatePicker for Call In Progress OpeningTime -->
                     <Label Style="{StaticResource labelStyle}" Content="OpeningTime:"/>
                     <DatePicker Style="{StaticResource datePickerStyle}" SelectedDate="{Binding CurrentVolunteer.CallInProgress.OpeningTime}"/>
 
+                    <!-- Label and TextBox for Call In Progress MaxTime -->
                     <Label Style="{StaticResource labelStyle}" Content="MaxTime:"/>
                     <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.MaxTime}"/>
 
+                    <!-- Label and DatePicker for Call In Progress CallEntryTime -->
                     <Label Style="{StaticResource labelStyle}" Content="CallEntryTime:"/>
                     <DatePicker Style="{StaticResource datePickerStyle}" SelectedDate="{Binding CurrentVolunteer.CallInProgress.CallEntryTime}"/>
 
+                    <!-- Label and TextBox for Call In Progress CallDistance -->
                     <Label Style="{StaticResource labelStyle}" Content="CallDistance:"/>
                     <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.CallDistance}"/>
 
+                    <!-- Label and ComboBox for Call In Progress CallStatus -->
                     <Label Style="{StaticResource labelStyle}" Content="CallStatus:"/>
                     <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource CallsCollectionKey}}" SelectedItem="{Binding CurrentVolunteer.CallInProgress.CallStatus}"/>
                 </StackPanel>
             </Border>
 
+            <!-- Button for Add/Update -->
             <Button Content="{Binding ButtonText}" Click="btnAddUpdate_Click" Grid.Row="11" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,18,0,5" Width="100" HorizontalAlignment="Center"/>
         </Grid>
     </ScrollViewer>

@@ -12,7 +12,7 @@ public enum Role
 /// </summary>
 public enum TypeOfDistance
 {
-    AirDistance = 1,
+    AirDistance,
     WalkingDistance,
     DrivingDistance
 };

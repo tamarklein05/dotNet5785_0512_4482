@@ -8,11 +8,13 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
+        <!-- Define three columns with equal width -->
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="200*"/>
             <ColumnDefinition Width="200*"/>
             <ColumnDefinition Width="200*"/>
         </Grid.ColumnDefinitions>
+        <!-- Define eight rows with specified heights -->
         <Grid.RowDefinitions>
             <RowDefinition Height="50"/>
             <RowDefinition Height="60"/>
@@ -23,6 +25,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
+        <!-- Label to display the current time -->
         <Label Content="{Binding CurrentTime}" 
                HorizontalAlignment="Center" 
                VerticalAlignment="Center"
@@ -32,18 +35,31 @@
                Grid.Row="0" 
                BorderBrush="Black" 
                BorderThickness="1"/>
+        <!-- Button to add one minute to the current time -->
         <Button Content="Add One minute"  Grid.Row="1" Grid.Column="2" HorizontalAlignment="Center" Width="200" Height="50" Margin="0,10,0,0" Click="btnAddOneMinute_Click" />
+        <!-- Button to add one hour to the current time -->
         <Button Content="Add One Hour"  Grid.Row="2" Grid.Column="2" HorizontalAlignment="Center"  Width="200" Height="50" Margin="0,10,0,0" Click="btnAddOneHour_Click" />
+        <!-- Button to add one day to the current time -->
         <Button Content="Add One Day"  Grid.Row="3" Grid.Column="2" HorizontalAlignment="Center" Width="200" Height="50" Margin="0,10,0,0" Click="btnAddOneDay_Click" />
+        <!-- Button to add one month to the current time -->
         <Button Content="Add One Month"  Grid.Row="4" Grid.Column="2"  HorizontalAlignment="Center" Width="200" Height="50" Margin="0,10,0,0" Click="btnAddOneMonth_Click"/>
+        <!-- Button to add one year to the current time -->
         <Button Content="Add One Year"  Grid.Row="5" Grid.Column="2" HorizontalAlignment="Center" Width="200" Height="50" Margin="0,10,0,0" Click="btnAddOneYear_Click" />
+        <!-- Button to display volunteers -->
         <Button Content="Display Volunteers" HorizontalAlignment="Left"  Grid.Row="1" VerticalAlignment="Top" Height="50" Width="200" Margin="10,10,0,0" Click="btnDisplayVolunteers_Click"/>
+        <!-- Button to display calls -->
         <Button Content="Display Calls" HorizontalAlignment="Left" Grid.Row="2" Height="50" Width="200" Margin="10,10,0,0"/>
+        <!-- Button to initialize the database -->
         <Button Content="Database Initialization " HorizontalAlignment="Left" Grid.Row="3" Height="50" Width="200" Margin="10,10,0,0" Click="btnInitializeDatabase_Click" />
+        <!-- Button to reset the database -->
         <Button  Content="Reset Database" HorizontalAlignment="Left" Grid.Row="4" Height="50" Width="200" Margin="10,10,0,0" Click="btnResetDatabase_Click" />
+        <!-- Button to update the risk range -->
         <Button Content="Update" HorizontalAlignment="Center"  Grid.Row="6" Margin="0,0,0,1" Width="150" Height="40" Click="btnUpdateRiskRange_Click" Grid.Column="1"/>
+        <!-- Label for the call risk range -->
         <Label Content="Call Risk Range:" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Row="5" Margin="217,0,0,0" Width="93" Grid.Column="0" Grid.ColumnSpan="2"/>
+        <!-- TextBox to input the risk range -->
         <TextBox HorizontalAlignment="Center" Height="40" Margin="0,0,0,10" Grid.Row="5" TextWrapping="Wrap" Text="{Binding RiskRange}" VerticalAlignment="Bottom" Width="150" BorderBrush="Black" Grid.ColumnSpan="3"/>
+        <!-- ComboBox (currently not used) -->
         <ComboBox HorizontalAlignment="Left" Height="0" Margin="-204,224,0,0" Grid.Row="5" VerticalAlignment="Top" Width="120"/>
     </Grid>
 </Window>

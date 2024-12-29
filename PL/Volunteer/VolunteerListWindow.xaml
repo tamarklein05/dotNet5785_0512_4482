@@ -10,15 +10,20 @@
     <!--External Grid-->
     <Grid>
         <Grid.RowDefinitions>
+            <!-- Row for the header or any top content -->
             <RowDefinition Height="40*"/>
+            <!-- Row for the main content, such as the DataGrid -->
             <RowDefinition Height="500*"/>
+            <!-- Row for the footer or any bottom content -->
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         
         <!--Internal, Upper Grid-->
         <Grid Height="auto" Grid.Row="0" Width="auto" Margin="0,0,0,531" Grid.RowSpan="2">
             <Grid.ColumnDefinitions>
+                <!-- Column for the label -->
                 <ColumnDefinition Width="*"/>
+                <!-- Column for the ComboBox -->
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
             <Label Content="Choose Call Type:" 
@@ -40,10 +45,15 @@
          SelectedItem="{Binding SelectedVolunteer}" IsReadOnly ="True" AutoGenerateColumns="False"
                   EnableRowVirtualization="True" RowDetailsVisibilityMode="VisibleWhenSelected"  Grid.RowSpan="2" MouseDoubleClick="lsvVolunteersList_MouseDoubleClick">
             <DataGrid.Columns>
+                <!-- Column for Volunteer Id -->
                 <DataGridTextColumn Binding="{Binding Id}" Header="Id" Width="Auto"/>
+                <!-- Column for Volunteer Full Name -->
                 <DataGridTextColumn Binding="{Binding FullName}" Header="Name" Width="Auto"/>
+                <!-- Column for Current Call Id -->
                 <DataGridTextColumn Binding="{Binding CurrentCallId}" Header="Current Call Id" Width="Auto"/>
+                <!-- Column for Type of Current Call -->
                 <DataGridTextColumn Binding="{Binding TypeOfCurrentCall}" Header="Type Of Current Call" Width="Auto"/>
+                <!-- Column for Is Active status -->
                 <DataGridTemplateColumn Header="Is Active" Width="Auto">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
@@ -51,9 +61,13 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
+                <!-- Column for Total Treated Calls -->
                 <DataGridTextColumn Binding="{Binding TotalTreatedCalls}" Header="Treated Calls" Width="Auto"/>
+                <!-- Column for Total Canceled Calls -->
                 <DataGridTextColumn Binding="{Binding TotalCanceledCalls}" Header="Canceled Calls" Width="Auto"/>
+                <!-- Column for Total Expired Calls -->
                 <DataGridTextColumn Binding="{Binding TotalExpiredCalls}" Header="Expired Calls" Width="Auto"/>
+                <!-- Column for Actions (Delete button) -->
                 <DataGridTemplateColumn Header="Actions" Width="Auto">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>

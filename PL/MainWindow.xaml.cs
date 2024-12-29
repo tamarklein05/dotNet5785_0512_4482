@@ -25,66 +25,110 @@ namespace PL
             Loaded += MainWindow_Loaded;
             Closed += MainWindow_Closed;
         }
+
         private void TextBox_TextChanged(object sender, TextChangedEventArgs e)
         {
-
+            // Handle text changed event for TextBox
         }
 
         private void TextBox_TextChanged_1(object sender, TextChangedEventArgs e)
         {
-
+            // Handle text changed event for another TextBox
         }
+
+        /// <summary>
+        /// Gets or sets the current time.
+        /// </summary>
         public DateTime CurrentTime
         {
             get { return (DateTime)GetValue(CurrentTimeProperty); }
             set { SetValue(CurrentTimeProperty, value); }
         }
+
         public static readonly DependencyProperty CurrentTimeProperty =
             DependencyProperty.Register("CurrentTime", typeof(DateTime), typeof(MainWindow));
+
+        /// <summary>
+        /// Increments the clock by one minute.
+        /// </summary>
         private void btnAddOneMinute_Click(object sender, RoutedEventArgs e)
         {
             s_bl.Admin.ClockIncrementation(BO.TimeUnit.Minute);
         }
+
+        /// <summary>
+        /// Increments the clock by one hour.
+        /// </summary>
         private void btnAddOneHour_Click(object sender, RoutedEventArgs e)
         {
             s_bl.Admin.ClockIncrementation(BO.TimeUnit.Hour);
         }
+
+        /// <summary>
+        /// Increments the clock by one day.
+        /// </summary>
         private void btnAddOneDay_Click(object sender, RoutedEventArgs e)
         {
             s_bl.Admin.ClockIncrementation(BO.TimeUnit.Day);
         }
+
+        /// <summary>
+        /// Increments the clock by one month.
+        /// </summary>
         private void btnAddOneMonth_Click(object sender, RoutedEventArgs e)
         {
             s_bl.Admin.ClockIncrementation(BO.TimeUnit.Month);
         }
+
+        /// <summary>
+        /// Increments the clock by one year.
+        /// </summary>
         private void btnAddOneYear_Click(object sender, RoutedEventArgs e)
         {
             s_bl.Admin.ClockIncrementation(BO.TimeUnit.Year);
         }
+
+        /// <summary>
+        /// Gets or sets the risk range.
+        /// </summary>
         public TimeSpan RiskRange
         {
             get { return (TimeSpan)GetValue(RiskRangeProperty); }
             set { SetValue(RiskRangeProperty, value); }
         }
+
         public static readonly DependencyProperty Clock =
             DependencyProperty.Register("Clock", typeof(DateTime), typeof(MainWindow));
         public static readonly DependencyProperty RiskRangeProperty =
-            DependencyProperty.Register(" RiskRange", typeof(TimeSpan), typeof(MainWindow));
+            DependencyProperty.Register("RiskRange", typeof(TimeSpan), typeof(MainWindow));
 
+        /// <summary>
+        /// Updates the risk range time.
+        /// </summary>
         private void btnUpdateRiskRange_Click(object sender, RoutedEventArgs e)
         {
             s_bl.Admin.SetRiskRangeTime(RiskRange);
         }
 
+        /// <summary>
+        /// Observer method to update the current time.
+        /// </summary>
         private void clockObserver()
         {
             CurrentTime = s_bl.Admin.ClockRequest();
         }
+
+        /// <summary>
+        /// Observer method to update the risk range.
+        /// </summary>
         private void configObserver()
         {
             RiskRange = s_bl.Admin.GetRiskRangeTime();
         }
 
+        /// <summary>
+        /// Handles the Loaded event of the MainWindow.
+        /// </summary>
         private void MainWindow_Loaded(object sender, RoutedEventArgs e)
         {
             // Set the current value of the system clock
@@ -98,6 +142,9 @@ namespace PL
             s_bl.Admin.AddConfigObserver(configObserver);
         }
 
+        /// <summary>
+        /// Handles the Closed event of the MainWindow.
+        /// </summary>
         private void MainWindow_Closed(object sender, EventArgs e)
         {
             // Remove observers
@@ -105,11 +152,17 @@ namespace PL
             s_bl.Admin.RemoveConfigObserver(configObserver);
         }
 
+        /// <summary>
+        /// Displays the list of volunteers.
+        /// </summary>
         private void btnDisplayVolunteers_Click(object sender, RoutedEventArgs e)
         {
             new VolunteerListWindow().Show();
         }
 
+        /// <summary>
+        /// Initializes the database.
+        /// </summary>
         private void btnInitializeDatabase_Click(object sender, RoutedEventArgs e)
         {
             if (MessageBox.Show("Are you sure you want to initialize the database?", "Confirmation", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
@@ -119,6 +172,7 @@ namespace PL
                 {
                     CloseAllWindowsExceptMain();
                     s_bl.Admin.InitializeDatabase();
+                    MessageBox.Show("Database initialization completed successfully.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
                 }
                 finally
                 {
@@ -127,6 +181,9 @@ namespace PL
             }
         }
 
+        /// <summary>
+        /// Resets the database.
+        /// </summary>
         private void btnResetDatabase_Click(object sender, RoutedEventArgs e)
         {
             if (MessageBox.Show("Are you sure you want to reset the database?", "Confirmation", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
@@ -136,6 +193,7 @@ namespace PL
                 {
                     CloseAllWindowsExceptMain();
                     s_bl.Admin.ResetDatabase();
+                    MessageBox.Show("Database reset completed successfully.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
                 }
                 finally
                 {
@@ -144,6 +202,9 @@ namespace PL
             }
         }
 
+        /// <summary>
+        /// Closes all windows except the main window.
+        /// </summary>
         private void CloseAllWindowsExceptMain()
         {
             foreach (Window window in Application.Current.Windows)

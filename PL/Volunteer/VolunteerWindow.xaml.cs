@@ -21,6 +21,11 @@ namespace PL.Volunteer
     public partial class VolunteerWindow : Window
     {
         static readonly BlApi.IBl s_bl = BlApi.Factory.Get();
+
+        /// <summary>
+        /// Initializes a new instance of the VolunteerWindow class.
+        /// </summary>
+        /// <param name="id">The ID of the volunteer. If 0, a new volunteer is created.</param>
         public VolunteerWindow(int id = 0)
         {
             try
@@ -36,20 +41,58 @@ namespace PL.Volunteer
                 MessageBox.Show($"An error occurred while initializing the Volunteer Window: {ex.Message}", "Initialization Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
-      
 
+        /// <summary>
+        /// Gets or sets the text of the button.
+        /// </summary>
+        public string ButtonText
+        {
+            get { return (string)GetValue(ButtonTextProperty); }
+            set { SetValue(ButtonTextProperty, value); }
+        }
+
+        /// <summary>
+        /// Dependency property for ButtonText.
+        /// </summary>
+        public static readonly DependencyProperty ButtonTextProperty =
+            DependencyProperty.Register("ButtonText", typeof(string), typeof(VolunteerWindow));
+
+        /// <summary>
+        /// Gets or sets the current volunteer.
+        /// </summary>
+        public BO.Volunteer? CurrentVolunteer
+        {
+            get { return (BO.Volunteer?)GetValue(CurrentVolunteerProperty); }
+            set { SetValue(CurrentVolunteerProperty, value); }
+        }
+
+        /// <summary>
+        /// Dependency property for CurrentVolunteer.
+        /// </summary>
+        public static readonly DependencyProperty CurrentVolunteerProperty =
+            DependencyProperty.Register("CurrentVolunteer", typeof(BO.Volunteer), typeof(VolunteerWindow), new PropertyMetadata(null));
+
+        /// <summary>
+        /// Event handler for the Loaded event.
+        /// </summary>
         private void VolunteerWindow_Loaded(object sender, RoutedEventArgs e)
         {
             if (CurrentVolunteer!.Id != 0)
                 s_bl.Volunteer.AddObserver(CurrentVolunteer!.Id, VolunteerObserver);
         }
 
+        /// <summary>
+        /// Event handler for the Unloaded event.
+        /// </summary>
         private void VolunteerWindow_Unloaded(object sender, RoutedEventArgs e)
         {
             if (CurrentVolunteer!.Id != 0)
                 s_bl.Volunteer.RemoveObserver(CurrentVolunteer!.Id, VolunteerObserver);
         }
 
+        /// <summary>
+        /// Observer method for volunteer updates.
+        /// </summary>
         private void VolunteerObserver()
         {
             int id = CurrentVolunteer!.Id;
@@ -57,22 +100,9 @@ namespace PL.Volunteer
             CurrentVolunteer = s_bl.Volunteer.Read(id);
         }
 
-        public string ButtonText
-        {
-            get { return (string)GetValue(ButtonTextProperty); }
-            set { SetValue(ButtonTextProperty, value); }
-        }
-        public static readonly DependencyProperty ButtonTextProperty =
-            DependencyProperty.Register("ButtonText", typeof(string), typeof(VolunteerWindow));
-
-        public int id
-        {
-            get { return (int)GetValue(idProperty); }
-            set { SetValue(ButtonTextProperty, value); }
-        }
-        public static readonly DependencyProperty idProperty =
-            DependencyProperty.Register("Id", typeof(int), typeof(VolunteerWindow));
-
+        /// <summary>
+        /// Event handler for the Add/Update button click event.
+        /// </summary>
         private void btnAddUpdate_Click(object sender, RoutedEventArgs e)
         {
             try
@@ -94,15 +124,6 @@ namespace PL.Volunteer
                 MessageBox.Show($"An error occurred: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
-
-        public BO.Volunteer? CurrentVolunteer
-        {
-            get { return (BO.Volunteer?)GetValue(CurrentVolunteerProperty); }
-            set { SetValue(CurrentVolunteerProperty, value); }
-        }
-
-        public static readonly DependencyProperty CurrentVolunteerProperty =
-            DependencyProperty.Register("CurrentVolunteer", typeof(BO.Volunteer), typeof(VolunteerWindow), new PropertyMetadata(null));
     }
 
 }

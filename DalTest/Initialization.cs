@@ -20,21 +20,34 @@ public static class Initialization
     /// </summary>
     private static void CreateVolunteers()
     {
+        int[] VolunteersId =
+        { 327720512, 327704482, 215880550, 216272971, 215787300, 214820698, 214830606, 330603986, 215043332,
+          322521303, 214855330, 208750026, 324218544, 328276613, 212152276, 221237353, 218669950
+        };
         string[] VolunteerNames =
         { "Dani Levy", "Eli Amar", "Yair Cohen", "Ariela Levin", "Dina Klein",
           "Shira Israelof","Shaul Menachem","Shiri Shabtay","Orly Lev","Ishay Shimon",
-          "Tamar Ashkenazi","Yonatan Biton", "Ariel Niv","Daniel Katz","Michal Chemed", "Chaya Shor", "Rachel Orlik"};
+          "Tamar Ashkenazi","Yonatan Biton", "Ariel Niv","Daniel Katz","Michal Chemed", "Chaya Shor", "Rachel Orlik"
+        };
         
         string[] VolunteerPhoneNumbers =
         { "0525744777", "0545832866", "0545877664", "0548789756", "0543678921",
           "0528754333","0547668797","0547653222","0523455678","0525677844","0546899768","0525666784",
-          "0556544323","0525677896","0543336785", "0525447925", "0545232379"};
+          "0556544323","0525677896","0543336785", "0525447925", "0545232379"
+        };
 
         string[] VolunteerEmails =
         { "Dani2000@gmail.com","EliA@gmail.com" , "Cohen@gmail.com", "Ariela15@gmail.com","DKlein@gmail.com",
           "2005_Shira@gmail.com","Shaul222@gmail.com","11Shiri@gmail.com","OrlyLev@gmail.com","IS7844@gmail.com",
           "Tamar9768@gmail.com","Biton33@gmail.com", "ANiv1@gmail.com","D5677896@gmail.com","MichalChemed@gmail.com",
-           "Cs3@gmail.com", "Orlikr@gmail.com"};
+           "Cs3@gmail.com", "Orlikr@gmail.com"
+        };
+        string[] VolunteersPasswords =
+        {
+            "Dani777!", "Amar!099", "Yaya@12!", "HelpM3Out#", "SecureP@ss1", "P@ssw0rd2", "V0lunteer$", "T3stP@sswrd",
+            "P@ssw0rd3", "S3cur3P@ss", "P@ssw0rd4", "V0lunt33r!", "H3lpM3Out$", "S3cur3P@ss2", "P@ssw0rd5", "V0lunteer@",
+            "T3stP@sswrd2"
+        };
         
         string[] VolunteerAddress =
         { "Chevron 22, Bnei Brak, Israel",
@@ -51,7 +64,8 @@ public static class Initialization
           "Chevron 12, Bnei Brak, Israel",
           "Ben Gurion 17, Ramat Gan, Israel",
           "Rabi Akiva 5,Bnei Brak,Israel","HaRoeh 105,Ramat Gan,Israel",
-           "Yeoshua 2, Bnei Brak, Israel", "Amiel 8, Bnei Brak, Israel"};
+           "Yeoshua 2, Bnei Brak, Israel", "Amiel 8, Bnei Brak, Israel"
+        };
 
         double[] Latitudes = { 32.08566 , 32.0790639, 32.081888, 32.071749, 32.085832, 32.075549, 32.085477,32.084998,
                                32.085179,32.077245,32.078066,32.084181,32.093092,32.0906455,32.080625, 32.085771, 32.0790011};
@@ -63,11 +77,11 @@ public static class Initialization
         for (int i = 0; i < 15; i++)
         {
 
-            int id = s_rand.Next(320000000, 329999999);
+            int id = VolunteersId[i];
             string name = VolunteerNames[i];
             string phoneNumber = VolunteerPhoneNumbers[i];
             string email = VolunteerEmails[i];
-            string password = s_rand.Next(11111, 99999).ToString();
+            string password = VolunteersPasswords[i];
             string address = VolunteerAddress[i];
             double Latitude = Latitudes[i];
             double Longitude = Longitudes[i];
@@ -85,11 +99,11 @@ public static class Initialization
         for (int i = 15; i < 17; i++)
         {
 
-            int id = s_rand.Next(320000000, 329999999);
+            int id = VolunteersId[i];
             string name = VolunteerNames[i];
             string phoneNumber = VolunteerPhoneNumbers[i];
             string email = VolunteerEmails[i];
-            string password = s_rand.Next(11111, 99999).ToString();
+            string password = VolunteersPasswords[i];
             string adress = VolunteerAddress[i];
             double latitude = Latitudes[i];
             double longitude = Longitudes[i];
@@ -102,7 +116,7 @@ public static class Initialization
         }
 
         // Adding a manager to the volunteer list
-        int _id = s_rand.Next(320000000, 329999999);
+        int _id = 336995816;
         double _latitude = 32.080625;
         double _longitude = 34.82586;
         Role _job = DO.Role.Admin;
@@ -110,7 +124,7 @@ public static class Initialization
         double _maxDistance = s_rand.Next(1, 10);
         TypeOfDistance _typeOfDistance = DO.TypeOfDistance.AirDistance;
         if (s_dal!.Volunteer.Read(_id) == null)
-            s_dal!.Volunteer.Create(new(_id, "Yoni Meshulam", "0525667897", "Yoni7897@gmail.com", "34891", "Hagilgal 3, Ramat Gan,Israel"
+            s_dal!.Volunteer.Create(new(_id, "Yoni Meshulam", "0525667897", "Yoni7897@gmail.com", "YoniM_12", "Hagilgal 3, Ramat Gan,Israel"
        , _latitude, _longitude, _job, _isActive, _maxDistance, _typeOfDistance));
     }
 

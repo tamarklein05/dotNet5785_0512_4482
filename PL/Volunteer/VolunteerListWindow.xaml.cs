@@ -38,41 +38,71 @@ namespace PL.Volunteer
 
         public static readonly DependencyProperty VolunteerListProperty =
             DependencyProperty.Register("VolunteersList", typeof(IEnumerable<BO.VolunteerInList>), typeof(VolunteerListWindow), new PropertyMetadata(null));
-      
+
         public BO.TypeOfCall Call { get; set; } = BO.TypeOfCall.None;
 
+        /// <summary>
+        /// Handles the selection change event of the ComboBox for TypeOfCall.
+        /// Refreshes the volunteers list based on the selected type of call.
+        /// </summary>
         private void ComboBox_TypeOfCallSelection(object sender, SelectionChangedEventArgs e)
         {
             RefreshVolunteersList();
         }
+
+        /// <summary>
+        /// Refreshes the volunteers list when there are changes to the list.
+        /// </summary>
         private void ViewChangesToList()
         {
             RefreshVolunteersList();
         }
 
+        /// <summary>
+        /// Refreshes the volunteers list based on the selected type of call.
+        /// </summary>
         private void RefreshVolunteersList()
         {
             VolunteersList = (Call == BO.TypeOfCall.None) ?
                 s_bl?.Volunteer.ReadAll2(null)! : s_bl?.Volunteer.ReadAll2(Call)!;
         }
 
+        /// <summary>
+        /// Handles the Loaded event of the window.
+        /// Adds an observer to the volunteer list to view changes.
+        /// </summary>
         private void Window_Loaded(object sender, RoutedEventArgs e)
             => s_bl.Volunteer.AddObserver(ViewChangesToList);
 
+        /// <summary>
+        /// Handles the Unloaded event of the window.
+        /// Removes the observer from the volunteer list.
+        /// </summary>
         private void Window_Closed(object sender, EventArgs e)
             => s_bl.Volunteer.RemoveObserver(ViewChangesToList);
 
+        /// <summary>
+        /// Handles the Click event of the button to open a new VolunteerWindow.
+        /// </summary>
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-
             new VolunteerWindow().Show();
-            
         }
+
+        /// <summary>
+        /// Handles the MouseDoubleClick event of the volunteers list view.
+        /// Opens a new VolunteerWindow with the selected volunteer's details.
+        /// </summary>
         private void lsvVolunteersList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             if (SelectedVolunteer != null)
                 new VolunteerWindow(SelectedVolunteer.Id).Show();
         }
+
+        /// <summary>
+        /// Handles the Click event of the delete button.
+        /// Prompts the user for confirmation and deletes the selected volunteer if confirmed.
+        /// </summary>
         private void DeleteButton_Click(object sender, RoutedEventArgs e)
         {
             var button = sender as Button;
@@ -96,5 +126,5 @@ namespace PL.Volunteer
                 }
             }
         }
-        }
+    }
 }
