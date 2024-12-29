@@ -31,7 +31,7 @@ namespace PL.Volunteer
                 Loaded += VolunteerWindow_Loaded;
                 Unloaded += VolunteerWindow_Unloaded;
             }
-            catch (Exception ex)
+            catch (BlDoesNotExistException ex)
             {
                 MessageBox.Show($"An error occurred while initializing the Volunteer Window: {ex.Message}", "Initialization Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
