@@ -1,4 +1,5 @@
-﻿using System;
+﻿using BO;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -26,7 +27,7 @@ namespace PL.Volunteer
         {
             InitializeComponent();
             Loaded += Window_Loaded;
-
+            Unloaded += Window_Closed;
         }
 
         public IEnumerable<BO.VolunteerInList> VolunteersList
@@ -85,7 +86,11 @@ namespace PL.Volunteer
                     // Call the delete method in BL
                     s_bl.Volunteer.Delete(volunteer.Id);
                 }
-                catch (Exception ex)
+                catch (BlInvalidOperationException ex)
+                {
+                    MessageBox.Show($"Failed to delete volunteer: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                catch (BlDoesNotExistException ex)
                 {
                     MessageBox.Show($"Failed to delete volunteer: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
