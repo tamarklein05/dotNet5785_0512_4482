@@ -71,20 +71,6 @@
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
-    <Id>214830606</Id>
-    <Name>Shaul Menachem</Name>
-    <PhoneNumber>0547668797</PhoneNumber>
-    <Email>Shaul222@gmail.com</Email>
-    <Password>V0lunteer$</Password>
-    <Address>Rashi 3, Bnei Brak, Israel</Address>
-    <Latitude>32.085477</Latitude>
-    <Longitude>34.835532</Longitude>
-    <Role>Volunteer</Role>
-    <IsActive>true</IsActive>
-    <MaxDistance>3</MaxDistance>
-    <TypeOfDistance>AirDistance</TypeOfDistance>
-  </Volunteer>
-  <Volunteer>
     <Id>330603986</Id>
     <Name>Shiri Shabtay</Name>
     <PhoneNumber>0547653222</PhoneNumber>
@@ -250,6 +236,20 @@
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
     <MaxDistance>10</MaxDistance>
+    <TypeOfDistance>AirDistance</TypeOfDistance>
+  </Volunteer>
+  <Volunteer>
+    <Id>214830606</Id>
+    <Name>Shaul Menachem</Name>
+    <PhoneNumber>0559839011</PhoneNumber>
+    <Email>Shaul222@gmail.com</Email>
+    <Password>V0lunteer$</Password>
+    <Address>Rashi 3, Bnei Brak, Israel</Address>
+    <Latitude>32.085477</Latitude>
+    <Longitude>34.835532</Longitude>
+    <Role>Volunteer</Role>
+    <IsActive>true</IsActive>
+    <MaxDistance>3</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
 </ArrayOfVolunteer>
