@@ -101,11 +101,12 @@ internal class Program
                         s_bl.Volunteer.Delete(_id);
                         break;
                     case BO.VolunteerSubMenu.Login:
-                        Console.Write("Please enter username:");
-                        string username = Console.ReadLine() ?? "";
+                        Console.WriteLine("Please enter a volunteer id:");
+                        if (!int.TryParse(Console.ReadLine(), out int Id))
+                            throw new BlInvalidValueException("Id is invalid!");
                         Console.Write("Please enter password:");
                         string password = Console.ReadLine() ?? "";
-                        s_bl.Volunteer.SystemLogin(username, password);
+                        s_bl.Volunteer.SystemLogin(Id, password);
                         Console.WriteLine("Logged in successfully");
                         break;
                     case BO.VolunteerSubMenu.Exit:

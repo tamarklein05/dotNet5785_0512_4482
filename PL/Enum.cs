@@ -46,6 +46,34 @@ internal class DistanceCollection : IEnumerable
     static readonly IEnumerable<BO.TypeOfDistance> s_enums =
     (Enum.GetValues(typeof(BO.TypeOfDistance)) as IEnumerable<BO.TypeOfDistance>)!;
 
+
+    /// <summary>
+    /// Returns an enumerator that iterates through the collection.
+    /// </summary>
+    public IEnumerator GetEnumerator() => s_enums.GetEnumerator();
+
+}
+internal class CallsStatusCollection : IEnumerable
+{
+    /// <summary>
+    /// Static readonly collection of TypeOfCall enums.
+    /// </summary>
+    static readonly IEnumerable<BO.CallStatus> s_enums =
+    (Enum.GetValues(typeof(BO.CallStatus)) as IEnumerable<BO.CallStatus>)!;
+
+    /// <summary>
+    /// Returns an enumerator that iterates through the collection.
+    /// </summary>
+    public IEnumerator GetEnumerator() => s_enums.GetEnumerator();
+}
+internal class TerminationStatusCollection : IEnumerable
+{
+    /// <summary>
+    /// Static readonly collection of TypeOfCall enums.
+    /// </summary>
+    static readonly IEnumerable<BO.TerminationStatus> s_enums =
+    (Enum.GetValues(typeof(BO.TerminationStatus)) as IEnumerable<BO.TerminationStatus>)!;
+
     /// <summary>
     /// Returns an enumerator that iterates through the collection.
     /// </summary>

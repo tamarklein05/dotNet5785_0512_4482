@@ -24,12 +24,23 @@ namespace PL
         static readonly BlApi.IBl s_bl = BlApi.Factory.Get();
         public int VolunteerId
         {
-            get { return (int)GetValue(VolunteerIdProperty); }
-            set { SetValue(VolunteerIdProperty, value); }
+            get { return (int)GetValue(IdProperty); }
+            set { SetValue(IdProperty, value); }
         }
 
-        public static readonly DependencyProperty VolunteerIdProperty =
+        /// <summary>
+        /// Dependency property for CurrentVolunteer.
+        /// </summary>
+        public static readonly DependencyProperty IdProperty =
             DependencyProperty.Register("VolunteerId", typeof(int), typeof(LogInWindow), new PropertyMetadata(null));
+
+        public string VolunteerPassword
+        {
+            get { return (string)GetValue(PasswordProperty); }
+            set { SetValue(PasswordProperty, value); }
+        }
+        public static readonly DependencyProperty PasswordProperty =
+            DependencyProperty.Register("VolunteerPassword", typeof(string), typeof(LogInWindow), new PropertyMetadata(null));
 
         public LogInWindow()
         {
@@ -55,17 +66,17 @@ namespace PL
         {
             try
             {
-                if (s_bl.Volunteer.SystemLogin(VolunteerId, PasswordBox.Password) == BO.Role.Volunteer)
+                if (s_bl.Volunteer.SystemLogin(VolunteerId,VolunteerPassword ) == BO.Role.Volunteer)
                 {
                     VolunteerWindow volunteerWindow = new VolunteerWindow(VolunteerId);
                     volunteerWindow.Show();
-                    Close();
+                    
                 }
-                else if (s_bl.Volunteer.SystemLogin(VolunteerId, PasswordBox.Password) == BO.Role.Admin)
+                else if (s_bl.Volunteer.SystemLogin(VolunteerId, VolunteerPassword) == BO.Role.Admin)
                 {
                     MainWindow managerWindow = new MainWindow();
                     managerWindow.Show();
-                    Close();
+                   
                 }
             }
             catch(BlUnauthorizedAccessException ex)

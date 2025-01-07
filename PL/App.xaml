@@ -2,7 +2,7 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:PL"
-             StartupUri="LogInWindow.xaml">
+             StartupUri="MainWindow.xaml">
     <Application.Resources>
         <!-- Collection of calls -->
         <local:CallsCollection x:Key="CallsCollectionKey" />
@@ -10,5 +10,9 @@
         <local:RoleCollection x:Key="RolesCollectionKey" />
         <!-- Collection of distances -->
         <local:DistanceCollection x:Key="DistanceCollectionKey" />
+        <!-- Collection of call status -->
+        <local:CallsStatusCollection x:Key="StatusCollectionKey" />
+        <!-- Collection of call termination status -->
+        <local:TerminationStatusCollection x:Key="TerminationCollectionKey" />
     </Application.Resources>
 </Application>
