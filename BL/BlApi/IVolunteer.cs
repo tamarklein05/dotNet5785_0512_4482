@@ -7,10 +7,10 @@ public interface IVolunteer : IObservable
     /// <summary>
     /// Logs in a user to the system.
     /// </summary>
-    /// <param name="userName">The username of the user.</param>
+    /// <param name="id">The id of the user.</param>
     /// <param name="password">The password of the user.</param>
     /// <returns>The role of the user.</returns>
-    BO.Role SystemLogin(string userName, string password);
+    BO.Role SystemLogin(int id, string password);
 
     /// <summary>
     /// Reads all volunteers based on their active status and properties.

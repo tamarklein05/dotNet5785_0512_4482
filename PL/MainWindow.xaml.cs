@@ -26,16 +26,6 @@ namespace PL
             Closed += MainWindow_Closed;
         }
 
-        private void TextBox_TextChanged(object sender, TextChangedEventArgs e)
-        {
-            // Handle text changed event for TextBox
-        }
-
-        private void TextBox_TextChanged_1(object sender, TextChangedEventArgs e)
-        {
-            // Handle text changed event for another TextBox
-        }
-
         /// <summary>
         /// Gets or sets the current time.
         /// </summary>

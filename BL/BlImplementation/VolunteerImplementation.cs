@@ -20,15 +20,15 @@ internal class VolunteerImplementation : BlApi.IVolunteer
     /// <summary>
     /// Logs in a user to the system.
     /// </summary>
-    /// <param name="userName">The username of the user.</param>
+    /// <param name="id">The id of the user.</param>
     /// <param name="password">The password of the user.</param>
     /// <returns>The role of the user.</returns>
-    public BO.Role SystemLogin(string userName, string password)
+    public BO.Role SystemLogin(int id, string password)
     {
-        var volunteer = _dal.Volunteer.Read(v => (v.Email == userName || v.Name == userName) && v.Password == (password));
+        var volunteer = _dal.Volunteer.Read(v => (v.Id == id && v.Password == password));
         if (volunteer == null)
         {
-            throw new BlUnauthorizedAccessException("Invalid username or password.");
+            throw new BlUnauthorizedAccessException("Invalid ID or password.");
         }
         return (BO.Role)volunteer.Role;
     }
