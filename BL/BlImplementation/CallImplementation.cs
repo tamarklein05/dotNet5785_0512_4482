@@ -182,6 +182,32 @@ internal class CallImplementation : BlApi.ICall
 
         return callsInList;
     }
+    public IEnumerable<BO.CallInList> ReadAllByType(BO.TypeOfCall? typeOfCall)
+    {
+        var calls = _dal.Call.ReadAll();
+        var boCalls = calls.Select(v => new BO.CallInList()
+        {
+           AssignmentId = AssignmentManager.FindLastAssignment(v.Id).Id,
+            CallId = v.Id,
+            TypeOfCall = (BO.TypeOfCall)v.TypeOfCall,
+            EntryTime = v.OpeningTime,
+            TimeRemaining = v.MaxTime - AdminManager.Now,
+            LastVolunteer = AssignmentManager.FindLastAssignment(v.Id) == null ? null : _dal.Volunteer.Read(AssignmentManager.FindLastAssignment(v.Id).VolunteerId).Name,
+            TotalCallDuration = AssignmentManager.FindLastAssignment(v.Id) == null ? null : AssignmentManager.FindLastAssignment(v.Id).EndTime - v.OpeningTime,
+            CallStatus = CallManager.GetCallStatus(v),
+            TotalAssignments = _dal.Assignment.ReadAll(item => item.CallId == v.Id).Count()
+        });
+        boCalls = typeOfCall switch
+        {
+            BO.TypeOfCall.PreparingMeals => boCalls.Where(call => call.TypeOfCall == BO.TypeOfCall.PreparingMeals),
+            BO.TypeOfCall.ProvidingCompanionship => boCalls.Where(call => call.TypeOfCall == BO.TypeOfCall.ProvidingCompanionship),
+            BO.TypeOfCall.LaundryPreparation => boCalls.Where(call => call.TypeOfCall == BO.TypeOfCall.LaundryPreparation),
+            BO.TypeOfCall.HomeMaintenance => boCalls.Where(call => call.TypeOfCall == BO.TypeOfCall.HomeMaintenance),
+            BO.TypeOfCall.TechnologicalHelp => boCalls.Where(call => call.TypeOfCall == BO.TypeOfCall.TechnologicalHelp),
+            _ => boCalls
+        };
+        return boCalls;
+    }
 
     /// <summary>
     /// Updates a call.

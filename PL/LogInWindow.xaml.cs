@@ -22,44 +22,12 @@ namespace PL
     public partial class LogInWindow : Window
     {
         static readonly BlApi.IBl s_bl = BlApi.Factory.Get();
-        public int VolunteerId
-        {
-            get { return (int)GetValue(IdProperty); }
-            set { SetValue(IdProperty, value); }
-        }
-
-        /// <summary>
-        /// Dependency property for CurrentVolunteer.
-        /// </summary>
-        public static readonly DependencyProperty IdProperty =
-            DependencyProperty.Register("VolunteerId", typeof(int), typeof(LogInWindow), new PropertyMetadata(null));
-
-        public string VolunteerPassword
-        {
-            get { return (string)GetValue(PasswordProperty); }
-            set { SetValue(PasswordProperty, value); }
-        }
-        public static readonly DependencyProperty PasswordProperty =
-            DependencyProperty.Register("VolunteerPassword", typeof(string), typeof(LogInWindow), new PropertyMetadata(null));
+       public static int VolunteerId { get; set; }
+       public string VolunteerPassword { get; set; }
 
         public LogInWindow()
         {
             InitializeComponent();
-        }
-        private void ShowPassword_Click(object sender, RoutedEventArgs e)
-        {
-            if (PasswordBox.Visibility == Visibility.Visible)
-            {
-                PasswordBox.Visibility = Visibility.Collapsed;
-                PasswordTextBox.Visibility = Visibility.Visible;
-                PasswordTextBox.Text = PasswordBox.Password;
-            }
-            else
-            {
-                PasswordBox.Visibility = Visibility.Visible;
-                PasswordTextBox.Visibility = Visibility.Collapsed;
-                PasswordBox.Password = PasswordTextBox.Text;
-            }
         }
 
         private void LogIn_Click(object sender, RoutedEventArgs e)

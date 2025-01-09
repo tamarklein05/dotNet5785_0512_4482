@@ -29,7 +29,7 @@ public static class Initialization
           "Shira Israelof","Shaul Menachem","Shiri Shabtay","Orly Lev","Ishay Shimon",
           "Tamar Ashkenazi","Yonatan Biton", "Ariel Niv","Daniel Katz","Michal Chemed", "Chaya Shor", "Rachel Orlik"
         };
-        
+
         string[] VolunteerPhoneNumbers =
         { "0525744777", "0545832866", "0545877664", "0548789756", "0543678921",
           "0528754333","0547668797","0547653222","0523455678","0525677844","0546899768","0525666784",
@@ -48,7 +48,7 @@ public static class Initialization
             "P@ssw0rd3", "S3cur3P@ss", "P@ssw0rd4", "V0lunt33r!", "H3lpM3Out$", "S3cur3P@ss2", "P@ssw0rd5", "V0lunteer@",
             "T3stP@sswrd2"
         };
-        
+
         string[] VolunteerAddress =
         { "Chevron 22, Bnei Brak, Israel",
           "Amiel 6, Bnei Brak, Israel",
@@ -69,7 +69,7 @@ public static class Initialization
 
         double[] Latitudes = { 32.08566 , 32.0790639, 32.081888, 32.071749, 32.085832, 32.075549, 32.085477,32.084998,
                                32.085179,32.077245,32.078066,32.084181,32.093092,32.0906455,32.080625, 32.085771, 32.0790011};
-        
+
         double[] Longitudes = { 34.826199, 34.8276657, 34.826228, 34.823386, 34.832693 , 34.830135, 34.835532, 34.824821,
                                 34.824798, 34.830205, 34.83184, 34.826343,34.822515,34.8256817,34.82586, 34.827923, 34.8274486};
 
@@ -89,7 +89,7 @@ public static class Initialization
             bool IsActive = true;
             double MaxDistance = s_rand.Next(1, 11);
             TypeOfDistance TypeOfDistance = DO.TypeOfDistance.AirDistance;
-            if(s_dal!.Volunteer.Read(id) == null)
+            if (s_dal!.Volunteer.Read(id) == null)
             {
                 s_dal!.Volunteer.Create(new(id, name, phoneNumber, email, password,
                 address, Latitude, Longitude, Job, IsActive, MaxDistance, TypeOfDistance));
@@ -169,7 +169,7 @@ public static class Initialization
           "Shlomo HaMelech 12, Bnei Brak, Israel", "Molcho 7, Ramat Gan, Israel", "Tirza 9, Ramat Gan, Israel",
           "Yavne 3, Ramat Gan, Israel", "Rachel 1, Bnei Brak, Israel", "Mate Aaron 3, Ramat Gan, Israel",
           "Rabbi Akiva 18, Bnei Brak, Israel", "Jabotinsky 12, Bnei Brak, Israel", "Chazon Ish 22, Bnei Brak, Israel",
-          "HaRav Shach 4, Bnei Brak, Israel", "Ben Yaakov 15, Bnei Brak, Israel", "Kahaneman 7, Bnei Brak, Israel,", 
+          "HaRav Shach 4, Bnei Brak, Israel", "Ben Yaakov 15, Bnei Brak, Israel", "Kahaneman 7, Bnei Brak, Israel,",
           "Rashi 30, Bnei Brak, Israel", "HaGra 9, Bnei Brak, Israel", "Hashomer 21, Bnei Brak, Israel",
           "Bar Ilan 5, Bnei Brak, Israel", "Herzl 33, Bnei Brak, Israel", "Ben Gurion 14, Bnei Brak, Israel",
           "Ahiezer 6, Bnei Brak, Israel", "Ramat Aharon 10, Bnei Brak, Israel", "Aharonovitz 8, Bnei Brak, Israel"
@@ -203,23 +203,23 @@ public static class Initialization
 
         for (int i = 0; i < 65; i++)
         {
-            
+
             TypeOfCall TypeOfCall = (TypeOfCall)(i % 15 / 3);
             string? Description = Descriptions[i % 15];
             string? Adress = addresses[i];
             double Latitude = latitudes[i];
             double Longtitude = longtitudes[i];
             DateTime OpeningTime = s_dal!.Config.Clock.AddHours(-s_rand.Next(1, 300));
-            DateTime? MaxTime = OpeningTime.AddHours(s_rand.Next(0,20));
-            
-            s_dal!.Call?.Create(new (1,TypeOfCall, Description, Adress, Latitude,
+            DateTime? MaxTime = OpeningTime.AddHours(s_rand.Next(0, 20));
+
+            s_dal!.Call?.Create(new(1, TypeOfCall, Description, Adress, Latitude,
             Longtitude, OpeningTime, MaxTime));
 
 
 
         }
     }
-    
+
     /// <summary>
     /// Creates mock data for Assignments and adds them to the DAL.
     /// </summary>
@@ -227,14 +227,14 @@ public static class Initialization
     {
         var calls = s_dal!.Call.ReadAll();
         var volunteers = s_dal!.Volunteer?.ReadAll();
-        for(int i = 0; i < calls.Count() - 15; i++)
+        for (int i = 0; i < calls.Count() - 15; i++)
         {
             Call currentCall = calls.ElementAt(i);
             int callId = currentCall.Id;
             int volunteerId = volunteers.ElementAt(s_rand.Next(volunteers.Count())).Id;
             // Calculate start and end times based on random ranges
             int range = (int)(currentCall.MaxTime?.Subtract((DateTime)currentCall.OpeningTime).TotalSeconds ?? 0);
-            if(currentCall.MaxTime > s_dal!.Config?.Clock)
+            if (currentCall.MaxTime > s_dal!.Config?.Clock)
             {
                 range = (int)(s_dal!.Config.Clock.Subtract((DateTime)currentCall.OpeningTime).TotalSeconds);
             }
@@ -252,14 +252,14 @@ public static class Initialization
             {
                 status = TerminationStatus.ManagerCancel;
             }
-            if (i>9 && i<15)
+            if (i > 9 && i < 15)
             {
                 status = TerminationStatus.SelfCancel;
             }
             if (i > 14 && i < 25)
             {
                 status = TerminationStatus.Expired;
-                end = currentCall.MaxTime?.AddSeconds(s_rand.Next(Math.Max(1, (int)(s_dal.Config.Clock.Subtract(currentCall.MaxTime ??s_dal!.Config.Clock).TotalSeconds)))); // ChatGPT
+                end = currentCall.MaxTime?.AddSeconds(s_rand.Next(Math.Max(1, (int)(s_dal.Config.Clock.Subtract(currentCall.MaxTime ?? s_dal!.Config.Clock).TotalSeconds)))); // ChatGPT
             }
             //if(i > 24 && i < 30)
             //{

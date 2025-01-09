@@ -1,0 +1,69 @@
+﻿using System.Windows.Data;
+using System.Globalization;
+using System.Windows.Media;
+
+namespace PL;
+internal class Converters
+{
+    class ConvertStatusToColor : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            if (value is BO.CallStatus status)
+            {
+                switch (status)
+                {
+                    case BO.CallStatus.Open:
+                        return Brushes.AliceBlue;
+                    case BO.CallStatus.InTreatment:
+                        return Brushes.BlueViolet;
+                    case BO.CallStatus.Close:
+                        return Brushes.CornflowerBlue;
+                    case BO.CallStatus.Expired:
+                        return Brushes.DarkBlue;
+                    case BO.CallStatus.OpenInRisk:
+                        return Brushes.MediumBlue;
+                    case BO.CallStatus.TreatmantInRisk:
+                        return Brushes.MidnightBlue;
+                    default:
+                        return Brushes.White;
+                }
+            }
+            return Brushes.White;
+        }
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
+    }
+
+    class ConvertCallTypeToColor : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            if (value is BO.TypeOfCall status)
+            {
+                switch (status)
+                {
+                    case BO.TypeOfCall.HomeMaintenance:
+                        return Brushes.AliceBlue;
+                    case BO.TypeOfCall.PreparingMeals:
+                        return Brushes.BlueViolet;
+                    case BO.TypeOfCall.ProvidingCompanionship:
+                        return Brushes.CornflowerBlue;
+                    case BO.TypeOfCall.LaundryPreparation:
+                        return Brushes.DarkBlue;
+                    case BO.TypeOfCall.TechnologicalHelp:
+                        return Brushes.MidnightBlue;
+                    default:
+                        return Brushes.White;
+                }
+            }
+            return Brushes.White;
+        }
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
+    }
+}

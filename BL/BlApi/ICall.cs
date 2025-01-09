@@ -20,7 +20,7 @@ public interface ICall : IObservable
     /// <param name="sortByproperty">Property to sort by.</param>
     /// <returns>A collection of calls.</returns>
     IEnumerable<BO.CallInList> ReadAll(BO.FilterCallInListProperties? filterByProperty, object? obj, BO.SortCallInListProperties? sortByproperty);
-
+    IEnumerable<BO.CallInList> ReadAllByType(BO.TypeOfCall? typeOfCall);
     /// <summary>
     /// Reads a specific call by ID.
     /// </summary>

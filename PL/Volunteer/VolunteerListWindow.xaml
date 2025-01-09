@@ -52,7 +52,14 @@
                 <!-- Column for Current Call Id -->
                 <DataGridTextColumn Binding="{Binding CurrentCallId}" Header="Current Call Id" Width="Auto"/>
                 <!-- Column for Type of Current Call -->
-                <DataGridTextColumn Binding="{Binding TypeOfCurrentCall}" Header="Type Of Current Call" Width="Auto"/>
+                <DataGridTemplateColumn Header="Type Of Call" Width="Auto">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding TypeOfCurrentCall}" 
+                                       Background="{Binding Path=TypeOfCall, Converter={StaticResource ConvertCallTypeToColorKey}}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
                 <!-- Column for Is Active status -->
                 <DataGridTemplateColumn Header="Is Active" Width="Auto">
                     <DataGridTemplateColumn.CellTemplate>

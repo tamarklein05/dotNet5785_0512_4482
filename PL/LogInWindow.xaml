@@ -17,18 +17,15 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
         <Label Grid.Row="0" Content="ID:" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="0,0,0,0" />
-        <TextBox Text="{Binding VolunteerId, Mode=TwoWay}"  Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Top" Width="200" Height="30" Margin="0,0,0,0" />
+        <TextBox Text="{Binding VolunteerId}"  Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Top" Width="200" Height="30" Margin="0,0,0,0" />
         <Label Grid.Row="2" Content="Password:" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="0,0,0,0" />
-        <TextBox Text="{Binding VolunteerPassword ,Mode=TwoWay}"  Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Top" Width="200" Height="30" Margin="0,0,0,0" />
-        <Grid Grid.Row="3" HorizontalAlignment="Center" VerticalAlignment="Top">
+        <TextBox Text="{Binding VolunteerPassword}"  Grid.Row="3" HorizontalAlignment="Center" VerticalAlignment="Top" Width="200" Height="30" Margin="0,0,0,0" />
+        <Grid Grid.Row="4" HorizontalAlignment="Center" VerticalAlignment="Top">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <PasswordBox x:Name="PasswordBox" Grid.Column="0" Width="170" Height="30" Margin="0,0,0,0" />
-            <TextBox x:Name="PasswordTextBox" Grid.Column="0" Width="170" Height="30" Margin="0,0,0,0" Visibility="Collapsed" />
-            <Button Grid.Column="1" Content="👁" Width="30" Click="ShowPassword_Click" />
         </Grid>
-        <Button Grid.Row="4" Content="Log In" HorizontalAlignment="Center" Width="100" Margin="0,30,0,0" Grid.RowSpan="2" Click="LogIn_Click" />
+        <Button Grid.Row="5" Content="Log In" HorizontalAlignment="Center" Width="100" Margin="0,30,0,0" Grid.RowSpan="2" Click="LogIn_Click" />
     </Grid>
 </Window>

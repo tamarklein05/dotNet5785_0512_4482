@@ -1,20 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ArrayOfVolunteer xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <Volunteer>
-    <Id>327720512</Id>
-    <Name>Dani Levy</Name>
-    <PhoneNumber>0525744777</PhoneNumber>
-    <Email>Dani2000@gmail.com</Email>
-    <Password>Dani777!</Password>
-    <Address>Chevron 22, Bnei Brak, Israel</Address>
-    <Latitude>32.08566</Latitude>
-    <Longitude>34.826199</Longitude>
-    <Role>Volunteer</Role>
-    <IsActive>true</IsActive>
-    <MaxDistance>6</MaxDistance>
-    <TypeOfDistance>AirDistance</TypeOfDistance>
-  </Volunteer>
-  <Volunteer>
     <Id>327704482</Id>
     <Name>Eli Amar</Name>
     <PhoneNumber>0545832866</PhoneNumber>
@@ -250,6 +236,20 @@
     <Role>Admin</Role>
     <IsActive>true</IsActive>
     <MaxDistance>3</MaxDistance>
+    <TypeOfDistance>AirDistance</TypeOfDistance>
+  </Volunteer>
+  <Volunteer>
+    <Id>327720512</Id>
+    <Name>Dani Levy</Name>
+    <PhoneNumber>0525744777</PhoneNumber>
+    <Email>Dani2000@gmail.com</Email>
+    <Password>Dani777!</Password>
+    <Address>Chevron 22, Bnei Brak, Israel</Address>
+    <Latitude>32.08566</Latitude>
+    <Longitude>34.826199</Longitude>
+    <Role>Volunteer</Role>
+    <IsActive>true</IsActive>
+    <MaxDistance>6</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
 </ArrayOfVolunteer>
