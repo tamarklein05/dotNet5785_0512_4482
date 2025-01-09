@@ -72,7 +72,7 @@
 
             <!-- Label and TextBox for Id -->
             <Label Style="{StaticResource labelStyle}" Content="Id:" Grid.Row="0" Grid.Column="0"/>
-            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Id}" Grid.Row="0" Grid.Column="1"/>
+            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Id}" Grid.Row="0" Grid.Column="1" IsReadOnly="True"/>
 
             <!-- Label and TextBox for Name -->
             <Label Style="{StaticResource labelStyle}" Content="Name:" Grid.Row="1" Grid.Column="0"/>
@@ -116,11 +116,11 @@
                 <StackPanel Orientation="Vertical">
                     <!-- Label and TextBox for Call In Progress Id -->
                     <Label Style="{StaticResource labelStyle}" Content="Id:"/>
-                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.Id}"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.Id}" IsReadOnly="True"/>
 
                     <!-- Label and TextBox for Call In Progress CallId -->
                     <Label Style="{StaticResource labelStyle}" Content="CallId:"/>
-                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.CallId}"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.CallId}" IsReadOnly="True"/>
 
                     <!-- Label and ComboBox for Call In Progress TypeOfCall -->
                     <Label Style="{StaticResource labelStyle}" Content="TypeOfCall:"/>
@@ -128,27 +128,27 @@
 
                     <!-- Label and TextBox for Call In Progress Description -->
                     <Label Style="{StaticResource labelStyle}" Content="Description:"/>
-                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.Description}"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.Description}" IsReadOnly="True"/>
 
                     <!-- Label and TextBox for Call In Progress CallAddress -->
                     <Label Style="{StaticResource labelStyle}" Content="CallAddress:"/>
-                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.CallAddress}"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.CallAddress}" IsReadOnly="True"/>
 
                     <!-- Label and DatePicker for Call In Progress OpeningTime -->
                     <Label Style="{StaticResource labelStyle}" Content="OpeningTime:"/>
-                    <DatePicker Style="{StaticResource datePickerStyle}" SelectedDate="{Binding CurrentVolunteer.CallInProgress.OpeningTime}"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.OpeningTime}" />
 
                     <!-- Label and TextBox for Call In Progress MaxTime -->
                     <Label Style="{StaticResource labelStyle}" Content="MaxTime:"/>
-                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.MaxTime}"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.MaxTime}" IsReadOnly="True"/>
 
                     <!-- Label and DatePicker for Call In Progress CallEntryTime -->
                     <Label Style="{StaticResource labelStyle}" Content="CallEntryTime:"/>
-                    <DatePicker Style="{StaticResource datePickerStyle}" SelectedDate="{Binding CurrentVolunteer.CallInProgress.CallEntryTime}"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.CallEntryTime}"/>
 
                     <!-- Label and TextBox for Call In Progress CallDistance -->
                     <Label Style="{StaticResource labelStyle}" Content="CallDistance:"/>
-                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.CallDistance}"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.CallDistance}" IsReadOnly="True"/>
 
                     <!-- Label and ComboBox for Call In Progress CallStatus -->
                     <Label Style="{StaticResource labelStyle}" Content="CallStatus:"/>

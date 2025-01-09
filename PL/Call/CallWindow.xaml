@@ -90,7 +90,7 @@
             <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource StatusCollectionKey}}" Grid.Row="7" Grid.Column="1"/>
 
             <Label Style="{StaticResource labelStyle}" Content="Opening Time:" Grid.Row="8" Grid.Column="0" />
-            <DatePicker Style="{StaticResource datePickerStyle}" SelectedDate="{Binding CurrentCall.OpeningTime}"  Grid.Row="8" Grid.Column="1"/>
+            <TextBox Style="{StaticResource textBoxStyle }" Text="{Binding CurrentCall.OpeningTime}"  Grid.Row="8" Grid.Column="1" IsReadOnly="True"/>
 
             <Label Style="{StaticResource labelStyle}" Content="Max Time:" Grid.Row="9" Grid.Column="0"/>
             <DatePicker Style="{StaticResource datePickerStyle}" SelectedDate="{Binding CurrentCall.MaxTime}"  Grid.Row="9" Grid.Column="1"/>
