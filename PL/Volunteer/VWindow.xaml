@@ -6,7 +6,82 @@
         xmlns:local="clr-namespace:PL.Volunteer"
         mc:Ignorable="d"
         Title="VWindow" Height="450" Width="800">
-    <Grid>
-        
-    </Grid>
+    <Window.Resources>
+        <Style TargetType="TextBox">
+            <Setter Property="BorderBrush" Value="Black"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+    </Window.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Visible" HorizontalScrollBarVisibility="Visible">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Label Content="Id:" Grid.Row="0" Grid.Column="0"/>
+            <TextBox Text="{Binding CurrentVolunteer.Id}" Grid.Row="0" Grid.Column="1" Width="200"/>
+
+            <Label Content="Full Name:" Grid.Row="2" Grid.Column="0"/>
+            <TextBox Text="{Binding CurrentVolunteer.FullName}" Grid.Row="2" Grid.Column="1" Width="200"/>
+
+            <Label Content="Phone Number:" Grid.Row="4" Grid.Column="0"/>
+            <TextBox Text="{Binding CurrentVolunteer.PhoneNumber}" Grid.Row="4" Grid.Column="1" Width="200"/>
+
+            <Label Content="Email:" Grid.Row="6" Grid.Column="0"/>
+            <TextBox Text="{Binding CurrentVolunteer.Email}" Grid.Row="6" Grid.Column="1" Width="200"/>
+
+            <Label Content="Password:" Grid.Row="8" Grid.Column="0"/>
+            <TextBox Text="{Binding CurrentVolunteer.Password}" Grid.Row="8" Grid.Column="1" Width="200"/>
+
+            <Label Content="Address:" Grid.Row="10" Grid.Column="0"/>
+            <TextBox Text="{Binding CurrentVolunteer.Address}" Grid.Row="10" Grid.Column="1" Width="200"/>
+
+            <Label Content="Role:" Grid.Row="12" Grid.Column="0"/>
+            <ComboBox ItemsSource="{Binding Source={StaticResource RolesCollectionKey}}" Grid.Row="12" Grid.Column="1" Width="200" />
+
+            <Label Content="Activness Status:" Grid.Row="14" Grid.Column="0"/>
+            <CheckBox IsChecked="{Binding CurrentVolunteer.IsActive}" Grid.Row="14" Grid.Column="1" HorizontalAlignment="Center"/>
+
+            <Label Content="Maximum Call Distance:" Grid.Row="16" Grid.Column="0"/>
+            <TextBox Text="{Binding CurrentVolunteer.MaxDistance}" Grid.Row="16" Grid.Column="1" Width="200"/>
+
+            <Label Content="Type of Distance:" Grid.Row="18" Grid.Column="0"/>
+            <ComboBox ItemsSource="{Binding Source={StaticResource DistanceCollectionKey}}" Grid.Row="18" Grid.Column="1" Width="200" />
+
+            <Label Content="Treated Calls Count:" Grid.Row="20" Grid.Column="0"/>
+            <TextBox Text="{Binding CurrentVolunteer.TreatedCallCount}" Grid.Row="20" Grid.Column="1" Width="200"/>
+
+            <Label Content="Canceled Calls Count:" Grid.Row="22" Grid.Column="0"/>
+            <TextBox Text="{Binding CurrentVolunteer.CanceledCallCount}" Grid.Row="22" Grid.Column="1" Width="200"/>
+
+            <Label Content="Expired Calls Count:" Grid.Row="24" Grid.Column="0"/>
+            <TextBox Text="{Binding CurrentVolunteer.ExpiredCallCount}" Grid.Row="24" Grid.Column="1" Width="200"/>
+        </Grid>
+    </ScrollViewer>
 </Window>

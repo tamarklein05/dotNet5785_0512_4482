@@ -19,9 +19,18 @@ namespace PL.Volunteer
     /// </summary>
     public partial class VWindow : Window
     {
+        static readonly BlApi.IBl s_bl = BlApi.Factory.Get();
         public VWindow()
         {
             InitializeComponent();
         }
+        public BO.Volunteer? CurrentVolunteer
+        {
+            get { return (BO.Volunteer?)GetValue(CurrentVolunteerProperty); }
+            set { SetValue(CurrentVolunteerProperty, value); }
+        }
+
+        public static readonly DependencyProperty CurrentVolunteerProperty =
+            DependencyProperty.Register("CurrentVolunteer", typeof(BO.Volunteer), typeof(VolunteerWindow), new PropertyMetadata(null));
     }
 }
