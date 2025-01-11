@@ -75,7 +75,7 @@
             <ComboBox ItemsSource="{Binding Source={StaticResource DistanceCollectionKey}}" Grid.Row="18" Grid.Column="1" Width="200" HorizontalAlignment="Left" />
 
             <Label Content="Treated Calls Count:" Grid.Row="20" Grid.Column="0"/>
-            <TextBox Text="{Binding CurrentVolunteer.TreatedCallCount}" Grid.Row="20" Grid.Column="1" Width="200" HorizontalAlignment="Left"/>
+            <TextBox Text="{Binding CurrentVolunteer.TreatedCallCount}" Grid.Row="20" Width="200" HorizontalAlignment="Left" Margin="136,0,0,13" Grid.RowSpan="2" Grid.ColumnSpan="2"/>
 
             <Label Content="Canceled Calls Count:" Grid.Row="21" Grid.Column="0" Margin="-5,13,5,-2" Grid.RowSpan="2"/>
             <TextBox Text="{Binding CurrentVolunteer.CanceledCallCount}" Grid.Row="22" Grid.Column="1" Width="200" HorizontalAlignment="Left"/>
@@ -126,7 +126,7 @@
                 <!-- Label and ComboBox for Call In Progress CallStatus -->
                 <ComboBox ItemsSource="{Binding Source={StaticResource CallsCollectionKey}}" SelectedItem="{Binding CurrentVolunteer.CallInProgress.CallStatus}" HorizontalAlignment="Right" Width="105"/>
             </StackPanel>
-            <Button Content="Cancel" Click="btnCancel_Click" Width="100" HorizontalAlignment="Right" Margin="0,51,-39,-50" Grid.Row="22" Grid.Column="1"/>
+            <Button Content="Cancel" Click="btnCancel_Click" Width="100" HorizontalAlignment="Right" Margin="0,51,-20,-50" Grid.Row="22" Grid.Column="1"/>
             <Button Content="End Treatment" Click="btnEnd_Click" Width="100" RenderTransformOrigin="0.5,0.5" HorizontalAlignment="Right" Grid.Column="1" Margin="0,51,99,-50" Grid.Row="22" />
             <Button Content="Calls List" Click="btnCancel_Click" Width="100" HorizontalAlignment="Right" Grid.Column="1" Margin="0,143,149,-142" Grid.Row="22"/>
             <Button Content="Calls History" Click="btnEnd_Click" Width="100" RenderTransformOrigin="0.5,0.5" HorizontalAlignment="Right" Margin="0,143,388,-144" Grid.Row="22" Grid.Column="1" />

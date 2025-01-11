@@ -226,7 +226,7 @@ internal static class CallManager
     /// <returns>The air distance between the two addresses.</returns>
     /// <exception cref="ArgumentException">Thrown when addresses are null or empty.</exception>
     /// <exception cref="Exception">Thrown when an error occurs while calculating the air distance.</exception>
-    private static double CalculateAirDistance(string address1, string address2)
+    internal static double CalculateAirDistance(string address1, string address2)
     {
         if (string.IsNullOrWhiteSpace(address1) || string.IsNullOrWhiteSpace(address2))
         {

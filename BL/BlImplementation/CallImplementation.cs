@@ -345,39 +345,7 @@ internal class CallImplementation : BlApi.ICall
     /// <returns>A collection of open calls.</returns>
     public IEnumerable<BO.OpenCallInList> GetOpenCalls(int volunteerId, BO.TypeOfCall? filterByProperty, BO.OpenCallInListProperties? sortByproperty)
     {
-        var volunteer = _dal.Volunteer.Read(volunteerId);
-        var openCalls = _dal.Call.ReadAll()
-            .Where(call => CallManager.GetCallStatus(call) == BO.CallStatus.Open || CallManager.GetCallStatus(call) == BO.CallStatus.OpenInRisk)
-            .Select(call => new BO.OpenCallInList
-            {
-                Id = call.Id,
-                TypeOfCall = (BO.TypeOfCall)call.TypeOfCall,
-                Description = call.Description,
-                CallAdress = call.Adress,
-                OpeningTime = call.OpeningTime,
-                MaxTime = call.MaxTime,
-                CallDistance = CallManager.GetDistanceType((BO.TypeOfDistance)volunteer.TypeOfDistance, volunteer.Address, call.Adress)
-            });
 
-        if (filterByProperty.HasValue)
-        {
-            openCalls = openCalls.Where(call => call.TypeOfCall == filterByProperty.Value);
-        }
-
-        if (sortByproperty.HasValue)
-        {
-            openCalls = openCalls.OrderBy(call =>
-            {
-                var property = typeof(BO.OpenCallInList).GetProperty(sortByproperty.Value.ToString());
-                return property?.GetValue(call);
-            });
-        }
-        else
-        {
-            openCalls = openCalls.OrderBy(call => call.Id);
-        }
-
-        return openCalls;
     }
 
     /// <summary>

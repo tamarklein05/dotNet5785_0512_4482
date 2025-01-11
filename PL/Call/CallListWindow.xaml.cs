@@ -34,7 +34,7 @@ namespace PL.Admin
         }
 
         public static readonly DependencyProperty CallListProperty =
-            DependencyProperty.Register("VolunteersList", typeof(IEnumerable<BO.VolunteerInList>), typeof(CallListWindow), new PropertyMetadata(null));
+            DependencyProperty.Register("CallsList", typeof(IEnumerable<BO.CallInList>), typeof(CallListWindow), new PropertyMetadata(null));
         public BO.CallInList? SelectedCall { get; set; }
         public BO.TypeOfCall Call { get; set; } = BO.TypeOfCall.None;
 
