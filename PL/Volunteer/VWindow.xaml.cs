@@ -32,5 +32,15 @@ namespace PL.Volunteer
 
         public static readonly DependencyProperty CurrentVolunteerProperty =
             DependencyProperty.Register("CurrentVolunteer", typeof(BO.Volunteer), typeof(VolunteerWindow), new PropertyMetadata(null));
+
+        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void btnEnd_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }

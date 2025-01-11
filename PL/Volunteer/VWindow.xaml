@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PL.Volunteer"
         mc:Ignorable="d"
-        Title="VWindow" Height="450" Width="800">
+        Title="VWindow" Height="748" Width="849">
     <Window.Resources>
         <Style TargetType="TextBox">
             <Setter Property="BorderBrush" Value="Black"/>
@@ -13,7 +13,7 @@
         </Style>
     </Window.Resources>
     <ScrollViewer VerticalScrollBarVisibility="Visible" HorizontalScrollBarVisibility="Disabled">
-        <Grid>
+        <Grid Height="535" Width="777">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="10"/>
@@ -77,54 +77,59 @@
             <Label Content="Treated Calls Count:" Grid.Row="20" Grid.Column="0"/>
             <TextBox Text="{Binding CurrentVolunteer.TreatedCallCount}" Grid.Row="20" Grid.Column="1" Width="200" HorizontalAlignment="Left"/>
 
-            <Label Content="Canceled Calls Count:" Grid.Row="22" Grid.Column="0"/>
+            <Label Content="Canceled Calls Count:" Grid.Row="21" Grid.Column="0" Margin="-5,13,5,-2" Grid.RowSpan="2"/>
             <TextBox Text="{Binding CurrentVolunteer.CanceledCallCount}" Grid.Row="22" Grid.Column="1" Width="200" HorizontalAlignment="Left"/>
 
-            <Label Content="Expired Calls Count:" Grid.Row="24" Grid.Column="0"/>
-            <TextBox Text="{Binding CurrentVolunteer.ExpiredCallCount}" Grid.Row="24" Grid.Column="1" Width="200" HorizontalAlignment="Left"/>
+            <Label Content="Expired Calls Count:" Grid.Row="22" Grid.Column="0" Margin="0,47,0,-46"/>
+            <TextBox Text="{Binding CurrentVolunteer.ExpiredCallCount}" Grid.Row="22" Width="200" HorizontalAlignment="Left" Grid.ColumnSpan="2" Margin="136,51,0,-51"/>
 
             <!-- Label and Border for Call In Progress -->
-            <Label Content="Call In Progress:" Grid.Row="0" Grid.Column="2" VerticalAlignment="Top" HorizontalAlignment="Center"/>
-            <StackPanel Orientation="Vertical" RenderTransformOrigin="0.5,0.5" Margin="0,0,6,0" Grid.Row="1" Grid.Column="2" Grid.RowSpan="25">
+            <Label Content="Call In Progress:" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left" Margin="520,-10,0,10" Width="120"/>
+            <StackPanel Orientation="Vertical" RenderTransformOrigin="0.5,0.5" Margin="525,13,6,0" Grid.Column="1" Grid.RowSpan="23" HorizontalAlignment="Center">
                 <!-- Label and TextBox for Call In Progress Id -->
-                <Label Content="Id:" HorizontalAlignment="Right"/>
-                <TextBox Text="{Binding CurrentVolunteer.CallInProgress.Id}" Width="106" IsReadOnly="True"/>
+                <!-- Label and TextBox for Call In Progress Id -->
+                <Label Content="Id:"/>
+                <TextBox Text="{Binding CurrentVolunteer.CallInProgress.Id}" Width="106" IsReadOnly="True" HorizontalAlignment="Right" />
+                <Label Content="CallId:"/>
                 <!-- Label and TextBox for Call In Progress CallId -->
-                <Label Content="CallId:" HorizontalAlignment="Right"/>
                 <TextBox Text="{Binding CurrentVolunteer.CallInProgress.CallId}" IsReadOnly="True" HorizontalAlignment="Right" Width="105"/>
+                <Label Content="TypeOfCall:"/>
 
                 <!-- Label and ComboBox for Call In Progress TypeOfCall -->
-                <Label Content="TypeOfCall:" HorizontalAlignment="Right"/>
                 <ComboBox ItemsSource="{Binding Source={StaticResource CallsCollectionKey}}" SelectedItem="{Binding CurrentVolunteer.CallInProgress.TypeOfCall}" HorizontalAlignment="Right" Width="105"/>
+                <Label Content="Description:"/>
 
                 <!-- Label and TextBox for Call In Progress Description -->
-                <Label Content="Description:" HorizontalAlignment="Right"/>
                 <TextBox Text="{Binding CurrentVolunteer.CallInProgress.Description}" IsReadOnly="True" HorizontalAlignment="Right" Width="105"/>
+                <Label Content="CallAddress:"/>
 
                 <!-- Label and TextBox for Call In Progress CallAddress -->
-                <Label Content="CallAddress:" HorizontalAlignment="Right"/>
                 <TextBox Text="{Binding CurrentVolunteer.CallInProgress.CallAddress}" IsReadOnly="True" HorizontalAlignment="Right" Width="105"/>
+                <Label Content="OpeningTime:"/>
 
                 <!-- Label and DatePicker for Call In Progress OpeningTime -->
-                <Label Content="OpeningTime:" HorizontalAlignment="Right"/>
                 <TextBox Text="{Binding CurrentVolunteer.CallInProgress.OpeningTime}" HorizontalAlignment="Right" Width="105"/>
+                <Label Content="MaxTime:"/>
 
                 <!-- Label and TextBox for Call In Progress MaxTime -->
-                <Label Content="MaxTime:" HorizontalAlignment="Right"/>
                 <TextBox Text="{Binding CurrentVolunteer.CallInProgress.MaxTime}" IsReadOnly="True" HorizontalAlignment="Right" Width="105"/>
+                <Label Content="CallEntryTime:"/>
 
                 <!-- Label and DatePicker for Call In Progress CallEntryTime -->
-                <Label Content="CallEntryTime:" HorizontalAlignment="Right"/>
                 <TextBox Text="{Binding CurrentVolunteer.CallInProgress.CallEntryTime}" HorizontalAlignment="Right" Width="105"/>
+                <Label Content="CallDistance:"/>
 
                 <!-- Label and TextBox for Call In Progress CallDistance -->
-                <Label Content="CallDistance:" HorizontalAlignment="Right"/>
                 <TextBox Text="{Binding CurrentVolunteer.CallInProgress.CallDistance}" IsReadOnly="True" HorizontalAlignment="Right" Width="105"/>
+                <Label Content="CallStatus:"/>
 
                 <!-- Label and ComboBox for Call In Progress CallStatus -->
-                <Label Content="CallStatus:" HorizontalAlignment="Right"/>
                 <ComboBox ItemsSource="{Binding Source={StaticResource CallsCollectionKey}}" SelectedItem="{Binding CurrentVolunteer.CallInProgress.CallStatus}" HorizontalAlignment="Right" Width="105"/>
             </StackPanel>
+            <Button Content="Cancel" Click="btnCancel_Click" Width="100" HorizontalAlignment="Right" Margin="0,51,-39,-50" Grid.Row="22" Grid.Column="1"/>
+            <Button Content="End Treatment" Click="btnEnd_Click" Width="100" RenderTransformOrigin="0.5,0.5" HorizontalAlignment="Right" Grid.Column="1" Margin="0,51,99,-50" Grid.Row="22" />
+            <Button Content="Calls List" Click="btnCancel_Click" Width="100" HorizontalAlignment="Right" Grid.Column="1" Margin="0,143,149,-142" Grid.Row="22"/>
+            <Button Content="Calls History" Click="btnEnd_Click" Width="100" RenderTransformOrigin="0.5,0.5" HorizontalAlignment="Right" Margin="0,143,388,-144" Grid.Row="22" Grid.Column="1" />
         </Grid>
     </ScrollViewer>
 </Window>
