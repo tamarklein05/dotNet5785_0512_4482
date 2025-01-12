@@ -6,6 +6,12 @@
         xmlns:local="clr-namespace:PL.Volunteer"
         mc:Ignorable="d"
         Title="CallsHistory" Height="450" Width="800">
+    <Window.Resources>
+        <Style x:Key="SteelBlueHeaderStyle" TargetType="DataGridColumnHeader">
+            <Setter Property="Foreground" Value="SteelBlue"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+    </Window.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <!-- Row for the header or any top content -->
@@ -31,8 +37,8 @@
              SelectedItem="{Binding SelectedCall}" IsReadOnly ="True" AutoGenerateColumns="False"
              EnableRowVirtualization="True" RowDetailsVisibilityMode="VisibleWhenSelected"  Grid.RowSpan="2" >
                 <DataGrid.Columns>
-                    <DataGridTextColumn Binding="{Binding CallId}" Header="Call Id" Width="Auto"/>
-                    <DataGridTemplateColumn Header="Type Of Call" Width="Auto">
+                    <DataGridTextColumn Binding="{Binding CallId}" Header="Call Id" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
+                    <DataGridTemplateColumn Header="Type Of Call" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding TypeOfCall}" 
@@ -40,8 +46,8 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
-                    <DataGridTextColumn Binding="{Binding TerminationStatus}" Header="Termination Status" Width="Auto"/>
-                    <DataGridTextColumn Binding="{Binding CallAddress}" Header="Call Address" Width="Auto"/>
+                    <DataGridTextColumn Binding="{Binding TerminationStatus}" Header="Termination Status" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
+                    <DataGridTextColumn Binding="{Binding CallAddress}" Header="Call Address" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
                     <DataGridTemplateColumn Header=" Opening Time">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>

@@ -8,9 +8,10 @@
         Title="VWindow" Height="748" Width="849">
     <Window.Resources>
         <Style TargetType="TextBox">
-            <Setter Property="BorderBrush" Value="Black"/>
+            <Setter Property="BorderBrush" Value="SteelBlue"/>
             <Setter Property="BorderThickness" Value="1"/>
         </Style>
+        
     </Window.Resources>
     <ScrollViewer VerticalScrollBarVisibility="Visible" HorizontalScrollBarVisibility="Disabled">
         <Grid Height="535" Width="777">
@@ -126,10 +127,10 @@
                 <!-- Label and ComboBox for Call In Progress CallStatus -->
                 <ComboBox ItemsSource="{Binding Source={StaticResource CallsCollectionKey}}" SelectedItem="{Binding CurrentVolunteer.CallInProgress.CallStatus}" HorizontalAlignment="Right" Width="105"/>
             </StackPanel>
-            <Button Content="Cancel" Click="btnCancel_Click" Width="100" HorizontalAlignment="Right" Margin="0,51,-20,-50" Grid.Row="22" Grid.Column="1"/>
-            <Button Content="End Treatment" Click="btnEnd_Click" Width="100" RenderTransformOrigin="0.5,0.5" HorizontalAlignment="Right" Grid.Column="1" Margin="0,51,99,-50" Grid.Row="22" />
-            <Button Content="Calls List" Click="btnCancel_Click" Width="100" HorizontalAlignment="Right" Grid.Column="1" Margin="0,143,149,-142" Grid.Row="22"/>
-            <Button Content="Calls History" Click="btnEnd_Click" Width="100" RenderTransformOrigin="0.5,0.5" HorizontalAlignment="Right" Margin="0,143,388,-144" Grid.Row="22" Grid.Column="1" />
+            <Button Content="Cancel" Click="btnCancel_Click" Width="100" HorizontalAlignment="Right" Margin="0,51,-20,-50" Grid.Row="22" Grid.Column="1" Foreground="SteelBlue"  FontFamily="Segoe UI" BorderBrush="SteelBlue" Background="LightSteelBlue"/>
+            <Button Content="End Treatment" Click="btnEnd_Click" Width="100" RenderTransformOrigin="0.5,0.5" HorizontalAlignment="Right" Grid.Column="1" Margin="0,51,99,-50" Grid.Row="22" Foreground="SteelBlue"  FontFamily="Segoe UI" BorderBrush="SteelBlue" Background="LightSteelBlue"/>
+            <Button Content="Calls List" Click="btnCancel_Click" Width="100" HorizontalAlignment="Right" Grid.Column="1" Margin="0,143,149,-142" Grid.Row="22" Foreground="SteelBlue"  FontFamily="Segoe UI" BorderBrush="SteelBlue" Background="LightSteelBlue"/>
+            <Button Content="Calls History" Click="btnEnd_Click" Width="100" RenderTransformOrigin="0.5,0.5" HorizontalAlignment="Right" Margin="0,143,388,-144" Grid.Row="22" Grid.Column="1" Foreground="SteelBlue"  FontFamily="Segoe UI" BorderBrush="SteelBlue" Background="LightSteelBlue"/>
         </Grid>
     </ScrollViewer>
 </Window>

@@ -7,6 +7,12 @@
         mc:Ignorable="d"
         Title="CallChoiceWindow" Height="450" Width="800"
         DataContext="{Binding RelativeSource={RelativeSource Mode=Self}}">
+    <Window.Resources>
+        <Style x:Key="SteelBlueHeaderStyle" TargetType="DataGridColumnHeader">
+            <Setter Property="Foreground" Value="SteelBlue"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+    </Window.Resources>
     <Grid Margin="0,0,0,12">
         <Grid.RowDefinitions>
             <!-- Row for the header or any top content -->
@@ -22,33 +28,33 @@
             <!-- Column for the ComboBox -->
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        <Label Content="Enter Address:" HorizontalAlignment="Left" Grid.Column="1" VerticalAlignment="Top" FontFamily="Calibri" FontSize="16" Margin="102,15,0,0" Grid.RowSpan="2"/>
+        <Label Content="Enter Address:" HorizontalAlignment="Left" Grid.Column="1" VerticalAlignment="Top" FontFamily="Calibri" FontSize="16" Margin="102,15,0,0" Grid.RowSpan="2" />
         <TextBox
-             Text="{Binding SelectedAddress, Mode=TwoWay}" TextChanged="AddressChanged" Margin="212,0,20,383" BorderBrush="Black" BorderThickness="1" Grid.Column="1" Grid.RowSpan="2" Height="21" VerticalAlignment="Bottom"/>
+             Text="{Binding SelectedAddress, Mode=TwoWay}" TextChanged="AddressChanged" Margin="212,0,20,383" BorderBrush="SteelBlue" BorderThickness="1" Grid.Column="1" Grid.RowSpan="2" Height="21" VerticalAlignment="Bottom"/>
         <DataGrid ItemsSource="{Binding Path=OpenCallsList}" SelectedItem="{Binding SelectedCall}" 
                   IsReadOnly="True" AutoGenerateColumns="False"
                   EnableRowVirtualization="True" RowDetailsVisibilityMode="VisibleWhenSelected" 
                   Grid.RowSpan="2" Margin="0,32,310,0" Grid.ColumnSpan="2">
             <DataGrid.Columns>
-                <DataGridTextColumn Binding="{Binding CallId}" Header="Call Id" Width="Auto"/>
-                <DataGridTextColumn Binding="{Binding TypeOfCall}" Header="Call Type" Width="Auto"/>
-                <DataGridTextColumn Binding="{Binding CallAddress}" Header="Call Address" Width="Auto"/>
-                <DataGridTextColumn Binding="{Binding CallDistance}" Header="Call Distance" Width="Auto"/>
-                <DataGridTemplateColumn Header="Opening Time">
+                <DataGridTextColumn Binding="{Binding CallId}" Header="Call Id" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
+                <DataGridTextColumn Binding="{Binding TypeOfCall}" Header="Call Type" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
+                <DataGridTextColumn Binding="{Binding CallAddress}" Header="Call Address" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
+                <DataGridTextColumn Binding="{Binding CallDistance}" Header="Call Distance" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
+                <DataGridTemplateColumn Header="Opening Time"  HeaderStyle="{StaticResource SteelBlueHeaderStyle}" >
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <DatePicker SelectedDate="{Binding OpeningTime}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
-                <DataGridTemplateColumn Header="Maximum Time">
+                <DataGridTemplateColumn Header="Maximum Time" HeaderStyle="{StaticResource SteelBlueHeaderStyle}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <DatePicker SelectedDate="{Binding MaxTime}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
-                <DataGridTemplateColumn Header="Actions" Width="Auto">
+                <DataGridTemplateColumn Header="Actions" Width="Auto"  HeaderStyle="{StaticResource SteelBlueHeaderStyle}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Button Content="Choose" Click="ChooseButton_Click" DataContext="{Binding}" />
