@@ -825,7 +825,8 @@ internal class Program
                 throw new BlFormatException("Invalid input");
             sort = (OpenCallInListProperties)sortField;
         }
-        IEnumerable<OpenCallInList> openCalls = s_bl.Call.GetOpenCalls(volunteerId, filterChoice, sort);
+        string Address = s_bl.Volunteer.Read(volunteerId).Address;
+        IEnumerable <OpenCallInList> openCalls = s_bl.Call.GetOpenCalls(volunteerId,Address, filterChoice, sort);
         foreach (var call in openCalls)
         {
             Console.WriteLine(call);

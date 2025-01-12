@@ -21,11 +21,20 @@ namespace PL.Call
     /// </summary>
     public partial class CallChoiceWindow : Window
     {
+
         static readonly BlApi.IBl s_bl = BlApi.Factory.Get();
+
+
         public CallChoiceWindow()
         {
             InitializeComponent();
+            Loaded += Window_Loaded;
+            Unloaded += Window_Closed;
         }
+
+        public BO.OpenCallInList? SelectedCall { get; set; }
+
+        public BO.Volunteer Volunteer{ get; set; }
         public IEnumerable<BO.OpenCallInList> OpenCallsList
         {
             get { return (IEnumerable<BO.OpenCallInList>)GetValue(OpenCallListProperty); }
@@ -55,12 +64,19 @@ namespace PL.Call
         /// </summary>
         private void DisplayCalls()
         {
-            OpenCallsList = (SelectedAdress == null) ?
-                s_bl?.Call.ReadAll(null,null,null)! : s_bl.Call.;
+            OpenCallsList =  s_bl.Call.GetOpenCalls(Volunteer.Id, Volunteer.Address,null, null);
         }
         private void AddressChanged(object sender, TextChangedEventArgs e)
         {
-
+            OpenCallsList = s_bl.Call.GetOpenCalls(Volunteer.Id, SelectedAdress, null, null);
         }
+        private void ChooseButton_Click(object sender, RoutedEventArgs e)
+        {
+            s_bl.Call.AssignCall(Volunteer.Id, SelectedCall.Id);
+        }
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+            => s_bl.Call.AddObserver(ViewChangesToList);
+        private void Window_Closed(object sender, EventArgs e)
+            => s_bl.Call.RemoveObserver(ViewChangesToList);
     }
 }

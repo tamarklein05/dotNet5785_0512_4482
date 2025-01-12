@@ -140,7 +140,9 @@ public enum OpenCallInListProperties
     CallAdress,
     OpeningTime,
     MaxTime,
-    CallDistance
+    CallDistance,
+    Description
+
 };
 /// <summary>
 /// Represents the main menu options.

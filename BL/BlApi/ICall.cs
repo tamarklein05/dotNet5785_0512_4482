@@ -62,7 +62,7 @@ public interface ICall : IObservable
     /// <param name="filterByProperty">Property to filter by.</param>
     /// <param name="sortByproperty">Property to sort by.</param>
     /// <returns>A collection of open calls.</returns>
-    IEnumerable<BO.OpenCallInList> GetOpenCalls(int volunteerId, TypeOfCall? filterByProperty, BO.OpenCallInListProperties? sortByproperty);
+    IEnumerable<BO.OpenCallInList> GetOpenCalls(int volunteerId,string Address, TypeOfCall? filterByProperty, BO.OpenCallInListProperties? sortByproperty);
 
     /// <summary>
     /// Updates a call as completed.

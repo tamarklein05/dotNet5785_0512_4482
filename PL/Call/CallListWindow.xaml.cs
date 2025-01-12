@@ -26,6 +26,8 @@ namespace PL.Admin
         public CallListWindow()
         {
             InitializeComponent();
+            Loaded += Window_Loaded;
+            Unloaded += Window_Closed;
         }
         public IEnumerable<BO.CallInList> CallsList
         {

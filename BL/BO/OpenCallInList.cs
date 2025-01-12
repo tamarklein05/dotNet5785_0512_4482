@@ -21,7 +21,7 @@ public class OpenCallInList
     /// <summary>
     /// Gets the address where the call is located.
     /// </summary>
-    public string CallAdress { get; init; }
+    public string CallAddress { get; init; }
 
     /// <summary>
     /// Gets the time when the call was opened.

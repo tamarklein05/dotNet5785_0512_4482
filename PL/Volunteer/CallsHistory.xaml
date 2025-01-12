@@ -22,15 +22,24 @@
                 <!-- Column for the ComboBox -->
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <Label Content="Enter Address:" HorizontalAlignment="Center" Margin="26,10,0,0" Grid.Row="1" Grid.Column="0" VerticalAlignment="Top" FontFamily="Calibri" FontSize="16"/>
-            <TextBox HorizontalAlignment="Stretch" Grid.Row="1" Grid.Column="1" VerticalAlignment="Stretch"
-             Text="{}" TextChanged="AddressChanged"/>
+            <Label Content="Choose Call Type:" HorizontalAlignment="Center" Margin="26,10,0,0" Grid.Row="1" Grid.Column="0" VerticalAlignment="Top" FontFamily="Calibri" FontSize="16"/>
+            <ComboBox HorizontalAlignment="Stretch" 
+             Grid.Row="1"  Grid.Column="1" VerticalAlignment="Stretch"
+             ItemsSource="{Binding Source={StaticResource CallsCollectionKey}}"
+             SelectedValue="{Binding Path=Call, Mode=TwoWay}" SelectionChanged="ComboBox_TypeOfCallSelection" />
             <DataGrid ItemsSource="{Binding Path=ClosedCallsList}" 
              SelectedItem="{Binding SelectedCall}" IsReadOnly ="True" AutoGenerateColumns="False"
-             EnableRowVirtualization="True" RowDetailsVisibilityMode="VisibleWhenSelected"  Grid.RowSpan="2" MouseDoubleClick="CallsList_MouseDoubleClick">
+             EnableRowVirtualization="True" RowDetailsVisibilityMode="VisibleWhenSelected"  Grid.RowSpan="2" >
                 <DataGrid.Columns>
                     <DataGridTextColumn Binding="{Binding CallId}" Header="Call Id" Width="Auto"/>
-                    <DataGridTextColumn Binding="{Binding TypeOfCall}" Header="Call Type" Width="Auto"/>
+                    <DataGridTemplateColumn Header="Type Of Call" Width="Auto">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding TypeOfCall}" 
+                       Background="{Binding Path=TypeOfCall, Converter={StaticResource ConvertCallTypeToColorKey}}" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
                     <DataGridTextColumn Binding="{Binding TerminationStatus}" Header="Termination Status" Width="Auto"/>
                     <DataGridTextColumn Binding="{Binding CallAddress}" Header="Call Address" Width="Auto"/>
                     <DataGridTemplateColumn Header=" Opening Time">
