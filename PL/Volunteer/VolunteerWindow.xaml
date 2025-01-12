@@ -12,23 +12,31 @@
             <Setter Property="BorderBrush" Value="Black" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="FontSize" Value="12" />
-            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="Margin" Value="3" />
             <Setter Property="Width" Value="120" />
             <Setter Property="Height" Value="25" />
+            <Setter Property="Background" Value="LightSteelBlue" />
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="BorderBrush" Value="SteelBlue" />
         </Style>
         <Style x:Key="labelStyle" TargetType="Label">
             <Setter Property="FontSize" Value="12" />
-            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="Margin" Value="2" />
+            <Setter Property="Foreground" Value="SteelBlue" />
+            <Setter Property="FontFamily" Value="Segoe UI" />
         </Style>
         <Style x:Key="textBoxStyle" TargetType="TextBox"
             BasedOn="{StaticResource commonStyle}">
         </Style>
         <Style x:Key="comboBoxStyle" TargetType="ComboBox"
             BasedOn="{StaticResource commonStyle}">
+            <Setter Property="Background" Value="LightSteelBlue" />
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="BorderBrush" Value="SteelBlue" />
         </Style>
         <Style x:Key="checkBoxStyle" TargetType="CheckBox"
             BasedOn="{StaticResource commonStyle}">
@@ -113,7 +121,7 @@
             <!-- Label and Border for Call In Progress -->
             <Label Style="{StaticResource labelStyle}" Content="Call In Progress:" Grid.Row="10" Grid.Column="0" VerticalAlignment="Top"/>
             <Border Grid.Row="10" Grid.Column="1" BorderBrush="Black" BorderThickness="1" Margin="5">
-                <StackPanel Orientation="Vertical">
+                <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
                     <!-- Label and TextBox for Call In Progress Id -->
                     <Label Style="{StaticResource labelStyle}" Content="Id:"/>
                     <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.Id}" IsReadOnly="True"/>
@@ -155,7 +163,6 @@
                     <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource CallsCollectionKey}}" SelectedItem="{Binding CurrentVolunteer.CallInProgress.CallStatus}"/>
                 </StackPanel>
             </Border>
-
             <!-- Button for Add/Update -->
             <Button Content="{Binding ButtonText}" Click="btnAddUpdate_Click" Grid.Row="11" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,18,0,5" Width="100" HorizontalAlignment="Center"/>
         </Grid>

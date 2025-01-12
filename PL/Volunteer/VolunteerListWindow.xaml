@@ -7,6 +7,12 @@
         mc:Ignorable="d"
         Title="VolunteerListWindow" Height="640" Width="800"
     DataContext="{Binding RelativeSource={RelativeSource Mode=Self}}">
+    <Window.Resources>
+        <Style x:Key="SteelBlueHeaderStyle" TargetType="DataGridColumnHeader">
+            <Setter Property="Foreground" Value="SteelBlue"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+    </Window.Resources>
     <!--External Grid-->
     <Grid>
         <Grid.RowDefinitions>
@@ -43,16 +49,16 @@
         </Grid>
         <DataGrid ItemsSource="{Binding Path=VolunteersList}" 
          SelectedItem="{Binding SelectedVolunteer}" IsReadOnly ="True" AutoGenerateColumns="False"
-                  EnableRowVirtualization="True" RowDetailsVisibilityMode="VisibleWhenSelected"  Grid.RowSpan="2" MouseDoubleClick="lsvVolunteersList_MouseDoubleClick">
+                  EnableRowVirtualization="True" RowDetailsVisibilityMode="VisibleWhenSelected"  Grid.RowSpan="2" MouseDoubleClick="lsvVolunteersList_MouseDoubleClick" SelectionChanged="DataGrid_SelectionChanged">
             <DataGrid.Columns>
                 <!-- Column for Volunteer Id -->
-                <DataGridTextColumn Binding="{Binding Id}" Header="Id" Width="Auto"/>
+                <DataGridTextColumn Binding="{Binding Id}" Header="Id" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
                 <!-- Column for Volunteer Full Name -->
-                <DataGridTextColumn Binding="{Binding FullName}" Header="Name" Width="Auto"/>
+                <DataGridTextColumn Binding="{Binding FullName}" Header="Name" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
                 <!-- Column for Current Call Id -->
-                <DataGridTextColumn Binding="{Binding CurrentCallId}" Header="Current Call Id" Width="Auto"/>
+                <DataGridTextColumn Binding="{Binding CurrentCallId}" Header="Current Call Id" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
                 <!-- Column for Type of Current Call -->
-                <DataGridTemplateColumn Header="Type Of Call" Width="Auto">
+                <DataGridTemplateColumn Header="Type Of Call" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding TypeOfCurrentCall}" 
@@ -61,7 +67,7 @@
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
                 <!-- Column for Is Active status -->
-                <DataGridTemplateColumn Header="Is Active" Width="Auto">
+                <DataGridTemplateColumn Header="Is Active" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <CheckBox IsEnabled="False" IsChecked="{Binding Path=IsActive}" />
@@ -69,13 +75,13 @@
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
                 <!-- Column for Total Treated Calls -->
-                <DataGridTextColumn Binding="{Binding TotalTreatedCalls}" Header="Treated Calls" Width="Auto"/>
+                <DataGridTextColumn Binding="{Binding TotalTreatedCalls}" Header="Treated Calls" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
                 <!-- Column for Total Canceled Calls -->
-                <DataGridTextColumn Binding="{Binding TotalCanceledCalls}" Header="Canceled Calls" Width="Auto"/>
+                <DataGridTextColumn Binding="{Binding TotalCanceledCalls}" Header="Canceled Calls" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
                 <!-- Column for Total Expired Calls -->
-                <DataGridTextColumn Binding="{Binding TotalExpiredCalls}" Header="Expired Calls" Width="Auto"/>
+                <DataGridTextColumn Binding="{Binding TotalExpiredCalls}" Header="Expired Calls" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
                 <!-- Column for Actions (Delete button) -->
-                <DataGridTemplateColumn Header="Actions" Width="Auto">
+                <DataGridTemplateColumn Header="Actions" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Button Content="Delete" Click="DeleteButton_Click" DataContext="{Binding}" />
@@ -88,6 +94,7 @@
                 Grid.Row="2" 
                 HorizontalAlignment="Center" 
                 Height="50" 
-                Width="100" Click="Button_Click"/>
+                Width="100" Click="Button_Click"
+        Foreground="SteelBlue"  FontFamily="Segoe UI" BorderBrush="SteelBlue" Background="LightSteelBlue" />
     </Grid>
 </Window>

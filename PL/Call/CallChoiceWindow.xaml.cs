@@ -64,15 +64,17 @@ namespace PL.Call
         /// </summary>
         private void DisplayCalls()
         {
-            OpenCallsList =  s_bl.Call.GetOpenCalls(Volunteer.Id, Volunteer.Address,null, null);
+            OpenCallsList =  s_bl.Call.GetOpenCalls(Volunteer.Id, null, null);
         }
         private void AddressChanged(object sender, TextChangedEventArgs e)
         {
-            OpenCallsList = s_bl.Call.GetOpenCalls(Volunteer.Id, SelectedAdress, null, null);
+            Volunteer.Address = SelectedAdress;
+            OpenCallsList = s_bl.Call.GetOpenCalls(Volunteer.Id, null, null);
         }
         private void ChooseButton_Click(object sender, RoutedEventArgs e)
         {
             s_bl.Call.AssignCall(Volunteer.Id, SelectedCall.Id);
+            MessageBox.Show($"Call assigned successfully!\nDescription: {SelectedCall.Description}\nAddress: {SelectedCall.CallAddress}", "Call Assigned", MessageBoxButton.OK, MessageBoxImage.Information);
         }
         private void Window_Loaded(object sender, RoutedEventArgs e)
             => s_bl.Call.AddObserver(ViewChangesToList);

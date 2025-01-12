@@ -343,12 +343,12 @@ internal class CallImplementation : BlApi.ICall
     /// <param name="filterByProperty">Property to filter by.</param>
     /// <param name="sortByproperty">Property to sort by.</param>
     /// <returns>A collection of open calls.</returns>
-    public IEnumerable<BO.OpenCallInList> GetOpenCalls(int volunteerId,string Address, BO.TypeOfCall? filterByProperty, BO.OpenCallInListProperties? sortByproperty)
+    public IEnumerable<BO.OpenCallInList> GetOpenCalls(int volunteerId, BO.TypeOfCall? filterByProperty, BO.OpenCallInListProperties? sortByproperty)
     {
         var assignments = _dal.Assignment.ReadAll(a => a.TypeOfEnd == null);
         var calls = from assignment in assignments
                     let call = _dal.Call.Read(assignment.CallId)
-                    let distance = CallManager.CalculateAirDistance(Address, call.Adress)
+                    let distance = CallManager.CalculateAirDistance(_dal.Volunteer.Read(volunteerId).Address, call.Adress)
                     where distance <= _dal.Volunteer.Read(volunteerId)?.MaxDistance
                     select new BO.OpenCallInList()
                     {
@@ -358,7 +358,7 @@ internal class CallImplementation : BlApi.ICall
                         CallAddress = call.Adress,
                         OpeningTime = call.OpeningTime,
                         MaxTime = call.MaxTime,
-                        CallDistance = CallManager.CalculateAirDistance(Address, call.Adress)
+                        CallDistance = CallManager.CalculateAirDistance(_dal.Volunteer.Read(volunteerId).Address, call.Adress)
                     };
         calls = calls.Where(call => filterByProperty == null || call.TypeOfCall == filterByProperty);
         calls = sortByproperty switch
