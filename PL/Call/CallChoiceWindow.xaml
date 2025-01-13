@@ -28,7 +28,7 @@
             <!-- Column for the ComboBox -->
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        <Label Content="Enter Address:" HorizontalAlignment="Left" Grid.Column="1" VerticalAlignment="Top" FontFamily="Calibri" FontSize="16" Margin="102,15,0,0" Grid.RowSpan="2" />
+        <Label Content="Enter Address:" HorizontalAlignment="Left" Grid.Column="1" VerticalAlignment="Top" FontFamily="Calibri" FontSize="16" Margin="102,15,0,0" Grid.RowSpan="2" Foreground="SteelBlue"/>
         <TextBox
              Text="{Binding SelectedAddress, Mode=TwoWay}" TextChanged="AddressChanged" Margin="212,0,20,383" BorderBrush="SteelBlue" BorderThickness="1" Grid.Column="1" Grid.RowSpan="2" Height="21" VerticalAlignment="Bottom"/>
         <DataGrid ItemsSource="{Binding Path=OpenCallsList}" SelectedItem="{Binding SelectedCall}" 
