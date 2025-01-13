@@ -70,6 +70,12 @@
                 <RowDefinition Height="Auto"/>
                 <!-- Row for Call In Progress -->
                 <RowDefinition Height="Auto"/>
+                <!-- Row for Max Distance -->
+                <RowDefinition Height="Auto"/>
+                <!-- Row for Type Of Distance -->
+                <RowDefinition Height="Auto"/>
+                <!-- Row for Call In Progress -->
+                <RowDefinition Height="Auto"/>
                 <!-- Row for Button -->
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
@@ -83,7 +89,7 @@
             <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Id}" Grid.Row="0" Grid.Column="1" IsReadOnly="True"/>
 
             <!-- Label and TextBox for Name -->
-            <Label Style="{StaticResource labelStyle}" Content="Name:" Grid.Row="1" Grid.Column="0"/>
+            <Label Style="{StaticResource labelStyle}" Content="Full Name:" Grid.Row="1" Grid.Column="0"/>
             <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.FullName}" Grid.Row="1" Grid.Column="1"/>
 
             <!-- Label and TextBox for Phone Number -->
@@ -118,9 +124,18 @@
             <Label Style="{StaticResource labelStyle}" Content="Type Of Distance:" Grid.Row="9" Grid.Column="0"/>
             <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource DistanceCollectionKey}}" Grid.Row="9" Grid.Column="1"/>
 
+            <Label Style="{StaticResource labelStyle}" Content="Treated Call Count:" Grid.Row="10" Grid.Column="0"/>
+            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.TreatedCallCount}" Grid.Row="10" Grid.Column="1" IsReadOnly="True"/>
+
+            <Label Style="{StaticResource labelStyle}" Content="Canceled Call Count:" Grid.Row="11" Grid.Column="0"/>
+            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CanceledCallCount}" Grid.Row="11" Grid.Column="1" IsReadOnly="True"/>
+
+            <Label Style="{StaticResource labelStyle}" Content=" Expired Call Count:" Grid.Row="12" Grid.Column="0"/>
+            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer. ExpiredCallCount}" Grid.Row="12" Grid.Column="1" IsReadOnly="True"/>
+
             <!-- Label and Border for Call In Progress -->
-            <Label Style="{StaticResource labelStyle}" Content="Call In Progress:" Grid.Row="10" Grid.Column="0" VerticalAlignment="Top"/>
-            <Border Grid.Row="10" Grid.Column="1" BorderBrush="Black" BorderThickness="1" Margin="5">
+            <Label Style="{StaticResource labelStyle}" Content="Call In Progress:" Grid.Row="13" Grid.Column="0" VerticalAlignment="Top"/>
+            <Border Grid.Row="13" Grid.Column="1" BorderBrush="Black" BorderThickness="1" Margin="5">
                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
                     <!-- Label and TextBox for Call In Progress Id -->
                     <Label Style="{StaticResource labelStyle}" Content="Id:"/>
@@ -164,7 +179,7 @@
                 </StackPanel>
             </Border>
             <!-- Button for Add/Update -->
-            <Button Content="{Binding ButtonText}" Click="btnAddUpdate_Click" Grid.Row="11" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,18,0,5" Width="100" HorizontalAlignment="Center"/>
+            <Button Content="{Binding ButtonText}" Click="btnAddUpdate_Click" Grid.Row="23" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,18,0,5" Width="100" HorizontalAlignment="Center"/>
         </Grid>
     </ScrollViewer>
 </Window>

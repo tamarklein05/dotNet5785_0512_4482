@@ -7,6 +7,21 @@
         xmlns:local="clr-namespace:PL"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
+    <Window.Resources>
+        <Style x:Key="buttonStyle" TargetType="Button">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="2" />
+            <Setter Property="Height" Value="50" />
+            <Setter Property="Width" Value="100" />
+            <Setter Property="BorderThickness" Value="3"/>
+            <Setter Property="BorderBrush" Value="Gray" />
+            <Setter Property="Background" Value="LightSteelBlue" />
+            <Setter Property="Foreground" Value="Gray" />
+            <Setter Property="FontFamily" Value="Segoe UI" />
+        </Style>
+    </Window.Resources>
     <Grid>
         <!-- Define three columns with equal width -->
         <Grid.ColumnDefinitions>
@@ -33,34 +48,37 @@
                FontWeight="Bold"
                Grid.ColumnSpan="3" 
                Grid.Row="0" 
-               BorderBrush="Black" 
+               BorderBrush="Gray" 
+               Background="LightSteelBlue"
                BorderThickness="1"/>
         <!-- Button to add one minute to the current time -->
-        <Button Content="Add One minute"  Grid.Row="1" Grid.Column="2" HorizontalAlignment="Center" Width="200" Height="50" Margin="0,10,0,0" Click="btnAddOneMinute_Click" />
+        <Button Style="{StaticResource buttonStyle}" Content="Add One minute"  Grid.Row="1" Grid.Column="2" HorizontalAlignment="Center" Width="200" Height="50" Margin="0,10,0,0" Click="btnAddOneMinute_Click" />
         <!-- Button to add one hour to the current time -->
-        <Button Content="Add One Hour"  Grid.Row="2" Grid.Column="2" HorizontalAlignment="Center"  Width="200" Height="50" Margin="0,10,0,0" Click="btnAddOneHour_Click" />
+        <Button Style="{StaticResource buttonStyle}" Content="Add One Hour"  Grid.Row="2" Grid.Column="2" HorizontalAlignment="Center"  Width="200" Height="50" Margin="0,10,0,0" Click="btnAddOneHour_Click" />
         <!-- Button to add one day to the current time -->
-        <Button Content="Add One Day"  Grid.Row="3" Grid.Column="2" HorizontalAlignment="Center" Width="200" Height="50" Margin="0,10,0,0" Click="btnAddOneDay_Click" />
+        <Button Style="{StaticResource buttonStyle}" Content="Add One Day"  Grid.Row="3" Grid.Column="2" HorizontalAlignment="Center" Width="200" Height="50" Margin="0,10,0,0" Click="btnAddOneDay_Click" />
         <!-- Button to add one month to the current time -->
-        <Button Content="Add One Month"  Grid.Row="4" Grid.Column="2"  HorizontalAlignment="Center" Width="200" Height="50" Margin="0,10,0,0" Click="btnAddOneMonth_Click"/>
+        <Button Style="{StaticResource buttonStyle}" Content="Add One Month"  Grid.Row="4" Grid.Column="2"  HorizontalAlignment="Center" Width="200" Height="50" Margin="0,10,0,0" Click="btnAddOneMonth_Click"/>
         <!-- Button to add one year to the current time -->
-        <Button Content="Add One Year"  Grid.Row="5" Grid.Column="2" HorizontalAlignment="Center" Width="200" Height="50" Margin="0,10,0,0" Click="btnAddOneYear_Click" />
+        <Button Style="{StaticResource buttonStyle}" Content="Add One Year"  Grid.Row="5" Grid.Column="2" Width="200" Height="50" Margin="0,10,0,0" Click="btnAddOneYear_Click" VerticalAlignment="Top" HorizontalAlignment="Center" />
         <!-- Button to display volunteers -->
-        <Button Content="Display Volunteers" HorizontalAlignment="Left"  Grid.Row="1" VerticalAlignment="Top" Height="50" Width="200" Margin="10,10,0,0" Click="btnDisplayVolunteers_Click"/>
+        <Button Style="{StaticResource buttonStyle}" Content="Display Volunteers"  Grid.Row="1" VerticalAlignment="Top" Height="50" Width="161" Margin="49,30,0,0" Click="btnDisplayVolunteers_Click" Grid.RowSpan="2"/>
         <!-- Button to display calls -->
-        <Button Content="Display Calls" HorizontalAlignment="Left" Grid.Row="2" Height="50" Width="200" Margin="10,10,0,0"/>
+        <Button Style="{StaticResource buttonStyle}" Content="Display Calls" Grid.Row="1" Height="50" Width="159" Margin="228,30,0,0" Grid.ColumnSpan="2" VerticalAlignment="Top" Grid.RowSpan="2"/>
         <!-- Button to initialize the database -->
-        <Button Content="Database Initialization " HorizontalAlignment="Left" Grid.Row="3" Height="50" Width="200" Margin="10,10,0,0" Click="btnInitializeDatabase_Click" />
+        <Button Style="{StaticResource buttonStyle}" Content="Database Initialization " Grid.Row="2" Height="50" Width="161" Margin="49,40,0,0" Click="btnInitializeDatabase_Click" Grid.RowSpan="2" VerticalAlignment="Top" />
         <!-- Button to reset the database -->
-        <Button  Content="Reset Database" HorizontalAlignment="Left" Grid.Row="4" Height="50" Width="200" Margin="10,10,0,0" Click="btnResetDatabase_Click" />
-
-        <Border BorderBrush="SteelBlue" Width="auto" Grid.Row="5" HorizontalAlignment="Center" BorderThickness="1" >
-            <!-- Button to update the risk range -->
-            <Button Content="Update" HorizontalAlignment="Center"  Grid.Row="6" Margin="0,0,0,1" Width="150" Height="40" Click="btnUpdateRiskRange_Click" Grid.Column="1"/>
-            <!-- Label for the call risk range -->
-            <Label Content="Call Risk Range:" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Row="5" Margin="217,0,0,0" Width="93" Grid.Column="0" Grid.ColumnSpan="2"/>
-            <!-- TextBox to input the risk range -->
-            <TextBox HorizontalAlignment="Center" Height="40" Margin="0,0,0,10" Grid.Row="5" TextWrapping="Wrap" Text="{Binding RiskRange}" VerticalAlignment="Bottom" Width="150" BorderBrush="Black" Grid.ColumnSpan="3"/>
+        <Button Style="{StaticResource buttonStyle}" Content="Reset Database" Grid.Row="2" Height="50" Width="159" Margin="228,40,0,0" Click="btnResetDatabase_Click" Grid.ColumnSpan="2" Grid.RowSpan="2" VerticalAlignment="Top" />
+        <Border Grid.Row="4" BorderBrush="Gray" BorderThickness="2" Margin="94,13,183,-25" Grid.ColumnSpan="2" Grid.RowSpan="4">
+            <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="0,1,0,-1">
+                <!-- Button to update the risk range -->
+                <Label Content="Call Risk Range:" Width="93" Foreground="SteelBlue"/>
+                <!-- Button to update the risk range -->
+                <!-- TextBox to input the risk range -->
+                <TextBox HorizontalAlignment="Center" Height="40" Margin="0,0,0,10" Grid.Row="5" TextWrapping="Wrap" Text="{Binding RiskRange}" VerticalAlignment="Bottom" Width="150" BorderBrush="Gray" Grid.ColumnSpan="3" BorderThickness="3"/>
+                <Button Style="{StaticResource buttonStyle}" Content="Update" Width="150" Height="40" Click="btnUpdateRiskRange_Click"/>
+            </StackPanel>
         </Border>
+
     </Grid>
 </Window>
