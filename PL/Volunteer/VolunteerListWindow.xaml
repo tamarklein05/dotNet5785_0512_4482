@@ -49,7 +49,7 @@
         </Grid>
         <DataGrid ItemsSource="{Binding Path=VolunteersList}" 
          SelectedItem="{Binding SelectedVolunteer}" IsReadOnly ="True" AutoGenerateColumns="False"
-                  EnableRowVirtualization="True" RowDetailsVisibilityMode="VisibleWhenSelected"  Grid.RowSpan="2" MouseDoubleClick="lsvVolunteersList_MouseDoubleClick" SelectionChanged="DataGrid_SelectionChanged">
+                  EnableRowVirtualization="True" RowDetailsVisibilityMode="VisibleWhenSelected"  Grid.RowSpan="2" MouseDoubleClick="lsvVolunteersList_MouseDoubleClick">
             <DataGrid.Columns>
                 <!-- Column for Volunteer Id -->
                 <DataGridTextColumn Binding="{Binding Id}" Header="Id" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>

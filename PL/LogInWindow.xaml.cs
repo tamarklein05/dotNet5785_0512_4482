@@ -34,20 +34,28 @@ namespace PL
         {
             try
             {
-                if (s_bl.Volunteer.SystemLogin(VolunteerId,VolunteerPassword ) == BO.Role.Volunteer)
+                var role = s_bl.Volunteer.SystemLogin(VolunteerId, VolunteerPassword);
+                if (role == BO.Role.Volunteer)
                 {
-                    VolunteerWindow volunteerWindow = new VolunteerWindow(VolunteerId);
+                    VWindow volunteerWindow = new VWindow(VolunteerId);
                     volunteerWindow.Show();
-                    
                 }
-                else if (s_bl.Volunteer.SystemLogin(VolunteerId, VolunteerPassword) == BO.Role.Admin)
+                else if (role == BO.Role.Admin)
                 {
-                    MainWindow managerWindow = new MainWindow();
-                    managerWindow.Show();
-                   
+                    MessageBoxResult result = MessageBox.Show("Would you like to open the main management window?", "Open Main Management Window", MessageBoxButton.YesNo, MessageBoxImage.Question);
+                    if (result == MessageBoxResult.Yes)
+                    {
+                        MainWindow managerWindow = new MainWindow();
+                        managerWindow.Show();
+                    }
+                    else
+                    {
+                        VWindow volunteerWindow = new VWindow(VolunteerId);
+                        volunteerWindow.Show();
+                    }
                 }
             }
-            catch(BlUnauthorizedAccessException ex)
+            catch (BlUnauthorizedAccessException ex)
             {
                 MessageBox.Show($"An error occurred while logging in: {ex.Message}", "Login Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }

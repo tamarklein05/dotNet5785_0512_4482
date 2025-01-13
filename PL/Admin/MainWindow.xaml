@@ -53,13 +53,14 @@
         <Button Content="Database Initialization " HorizontalAlignment="Left" Grid.Row="3" Height="50" Width="200" Margin="10,10,0,0" Click="btnInitializeDatabase_Click" />
         <!-- Button to reset the database -->
         <Button  Content="Reset Database" HorizontalAlignment="Left" Grid.Row="4" Height="50" Width="200" Margin="10,10,0,0" Click="btnResetDatabase_Click" />
-        <!-- Button to update the risk range -->
-        <Button Content="Update" HorizontalAlignment="Center"  Grid.Row="6" Margin="0,0,0,1" Width="150" Height="40" Click="btnUpdateRiskRange_Click" Grid.Column="1"/>
-        <!-- Label for the call risk range -->
-        <Label Content="Call Risk Range:" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Row="5" Margin="217,0,0,0" Width="93" Grid.Column="0" Grid.ColumnSpan="2"/>
-        <!-- TextBox to input the risk range -->
-        <TextBox HorizontalAlignment="Center" Height="40" Margin="0,0,0,10" Grid.Row="5" TextWrapping="Wrap" Text="{Binding RiskRange}" VerticalAlignment="Bottom" Width="150" BorderBrush="Black" Grid.ColumnSpan="3"/>
-        <!-- ComboBox (currently not used) -->
-        <ComboBox HorizontalAlignment="Left" Height="0" Margin="-204,224,0,0" Grid.Row="5" VerticalAlignment="Top" Width="120"/>
+
+        <Border BorderBrush="SteelBlue" Width="auto" Grid.Row="5" HorizontalAlignment="Center" BorderThickness="1" >
+            <!-- Button to update the risk range -->
+            <Button Content="Update" HorizontalAlignment="Center"  Grid.Row="6" Margin="0,0,0,1" Width="150" Height="40" Click="btnUpdateRiskRange_Click" Grid.Column="1"/>
+            <!-- Label for the call risk range -->
+            <Label Content="Call Risk Range:" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Row="5" Margin="217,0,0,0" Width="93" Grid.Column="0" Grid.ColumnSpan="2"/>
+            <!-- TextBox to input the risk range -->
+            <TextBox HorizontalAlignment="Center" Height="40" Margin="0,0,0,10" Grid.Row="5" TextWrapping="Wrap" Text="{Binding RiskRange}" VerticalAlignment="Bottom" Width="150" BorderBrush="Black" Grid.ColumnSpan="3"/>
+        </Border>
     </Grid>
 </Window>

@@ -20,8 +20,9 @@ namespace PL.Volunteer
     public partial class VWindow : Window
     {
         static readonly BlApi.IBl s_bl = BlApi.Factory.Get();
-        public VWindow()
+        public VWindow(int id = 0)
         {
+            CurrentVolunteer = (id != 0) ? s_bl.Volunteer.Read(id)! : new BO.Volunteer();
             InitializeComponent();
         }
         public BO.Volunteer? CurrentVolunteer
