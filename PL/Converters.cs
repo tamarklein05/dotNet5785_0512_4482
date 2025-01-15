@@ -3,8 +3,7 @@ using System.Globalization;
 using System.Windows.Media;
 
 namespace PL;
-internal class Converters
-{
+
     class ConvertStatusToColor : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
@@ -66,4 +65,18 @@ internal class Converters
             throw new NotImplementedException();
         }
     }
-}
+    class ConvertUpdateToTrue : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            if (value is string text)
+            {
+                return text == "Update";
+            }
+            return false;
+        }
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
+    }

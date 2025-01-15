@@ -8,6 +8,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using PL.Admin;
 using PL.Volunteer;
 
 namespace PL
@@ -150,6 +151,10 @@ namespace PL
             new VolunteerListWindow().Show();
         }
 
+        private void btnDisplayCalls_Click(object sender, RoutedEventArgs e)
+        {
+            new CallListWindow().Show();
+        }
         /// <summary>
         /// Initializes the database.
         /// </summary>
@@ -205,7 +210,5 @@ namespace PL
                 }
             }
         }
-
-      
     }
 }

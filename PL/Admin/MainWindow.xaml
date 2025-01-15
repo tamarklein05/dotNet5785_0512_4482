@@ -64,7 +64,7 @@
         <!-- Button to display volunteers -->
         <Button Style="{StaticResource buttonStyle}" Content="Display Volunteers"  Grid.Row="1" VerticalAlignment="Top" Height="50" Width="161" Margin="49,30,0,0" Click="btnDisplayVolunteers_Click" Grid.RowSpan="2"/>
         <!-- Button to display calls -->
-        <Button Style="{StaticResource buttonStyle}" Content="Display Calls" Grid.Row="1" Height="50" Width="159" Margin="228,30,0,0" Grid.ColumnSpan="2" VerticalAlignment="Top" Grid.RowSpan="2"/>
+        <Button Style="{StaticResource buttonStyle}" Content="Display Calls" Grid.Row="1" Height="50" Width="159" Margin="228,30,0,0" Grid.ColumnSpan="2" VerticalAlignment="Top" Grid.RowSpan="2" Click="btnDisplayCalls_Click"/>
         <!-- Button to initialize the database -->
         <Button Style="{StaticResource buttonStyle}" Content="Database Initialization " Grid.Row="2" Height="50" Width="161" Margin="49,40,0,0" Click="btnInitializeDatabase_Click" Grid.RowSpan="2" VerticalAlignment="Top" />
         <!-- Button to reset the database -->

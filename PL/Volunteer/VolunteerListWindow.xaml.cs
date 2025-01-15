@@ -64,7 +64,7 @@ namespace PL.Volunteer
         private void RefreshVolunteersList()
         {
             VolunteersList = (Call == BO.TypeOfCall.None) ?
-                s_bl?.Volunteer.ReadAll2(null)! : s_bl?.Volunteer.ReadAll2(Call)!;
+                s_bl?.Volunteer.ReadAllByType(null)! : s_bl?.Volunteer.ReadAllByType(Call)!;
         }
 
         /// <summary>

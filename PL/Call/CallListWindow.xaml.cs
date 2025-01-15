@@ -29,14 +29,14 @@ namespace PL.Admin
             Loaded += Window_Loaded;
             Unloaded += Window_Closed;
         }
-        public IEnumerable<BO.CallInList> CallsList
+        public IEnumerable<BO.CallInList?> CallsList
         {
-            get { return (IEnumerable<BO.CallInList>)GetValue(CallListProperty); }
+            get { return (IEnumerable<BO.CallInList>?)GetValue(CallListProperty); }
             set { SetValue(CallListProperty, value); }
         }
 
         public static readonly DependencyProperty CallListProperty =
-            DependencyProperty.Register("CallsList", typeof(IEnumerable<BO.CallInList>), typeof(CallListWindow), new PropertyMetadata(null));
+            DependencyProperty.Register("CallsList", typeof(IEnumerable<BO.CallInList?>), typeof(CallListWindow), new PropertyMetadata(null));
         public BO.CallInList? SelectedCall { get; set; }
         public BO.TypeOfCall Call { get; set; } = BO.TypeOfCall.None;
 

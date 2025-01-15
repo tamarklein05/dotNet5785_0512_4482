@@ -187,7 +187,7 @@ internal class CallImplementation : BlApi.ICall
         var calls = _dal.Call.ReadAll();
         var boCalls = calls.Select(v => new BO.CallInList()
         {
-           AssignmentId = AssignmentManager.FindLastAssignment(v.Id).Id,
+           AssignmentId = AssignmentManager.FindLastAssignment(v.Id) == null ? null : AssignmentManager.FindLastAssignment(v.Id).Id,
             CallId = v.Id,
             TypeOfCall = (BO.TypeOfCall)v.TypeOfCall,
             EntryTime = v.OpeningTime,

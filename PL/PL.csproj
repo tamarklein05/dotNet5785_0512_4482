@@ -21,4 +21,8 @@
     <ProjectReference Include="..\BL\BL.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Resource Include="Images\logo.png" />
+  </ItemGroup>
+
 </Project>

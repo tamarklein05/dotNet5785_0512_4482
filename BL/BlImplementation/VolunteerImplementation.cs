@@ -90,7 +90,7 @@ internal class VolunteerImplementation : BlApi.IVolunteer
         }
         return boVolunteers;
     }
-    public IEnumerable<BO.VolunteerInList> ReadAll2(BO.TypeOfCall? typeOfCall)
+    public IEnumerable<BO.VolunteerInList> ReadAllByType(BO.TypeOfCall? typeOfCall)
     {
         var volunteers = _dal.Volunteer.ReadAll();
         var boVolunteers = volunteers.Select(v => new BO.VolunteerInList()
@@ -185,6 +185,19 @@ internal class VolunteerImplementation : BlApi.IVolunteer
             {
                 throw new BlUnauthorizedAccessException("Only an administrator can update the volunteer's role.");
             }
+            int numOfAdmins = _dal.Volunteer.ReadAll().Count(v => (int)v.Role == (int)BO.Role.Admin);
+            if (numOfAdmins == 1 && (int)existingVolunteer.Role == (int)BO.Role.Admin && (int)volunteer.Role != (int)BO.Role.Admin)
+            {
+                throw new BlInvalidOperationException("Cannot remove the last administrator.");
+            }
+            
+            // Check if the volunteer is currently handling any calls
+            var isCurrentlyHandlingCall = _dal.Assignment.Read(a => a.VolunteerId == volunteerId && a.TypeOfEnd == null) != null;
+
+            if (isCurrentlyHandlingCall && existingVolunteer.IsActive == true && volunteer.IsActive == false)
+            {
+                throw new BlInvalidOperationException("Cannot unactivate volunteer who is currently handling calls.");
+            }
 
             // Create DO.Volunteer object
             var updatedVolunteer = new DO.Volunteer
@@ -223,7 +236,6 @@ internal class VolunteerImplementation : BlApi.IVolunteer
         {
             throw new BlLogicException($"Property logic is unvalid: {ex.Message}");
         }
-       
     }
 
     /// <summary>

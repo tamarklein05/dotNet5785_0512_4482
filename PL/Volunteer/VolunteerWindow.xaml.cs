@@ -116,6 +116,7 @@ namespace PL.Volunteer
                 {
                     s_bl.Volunteer.Update(CurrentVolunteer!.Id, CurrentVolunteer!);
                     MessageBox.Show("Volunteer updated successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+
                 }
                 this.Close();
             }

@@ -86,7 +86,8 @@
 
             <!-- Label and TextBox for Id -->
             <Label Style="{StaticResource labelStyle}" Content="Id:" Grid.Row="0" Grid.Column="0"/>
-            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Id}" Grid.Row="0" Grid.Column="1" IsReadOnly="True"/>
+            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Id}" Grid.Row="0" Grid.Column="1" 
+             IsReadOnly="{Binding ButtonText, Converter={StaticResource ConvertUpdateToTrueKey}}" />
 
             <!-- Label and TextBox for Name -->
             <Label Style="{StaticResource labelStyle}" Content="Full Name:" Grid.Row="1" Grid.Column="0"/>
