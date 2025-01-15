@@ -110,6 +110,27 @@ namespace PL.Admin
                 }
             }
         }
+        private void CancelButton_Click(object sender, RoutedEventArgs e)
+        {
+            var button = sender as Button;
+            var call = button.DataContext as BO.CallInList;
 
+            var result = MessageBox.Show($"Are you sure you want to cancel call with ID {call.CallId}?", "Confirm Cancelation", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+            if (result == MessageBoxResult.Yes)
+            {
+                try
+                {
+                   
+                }
+                catch (BlInvalidOperationException ex)
+                {
+                    MessageBox.Show($"Failed to cancel call: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                catch (BlDoesNotExistException ex)
+                {
+                    MessageBox.Show($"Failed to cancel call: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
     }
 }

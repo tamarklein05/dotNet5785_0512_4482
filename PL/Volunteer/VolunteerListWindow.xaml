@@ -5,11 +5,12 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PL.Volunteer"
         mc:Ignorable="d"
-        Title="VolunteerListWindow" Height="640" Width="800"
+        Title="VolunteerListWindow" Height="640" Width="800" 
     DataContext="{Binding RelativeSource={RelativeSource Mode=Self}}">
     <Window.Resources>
         <Style x:Key="SteelBlueHeaderStyle" TargetType="DataGridColumnHeader">
             <Setter Property="Foreground" Value="SteelBlue"/>
+            <Setter Property="FontFamily" Value="Tunga"/>
             <Setter Property="HorizontalContentAlignment" Value="Center"/>
         </Style>
     </Window.Resources>
@@ -48,8 +49,8 @@
                       SelectedValue="{Binding Path=Call, Mode=TwoWay}" SelectionChanged="ComboBox_TypeOfCallSelection" />
         </Grid>
         <DataGrid ItemsSource="{Binding Path=VolunteersList}" 
-         SelectedItem="{Binding SelectedVolunteer}" IsReadOnly ="True" AutoGenerateColumns="False"
-                  EnableRowVirtualization="True" RowDetailsVisibilityMode="VisibleWhenSelected"  Grid.RowSpan="2" MouseDoubleClick="lsvVolunteersList_MouseDoubleClick">
+         SelectedItem="{Binding SelectedVolunteer}" IsReadOnly ="True" AutoGenerateColumns="False" Background="WhiteSmoke"
+                  EnableRowVirtualization="True"  RowDetailsVisibilityMode="VisibleWhenSelected"  Grid.RowSpan="2" MouseDoubleClick="lsvVolunteersList_MouseDoubleClick">
             <DataGrid.Columns>
                 <!-- Column for Volunteer Id -->
                 <DataGridTextColumn Binding="{Binding Id}" Header="Id" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
@@ -95,6 +96,6 @@
                 HorizontalAlignment="Center" 
                 Height="50" 
                 Width="100" Click="Button_Click"
-        Foreground="SteelBlue"  FontFamily="Segoe UI" BorderBrush="SteelBlue" Background="LightSteelBlue" />
+        Foreground="SteelBlue"  FontFamily="Tunga" BorderBrush="SteelBlue" Background="LightSteelBlue"  FontWeight="Bold"/>
     </Grid>
 </Window>

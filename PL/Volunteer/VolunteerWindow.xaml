@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PL.Volunteer"
         mc:Ignorable="d"
-        Title="VolunteerWindow" Height="450" Width="800"
+        Title="VolunteerWindow" Height="450" Width="800"  Background="WhiteSmoke"
         DataContext="{Binding RelativeSource={RelativeSource Mode=Self}}">
     <Window.Resources>
         <Style x:Key="commonStyle" TargetType="Control">
@@ -18,7 +18,8 @@
             <Setter Property="Width" Value="120" />
             <Setter Property="Height" Value="25" />
             <Setter Property="Background" Value="LightSteelBlue" />
-            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontFamily" Value="Tunga" />
+            <Setter Property="FontWeight" Value="Bold" />
             <Setter Property="BorderBrush" Value="SteelBlue" />
         </Style>
         <Style x:Key="labelStyle" TargetType="Label">
@@ -27,7 +28,7 @@
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="Margin" Value="2" />
             <Setter Property="Foreground" Value="SteelBlue" />
-            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontFamily" Value="Tunga" />
         </Style>
         <Style x:Key="textBoxStyle" TargetType="TextBox"
             BasedOn="{StaticResource commonStyle}">

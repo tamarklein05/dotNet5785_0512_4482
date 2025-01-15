@@ -6,7 +6,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PL"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="MainWindow" Height="450" Width="800"  Background="WhiteSmoke">
     <Window.Resources>
         <Style x:Key="buttonStyle" TargetType="Button">
             <Setter Property="FontSize" Value="12" />
@@ -19,7 +19,8 @@
             <Setter Property="BorderBrush" Value="Gray" />
             <Setter Property="Background" Value="LightSteelBlue" />
             <Setter Property="Foreground" Value="Gray" />
-            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontFamily" Value="Tunga" />
+            <Setter Property="FontWeight" Value="Bold" />
         </Style>
     </Window.Resources>
     <Grid>
@@ -50,33 +51,34 @@
                Grid.Row="0" 
                BorderBrush="Gray" 
                Background="LightSteelBlue"
+               FontFamily="Tunga"
                BorderThickness="1"/>
         <!-- Button to add one minute to the current time -->
-        <Button Style="{StaticResource buttonStyle}" Content="Add One minute"  Grid.Row="1" Grid.Column="2" HorizontalAlignment="Center" Width="200" Height="50" Margin="0,10,0,0" Click="btnAddOneMinute_Click" />
+        <Button Style="{StaticResource buttonStyle}" Content="Add One minute"  Grid.Row="1" Grid.Column="2" HorizontalAlignment="Center" Width="200" Height="50" Margin="0,10,0,0" Click="btnAddOneMinute_Click" FontFamily="Tunga" />
         <!-- Button to add one hour to the current time -->
-        <Button Style="{StaticResource buttonStyle}" Content="Add One Hour"  Grid.Row="2" Grid.Column="2" HorizontalAlignment="Center"  Width="200" Height="50" Margin="0,10,0,0" Click="btnAddOneHour_Click" />
+        <Button Style="{StaticResource buttonStyle}" Content="Add One Hour"  Grid.Row="2" Grid.Column="2" HorizontalAlignment="Center"  Width="200" Height="50" Margin="0,10,0,0" Click="btnAddOneHour_Click" FontFamily="Tunga"/>
         <!-- Button to add one day to the current time -->
-        <Button Style="{StaticResource buttonStyle}" Content="Add One Day"  Grid.Row="3" Grid.Column="2" HorizontalAlignment="Center" Width="200" Height="50" Margin="0,10,0,0" Click="btnAddOneDay_Click" />
+        <Button Style="{StaticResource buttonStyle}" Content="Add One Day"  Grid.Row="3" Grid.Column="2" HorizontalAlignment="Center" Width="200" Height="50" Margin="0,10,0,0" Click="btnAddOneDay_Click" FontFamily="Tunga"/>
         <!-- Button to add one month to the current time -->
-        <Button Style="{StaticResource buttonStyle}" Content="Add One Month"  Grid.Row="4" Grid.Column="2"  HorizontalAlignment="Center" Width="200" Height="50" Margin="0,10,0,0" Click="btnAddOneMonth_Click"/>
+        <Button Style="{StaticResource buttonStyle}" Content="Add One Month"  Grid.Row="4" Grid.Column="2"  HorizontalAlignment="Center" Width="200" Height="50" Margin="0,10,0,0" Click="btnAddOneMonth_Click" FontFamily="Tunga"/>
         <!-- Button to add one year to the current time -->
-        <Button Style="{StaticResource buttonStyle}" Content="Add One Year"  Grid.Row="5" Grid.Column="2" Width="200" Height="50" Margin="0,10,0,0" Click="btnAddOneYear_Click" VerticalAlignment="Top" HorizontalAlignment="Center" />
+        <Button Style="{StaticResource buttonStyle}" Content="Add One Year"  Grid.Row="5" Grid.Column="2" Width="200" Height="50" Margin="0,10,0,0" Click="btnAddOneYear_Click" VerticalAlignment="Top" HorizontalAlignment="Center" FontFamily="Tunga"/>
         <!-- Button to display volunteers -->
-        <Button Style="{StaticResource buttonStyle}" Content="Display Volunteers"  Grid.Row="1" VerticalAlignment="Top" Height="50" Width="161" Margin="49,30,0,0" Click="btnDisplayVolunteers_Click" Grid.RowSpan="2"/>
+        <Button Style="{StaticResource buttonStyle}" Content="Display Volunteers"  Grid.Row="1" VerticalAlignment="Top" Height="50" Width="161" Margin="49,30,0,0" Click="btnDisplayVolunteers_Click" Grid.RowSpan="2" FontFamily="Tunga"/>
         <!-- Button to display calls -->
-        <Button Style="{StaticResource buttonStyle}" Content="Display Calls" Grid.Row="1" Height="50" Width="159" Margin="228,30,0,0" Grid.ColumnSpan="2" VerticalAlignment="Top" Grid.RowSpan="2" Click="btnDisplayCalls_Click"/>
+        <Button Style="{StaticResource buttonStyle}" Content="Display Calls" Grid.Row="1" Height="50" Width="159" Margin="228,30,0,0" Grid.ColumnSpan="2" VerticalAlignment="Top" Grid.RowSpan="2" Click="btnDisplayCalls_Click" FontFamily="Tunga"/>
         <!-- Button to initialize the database -->
-        <Button Style="{StaticResource buttonStyle}" Content="Database Initialization " Grid.Row="2" Height="50" Width="161" Margin="49,40,0,0" Click="btnInitializeDatabase_Click" Grid.RowSpan="2" VerticalAlignment="Top" />
+        <Button Style="{StaticResource buttonStyle}" Content="Database Initialization " Grid.Row="2" Height="50" Width="161" Margin="49,40,0,0" Click="btnInitializeDatabase_Click" Grid.RowSpan="2" VerticalAlignment="Top" FontFamily="Tunga"/>
         <!-- Button to reset the database -->
-        <Button Style="{StaticResource buttonStyle}" Content="Reset Database" Grid.Row="2" Height="50" Width="159" Margin="228,40,0,0" Click="btnResetDatabase_Click" Grid.ColumnSpan="2" Grid.RowSpan="2" VerticalAlignment="Top" />
+        <Button Style="{StaticResource buttonStyle}" Content="Reset Database" Grid.Row="2" Height="50" Width="159" Margin="228,40,0,0" Click="btnResetDatabase_Click" Grid.ColumnSpan="2" Grid.RowSpan="2" VerticalAlignment="Top" FontFamily="Tunga"/>
         <Border Grid.Row="4" BorderBrush="Gray" BorderThickness="2" Margin="94,13,183,-25" Grid.ColumnSpan="2" Grid.RowSpan="4">
             <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="0,1,0,-1">
                 <!-- Button to update the risk range -->
-                <Label Content="Call Risk Range:" Width="93" Foreground="SteelBlue"/>
+                <Label Content="Call Risk Range:" Width="99" Foreground="SteelBlue" FontFamily="Tunga" FontWeight="Bold"/>
                 <!-- Button to update the risk range -->
                 <!-- TextBox to input the risk range -->
-                <TextBox HorizontalAlignment="Center" Height="40" Margin="0,0,0,10" Grid.Row="5" TextWrapping="Wrap" Text="{Binding RiskRange}" VerticalAlignment="Bottom" Width="150" BorderBrush="Gray" Grid.ColumnSpan="3" BorderThickness="3"/>
-                <Button Style="{StaticResource buttonStyle}" Content="Update" Width="150" Height="40" Click="btnUpdateRiskRange_Click"/>
+                <TextBox HorizontalAlignment="Center" Height="40" Margin="0,0,0,10" Grid.Row="5" TextWrapping="Wrap" Text="{Binding RiskRange}" VerticalAlignment="Bottom" Width="150" BorderBrush="Gray" Grid.ColumnSpan="3" BorderThickness="3" />
+                <Button Style="{StaticResource buttonStyle}" Content="Update" Width="150" Height="40" Click="btnUpdateRiskRange_Click" FontFamily="Tunga"/>
             </StackPanel>
         </Border>
 

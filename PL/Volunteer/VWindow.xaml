@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PL.Volunteer"
         mc:Ignorable="d"
-        Title="VWindow" Height="748" Width="849">
+        Title="VWindow" Height="1000" Width="1000" Background="WhiteSmoke">
     <Window.Resources>
         <Style x:Key="commonStyle" TargetType="Control">
             <Setter Property="BorderBrush" Value="Black" />
@@ -17,16 +17,18 @@
             <Setter Property="Width" Value="120" />
             <Setter Property="Height" Value="25" />
             <Setter Property="Background" Value="LightSteelBlue" />
-            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontFamily" Value="Tunga" />
+            <Setter Property="FontWeight" Value="Bold" />
             <Setter Property="BorderBrush" Value="SteelBlue" />
         </Style>
         <Style x:Key="labelStyle" TargetType="Label">
             <Setter Property="FontSize" Value="15" />
             <Setter Property="HorizontalAlignment" Value="Left" />
             <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="FontFamily" Value="Tunga" />
+            <Setter Property="FontWeight" Value="Bold" />
             <Setter Property="Margin" Value="2" />
             <Setter Property="Foreground" Value="SteelBlue" />
-            <Setter Property="FontFamily" Value="Segoe UI" />
         </Style>
         <Style x:Key="textBoxStyle" TargetType="TextBox"
          BasedOn="{StaticResource commonStyle}">
@@ -34,7 +36,6 @@
         <Style x:Key="comboBoxStyle" TargetType="ComboBox"
          BasedOn="{StaticResource commonStyle}">
             <Setter Property="Background" Value="LightSteelBlue" />
-            <Setter Property="FontFamily" Value="Segoe UI" />
             <Setter Property="BorderBrush" Value="SteelBlue" />
         </Style>
         <Style x:Key="checkBoxStyle" TargetType="CheckBox"
@@ -79,7 +80,6 @@
             </Grid.ColumnDefinitions>
 
             <!-- existing controls -->
-
             <Label Style="{StaticResource labelStyle}" Content="Id:" Grid.Row="0" Grid.Column="0"/>
             <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Id}" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left"/>
 
@@ -114,10 +114,10 @@
             <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.TreatedCallCount}" Grid.Row="20" Grid.Column="1" HorizontalAlignment="Left"/>
 
             <Label Style="{StaticResource labelStyle}" Content="Canceled Calls Count:" Grid.Row="21" Grid.Column="0" Margin="0,20,0,0" Grid.RowSpan="2" VerticalAlignment="Top"/>
-            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CanceledCallCount}" Grid.Row="22" Grid.ColumnSpan="2" Margin="172,50,0,0" VerticalAlignment="Top"/>
+            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CanceledCallCount}" Grid.Row="22" Margin="2,50,0,0" VerticalAlignment="Top" Grid.Column="1"/>
 
             <Label Style="{StaticResource labelStyle}" Content="Expired Calls Count:" Grid.Row="22" Grid.Column="0" Margin="2,45,0,0" VerticalAlignment="Top"/>
-            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.ExpiredCallCount}" Grid.Row="21" Margin="172,20,0,0" VerticalAlignment="Top" Grid.ColumnSpan="2" Grid.RowSpan="2"/>
+            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.ExpiredCallCount}" Grid.Row="21" Margin="2,22,0,56" VerticalAlignment="Stretch" Grid.RowSpan="2" Grid.Column="1"/>
 
             <!-- Label and Border for Call In Progress -->
             <Border BorderBrush="SteelBlue" BorderThickness="2" Margin="500,0,0,0" Grid.RowSpan="23" Grid.ColumnSpan="2">
@@ -161,14 +161,14 @@
                     <!-- Label and ComboBox for Call In Progress CallStatus -->
                     <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource CallsCollectionKey}}" SelectedItem="{Binding CurrentVolunteer.CallInProgress.CallStatus}" HorizontalAlignment="Left" Width="105"/>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,40,0,0">
-                        <Button Content="Cancel" Click="btnCancel_Click" Width="120" Height="40" Foreground="SteelBlue" FontFamily="Segoe UI" BorderBrush="SteelBlue" Background="LightSteelBlue" Margin="0,0,10,0"/>
-                        <Button Content="End Treatment" Click="btnEnd_Click" Width="120" Height="40" Foreground="SteelBlue" FontFamily="Segoe UI" BorderBrush="SteelBlue" Background="LightSteelBlue"/>
+                        <Button Content="Cancel" Click="btnCancel_Click" Width="120" Height="40" Foreground="SteelBlue" FontFamily="Tunga" BorderBrush="SteelBlue" Background="LightSteelBlue" Margin="0,0,10,0"/>
+                        <Button Content="End Treatment" Click="btnEnd_Click" Width="120" Height="40" Foreground="SteelBlue" FontFamily="Tunga" BorderBrush="SteelBlue" Background="LightSteelBlue"/>
                     </StackPanel>
                 </StackPanel>
             </Border>
             <StackPanel Grid.Row="23" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
-                <Button Content="Calls List" Click="btnCancel_Click" Width="120" Height="40" Foreground="SteelBlue" FontFamily="Segoe UI" BorderBrush="SteelBlue" Background="LightSteelBlue" Margin="10,0"/>
-                <Button Content="Calls History" Click="btnEnd_Click" Width="120" Height="40" Foreground="SteelBlue" FontFamily="Segoe UI" BorderBrush="SteelBlue" Background="LightSteelBlue" Margin="10,0"/>
+                <Button Content="Calls List" Click="btnCancel_Click" Width="120" Height="40" Foreground="SteelBlue" FontFamily="Tunga" BorderBrush="SteelBlue" Background="LightSteelBlue" Margin="10,0" FontWeight="Bold"/>
+                <Button Content="Calls History" Click="btnEnd_Click" Width="120" Height="40" Foreground="SteelBlue" FontFamily="Tunga" BorderBrush="SteelBlue" Background="LightSteelBlue" Margin="10,0" FontWeight="Bold"/>
             </StackPanel>
         </Grid>
     </ScrollViewer>

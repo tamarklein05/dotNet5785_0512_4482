@@ -6,8 +6,15 @@
         xmlns:local="clr-namespace:PL.Call"
         xmlns:local1="clr-namespace:PL"
         mc:Ignorable="d"
-        Title="CallListWindow" Height="450" Width="800"
+        Title="CallListWindow" Height="450" Width="800" 
         DataContext="{Binding RelativeSource={RelativeSource Mode=Self}}">
+    <Window.Resources>
+        <Style x:Key="SteelBlueHeaderStyle" TargetType="DataGridColumnHeader">
+            <Setter Property="Foreground" Value="SteelBlue"/>
+            <Setter Property="FontFamily" Value="Tunga"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+    </Window.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <!-- Row for the header or any top content -->
@@ -17,7 +24,7 @@
             <!-- Row for the footer or any bottom content -->
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <Grid Height="auto" Grid.Row="0" Width="auto" Margin="0,0,0,531" Grid.RowSpan="2">
+        <Grid Height="auto" Grid.Row="0" Width="auto" Margin="0,0,0,531" Grid.RowSpan="2" >
             <Grid.ColumnDefinitions>
                     <!-- Column for the label -->
                     <ColumnDefinition Width="*"/>
@@ -38,43 +45,51 @@
            SelectedValue="{Binding Path=Call, Mode=TwoWay}" SelectionChanged="ComboBox_TypeOfCallSelection" Grid.RowSpan="2" />
             </Grid>
             <DataGrid ItemsSource="{Binding Path=CallsList}" 
-           SelectedItem="{Binding SelectedCall}" IsReadOnly ="True" AutoGenerateColumns="False"
+           SelectedItem="{Binding SelectedCall}" IsReadOnly ="True" AutoGenerateColumns="False" 
            EnableRowVirtualization="True" RowDetailsVisibilityMode="VisibleWhenSelected"  Grid.RowSpan="3" MouseDoubleClick="CallsList_MouseDoubleClick">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Binding="{Binding AssignmentId}" Header="Id" Width="Auto"  Foreground="SteelBlue"  FontFamily="Segoe UI" />
-                    <DataGridTextColumn Binding="{Binding CallId}" Header="Call Id" Width="Auto"  Foreground="SteelBlue"  FontFamily="Segoe UI" />
-                    <DataGridTextColumn Binding="{Binding LastVolunteer}" Header="Last Volunteer" Width="Auto"  Foreground="SteelBlue"  FontFamily="Segoe UI"/>
-                    <DataGridTextColumn Binding="{Binding CallStatus}" Header="Call Status" Width="Auto"  Foreground="SteelBlue"  FontFamily="Segoe UI">
+                <DataGridTextColumn Binding="{Binding AssignmentId}" Header="Id" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
+                <DataGridTextColumn Binding="{Binding CallId}" Header="Call Id" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}" />
+                <DataGridTextColumn Binding="{Binding LastVolunteer}" Header="Last Volunteer" Width="Auto"  HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
+                <DataGridTextColumn Binding="{Binding CallStatus}" Header="Call Status" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}" >
                         <DataGridTextColumn.ElementStyle>
                             <Style TargetType="TextBlock">
                                 <Setter Property="Background" Value="{Binding Path=CallStatus, Converter={StaticResource ConvertStatusToColorKey}}" />
                             </Style>
                         </DataGridTextColumn.ElementStyle>
                     </DataGridTextColumn>
-                    <DataGridTextColumn Binding="{Binding TypeOfCall}" Header="Call Type" Width="Auto"  Foreground="SteelBlue"  FontFamily="Segoe UI"/>
-                    <DataGridTextColumn Binding="{Binding TotalAssignments}" Header="Total Assignments" Width="Auto"  Foreground="SteelBlue"  FontFamily="Segoe UI"/>
-                    <DataGridTemplateColumn Header="Date">
+                <DataGridTextColumn Binding="{Binding TypeOfCall}" Header="Call Type" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
+                <DataGridTextColumn Binding="{Binding TotalAssignments}" Header="Total Assignments" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}" />
+                <DataGridTemplateColumn Header="Date" HeaderStyle="{StaticResource SteelBlueHeaderStyle}">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <DatePicker SelectedDate="{Binding EntryTime}"  Foreground="SteelBlue"  FontFamily="Segoe UI" />
+                                <DatePicker SelectedDate="{Binding EntryTime}"  FontFamily="Tunga" />
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
-                    <DataGridTextColumn Binding="{Binding TimeRemaining}" Header="Time Remaining" Width="Auto"  Foreground="SteelBlue"  FontFamily="Segoe UI"/>
-                    <DataGridTextColumn Binding="{Binding TotalCallDuration}" Header="Total Call Duration" Width="Auto"  Foreground="SteelBlue"  FontFamily="Segoe UI"/>
-                    <DataGridTemplateColumn Header="Actions" Width="Auto">
+                <DataGridTextColumn Binding="{Binding TimeRemaining}" Header="Time Remaining" Width="Auto"  HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
+                <DataGridTextColumn Binding="{Binding TotalCallDuration}" Header="Total Call Duration" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}" />
+                    <DataGridTemplateColumn Width="Auto">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <Button Content="Delete" Click="DeleteButton_Click" DataContext="{Binding}" Foreground="SteelBlue"  FontFamily="Segoe UI" />
+                                <Button Content="Delete" Click="DeleteButton_Click" DataContext="{Binding}" Foreground="SteelBlue"  FontFamily="Tunga" />
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
-                </DataGrid.Columns>
+                <DataGridTemplateColumn Width="Auto">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="Cancel" Click="CancelButton_Click" DataContext="{Binding}" Foreground="SteelBlue"  FontFamily="Tunga" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
             </DataGrid>
             <Button
-     Content="Add" 
-     Grid.Row="1" 
-     HorizontalAlignment="Center" 
-     Width="100" Click="Button_Click" Margin="0,356,0,0" Grid.RowSpan="2" Height="50" VerticalAlignment="Top" Foreground="SteelBlue"  FontFamily="Segoe UI" BorderBrush="SteelBlue" Background="LightSteelBlue"/>
+             Content="Add" 
+             Grid.Row="1" 
+             HorizontalAlignment="Center" 
+             Width="100" Click="Button_Click" Margin="0,356,0,0" Grid.RowSpan="2" Height="50" VerticalAlignment="Top" 
+             Foreground="SteelBlue"  FontFamily="Tunga" BorderBrush="SteelBlue" Background="LightSteelBlue"/>
         </Grid>
 </Window>
