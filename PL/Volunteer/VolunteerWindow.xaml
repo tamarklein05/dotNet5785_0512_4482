@@ -29,6 +29,7 @@
             <Setter Property="Margin" Value="2" />
             <Setter Property="Foreground" Value="SteelBlue" />
             <Setter Property="FontFamily" Value="Tunga" />
+            <Setter Property="FontWeight" Value="Bold" />
         </Style>
         <Style x:Key="textBoxStyle" TargetType="TextBox"
             BasedOn="{StaticResource commonStyle}">
@@ -36,7 +37,7 @@
         <Style x:Key="comboBoxStyle" TargetType="ComboBox"
             BasedOn="{StaticResource commonStyle}">
             <Setter Property="Background" Value="LightSteelBlue" />
-            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontFamily" Value="Tunga" />
             <Setter Property="BorderBrush" Value="SteelBlue" />
         </Style>
         <Style x:Key="checkBoxStyle" TargetType="CheckBox"
@@ -136,8 +137,8 @@
             <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer. ExpiredCallCount}" Grid.Row="12" Grid.Column="1" IsReadOnly="True"/>
 
             <!-- Label and Border for Call In Progress -->
-            <Label Style="{StaticResource labelStyle}" Content="Call In Progress:" Grid.Row="13" Grid.Column="0" VerticalAlignment="Top"/>
-            <Border Grid.Row="13" Grid.Column="1" BorderBrush="Black" BorderThickness="1" Margin="5">
+            <Label Style="{StaticResource labelStyle}" Content="Call In Progress:" Grid.Row="13" Grid.Column="0" VerticalAlignment="Top" FontSize="20"/>
+            <Border Grid.Row="13" Grid.Column="1" BorderBrush="LightSteelBlue" BorderThickness="1" Margin="5">
                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
                     <!-- Label and TextBox for Call In Progress Id -->
                     <Label Style="{StaticResource labelStyle}" Content="Id:"/>
@@ -181,7 +182,7 @@
                 </StackPanel>
             </Border>
             <!-- Button for Add/Update -->
-            <Button Content="{Binding ButtonText}" Click="btnAddUpdate_Click" Grid.Row="23" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,18,0,5" Width="100" HorizontalAlignment="Center"/>
+            <Button Content="{Binding ButtonText}" Click="btnAddUpdate_Click" Grid.Row="23" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,18,0,5" HorizontalAlignment="Center" Width="120" Height="50" Foreground="SteelBlue" FontFamily="Tunga" BorderBrush="SteelBlue" Background="LightSteelBlue"  FontWeight="Bold"/>
         </Grid>
     </ScrollViewer>
 </Window>

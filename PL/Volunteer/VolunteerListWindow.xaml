@@ -9,9 +9,12 @@
     DataContext="{Binding RelativeSource={RelativeSource Mode=Self}}">
     <Window.Resources>
         <Style x:Key="SteelBlueHeaderStyle" TargetType="DataGridColumnHeader">
-            <Setter Property="Foreground" Value="SteelBlue"/>
+            <Setter Property="Foreground" Value="Black"/>
             <Setter Property="FontFamily" Value="Tunga"/>
             <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="DataGridCell">
+            <Setter Property="FontFamily" Value="Tunga"/>
         </Style>
     </Window.Resources>
     <!--External Grid-->
@@ -85,7 +88,7 @@
                 <DataGridTemplateColumn Header="Actions" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <Button Content="Delete" Click="DeleteButton_Click" DataContext="{Binding}" />
+                            <Button Content="Delete" Click="DeleteButton_Click" DataContext="{Binding}" Foreground="SteelBlue"  FontFamily="Tunga" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
