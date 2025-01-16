@@ -209,8 +209,8 @@ public static class Initialization
             string? Adress = addresses[i];
             double Latitude = latitudes[i];
             double Longtitude = longtitudes[i];
-            DateTime OpeningTime = s_dal!.Config.Clock.AddSeconds(-s_rand.Next(1,40));
-            DateTime? MaxTime = OpeningTime.AddSeconds(s_rand.Next(0, 30));
+            DateTime OpeningTime = s_dal!.Config.Clock.AddMinutes(-s_rand.Next(20,100));
+            DateTime? MaxTime = OpeningTime.AddMinutes(s_rand.Next(85, 130));
 
             s_dal!.Call?.Create(new(1, TypeOfCall, Description, Adress, Latitude,
             Longtitude, OpeningTime, MaxTime));
@@ -238,7 +238,7 @@ public static class Initialization
             }
             DateTime start = currentCall.OpeningTime.AddSeconds(s_rand.Next(range));
             range = (int)(currentCall.MaxTime?.Subtract(start).TotalSeconds ?? 0);
-            if (currentCall.MaxTime < s_dal.Config.Clock&& currentCall.MaxTime is null)
+            if (currentCall.MaxTime < s_dal.Config.Clock || currentCall.MaxTime is null)
             {
                 range = (int)(s_dal.Config.Clock.Subtract(start).TotalSeconds);
             }
