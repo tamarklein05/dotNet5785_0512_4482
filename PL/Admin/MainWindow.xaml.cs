@@ -165,7 +165,7 @@ namespace PL
                 Mouse.OverrideCursor = Cursors.Wait;
                 try
                 {
-                    CloseAllWindowsExceptMain();
+                    //CloseAllWindowsExceptMain();
                     s_bl.Admin.InitializeDatabase();
                     MessageBox.Show("Database initialization completed successfully.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
                 }
@@ -186,7 +186,7 @@ namespace PL
                 Mouse.OverrideCursor = Cursors.Wait;
                 try
                 {
-                    CloseAllWindowsExceptMain();
+                    //CloseAllWindowsExceptMain();
                     s_bl.Admin.ResetDatabase();
                     MessageBox.Show("Database reset completed successfully.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
                 }

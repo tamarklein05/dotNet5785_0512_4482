@@ -209,8 +209,8 @@ public static class Initialization
             string? Adress = addresses[i];
             double Latitude = latitudes[i];
             double Longtitude = longtitudes[i];
-            DateTime OpeningTime = s_dal!.Config.Clock.AddHours(-s_rand.Next(1,20));
-            DateTime? MaxTime = OpeningTime.AddHours(s_rand.Next(0, 10));
+            DateTime OpeningTime = s_dal!.Config.Clock.AddSeconds(-s_rand.Next(1,40));
+            DateTime? MaxTime = OpeningTime.AddSeconds(s_rand.Next(0, 30));
 
             s_dal!.Call?.Create(new(1, TypeOfCall, Description, Adress, Latitude,
             Longtitude, OpeningTime, MaxTime));
@@ -228,20 +228,21 @@ public static class Initialization
         {
             Call currentCall = calls.ElementAt(i);
             int callId = currentCall.Id;
+            if (volunteers == null || volunteers.Count() == 0) return;
             int volunteerId = volunteers.ElementAt(s_rand.Next(volunteers.Count())).Id;
             // Calculate start and end times based on random ranges
             int range = (int)(currentCall.MaxTime?.Subtract((DateTime)currentCall.OpeningTime).TotalSeconds ?? 0);
-            if (currentCall.MaxTime > s_dal!.Config?.Clock)
+            if (currentCall.MaxTime < s_dal.Config?.Clock)
             {
-                range = (int)(s_dal!.Config.Clock.Subtract((DateTime)currentCall.OpeningTime).TotalSeconds);
+                range = (int)(s_dal.Config.Clock.Subtract((DateTime)currentCall.OpeningTime).TotalSeconds);
             }
             DateTime start = currentCall.OpeningTime.AddSeconds(s_rand.Next(range));
             range = (int)(currentCall.MaxTime?.Subtract(start).TotalSeconds ?? 0);
-            if (currentCall.MaxTime > s_dal!.Config?.Clock)
+            if (currentCall.MaxTime < s_dal.Config.Clock&& currentCall.MaxTime is null)
             {
-                range = (int)(s_dal!.Config.Clock.Subtract(start).TotalSeconds);
+                range = (int)(s_dal.Config.Clock.Subtract(start).TotalSeconds);
             }
-            DateTime? end = start.AddHours(s_rand.Next(range));
+            DateTime? end = start.AddSeconds(s_rand.Next(range));
             // Set call status based on the index
             TerminationStatus? status = null;
             status = TerminationStatus.Treated;
