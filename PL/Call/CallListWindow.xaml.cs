@@ -23,34 +23,36 @@ namespace PL.Admin
     public partial class CallListWindow : Window
     {
         static readonly BlApi.IBl s_bl = BlApi.Factory.Get();
-        public CallListWindow()
+        public CallListWindow(int id=0)
         {
+            Admin = (id != 0) ? s_bl.Volunteer.Read(id)! : new BO.Volunteer();
             InitializeComponent();
             Loaded += Window_Loaded;
             Unloaded += Window_Closed;
         }
+        public BO.Volunteer? Admin { get; set; }
         public IEnumerable<BO.CallInList?> CallsList
         {
-            get { return (IEnumerable<BO.CallInList>?)GetValue(CallListProperty); }
+            get { return (IEnumerable<BO.CallInList>)GetValue(CallListProperty); }
             set { SetValue(CallListProperty, value); }
         }
 
         public static readonly DependencyProperty CallListProperty =
-            DependencyProperty.Register("CallsList", typeof(IEnumerable<BO.CallInList?>), typeof(CallListWindow), new PropertyMetadata(null));
+            DependencyProperty.Register("CallsList", typeof(IEnumerable<BO.CallInList>), typeof(CallListWindow), new PropertyMetadata(null));
         public BO.CallInList? SelectedCall { get; set; }
         public BO.TypeOfCall Call { get; set; } = BO.TypeOfCall.None;
 
         private void ComboBox_TypeOfCallSelection(object sender, SelectionChangedEventArgs e)
         {
-            RefreshCallsList();
+            DisplayCallsList();
         }
 
         private void ViewChangesToList()
         {
-            RefreshCallsList();
+            DisplayCallsList();
         }
 
-        private void RefreshCallsList()
+        private void DisplayCallsList()
         {
             CallsList = (Call == BO.TypeOfCall.None) ?
                 s_bl?.Call.ReadAllByType(null) : s_bl?.Call.ReadAllByType(Call);
@@ -120,7 +122,7 @@ namespace PL.Admin
             {
                 try
                 {
-                   
+                   s_bl.Call.CanceledCallUpdate(Admin.Id, call.CallId);
                 }
                 catch (BlInvalidOperationException ex)
                 {

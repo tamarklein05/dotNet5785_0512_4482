@@ -59,22 +59,19 @@ internal static class CallManager
             }
             return BO.CallStatus.InTreatment;
         }
-        else
+        else if (call.MaxTime.HasValue && call.MaxTime.Value - AdminManager.Now <= s_dal.Config.RiskRange)
         {
-            if (lastAssignment != null && lastAssignment.EndTime.HasValue)
-            {
-                return BO.CallStatus.Close;
-            }
-            else if (isExpired)
-            {
-                return BO.CallStatus.Expired;
-            }
-            else if (call.MaxTime.HasValue && call.MaxTime.Value - AdminManager.Now <= s_dal.Config.RiskRange)
-            {
-                return BO.CallStatus.OpenInRisk;
-            }
-            return BO.CallStatus.Open;
+            return BO.CallStatus.OpenInRisk;
         }
+        else if (isExpired)
+        {
+            return BO.CallStatus.Expired;
+        }
+        else if (lastAssignment != null && lastAssignment.EndTime.HasValue)
+        {
+            return BO.CallStatus.Close;
+        }
+        return BO.CallStatus.Open;
     }
 
     /// <summary>

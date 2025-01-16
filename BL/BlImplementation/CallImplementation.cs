@@ -185,18 +185,20 @@ internal class CallImplementation : BlApi.ICall
     public IEnumerable<BO.CallInList> ReadAllByType(BO.TypeOfCall? typeOfCall)
     {
         var calls = _dal.Call.ReadAll();
-        var boCalls = calls.Select(v => new BO.CallInList()
-        {
-           AssignmentId = AssignmentManager.FindLastAssignment(v.Id) == null ? null : AssignmentManager.FindLastAssignment(v.Id).Id,
-            CallId = v.Id,
-            TypeOfCall = (BO.TypeOfCall)v.TypeOfCall,
-            EntryTime = v.OpeningTime,
-            TimeRemaining = v.MaxTime - AdminManager.Now,
-            LastVolunteer = AssignmentManager.FindLastAssignment(v.Id) == null ? null : _dal.Volunteer.Read(AssignmentManager.FindLastAssignment(v.Id).VolunteerId).Name,
-            TotalCallDuration = AssignmentManager.FindLastAssignment(v.Id) == null ? null : AssignmentManager.FindLastAssignment(v.Id).EndTime - v.OpeningTime,
-            CallStatus = CallManager.GetCallStatus(v),
-            TotalAssignments = _dal.Assignment.ReadAll(item => item.CallId == v.Id).Count()
-        });
+        var boCalls = from call in calls
+                          let lastAssignment = AssignmentManager.FindLastAssignment(call.Id)
+                          select new BO.CallInList()
+                          {
+                              AssignmentId = lastAssignment == null ? null : lastAssignment.Id,
+                              CallId = call.Id,
+                              TypeOfCall = (BO.TypeOfCall)call.TypeOfCall,
+                              EntryTime = call.OpeningTime,
+                              TimeRemaining = call.MaxTime - DateTime.Now,
+                              LastVolunteer = lastAssignment == null ? null : _dal.Volunteer.Read(lastAssignment.VolunteerId)?.Name,
+                              TotalCallDuration = lastAssignment == null ? null : lastAssignment.EndTime - call.OpeningTime,
+                              CallStatus = CallManager.GetCallStatus(call),
+                              TotalAssignments = _dal.Assignment.ReadAll(item => item.CallId == call.Id).Count()
+                          };
         boCalls = typeOfCall switch
         {
             BO.TypeOfCall.PreparingMeals => boCalls.Where(call => call.TypeOfCall == BO.TypeOfCall.PreparingMeals),

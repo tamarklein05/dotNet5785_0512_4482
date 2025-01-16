@@ -24,6 +24,8 @@ namespace PL
         static readonly BlApi.IBl s_bl = BlApi.Factory.Get();
        public static int VolunteerId { get; set; }
        public string VolunteerPassword { get; set; }
+       
+       private static bool isAdminLoggedIn = false;
 
         public LogInWindow()
         {
@@ -42,11 +44,19 @@ namespace PL
                 }
                 else if (role == BO.Role.Admin)
                 {
-                    MessageBoxResult result = MessageBox.Show("Would you like to open the main management window?", "Open Main Management Window", MessageBoxButton.YesNo, MessageBoxImage.Question);
+                    if (isAdminLoggedIn)
+                    {
+                        MessageBox.Show("An admin is already logged in.", "Login Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        return;
+                    }
+
+                    MessageBoxResult result = MessageBox.Show("Would you like to log in as an Admin?", "Open Main Management Window", MessageBoxButton.YesNo, MessageBoxImage.Question);
                     if (result == MessageBoxResult.Yes)
                     {
                         MainWindow managerWindow = new MainWindow();
                         managerWindow.Show();
+                        isAdminLoggedIn = true;
+                        managerWindow.Closed += (s, args) => isAdminLoggedIn = false;
                     }
                     else
                     {
@@ -58,6 +68,18 @@ namespace PL
             catch (BlUnauthorizedAccessException ex)
             {
                 MessageBox.Show($"An error occurred while logging in: {ex.Message}", "Login Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+        private void LogInWindow_Unloaded(object sender, RoutedEventArgs e)
+        {
+            MessageBoxResult result = MessageBox.Show("Are you sure you want to close the window?", "Confirmation", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (result == MessageBoxResult.No)
+            {
+                e.Handled = true;
+            }
+            else
+            {
+                Application.Current.Shutdown();
             }
         }
     }

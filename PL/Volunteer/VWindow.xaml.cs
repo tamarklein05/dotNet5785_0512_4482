@@ -1,4 +1,5 @@
-﻿using System;
+﻿using BO;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -36,12 +37,101 @@ namespace PL.Volunteer
 
         private void btnCancel_Click(object sender, RoutedEventArgs e)
         {
+            var button = sender as Button;
+            var call = button?.DataContext as BO.CallInProgress;
 
+            if (call == null)
+            {
+                MessageBox.Show("No call is currently in progress to cancel.", "Information", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            var result = MessageBox.Show($"Are you sure you want to cancel your current call?", "Confirm Cancelation", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+            if (result == MessageBoxResult.Yes)
+            {
+                try
+                {
+                    s_bl.Call.CanceledCallUpdate(CurrentVolunteer.Id, call.CallId);
+                }
+                catch (BlInvalidOperationException ex)
+                {
+                    MessageBox.Show($"Failed to cancel call: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                catch (BlDoesNotExistException ex)
+                {
+                    MessageBox.Show($"Failed to cancel call: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
         }
-
         private void btnEnd_Click(object sender, RoutedEventArgs e)
         {
+            var button = sender as Button;
+            var call = button?.DataContext as BO.CallInProgress;
 
+            if (call == null)
+            {
+                MessageBox.Show("No call is currently in progress to end.", "Information", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            var result = MessageBox.Show($"Are you sure you want to end your current call?", "Confirm End", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+            if (result == MessageBoxResult.Yes)
+            {
+                try
+                {
+                    s_bl.Call.CompletedCallUpdate(CurrentVolunteer.Id, call.CallId);
+                }
+                catch (BlInvalidOperationException ex)
+                {
+                    MessageBox.Show($"Failed to end call: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                catch (BlDoesNotExistException ex)
+                {
+                    MessageBox.Show($"Failed to end call: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
+
+        private void btnCallList_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                var calls = s_bl.Call.ReadAllByType(null).ToList();
+                if (calls.Any())
+                {
+                    var callListWindow = new Call.CallChoiceWindow();
+                    callListWindow.Show();
+                }
+                else
+                {
+                    MessageBox.Show("No calls available.", "Information", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Failed to retrieve call list: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void btnCallHistory_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                var callHistory = s_bl.Call.GetClosedCalls(CurrentVolunteer.Id, null, null).ToList();
+                if (callHistory.Any())
+                {
+                    var callHistoryWindow = new Volunteer.CallsHistory();
+                    callHistoryWindow.Show();
+                }
+                else
+                {
+                    MessageBox.Show("No call history available.", "Information", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Failed to retrieve call history: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
     }
 }

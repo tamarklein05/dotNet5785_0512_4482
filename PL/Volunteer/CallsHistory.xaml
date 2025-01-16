@@ -5,7 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PL.Volunteer"
         mc:Ignorable="d"
-        Title="CallsHistory" Height="450" Width="800">
+        Title="CallsHistory" Height="450" Width="800"
+        DataContext="{Binding RelativeSource={RelativeSource Mode=Self}}">
     <Window.Resources>
         <Style x:Key="SteelBlueHeaderStyle" TargetType="DataGridColumnHeader">
             <Setter Property="Foreground" Value="SteelBlue"/>
@@ -27,9 +28,9 @@
                 <!-- Column for the ComboBox -->
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <Label Content="Choose Call Type:" HorizontalAlignment="Center" Margin="26,10,0,0" Grid.Row="1" Grid.Column="0" VerticalAlignment="Top" FontFamily="Calibri" FontSize="16"/>
-            <ComboBox HorizontalAlignment="Stretch" 
-             Grid.Row="1"  Grid.Column="1" VerticalAlignment="Stretch"
+            <Label Content="Choose Call Type:" HorizontalAlignment="Right" Margin="26,10,0,0" Grid.Row="0" Grid.Column="0" VerticalAlignment="Top" FontFamily="Calibri" FontSize="16" Foreground="SteelBlue"/>
+            <ComboBox HorizontalAlignment="Right" VerticalAlignment="Top" Width="150" Height="30"
+             Grid.Row="0"  Grid.Column="1" Margin="0,10,10,0"
              ItemsSource="{Binding Source={StaticResource CallsCollectionKey}}"
              SelectedValue="{Binding Path=Call, Mode=TwoWay}" SelectionChanged="ComboBox_TypeOfCallSelection" />
             <DataGrid ItemsSource="{Binding Path=ClosedCallsList}" 
