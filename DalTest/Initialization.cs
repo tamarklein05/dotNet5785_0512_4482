@@ -209,8 +209,8 @@ public static class Initialization
             string? Adress = addresses[i];
             double Latitude = latitudes[i];
             double Longtitude = longtitudes[i];
-            DateTime OpeningTime = s_dal!.Config.Clock.AddMinutes(-s_rand.Next(20,100));
-            DateTime? MaxTime = OpeningTime.AddMinutes(s_rand.Next(85, 130));
+            DateTime OpeningTime = s_dal?.Config?.Clock.Subtract(TimeSpan.FromDays(s_rand.Next(1,70)))??DateTime.Now;
+            DateTime? MaxTime = OpeningTime.AddDays(s_rand.Next(1, 40));
 
             s_dal!.Call?.Create(new(1, TypeOfCall, Description, Adress, Latitude,
             Longtitude, OpeningTime, MaxTime));

@@ -120,8 +120,8 @@ namespace PL.Volunteer
                 var callHistory = s_bl.Call.GetClosedCalls(CurrentVolunteer.Id, null, null).ToList();
                 if (callHistory.Any())
                 {
-                    var callHistoryWindow = new Volunteer.CallsHistory();
-                    callHistoryWindow.Show();
+              
+                    new CallsHistory().Show();
                 }
                 else
                 {

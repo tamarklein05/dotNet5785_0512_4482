@@ -25,11 +25,8 @@ namespace PL.Volunteer
         public CallsHistory()
         {
             InitializeComponent();
-            Loaded += Window_Loaded;
-            Unloaded += Window_Closed;
+         
         }
-        public BO.ClosedCallInList? SelectedCall { get; set; }
-        public BO.Volunteer Volunteer { get; set; }
         public IEnumerable<BO.ClosedCallInList> ClosedCallsList
         {
             get { return (IEnumerable<BO.ClosedCallInList>)GetValue(ClosedCallListProperty); }
@@ -50,13 +47,12 @@ namespace PL.Volunteer
 
         private void DisplayCallsHistory()
         {
-            ClosedCallsList = (Call == BO.TypeOfCall.None) ?
-               s_bl?.Call.GetClosedCalls(Volunteer.Id,null,null)! : s_bl?.Call.GetClosedCalls(Volunteer.Id,Call,null)!;
+            ClosedCallsList = (Call==BO.TypeOfCall.None)?s_bl?.Call.GetClosedCalls(VWindow.CurrentVolunteer.Id,null,null):
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
-           => s_bl.Call.AddObserver(ViewChangesToList);
+           => s_bl.Volunteer.AddObserver(ViewChangesToList);
         private void Window_Closed(object sender, EventArgs e)
-            => s_bl.Call.RemoveObserver(ViewChangesToList);
+            => s_bl.Volunteer.RemoveObserver(ViewChangesToList);
     }
 }
