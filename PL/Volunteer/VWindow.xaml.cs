@@ -38,7 +38,7 @@ namespace PL.Volunteer
         private void btnCancel_Click(object sender, RoutedEventArgs e)
         {
             var button = sender as Button;
-            var call = button?.DataContext as BO.CallInProgress;
+            var call = CurrentVolunteer!.CallInProgress;
 
             if (call == null)
             {
