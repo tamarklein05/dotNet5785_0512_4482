@@ -41,7 +41,7 @@ public enum CurrentStatus
 /// </summary>
 public enum TerminationStatus
 {
-    Treated = 1,
+    Treated,
     SelfCancel,
     ManagerCancel,
     Expired

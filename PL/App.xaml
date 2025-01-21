@@ -9,6 +9,7 @@
         <local:RoleCollection x:Key="RolesCollectionKey"/>
         <local:DistanceCollection x:Key="DistanceCollectionKey"/>
         <local:CallsStatusCollection x:Key="StatusCollectionKey"/>
+        <local:CurrentStatusCollection x:Key="CurrentStatusCollectionKey"/>
         <local:TerminationStatusCollection x:Key="TerminationCollectionKey"/>
         <local:ConvertCallTypeToColor x:Key="ConvertCallTypeToColorKey"/>
         <local:ConvertUpdateToTrue x:Key="ConvertUpdateToTrueKey"/>

@@ -29,7 +29,6 @@ namespace PL.Volunteer
          
         }
         public BO.Volunteer? CurrentVolunteer { get; set; }
-        public BO.ClosedCallInList? SelectedCall { get; set; }
         public IEnumerable<BO.ClosedCallInList> ClosedCallsList
         {
             get { return (IEnumerable<BO.ClosedCallInList>)GetValue(ClosedCallListProperty); }
@@ -51,8 +50,8 @@ namespace PL.Volunteer
         private void DisplayCallsHistory()
         {
             ClosedCallsList = (Call == BO.TypeOfCall.None)
-                ? s_bl?.Call.GetClosedCalls(CurrentVolunteer.Id, null, null)!
-                : s_bl?.Call.GetClosedCalls(CurrentVolunteer.Id, Call, null)!;
+                ? s_bl?.Call.GetClosedCalls(CurrentVolunteer!.Id, null, null)!
+                : s_bl?.Call.GetClosedCalls(CurrentVolunteer!.Id, Call, null)!;
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)

@@ -112,7 +112,7 @@ internal static class CallManager
         var assignments =
            from assignment in s_dal.Assignment.ReadAll()
            where assignment.CallId == call.Id
-           orderby assignment.EntryTime descending
+           orderby assignment.EntryTime
            select assignment;
 
         var lastAssignment = assignments.FirstOrDefault();

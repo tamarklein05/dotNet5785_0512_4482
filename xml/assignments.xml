@@ -488,4 +488,10 @@
     <TypeOfEnd>Expired</TypeOfEnd>
     <EndTime>2025-01-21T21:56:15</EndTime>
   </Assignment>
+  <Assignment>
+    <Id>62</Id>
+    <CallId>1</CallId>
+    <VolunteerId>327720512</VolunteerId>
+    <EntryTime>2025-01-21T21:56:15</EntryTime>
+  </Assignment>
 </ArrayOfAssignment>

@@ -66,6 +66,18 @@ internal class CallsStatusCollection : IEnumerable
     /// </summary>
     public IEnumerator GetEnumerator() => s_enums.GetEnumerator();
 }
+internal class CurrentStatusCollection : IEnumerable
+{
+    /// <summary>
+    /// Static readonly collection of TypeOfCall enums.
+    /// </summary>
+    static readonly IEnumerable<BO.CurrentStatus> s_enums =
+    (Enum.GetValues(typeof(BO.CurrentStatus)) as IEnumerable<BO.CurrentStatus>)!;
+    /// <summary>
+    /// Returns an enumerator that iterates through the collection.
+    /// </summary>
+    public IEnumerator GetEnumerator() => s_enums.GetEnumerator();
+}
 internal class TerminationStatusCollection : IEnumerable
 {
     /// <summary>

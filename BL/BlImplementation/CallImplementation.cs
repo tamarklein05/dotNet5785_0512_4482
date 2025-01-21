@@ -432,7 +432,7 @@ internal class CallImplementation : BlApi.ICall
         }
 
         // Check if the requester is the volunteer for whom the assignment is registered
-        if (assignment.VolunteerId != volunteerId && volunteer.Role != DO.Role.Admin)
+        if (assignment.VolunteerId != volunteerId && volunteer!.Role != DO.Role.Admin)
         {
             throw new BlUnauthorizedAccessException("Volunteer does not have permission to end this assignment.");
         }
