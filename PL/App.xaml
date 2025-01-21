@@ -13,5 +13,7 @@
         <local:ConvertCallTypeToColor x:Key="ConvertCallTypeToColorKey"/>
         <local:ConvertUpdateToTrue x:Key="ConvertUpdateToTrueKey"/>
         <local:ConvertStatusToColor x:Key="ConvertStatusToColorKey"/>
+        <local:ConvertRoleToTrue x:Key="ConvertRoleToTrueKey"/>
+        <local:NullToVisibilityConverter x:Key="NullToVisibilityConverterKey" />
     </Application.Resources>
 </Application>

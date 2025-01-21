@@ -209,9 +209,9 @@ public static class Initialization
             string? Adress = addresses[i];
             double Latitude = latitudes[i];
             double Longtitude = longtitudes[i];
-            DateTime OpeningTime = s_dal?.Config?.Clock.Subtract(TimeSpan.FromDays(s_rand.Next(1,70)))??DateTime.Now;
-            DateTime? MaxTime = OpeningTime.AddDays(s_rand.Next(1, 40));
-
+            DateTime OpeningTime = DateTime.Today.AddHours(s_rand.Next(0, 480)).AddMinutes(s_rand.Next(0, 60));
+            DateTime? MaxTime = OpeningTime.AddHours(s_rand.Next(1, 5));
+           
             s_dal!.Call?.Create(new(1, TypeOfCall, Description, Adress, Latitude,
             Longtitude, OpeningTime, MaxTime));
         }
@@ -243,6 +243,7 @@ public static class Initialization
                 range = (int)(s_dal.Config.Clock.Subtract(start).TotalSeconds);
             }
             DateTime? end = start.AddSeconds(s_rand.Next(range));
+      
             // Set call status based on the index
             TerminationStatus? status = null;
             status = TerminationStatus.Treated;

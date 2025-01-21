@@ -14,6 +14,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Images\logo-removebg.png" />
     <None Remove="Images\logo.png" />
   </ItemGroup>
 
@@ -22,6 +23,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="Images\logo-removebg.png" />
     <Resource Include="Images\logo.png" />
   </ItemGroup>
 

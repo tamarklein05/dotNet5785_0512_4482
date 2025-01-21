@@ -49,7 +49,7 @@ internal class CallImplementation : BlApi.ICall
                 Adress = call.CallAddress,
                 Latitude = call.Latitude,
                 Longtitude = call.Longitude,
-                OpeningTime = call.OpeningTime,
+                OpeningTime = DateTime.Now,
                 MaxTime = call.MaxTime
             };
             _dal.Call.Create(newCall);
@@ -193,7 +193,7 @@ internal class CallImplementation : BlApi.ICall
                               CallId = call.Id,
                               TypeOfCall = (BO.TypeOfCall)call.TypeOfCall,
                               EntryTime = call.OpeningTime,
-                              TimeRemaining = call.MaxTime - DateTime.Now,
+                              TimeRemaining = (call.MaxTime - DateTime.Now) < TimeSpan.Zero ? TimeSpan.Zero : (call.MaxTime - DateTime.Now),
                               LastVolunteer = lastAssignment == null ? null : _dal.Volunteer.Read(lastAssignment.VolunteerId)?.Name,
                               TotalCallDuration = lastAssignment == null ? null : lastAssignment.EndTime - call.OpeningTime,
                               CallStatus = CallManager.GetCallStatus(call),
@@ -304,40 +304,30 @@ internal class CallImplementation : BlApi.ICall
     /// <returns>A collection of closed calls.</returns>
     public IEnumerable<BO.ClosedCallInList> GetClosedCalls(int volunteerId, BO.TypeOfCall? filterByProperty, BO.ClosedCallInListProperties? sortByproperty)
     {
-        var closedCalls = _dal.Call.ReadAll()
-            .Where(call => _dal.Assignment.ReadAll(a => a.CallId == call.Id && a.VolunteerId == volunteerId && a.TypeOfEnd.HasValue).Any())
-            .Select(call => new BO.ClosedCallInList
-            {
-                CallId = call.Id,
-                TypeOfCall = (BO.TypeOfCall)call.TypeOfCall,
-                CallAdress = call.Adress,
-                OpeningTime = call.OpeningTime,
-                EntryTime = _dal.Assignment.ReadAll(a => a.CallId == call.Id && a.VolunteerId == volunteerId).FirstOrDefault().EntryTime,
-                EndTime = _dal.Assignment.ReadAll(a => a.CallId == call.Id && a.VolunteerId == volunteerId).FirstOrDefault().EndTime,
-                TerminationStatus = (BO.TerminationStatus)_dal.Assignment.ReadAll(a => a.CallId == call.Id && a.VolunteerId == volunteerId).FirstOrDefault().TypeOfEnd
-            });
-
-        if (filterByProperty.HasValue)
+        var assignments = _dal.Assignment.ReadAll(a => a.VolunteerId == volunteerId && a.TypeOfEnd != null);
+        var calls = from assignment in assignments
+                    let call = _dal.Call.Read(assignment.CallId)
+                    where filterByProperty == null || call.TypeOfCall == (DO.TypeOfCall)filterByProperty
+                    select new BO.ClosedCallInList()
+                    {
+                        CallId = call.Id,
+                        TypeOfCall = (BO.TypeOfCall)call.TypeOfCall,
+                        OpeningTime = call.OpeningTime,
+                        CallAddress = call.Adress,
+                        EntryTime = assignment.EntryTime,
+                        EndTime = assignment.EndTime,
+                        TerminationStatus = (BO.TerminationStatus)assignment.TypeOfEnd
+                    };
+        calls = sortByproperty switch
         {
-            closedCalls = closedCalls.Where(call => (int)call.TypeOfCall == (int)filterByProperty.Value);
-        }
-
-        if (sortByproperty.HasValue)
-        {
-            closedCalls = closedCalls.OrderBy(call =>
-            {
-                var property = typeof(BO.ClosedCallInList).GetProperty(sortByproperty.Value.ToString());
-                return property?.GetValue(call);
-            });
-        }
-        else
-        {
-            closedCalls = closedCalls.OrderBy(call => call.CallId);
-        }
-
-        return closedCalls;
+            BO.ClosedCallInListProperties.CallAdress => calls.OrderBy(call => call.CallAddress),
+            BO.ClosedCallInListProperties.OpeningTime => calls.OrderBy(call => call.OpeningTime),
+            BO.ClosedCallInListProperties.EntryTime => calls.OrderBy(call => call.EntryTime),
+            BO.ClosedCallInListProperties.EndTime => calls.OrderBy(call => call.EndTime),
+            _ => calls.OrderBy(call => call.CallId)
+        };
+        return calls.ToList();
     }
-
     /// <summary>
     /// Gets open calls for a specific volunteer with optional filtering and sorting.
     /// </summary>
@@ -347,11 +337,12 @@ internal class CallImplementation : BlApi.ICall
     /// <returns>A collection of open calls.</returns>
     public IEnumerable<BO.OpenCallInList> GetOpenCalls(int volunteerId, BO.TypeOfCall? filterByProperty, BO.OpenCallInListProperties? sortByproperty)
     {
-        var assignments = _dal.Assignment.ReadAll(a => a.TypeOfEnd == null);
-        var calls = from assignment in assignments
-                    let call = _dal.Call.Read(assignment.CallId)
-                    let distance = CallManager.CalculateAirDistance(_dal.Volunteer.Read(volunteerId).Address, call.Adress)
-                    where distance <= _dal.Volunteer.Read(volunteerId)?.MaxDistance
+        var volunteer = _dal.Volunteer.Read(volunteerId);
+        var calls = from call in _dal.Call.ReadAll(
+            call => CallManager.GetCallStatus(call) == BO.CallStatus.Open ||
+            CallManager.GetCallStatus(call) == BO.CallStatus.OpenInRisk)
+                    let distance = CallManager.GetDistanceType((BO.TypeOfDistance)volunteer.TypeOfDistance, call.Adress, volunteer.Address)
+                    where distance <= volunteer.MaxDistance
                     select new BO.OpenCallInList()
                     {
                         Id = call.Id,
@@ -360,7 +351,7 @@ internal class CallImplementation : BlApi.ICall
                         CallAddress = call.Adress,
                         OpeningTime = call.OpeningTime,
                         MaxTime = call.MaxTime,
-                        CallDistance = CallManager.CalculateAirDistance(_dal.Volunteer.Read(volunteerId).Address, call.Adress)
+                        CallDistance = CallManager.GetDistanceType((BO.TypeOfDistance)volunteer.TypeOfDistance, call.Adress, volunteer.Address)
                     };
         calls = calls.Where(call => filterByProperty == null || call.TypeOfCall == filterByProperty);
         calls = sortByproperty switch

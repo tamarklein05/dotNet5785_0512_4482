@@ -20,13 +20,15 @@ namespace PL
     {
         static readonly BlApi.IBl s_bl = BlApi.Factory.Get();
 
-        public MainWindow()
+        public MainWindow(int id=0)
         {
+            AdminId = id;
             InitializeComponent();
             Loaded += MainWindow_Loaded;
             Closed += MainWindow_Closed;
         }
 
+        public int AdminId { get; set; }
         /// <summary>
         /// Gets or sets the current time.
         /// </summary>
@@ -153,7 +155,7 @@ namespace PL
 
         private void btnDisplayCalls_Click(object sender, RoutedEventArgs e)
         {
-            new CallListWindow().Show();
+            new CallListWindow(AdminId).Show();
         }
         /// <summary>
         /// Initializes the database.

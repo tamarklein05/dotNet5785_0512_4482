@@ -5,30 +5,30 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PL.Volunteer"
         mc:Ignorable="d"
-        Title="VWindow" Height="1000" Width="1000" Background="WhiteSmoke"
+        Title="VWindow" Height="1200" Width="1000" Background="WhiteSmoke"
         DataContext="{Binding RelativeSource={RelativeSource Mode=Self}}">
 
     <Window.Resources>
         <Style x:Key="commonStyle" TargetType="Control">
             <Setter Property="BorderBrush" Value="Black" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="FontSize" Value="12" />
-            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
             <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="Margin" Value="3" />
-            <Setter Property="Width" Value="120" />
-            <Setter Property="Height" Value="25" />
+            <Setter Property="Margin" Value="5" />
+            <Setter Property="Width" Value="200" />
+            <Setter Property="Height" Value="35" />
             <Setter Property="Background" Value="LightSteelBlue" />
             <Setter Property="FontFamily" Value="Tunga" />
             <Setter Property="BorderBrush" Value="SteelBlue" />
         </Style>
         <Style x:Key="labelStyle" TargetType="Label">
-            <Setter Property="FontSize" Value="15" />
-            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="FontFamily" Value="Tunga" />
             <Setter Property="FontWeight" Value="Bold" />
-            <Setter Property="Margin" Value="2" />
+            <Setter Property="Margin" Value="5" />
             <Setter Property="Foreground" Value="SteelBlue" />
         </Style>
         <Style x:Key="textBoxStyle" TargetType="TextBox"
@@ -47,7 +47,7 @@
         </Style>
     </Window.Resources>
     <ScrollViewer VerticalScrollBarVisibility="Visible" HorizontalScrollBarVisibility="Auto">
-        <Grid Height="937" Width="777">
+        <Grid Height="1184" Width="887">
             <Grid.RowDefinitions>
                 <!-- existing row definitions -->
                 <RowDefinition Height="Auto"/>
@@ -73,8 +73,6 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="20"/>
                 <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="20"/>
                 <RowDefinition Height="118*"/>
                 <RowDefinition Height="17*"/>
             </Grid.RowDefinitions>
@@ -83,97 +81,68 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <!-- existing controls -->
-            <Label Style="{StaticResource labelStyle}" Content="Your Details:" FontSize="25" Margin="9,0,0,0"/>
-            <Label Style="{StaticResource labelStyle}" Content="Id:" Grid.Row="2" Grid.Column="0" Margin="2,0,0,0"/>
-            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Id}" Grid.Row="2" Grid.Column="1" Margin="3,0,0,0"/>
-
-            <Label Style="{StaticResource labelStyle}" Content="Full Name:" Grid.Row="4" Grid.Column="0" Margin="2,0,0,0"/>
-            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.FullName}" Grid.Row="4" Grid.Column="1" Margin="3,0,0,0"/>
-
-            <Label Style="{StaticResource labelStyle}" Content="Phone Number:" Grid.Row="6" Grid.Column="0" Margin="2,0,0,0"/>
-            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.PhoneNumber}" Grid.Row="6" Grid.Column="1" Margin="3,0,0,0"/>
-
-            <Label Style="{StaticResource labelStyle}" Content="Email:" Grid.Row="8" Grid.Column="0" Margin="2,0,0,0"/>
-            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Email}" Grid.Row="8" Grid.Column="1" Margin="3,0,0,0"/>
-
-            <Label Style="{StaticResource labelStyle}" Content="Password:" Grid.Row="10" Grid.Column="0" Margin="2,0,0,0"/>
-            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Password}" Grid.Row="10" Grid.Column="1" Margin="3,0,0,0"/>
-
-            <Label Style="{StaticResource labelStyle}" Content="Address:" Grid.Row="12" Grid.Column="0" Margin="2,0,0,0"/>
-            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Address}" Grid.Row="12" Grid.Column="1" Margin="3,0,0,0"/>
-
-            <Label Style="{StaticResource labelStyle}" Content="Role:" Grid.Row="14" Grid.Column="0" Margin="2,0,0,0"/>
-            <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource RolesCollectionKey}}" Grid.Row="14" Grid.Column="1" Margin="3,0,0,0" />
-
-            <Label Style="{StaticResource labelStyle}" Content="Activness Status:" Grid.Row="16" Grid.Column="0" Margin="2,0,0,0"/>
-            <CheckBox Style="{StaticResource checkBoxStyle}" IsChecked="{Binding CurrentVolunteer.IsActive}" Grid.Row="16" Grid.Column="1" Margin="3,0,0,0"/>
-
-            <Label Style="{StaticResource labelStyle}" Content="Maximum Call Distance:" Grid.Row="18" HorizontalAlignment="Center"/>
-            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.MaxDistance}" Grid.Row="18" Grid.Column="1" Margin="3,0,0,0"/>
-
-            <Label Style="{StaticResource labelStyle}" Content="Type of Distance:" Grid.Row="20" Grid.Column="0" Margin="2,0,0,0"/>
-            <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource DistanceCollectionKey}}" Grid.Row="20" Grid.Column="1" Margin="3,0,0,0" />
-
-            <Label Style="{StaticResource labelStyle}" Content="Treated Calls Count:" Grid.Row="22" Grid.Column="0" Margin="2,0,0,0"/>
-            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.TreatedCallCount}" Grid.Row="22" Grid.Column="1" Margin="3,0,0,0"/>
-
-            <Label Style="{StaticResource labelStyle}" Content="Canceled Calls Count:" Grid.Row="23" Grid.Column="0" Margin="0,30,0,0"  VerticalAlignment="Top" Grid.RowSpan="2"/>
-            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CanceledCallCount}" Grid.Row="23" Margin="2,29,0,0" VerticalAlignment="Top" Grid.Column="1" Grid.RowSpan="2"/>
-
-            <Label Style="{StaticResource labelStyle}" Content="Expired Calls Count:" Grid.Row="25" Grid.Column="0" Margin="2,29,0,0" VerticalAlignment="Top" Height="49" RenderTransformOrigin="0.5,0.5"/>
-            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.ExpiredCallCount}" Grid.Row="25" Margin="2,28,0,74" VerticalAlignment="Stretch" Grid.Column="1"/>
-
-            <!-- Label and Border for Call In Progress -->
-            <Border BorderBrush="SteelBlue" BorderThickness="2" Margin="316,0,0,0" Grid.RowSpan="23" Grid.Column="1">
-                <StackPanel Orientation="Vertical" RenderTransformOrigin="0.5,0.5" Margin="10,10,10,10" HorizontalAlignment="Center">
-                    <!-- Label and TextBox for Call In Progress Id -->
-                    <Label Style="{StaticResource labelStyle}" Content="Id:"/>
-                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.Id}" IsReadOnly="True" HorizontalAlignment="Left" Width="105" />
-                    <Label Style="{StaticResource labelStyle}" Content="CallId:"/>
-                    <!-- Label and TextBox for Call In Progress CallId -->
-                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.CallId}" IsReadOnly="True" HorizontalAlignment="Left" Width="105"/>
-                    <Label Style="{StaticResource labelStyle}" Content="TypeOfCall:"/>
-
-                    <!-- Label and ComboBox for Call In Progress TypeOfCall -->
-                    <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource CallsCollectionKey}}" SelectedItem="{Binding CurrentVolunteer.CallInProgress.TypeOfCall}" HorizontalAlignment="Left" Width="105"/>
-                    <Label Style="{StaticResource labelStyle}" Content="Description:"/>
-
-                    <!-- Label and TextBox for Call In Progress Description -->
-                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.Description}" IsReadOnly="True" HorizontalAlignment="Left" Width="105"/>
-                    <Label Style="{StaticResource labelStyle}" Content="CallAddress:"/>
-
-                    <!-- Label and TextBox for Call In Progress CallAddress -->
-                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.CallAddress}" IsReadOnly="True" HorizontalAlignment="Left" Width="105"/>
-                    <Label Style="{StaticResource labelStyle}" Content="OpeningTime:"/>
-
-                    <!-- Label and DatePicker for Call In Progress OpeningTime -->
-                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.OpeningTime}" HorizontalAlignment="Left" Width="105"/>
-                    <Label Style="{StaticResource labelStyle}" Content="MaxTime:"/>
-
-                    <!-- Label and TextBox for Call In Progress MaxTime -->
-                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.MaxTime}" IsReadOnly="True" HorizontalAlignment="Left" Width="105"/>
-                    <Label Style="{StaticResource labelStyle}" Content="CallEntryTime:"/>
-
-                    <!-- Label and DatePicker for Call In Progress CallEntryTime -->
-                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.CallEntryTime}" HorizontalAlignment="Left" Width="105"/>
-                    <Label Style="{StaticResource labelStyle}" Content="CallDistance:"/>
-
-                    <!-- Label and TextBox for Call In Progress CallDistance -->
-                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.CallDistance}" IsReadOnly="True" HorizontalAlignment="Left" Width="105"/>
-                    <Label Style="{StaticResource labelStyle}" Content="CallStatus:"/>
-
-                    <!-- Label and ComboBox for Call In Progress CallStatus -->
-                    <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource CallsCollectionKey}}" SelectedItem="{Binding CurrentVolunteer.CallInProgress.CallStatus}" HorizontalAlignment="Left" Width="105"/>
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,40,0,0">
-                        <Button Content="Cancel" Click="btnCancel_Click" Width="120" Height="40" Foreground="SteelBlue" FontFamily="Tunga" BorderBrush="SteelBlue" Background="LightSteelBlue" Margin="0,0,10,0"/>
-                        <Button Content="End Treatment" Click="btnEnd_Click" Width="120" Height="40" Foreground="SteelBlue" FontFamily="Tunga" BorderBrush="SteelBlue" Background="LightSteelBlue"/>
+            <!-- Border around labels and enumerators -->
+            <Border BorderBrush="SteelBlue" BorderThickness="2" CornerRadius="10" Margin="10,10,10,80" Grid.ColumnSpan="2">
+                <StackPanel HorizontalAlignment="Center" Margin="10,10,10,10">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,10">
+                        <Line X1="0" Y1="0" X2="100" Y2="0" Stroke="SteelBlue" StrokeThickness="2" VerticalAlignment="Center"/>
+                        <Label Style="{StaticResource labelStyle}" Content="Your Details:" FontSize="30" Margin="10,0"/>
+                        <Line X1="0" Y1="0" X2="100" Y2="0" Stroke="SteelBlue" StrokeThickness="2" VerticalAlignment="Center"/>
                     </StackPanel>
+                    <Label Style="{StaticResource labelStyle}" Content="Id:" Margin="5,0,0,0"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Id}" Margin="5,0,0,0" IsReadOnly="True"/>
+
+                    <Label Style="{StaticResource labelStyle}" Content="Full Name:" Margin="5,20,0,0"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.FullName}" Margin="5,0,0,0"/>
+
+                    <Label Style="{StaticResource labelStyle}" Content="Phone Number:" Margin="5,20,0,0"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.PhoneNumber}" Margin="5,0,0,0"/>
+
+                    <Label Style="{StaticResource labelStyle}" Content="Email:" Margin="5,20,0,0"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Email}" Margin="5,0,0,0"/>
+
+                    <Label Style="{StaticResource labelStyle}" Content="Password:" Margin="5,20,0,0"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Password}" Margin="5,0,0,0"/>
+
+                    <Label Style="{StaticResource labelStyle}" Content="Address:" Margin="5,20,0,0"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Address}" Margin="5,0,0,0"/>
+
+                    <Label Style="{StaticResource labelStyle}" Content="Role:" Margin="5,20,0,0"/>
+                    <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource RolesCollectionKey}}" SelectedValue="{Binding CurrentVolunteer.Role,Mode=TwoWay}" Margin="5,0,0,0" IsEnabled="{Binding Path= CurrentVolunteer.Role, Converter={StaticResource ConvertRoleToTrueKey}}"/>
+
+                    <Label Style="{StaticResource labelStyle}" Content="Activness Status:" Margin="5,20,0,0"/>
+                    <CheckBox Style="{StaticResource checkBoxStyle}" IsChecked="{Binding CurrentVolunteer.IsActive}" Margin="5,0,0,0" HorizontalAlignment="Center" RenderTransformOrigin="0.5,0.5" Width="35">
+                        <CheckBox.RenderTransform>
+                            <TransformGroup>
+                                <ScaleTransform ScaleX="-1"/>
+                                <SkewTransform/>
+                                <RotateTransform/>
+                                <TranslateTransform/>
+                            </TransformGroup>
+                        </CheckBox.RenderTransform>
+                    </CheckBox>
+                    <Label Style="{StaticResource labelStyle}" Content="Maximum Call Distance:" Margin="5,20,0,0"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.MaxDistance}" Margin="5,0,0,0"/>
+
+                    <Label Style="{StaticResource labelStyle}" Content="Type of Distance:" Margin="5,20,0,0"/>
+                    <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource DistanceCollectionKey}}" SelectedValue="{Binding CurrentVolunteer.TypeOfDistance, Mode=TwoWay}" Margin="5,0,0,0" />
+
+                    <Label Style="{StaticResource labelStyle}" Content="Treated Calls Count:" Margin="5,20,0,0"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.TreatedCallCount}" Margin="5,0,0,0" IsReadOnly="True"/>
+
+                    <Label Style="{StaticResource labelStyle}" Content="Canceled Calls Count:" Margin="5,20,0,0"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CanceledCallCount}" Margin="5,0,0,0" IsReadOnly="True"/>
+
+                    <Label Style="{StaticResource labelStyle}" Content="Expired Calls Count:" Margin="5,20,0,0"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.ExpiredCallCount}" Margin="5,0,0,0"/>
                 </StackPanel>
             </Border>
-            <StackPanel Grid.Row="25" Orientation="Horizontal" HorizontalAlignment="Left" Margin="62,57,0,-37" Grid.Column="1" Grid.RowSpan="2">
-                <Button Content="Calls List" Click="btnCallList_Click" Width="120" Height="50" Foreground="SteelBlue" FontFamily="Tunga" BorderBrush="SteelBlue" Background="LightSteelBlue" Margin="10,0" FontWeight="Bold"/>
-                <Button Content="Calls History" Click="btnCallHistory_Click" Width="120" Height="50" Foreground="SteelBlue" FontFamily="Tunga" BorderBrush="SteelBlue" Background="LightSteelBlue" Margin="10,0" FontWeight="Bold"/>
+
+            <!-- Buttons at the bottom -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10,10,0,0" Grid.Row="27" Grid.ColumnSpan="2">
+                <Button Content="Calls List" Click="btnCallList_Click" Width="150" Height="60" Foreground="SteelBlue" FontFamily="Tunga" BorderBrush="SteelBlue" Background="LightSteelBlue" Margin="10,0" FontWeight="Bold"/>
+                <Button Content="Calls History" Click="btnCallHistory_Click" Width="150" Height="60" Foreground="SteelBlue" FontFamily="Tunga" BorderBrush="SteelBlue" Background="LightSteelBlue" Margin="10,0" FontWeight="Bold"/>
+                <Button Content="Update" Click="btnUpdate_Click" Width="150" Height="60" Foreground="SteelBlue" FontFamily="Tunga" BorderBrush="SteelBlue" Background="LightSteelBlue" Margin="10,0" FontWeight="Bold"/>
             </StackPanel>
         </Grid>
     </ScrollViewer>

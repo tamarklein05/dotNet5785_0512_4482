@@ -28,7 +28,7 @@ namespace PL.Volunteer
         }
         public BO.Volunteer? CurrentVolunteer
         {
-            get { return (BO.Volunteer?)GetValue(CurrentVolunteerProperty); }
+            get { return (BO.Volunteer)GetValue(CurrentVolunteerProperty); }
             set { SetValue(CurrentVolunteerProperty, value); }
         }
 
@@ -99,8 +99,7 @@ namespace PL.Volunteer
                 var calls = s_bl.Call.ReadAllByType(null).ToList();
                 if (calls.Any())
                 {
-                    var callListWindow = new Call.CallChoiceWindow();
-                    callListWindow.Show();
+                    new Call.CallChoiceWindow(CurrentVolunteer.Id).Show();
                 }
                 else
                 {
@@ -120,8 +119,8 @@ namespace PL.Volunteer
                 var callHistory = s_bl.Call.GetClosedCalls(CurrentVolunteer.Id, null, null).ToList();
                 if (callHistory.Any())
                 {
-              
-                    new CallsHistory().Show();
+
+                    new CallsHistory(CurrentVolunteer.Id).Show();
                 }
                 else
                 {
@@ -131,6 +130,21 @@ namespace PL.Volunteer
             catch (Exception ex)
             {
                 MessageBox.Show($"Failed to retrieve call history: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+        private void btnUpdate_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+
+                s_bl.Volunteer.Update(CurrentVolunteer!.Id, CurrentVolunteer!);
+                MessageBox.Show("Volunteer updated successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+
+                this.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"An error occurred: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
     }

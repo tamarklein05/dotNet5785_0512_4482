@@ -23,13 +23,10 @@ namespace PL.Call
     {
 
         static readonly BlApi.IBl s_bl = BlApi.Factory.Get();
-
-
-        public CallChoiceWindow()
+        public CallChoiceWindow(int id=0)
         {
+            Volunteer = (id != 0) ? s_bl.Volunteer.Read(id)! : new BO.Volunteer();
             InitializeComponent();
-            Loaded += Window_Loaded;
-            Unloaded += Window_Closed;
         }
 
         public BO.OpenCallInList? SelectedCall { get; set; }
@@ -41,15 +38,15 @@ namespace PL.Call
             set { SetValue(OpenCallListProperty, value); }
         }
         public static readonly DependencyProperty OpenCallListProperty =
-           DependencyProperty.Register("OpenCallsList", typeof(IEnumerable<BO.OpenCallInList>), typeof(CallChoiceWindow), new PropertyMetadata(null));
+           DependencyProperty.Register("OpenCallsList", typeof(IEnumerable<BO.OpenCallInList>), typeof(CallChoiceWindow));
        
-        public string SelectedAdress
+        public string SelectedAddress
         {
-            get { return (string)GetValue(SelectedAdressProperty); }
-            set { SetValue(SelectedAdressProperty, value); }
+            get { return (string)GetValue(SelectedAddressProperty); }
+            set { SetValue(SelectedAddressProperty, value); }
         }
-        public static readonly DependencyProperty SelectedAdressProperty =
-            DependencyProperty.Register("SelectedAdress", typeof(string), typeof(CallChoiceWindow), new PropertyMetadata(null));
+        public static readonly DependencyProperty SelectedAddressProperty =
+            DependencyProperty.Register("SelectedAddress", typeof(string), typeof(CallChoiceWindow));
         
         /// <summary>
         /// Refreshes the volunteers list when there are changes to the list.
@@ -68,7 +65,7 @@ namespace PL.Call
         }
         private void AddressChanged(object sender, TextChangedEventArgs e)
         {
-            Volunteer.Address = SelectedAdress;
+            Volunteer.Address = SelectedAddress;
             OpenCallsList = s_bl.Call.GetOpenCalls(Volunteer.Id, null, null);
         }
         private void ChooseButton_Click(object sender, RoutedEventArgs e)

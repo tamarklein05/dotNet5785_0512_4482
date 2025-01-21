@@ -22,11 +22,14 @@ namespace PL.Volunteer
     public partial class CallsHistory : Window
     {
         static readonly BlApi.IBl s_bl = BlApi.Factory.Get();
-        public CallsHistory()
+        public CallsHistory(int id=0)
         {
+            CurrentVolunteer = (id != 0) ? s_bl.Volunteer.Read(id)! : new BO.Volunteer();
             InitializeComponent();
          
         }
+        public BO.Volunteer? CurrentVolunteer { get; set; }
+        public BO.ClosedCallInList? SelectedCall { get; set; }
         public IEnumerable<BO.ClosedCallInList> ClosedCallsList
         {
             get { return (IEnumerable<BO.ClosedCallInList>)GetValue(ClosedCallListProperty); }
@@ -47,7 +50,9 @@ namespace PL.Volunteer
 
         private void DisplayCallsHistory()
         {
-            ClosedCallsList = (Call==BO.TypeOfCall.None)?s_bl?.Call.GetClosedCalls(VWindow.CurrentVolunteer.Id,null,null):
+            ClosedCallsList = (Call == BO.TypeOfCall.None)
+                ? s_bl?.Call.GetClosedCalls(CurrentVolunteer.Id, null, null)!
+                : s_bl?.Call.GetClosedCalls(CurrentVolunteer.Id, Call, null)!;
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)

@@ -61,7 +61,7 @@ internal static class Config
         NextCallId = 1;
         NextAssignmentId = 1;
         Clock = DateTime.Now;
-        RiskRange = TimeSpan.FromHours(3);
+        RiskRange = TimeSpan.FromMinutes(30);
     }
 }
 

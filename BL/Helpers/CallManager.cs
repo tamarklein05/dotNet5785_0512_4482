@@ -43,35 +43,35 @@ internal static class CallManager
     /// <returns>The status of the call.</returns>
     internal static BO.CallStatus GetCallStatus(DO.Call call)
     {
-        var assignments =
-              from assignment in s_dal.Assignment.ReadAll()
-              where assignment.CallId == call.Id
-              orderby assignment.EntryTime descending
-              select assignment;
+        var assignments = s_dal.Assignment.ReadAll()
+            .Where(assignment => assignment.CallId == call.Id)
+            .OrderByDescending(assignment => assignment.EntryTime)
+            .ToList();
+
         var lastAssignment = assignments.FirstOrDefault();
         var isInCare = lastAssignment != null && !lastAssignment.EndTime.HasValue;
         var isExpired = call.MaxTime.HasValue && call.MaxTime.Value < AdminManager.Now;
+
         if (isInCare)
         {
-            if (call.MaxTime.HasValue && call.MaxTime.Value - AdminManager.Now <= s_dal.Config.RiskRange)
-            {
-                return BO.CallStatus.TreatmantInRisk;
-            }
-            return BO.CallStatus.InTreatment;
+            return call.MaxTime.HasValue && call.MaxTime.Value - AdminManager.Now <= s_dal.Config.RiskRange
+                ? BO.CallStatus.TreatmantInRisk
+                : BO.CallStatus.InTreatment;
         }
-        else if (call.MaxTime.HasValue && call.MaxTime.Value - AdminManager.Now <= s_dal.Config.RiskRange)
+
+        if (call.MaxTime.HasValue && call.MaxTime.Value - AdminManager.Now <= s_dal.Config.RiskRange)
         {
             return BO.CallStatus.OpenInRisk;
         }
-        else if (isExpired)
+
+        if (isExpired)
         {
             return BO.CallStatus.Expired;
         }
-        else if (lastAssignment != null && lastAssignment.EndTime.HasValue)
-        {
-            return BO.CallStatus.Close;
-        }
-        return BO.CallStatus.Open;
+
+        return lastAssignment != null && lastAssignment.EndTime.HasValue
+            ? BO.CallStatus.Close
+            : BO.CallStatus.Open;
     }
 
     /// <summary>

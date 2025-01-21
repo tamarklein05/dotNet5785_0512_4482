@@ -22,16 +22,13 @@ namespace PL.Admin
     public partial class CallWindow : Window
     {
         static readonly BlApi.IBl s_bl = BlApi.Factory.Get();
-        public CallWindow()
-        {
-            InitializeComponent();
-        }
+        
         public CallWindow(int id = 0)
         {
             try
             {
                 ButtonText = id == 0 ? "Add" : "Update";
-                CurrentCall = (id != 0) ? s_bl.Call.Read(id)! : new BO.Call();
+                SelectedCall = (id != 0) ? s_bl.Call.Read(id)! : new BO.Call();
                 InitializeComponent();
                 Loaded += CallWindow_Loaded;
                 Unloaded += CallWindow_Unloaded;
@@ -41,79 +38,66 @@ namespace PL.Admin
                 MessageBox.Show($"An error occurred while initializing the Call Window: {ex.Message}", "Initialization Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
-        /// <summary>
-        /// Gets or sets the text of the button.
-        /// </summary>
+
         public string ButtonText
         {
             get { return (string)GetValue(ButtonTextProperty); }
             set { SetValue(ButtonTextProperty, value); }
         }
 
-        /// <summary>
-        /// Dependency property for ButtonText.
-        /// </summary>
         public static readonly DependencyProperty ButtonTextProperty =
-            DependencyProperty.Register("ButtonText", typeof(string), typeof(VolunteerWindow));
+            DependencyProperty.Register("ButtonText", typeof(string), typeof(CallWindow));
 
-        /// <summary>
-        /// Gets or sets the current volunteer.
-        /// </summary>
-        public BO.Call? CurrentCall
+        public BO.Call? SelectedCall
         {
-            get { return (BO.Call?)GetValue(CurrentCallProperty); }
-            set { SetValue(CurrentCallProperty, value); }
+            get { return (BO.Call?)GetValue(SelectedCallProperty); }
+            set { SetValue(SelectedCallProperty, value); }
         }
 
-        /// <summary>
-        /// Dependency property for CurrentVolunteer.
-        /// </summary>
-        public static readonly DependencyProperty CurrentCallProperty =
-            DependencyProperty.Register("CurrentCall", typeof(BO.Call), typeof(CallWindow), new PropertyMetadata(null));
+        public static readonly DependencyProperty SelectedCallProperty =
+            DependencyProperty.Register("SelectedCall", typeof(BO.Call), typeof(CallWindow));
 
-        /// <summary>
-        /// Event handler for the Loaded event.
-        /// </summary>
+        public IEnumerable<BO.CallAssignInList> AssignmentsList
+        {
+            get { return (IEnumerable<BO.CallAssignInList>)GetValue(AssignmentsListProperty); }
+            set { SetValue(AssignmentsListProperty, value); }
+        }
+
+        public static readonly DependencyProperty AssignmentsListProperty =
+            DependencyProperty.Register("AssignmentsList", typeof(IEnumerable<BO.CallAssignInList>), typeof(CallWindow));
+
         private void CallWindow_Loaded(object sender, RoutedEventArgs e)
         {
-            if (CurrentCall.CallId != 0)
-                s_bl.Call.AddObserver(CurrentCall.CallId, CallObserver);
+            if (SelectedCall!.CallId != 0)
+                s_bl.Call.AddObserver(SelectedCall.CallId, CallObserver);
         }
 
-        /// <summary>
-        /// Event handler for the Unloaded event.
-        /// </summary>
         private void CallWindow_Unloaded(object sender, RoutedEventArgs e)
         {
-            if (CurrentCall!.CallId != 0)
-                s_bl.Volunteer.RemoveObserver(CurrentCall!.CallId, CallObserver);
+            if (SelectedCall!.CallId != 0)
+                s_bl.Volunteer.RemoveObserver(SelectedCall!.CallId, CallObserver);
         }
 
-        /// <summary>
-        /// Observer method for volunteer updates.
-        /// </summary>
         private void CallObserver()
         {
-            int id = CurrentCall!.CallId;
-            CurrentCall = null;
-            CurrentCall = s_bl.Call.Read(id);
+            int id = SelectedCall!.CallId;
+            SelectedCall = null;
+            SelectedCall = s_bl.Call.Read(id);
+            AssignmentsList = SelectedCall!.CallAssigmentList;
         }
 
-        /// <summary>
-        /// Event handler for the Add/Update button click event.
-        /// </summary>
         private void btnAddUpdate_Click(object sender, RoutedEventArgs e)
         {
             try
             {
                 if (ButtonText == "Add")
                 {
-                    s_bl.Call.Create(CurrentCall!);
+                    s_bl.Call.Create(SelectedCall!);
                     MessageBox.Show("Call added successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
                 }
                 else
                 {
-                    s_bl.Call.Update(CurrentCall!);
+                    s_bl.Call.Update(SelectedCall!);
                     MessageBox.Show("Volunteer updated successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
                 }
                 this.Close();
@@ -122,11 +106,6 @@ namespace PL.Admin
             {
                 MessageBox.Show($"An error occurred: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
-        }
-
-        private void DataGrid_MouseDoubleClick(object sender, MouseButtonEventArgs e)
-        {
-
         }
     }
 }

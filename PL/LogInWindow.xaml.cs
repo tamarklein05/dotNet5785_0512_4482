@@ -22,10 +22,10 @@ namespace PL
     public partial class LogInWindow : Window
     {
         static readonly BlApi.IBl s_bl = BlApi.Factory.Get();
-       public static int VolunteerId { get; set; }
-       public string VolunteerPassword { get; set; }
-       
-       private static bool isAdminLoggedIn = false;
+        public static int VolunteerId { get; set; }
+        public string VolunteerPassword { get; set; }
+
+        private static bool isAdminLoggedIn = false;
 
         public LogInWindow()
         {
@@ -53,7 +53,7 @@ namespace PL
                     MessageBoxResult result = MessageBox.Show("Would you like to log in as an Admin?", "Open Main Management Window", MessageBoxButton.YesNo, MessageBoxImage.Question);
                     if (result == MessageBoxResult.Yes)
                     {
-                        MainWindow managerWindow = new MainWindow();
+                        MainWindow managerWindow = new MainWindow(VolunteerId);
                         managerWindow.Show();
                         isAdminLoggedIn = true;
                         managerWindow.Closed += (s, args) => isAdminLoggedIn = false;
@@ -70,17 +70,25 @@ namespace PL
                 MessageBox.Show($"An error occurred while logging in: {ex.Message}", "Login Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
-        private void LogInWindow_Unloaded(object sender, RoutedEventArgs e)
-        {
-            MessageBoxResult result = MessageBox.Show("Are you sure you want to close the window?", "Confirmation", MessageBoxButton.YesNo, MessageBoxImage.Question);
-            if (result == MessageBoxResult.No)
-            {
-                e.Handled = true;
-            }
-            else
-            {
-                Application.Current.Shutdown();
-            }
-        }
+        //private void LogInWindow_Unloaded(object sender, EventArgs e)
+        //{
+        //    MessageBoxResult result = MessageBox.Show("Are you sure you want to close the window?", "Confirmation", MessageBoxButton.YesNo, MessageBoxImage.Question);
+        //    if (result == MessageBoxResult.Yes)
+        //    {
+        //        if (VolunteerId != 0)
+        //        {
+        //            BO.Volunteer volunteer = s_bl.Volunteer.Read(VolunteerId);
+        //            if (s_bl.Volunteer.SystemLogin(volunteer.Id, VolunteerPassword) == BO.Role.Admin)
+        //            {
+        //                isAdminLoggedIn = false;
+        //            }
+        //            Application.Current.Shutdown();
+        //        }
+        //    }
+        //    else
+        //    {
+        //        Application.Current.Run();
+        //    }
+        //}
     }
 }
