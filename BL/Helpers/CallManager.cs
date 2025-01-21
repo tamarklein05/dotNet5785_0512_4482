@@ -43,35 +43,46 @@ internal static class CallManager
     /// <returns>The status of the call.</returns>
     internal static BO.CallStatus GetCallStatus(DO.Call call)
     {
-        var assignments = s_dal.Assignment.ReadAll()
-            .Where(assignment => assignment.CallId == call.Id)
-            .OrderByDescending(assignment => assignment.EntryTime)
-            .ToList();
-
-        var lastAssignment = assignments.FirstOrDefault();
-        var isInCare = lastAssignment != null && !lastAssignment.EndTime.HasValue;
-        var isExpired = call.MaxTime.HasValue && call.MaxTime.Value < AdminManager.Now;
-
-        if (isInCare)
-        {
-            return call.MaxTime.HasValue && call.MaxTime.Value - AdminManager.Now <= s_dal.Config.RiskRange
-                ? BO.CallStatus.TreatmantInRisk
-                : BO.CallStatus.InTreatment;
-        }
-
-        if (call.MaxTime.HasValue && call.MaxTime.Value - AdminManager.Now <= s_dal.Config.RiskRange)
-        {
-            return BO.CallStatus.OpenInRisk;
-        }
-
-        if (isExpired)
-        {
+        bool isInRisk = call?.MaxTime - AdminManager.Clock < AdminManager.RiskRange;
+        if (call?.MaxTime < AdminManager.Clock)
             return BO.CallStatus.Expired;
-        }
+        var assignmentsList = s_dal.Assignment.ReadAll(a => a.CallId == call.Id);
+        if (!assignmentsList.Any())
+            return isInRisk ? BO.CallStatus.TreatmantInRisk : BO.CallStatus.Open;
+        if (assignmentsList?.Any(a => a.TypeOfEnd == DO.TerminationStatus.Treated) == true)
+            return BO.CallStatus.Close;
+        if (assignmentsList?.Any(a => a.EndTime == null && a.TypeOfEnd == null) == true)
+            return isInRisk ? BO.CallStatus.TreatmantInRisk : BO.CallStatus.InTreatment;
+        return isInRisk ? BO.CallStatus.OpenInRisk : BO.CallStatus.Open;
+        //var assignments = s_dal.Assignment.ReadAll()
+        //    .Where(assignment => assignment.CallId == call.Id)
+        //    .OrderByDescending(assignment => assignment.EntryTime)
+        //    .ToList();
 
-        return lastAssignment != null && lastAssignment.EndTime.HasValue
-            ? BO.CallStatus.Close
-            : BO.CallStatus.Open;
+        //var lastAssignment = assignments.FirstOrDefault();
+        //var isInCare = lastAssignment != null && !lastAssignment.EndTime.HasValue;
+        //var isExpired = call.MaxTime.HasValue && call.MaxTime.Value < AdminManager.Now;
+
+        //if (isInCare)
+        //{
+        //    return call.MaxTime.HasValue && call.MaxTime.Value - AdminManager.Now <= s_dal.Config.RiskRange
+        //        ? BO.CallStatus.TreatmantInRisk
+        //        : BO.CallStatus.InTreatment;
+        //}
+
+        //if (call.MaxTime.HasValue && call.MaxTime.Value - AdminManager.Now <= s_dal.Config.RiskRange)
+        //{
+        //    return BO.CallStatus.OpenInRisk;
+        //}
+
+        //if (isExpired)
+        //{
+        //    return BO.CallStatus.Expired;
+        //}
+
+        //return lastAssignment != null && lastAssignment.EndTime.HasValue
+        //    ? BO.CallStatus.Close
+        //    : BO.CallStatus.Open;
     }
 
     /// <summary>

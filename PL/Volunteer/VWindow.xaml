@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PL.Volunteer"
         mc:Ignorable="d"
-        Title="VWindow" Height="1200" Width="1000" Background="WhiteSmoke"
+        Title="VWindow" Height="1200" Width="1000" Background= "#F0F4F8"
         DataContext="{Binding RelativeSource={RelativeSource Mode=Self}}">
 
     <Window.Resources>
@@ -111,16 +111,7 @@
                     <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource RolesCollectionKey}}" SelectedValue="{Binding CurrentVolunteer.Role,Mode=TwoWay}" Margin="5,0,0,0" IsEnabled="{Binding Path= CurrentVolunteer.Role, Converter={StaticResource ConvertRoleToTrueKey}}"/>
 
                     <Label Style="{StaticResource labelStyle}" Content="Activness Status:" Margin="5,20,0,0"/>
-                    <CheckBox Style="{StaticResource checkBoxStyle}" IsChecked="{Binding CurrentVolunteer.IsActive}" Margin="5,0,0,0" HorizontalAlignment="Center" RenderTransformOrigin="0.5,0.5" Width="35">
-                        <CheckBox.RenderTransform>
-                            <TransformGroup>
-                                <ScaleTransform ScaleX="-1"/>
-                                <SkewTransform/>
-                                <RotateTransform/>
-                                <TranslateTransform/>
-                            </TransformGroup>
-                        </CheckBox.RenderTransform>
-                    </CheckBox>
+                    <CheckBox Style="{StaticResource checkBoxStyle}" IsChecked="{Binding CurrentVolunteer.IsActive}" Margin="5,0,0,0" HorizontalAlignment="Center" RenderTransformOrigin="0.5,0.5" Width="35"/>
                     <Label Style="{StaticResource labelStyle}" Content="Maximum Call Distance:" Margin="5,20,0,0"/>
                     <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.MaxDistance}" Margin="5,0,0,0"/>
 

@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PL"
         mc:Ignorable="d"
-        Title="LogInWindow" Height="450" Width="450"
+        Title="LogInWindow" Height="450" Width="450" Background= "#F0F4F8"
         DataContext="{Binding RelativeSource={RelativeSource Mode=Self}}" >
     <Grid HorizontalAlignment="Center"  VerticalAlignment="Center">
         <Grid.RowDefinitions>
@@ -54,7 +54,7 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
         </Grid>
-        <Image Source="/Images/logo.png" Width="225" Height="200" Margin="47,-17,53,17"/>
+        <Image Source="/Images/logo-removebg.png" Width="225" Height="200" Margin="47,-17,53,17"/>
         <Button Grid.Row="5" Content="Log In" HorizontalAlignment="Center" Width="100" Height="50" Margin="0,30,0,0" Grid.RowSpan="2" Click="LogIn_Click" Foreground="SteelBlue"  FontFamily="Tunga" BorderBrush="SteelBlue" Background="LightSteelBlue" FontSize="12" FontWeight="Bold">
             <Button.Style>
                 <Style TargetType="Button">

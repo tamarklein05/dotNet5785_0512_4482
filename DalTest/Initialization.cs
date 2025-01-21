@@ -1,6 +1,7 @@
 ﻿namespace DalTest;
 using DalApi;
 using DO;
+using Microsoft.VisualBasic;
 using System.Collections;
 using System.Collections.Generic;
 using System.Net;
@@ -201,19 +202,41 @@ public static class Initialization
 
         };
 
+        //for (int i = 0; i < 65; i++)
+        //{
+
+        //    TypeOfCall TypeOfCall = (TypeOfCall)(i % 15 / 3);
+        //    string? Description = Descriptions[i % 15];
+        //    string? Adress = addresses[i];
+        //    double Latitude = latitudes[i];
+        //    double Longtitude = longtitudes[i];
+        //    DateTime OpeningTime = DateTime.Today.AddHours(s_rand.Next(0, 480)).AddMinutes(s_rand.Next(0, 60));
+        //    DateTime? MaxTime = OpeningTime.AddHours(s_rand.Next(1, 5));
+
+        //    s_dal!.Call?.Create(new(1, TypeOfCall, Description, Adress, Latitude,
+        //    Longtitude, OpeningTime, MaxTime));
+        //}
         for (int i = 0; i < 65; i++)
         {
-
-            TypeOfCall TypeOfCall = (TypeOfCall)(i % 15 / 3);
-            string? Description = Descriptions[i % 15];
-            string? Adress = addresses[i];
+            string description = Descriptions[i % 15];
+            //Start time is a random date between 1 and 400 days ago (in relation to the system clock)
+            DateTime start = s_dal?.Config?.Clock.Subtract(TimeSpan.FromDays(s_rand.Next(1, 10))) ?? DateTime.Now;
+            //End time is a random date between 1 and 10 days after the start date
+            DateTime? end = start.AddDays(s_rand.Next(1, 20));
+            if (i % 2 == 0)
+                end = start.AddHours(s_rand.Next(1, 24));
+            if (i % 2 != 0 && i < 20)
+                end = start.AddHours(s_rand.Next(24, 48));
+            if(i<25)
+            {
+                start=s_dal?.Config?.Clock.Add(TimeSpan.FromDays(s_rand.Next(1, 10))) ?? DateTime.Now.AddDays(s_rand.Next(1, 10));
+                end= start.AddHours(s_rand.Next(1, 5));
+            }
+            TypeOfCall type = (TypeOfCall)(i % 15 / 3);
+            string? Address = addresses[i];
             double Latitude = latitudes[i];
             double Longtitude = longtitudes[i];
-            DateTime OpeningTime = DateTime.Today.AddHours(s_rand.Next(0, 480)).AddMinutes(s_rand.Next(0, 60));
-            DateTime? MaxTime = OpeningTime.AddHours(s_rand.Next(1, 5));
-           
-            s_dal!.Call?.Create(new(1, TypeOfCall, Description, Adress, Latitude,
-            Longtitude, OpeningTime, MaxTime));
+            s_dal?.Call?.Create(new Call(1, type, description, Address, Latitude, Longtitude, start, end));
         }
     }
 
@@ -243,7 +266,7 @@ public static class Initialization
                 range = (int)(s_dal.Config.Clock.Subtract(start).TotalSeconds);
             }
             DateTime? end = start.AddSeconds(s_rand.Next(range));
-      
+
             // Set call status based on the index
             TerminationStatus? status = null;
             status = TerminationStatus.Treated;
@@ -260,7 +283,7 @@ public static class Initialization
                 status = TerminationStatus.Expired;
                 end = currentCall.MaxTime?.AddSeconds(s_rand.Next(Math.Max(1, (int)(s_dal.Config.Clock.Subtract(currentCall.MaxTime ?? s_dal!.Config.Clock).TotalSeconds)))); // ChatGPT
             }
-            //if(i > 24 && i < 30)
+            //if (i > 24 && i < 30)
             //{
             //    status = null;
             //    end = null;
