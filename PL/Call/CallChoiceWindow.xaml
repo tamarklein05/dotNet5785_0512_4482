@@ -11,52 +11,44 @@
         Closed="Window_Closed" >
     <Window.Resources>
         <Style x:Key= "HeaderStyle" TargetType="DataGridColumnHeader">
-            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="Foreground" Value="SteelBlue"/>
             <Setter Property="FontFamily" Value="Tunga"/>
-            <Setter Property="HorizontalContentAlignment" Value="Center"/>
             <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Width" Value="auto"/>
+            <Setter Property="Height" Value="auto"/>
         </Style>
     </Window.Resources>
     <Grid Margin="0,0,0,12">
         <Grid.RowDefinitions>
             <!-- Row for the header or any top content -->
-            <RowDefinition Height="40*"/>
+            <RowDefinition Height="Auto"/>
             <!-- Row for the main content, such as the DataGrid -->
-            <RowDefinition Height="500*"/>
+            <RowDefinition Height="*"/>
             <!-- Row for the footer or any bottom content -->
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <!-- Column for the label -->
-            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
             <!-- Column for the ComboBox -->
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        <Label Content="Enter Address:" HorizontalAlignment="Left" Grid.Column="1" VerticalAlignment="Top" FontFamily="Calibri" FontSize="16" FontWeight="Bold" Margin="112,30,0,0" Foreground="SteelBlue" Grid.RowSpan="2"/>
+        <Label Content="Enter Address:" HorizontalAlignment="Left" Grid.Column="0" VerticalAlignment="Top" FontFamily="Calibri" FontSize="18" FontWeight="Bold" Margin="10,10,0,0" Foreground="SteelBlue"/>
         <TextBox
-             Text="{Binding SelectedAddress, Mode=TwoWay}" TextChanged="AddressChanged" Margin="222,0,10,366" BorderBrush="SteelBlue" BorderThickness="1" Grid.Column="1" Height="21" VerticalAlignment="Bottom" Grid.Row="1"/>
+             Text="{Binding SelectedAddress, Mode=TwoWay}" TextChanged="AddressChanged" Margin="10,10,10,0" BorderBrush="SteelBlue" BorderThickness="1" Grid.Column="1" Height="30" VerticalAlignment="Top"/>
         <DataGrid ItemsSource="{Binding OpenCallsList}" SelectedItem="{Binding SelectedCall}" 
                   IsReadOnly="True" AutoGenerateColumns="False"
-                  EnableRowVirtualization="True" RowDetailsVisibilityMode="VisibleWhenSelected" Margin="0,1,288,0" Grid.ColumnSpan="2" Grid.Row="1">
+                  EnableRowVirtualization="True" RowDetailsVisibilityMode="VisibleWhenSelected" Margin="0,10,0,0" Grid.ColumnSpan="2" Grid.Row="1"
+                  RowHeight="40" ColumnWidth="*" VerticalAlignment="Top">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding Id}" Header="Call Id" Width="Auto" HeaderStyle="{StaticResource HeaderStyle}"/>
                 <DataGridTextColumn Binding="{Binding TypeOfCall}" Header="Call Type" Width="Auto" HeaderStyle="{StaticResource HeaderStyle}"/>
                 <DataGridTextColumn Binding="{Binding CallAddress}" Header="Call Address" Width="Auto" HeaderStyle="{StaticResource HeaderStyle}"/>
                 <DataGridTextColumn Binding="{Binding CallDistance}" Header="Call Distance" Width="Auto" HeaderStyle="{StaticResource HeaderStyle}"/>
-                <DataGridTemplateColumn Header="Opening Time"  HeaderStyle="{StaticResource HeaderStyle}" >
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                            <DatePicker SelectedDate="{Binding OpeningTime}" />
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
-                <DataGridTemplateColumn Header="Maximum Time" HeaderStyle="{StaticResource HeaderStyle}">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                            <DatePicker SelectedDate="{Binding MaxTime}" />
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
+                <DataGridTextColumn Binding="{Binding OpeningTime}" Header="Opening Time" Width="Auto" HeaderStyle="{StaticResource HeaderStyle}" />
+                <DataGridTextColumn Binding="{Binding MaxTime}" Header="Maximum Time" Width="Auto" HeaderStyle="{StaticResource HeaderStyle}" />
                 <DataGridTemplateColumn Header="Actions" Width="Auto"  HeaderStyle="{StaticResource HeaderStyle}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
@@ -66,8 +58,6 @@
                 </DataGridTemplateColumn>
             </DataGrid.Columns>
         </DataGrid>
-      
-        <Image Source="/Images/logo-removebg.png" Height="210" VerticalAlignment="Top" Grid.Column="1" Margin="164,274,55,0" Grid.Row="1" Grid.RowSpan="2"  />
     </Grid>
 </Window>
 

@@ -178,7 +178,7 @@ internal class VolunteerImplementation : BlApi.IVolunteer
             VolunteerManager.VolunteerformatValidation(volunteer);
             VolunteerManager.VolunteerLogicValidation(volunteer);
             // Fetch the existing volunteer record
-            var existingVolunteer = _dal.Volunteer.Read(volunteerId) ?? throw new BlDoesNotExistException("Volunteer not found.");
+            var existingVolunteer = _dal.Volunteer.Read(volunteer.Id) ?? throw new BlDoesNotExistException("Volunteer not found.");
 
             // Check which fields have changed and if they are allowed to be changed
             if ((int)requester.Role != (int)BO.Role.Admin && (int)existingVolunteer.Role != (int)volunteer.Role)

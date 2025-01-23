@@ -125,7 +125,7 @@
                     <Label Style="{StaticResource labelStyle}" Content="Assignments:" Grid.Row="16" Grid.Column="0" VerticalAlignment="Top"/>
                     <Border Grid.Row="17" Grid.Column="0" BorderBrush="Black" BorderThickness="1" Margin="5" Width="460">
                         <StackPanel Orientation="Vertical">
-                            <DataGrid ItemsSource="{Binding AssignmentsList}" 
+                            <DataGrid ItemsSource="{Binding SelectedCall.CallAssigmentList}" 
                               IsReadOnly ="True" AutoGenerateColumns="False"
                               EnableRowVirtualization="True" RowDetailsVisibilityMode="VisibleWhenSelected" Grid.RowSpan="2" Width="450" Height="140">
                                 <DataGrid.Columns>

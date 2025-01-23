@@ -5,31 +5,40 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PL.Volunteer"
         mc:Ignorable="d"
-        Title="VolunteerListWindow" Height="640" Width="800" 
-    DataContext="{Binding RelativeSource={RelativeSource Mode=Self}}">
+        Title="VolunteerListWindow" Height="800" Width="900"
+        DataContext="{Binding RelativeSource={RelativeSource Mode=Self}}" >
     <Window.Resources>
         <Style x:Key="SteelBlueHeaderStyle" TargetType="DataGridColumnHeader">
-            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="Foreground" Value="SteelBlue"/>
             <Setter Property="FontFamily" Value="Tunga"/>
+            <Setter Property="FontWeight" Value="Bold"/>
             <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Width" Value="auto"/>
+            <Setter Property="Height" Value="auto"/>
         </Style>
         <Style TargetType="DataGridCell">
             <Setter Property="FontFamily" Value="Tunga"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Width" Value="auto"/>
+            <Setter Property="Height" Value="auto"/>
         </Style>
     </Window.Resources>
     <!--External Grid-->
     <Grid>
         <Grid.RowDefinitions>
             <!-- Row for the header or any top content -->
-            <RowDefinition Height="40*"/>
-            <!-- Row for the main content, such as the DataGrid -->
-            <RowDefinition Height="500*"/>
-            <!-- Row for the footer or any bottom content -->
             <RowDefinition Height="Auto"/>
+            <!-- Row for the main content, such as the DataGrid -->
+            <RowDefinition Height="*"/>
+            <!-- Row for the footer or any bottom content -->
+            <RowDefinition Height="Auto" MinHeight="60.04"/>
         </Grid.RowDefinitions>
-        
+
         <!--Internal, Upper Grid-->
-        <Grid Height="auto" Grid.Row="0" Width="auto" Margin="0,0,0,531" Grid.RowSpan="2">
+        <Grid Height="auto" Grid.Row="0" Width="auto" Margin="0,0,0,5">
             <Grid.ColumnDefinitions>
                 <!-- Column for the label -->
                 <ColumnDefinition Width="*"/>
@@ -37,58 +46,60 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
             <Label Content="Choose Call Type:" 
-                   HorizontalAlignment="Center" 
-                   Margin="26,10,0,0" 
-                   Grid.Row="1" 
-                   Grid.Column="0" 
+                   HorizontalAlignment="Left" 
+                   Margin="63,9,0,0" 
+                   Grid.Column="1" 
                    VerticalAlignment="Top" 
-                   FontFamily="Calibri" 
-                   FontSize="16"/>
-            <ComboBox HorizontalAlignment="Stretch" 
-                      Grid.Row="1" 
-                      Grid.Column="1" 
-                      VerticalAlignment="Stretch"
+                   FontFamily="Tunga"
+                   FontWeight="Bold"
+                   Foreground="SteelBlue"
+                   FontSize="18"/>
+            <ComboBox 
+                      Grid.Column="1"
                       ItemsSource="{Binding Source={StaticResource CallsCollectionKey}}"
-                      SelectedValue="{Binding Path=Call, Mode=TwoWay}" SelectionChanged="ComboBox_TypeOfCallSelection" />
+                      SelectedValue="{Binding CallType, Mode=TwoWay}" SelectionChanged="ComboBox_TypeOfCallSelection" Margin="225,0,0,0"  
+                      FontFamily="Tunga" FontSize="16" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
         </Grid>
         <DataGrid ItemsSource="{Binding Path=VolunteersList}" 
-         SelectedItem="{Binding SelectedVolunteer}" IsReadOnly ="True" AutoGenerateColumns="False" Background="WhiteSmoke"
-                  EnableRowVirtualization="True"  RowDetailsVisibilityMode="VisibleWhenSelected"  Grid.RowSpan="2" MouseDoubleClick="lsvVolunteersList_MouseDoubleClick">
+                  SelectedItem="{Binding SelectedVolunteer}" IsReadOnly="True" AutoGenerateColumns="False" Background="WhiteSmoke"
+                  EnableRowVirtualization="True" RowDetailsVisibilityMode="VisibleWhenSelected" Grid.Row="1" MouseDoubleClick="lsvVolunteersList_MouseDoubleClick"
+                  RowHeight="40" ColumnWidth="*">
             <DataGrid.Columns>
                 <!-- Column for Volunteer Id -->
-                <DataGridTextColumn Binding="{Binding Id}" Header="Id" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
+                <DataGridTextColumn Binding="{Binding Id}" Header="Id" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
                 <!-- Column for Volunteer Full Name -->
-                <DataGridTextColumn Binding="{Binding FullName}" Header="Name" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
+                <DataGridTextColumn Binding="{Binding FullName}" Header="Name" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
                 <!-- Column for Current Call Id -->
-                <DataGridTextColumn Binding="{Binding CurrentCallId}" Header="Current Call Id" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
+                <DataGridTextColumn Binding="{Binding CurrentCallId}" Header="Current Call Id" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
                 <!-- Column for Type of Current Call -->
-                <DataGridTemplateColumn Header="Type Of Call" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}">
+                <DataGridTemplateColumn Header="Type Of Call" HeaderStyle="{StaticResource SteelBlueHeaderStyle}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding TypeOfCurrentCall}" 
-                                       Background="{Binding Path=TypeOfCall, Converter={StaticResource ConvertCallTypeToColorKey}}" />
+                                       Background="{Binding Path=TypeOfCurrentCall, Converter={StaticResource ConvertCallTypeToColorKey}}" 
+                                       FontFamily="Tunga" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
                 <!-- Column for Is Active status -->
-                <DataGridTemplateColumn Header="Is Active" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}">
+                <DataGridTemplateColumn Header="Is Active" HeaderStyle="{StaticResource SteelBlueHeaderStyle}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <CheckBox IsEnabled="False" IsChecked="{Binding Path=IsActive}" />
+                            <CheckBox IsChecked="{Binding Path=IsActive}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
                 <!-- Column for Total Treated Calls -->
-                <DataGridTextColumn Binding="{Binding TotalTreatedCalls}" Header="Treated Calls" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
+                <DataGridTextColumn Binding="{Binding TotalTreatedCalls}" Header="Treated Calls" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
                 <!-- Column for Total Canceled Calls -->
-                <DataGridTextColumn Binding="{Binding TotalCanceledCalls}" Header="Canceled Calls" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
+                <DataGridTextColumn Binding="{Binding TotalCanceledCalls}" Header="Canceled Calls" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
                 <!-- Column for Total Expired Calls -->
-                <DataGridTextColumn Binding="{Binding TotalExpiredCalls}" Header="Expired Calls" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
+                <DataGridTextColumn Binding="{Binding TotalExpiredCalls}" Header="Expired Calls" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
                 <!-- Column for Actions (Delete button) -->
-                <DataGridTemplateColumn Header="Actions" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}">
+                <DataGridTemplateColumn Header="Actions" HeaderStyle="{StaticResource SteelBlueHeaderStyle}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <Button Content="Delete" Click="DeleteButton_Click" DataContext="{Binding}" Foreground="SteelBlue"  FontFamily="Tunga" />
+                            <Button Content="Delete" Click="DeleteButton_Click" DataContext="{Binding}" Foreground="LightSteelBlue" Background="SteelBlue" FontFamily="Tunga" FontWeight="Bold" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
@@ -97,8 +108,22 @@
         <Button Content="Add" 
                 Grid.Row="2" 
                 HorizontalAlignment="Center" 
-                Height="50" 
-                Width="100" Click="Button_Click"
-        Foreground="SteelBlue"  FontFamily="Tunga" BorderBrush="SteelBlue" Background="LightSteelBlue"  FontWeight="Bold"/>
+                Width="100"
+                Height="50"
+                Click="Button_Click"
+                Foreground="SteelBlue"  
+                FontFamily="Tunga"
+                FontSize="16"
+                FontWeight="Bold" Margin="0,6,0,4" 
+                VerticalContentAlignment="Center"
+                HorizontalContentAlignment="Center">
+            <Button.Template>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="LightSteelBlue" BorderBrush="SteelBlue" BorderThickness="1" >
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
     </Grid>
 </Window>

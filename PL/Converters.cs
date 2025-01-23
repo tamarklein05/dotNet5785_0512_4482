@@ -46,7 +46,7 @@ class ConvertCallTypeToColor : IValueConverter
                 case BO.TypeOfCall.HomeMaintenance:
                     return Brushes.AliceBlue;
                 case BO.TypeOfCall.PreparingMeals:
-                    return Brushes.BlueViolet;
+                    return Brushes.DeepSkyBlue;
                 case BO.TypeOfCall.ProvidingCompanionship:
                     return Brushes.CornflowerBlue;
                 case BO.TypeOfCall.LaundryPreparation:
@@ -108,6 +108,17 @@ class ConvertBoolToVisibility : IValueConverter
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
         return (bool)value ? Visibility.Visible : Visibility.Collapsed;
+    }
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        throw new NotImplementedException();
+    }
+}
+class ConvertZeroToTrue : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        return (int)value != 0;
     }
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
     {

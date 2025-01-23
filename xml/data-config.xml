@@ -1,8 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <config>
   <NextCallId>66</NextCallId>
-  <NextAssignmentId>63</NextAssignmentId>
+  <NextAssignmentId>61</NextAssignmentId>
   <NextChosenCallId>0</NextChosenCallId>
-  <Clock>21/01/2025 21:56:15</Clock>
+  <Clock>23/01/2025 12:05:09</Clock>
   <RiskRange>00:30:00</RiskRange>
 </config>

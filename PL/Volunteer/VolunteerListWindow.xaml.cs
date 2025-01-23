@@ -22,9 +22,11 @@ namespace PL.Volunteer
     {
         static readonly BlApi.IBl s_bl = BlApi.Factory.Get();
         public BO.VolunteerInList? SelectedVolunteer { get; set; }
+        public BO.Volunteer? Admin { get; set; }
 
-        public VolunteerListWindow()
+        public VolunteerListWindow(int id = 0)
         {
+            Admin = (id != 0) ? s_bl.Volunteer.Read(id)! : new BO.Volunteer();
             InitializeComponent();
             Loaded += Window_Loaded;
             Unloaded += Window_Closed;
@@ -39,7 +41,7 @@ namespace PL.Volunteer
         public static readonly DependencyProperty VolunteerListProperty =
             DependencyProperty.Register("VolunteersList", typeof(IEnumerable<BO.VolunteerInList>), typeof(VolunteerListWindow), new PropertyMetadata(null));
 
-        public BO.TypeOfCall Call { get; set; } = BO.TypeOfCall.None;
+        public BO.TypeOfCall CallType { get; set; } = BO.TypeOfCall.None;
 
         /// <summary>
         /// Handles the selection change event of the ComboBox for TypeOfCall.
@@ -63,8 +65,8 @@ namespace PL.Volunteer
         /// </summary>
         private void RefreshVolunteersList()
         {
-            VolunteersList = (Call == BO.TypeOfCall.None) ?
-                s_bl?.Volunteer.ReadAllByType(null)! : s_bl?.Volunteer.ReadAllByType(Call)!;
+            VolunteersList = (CallType == BO.TypeOfCall.None) ?
+                s_bl?.Volunteer.ReadAllByType(null)! : s_bl?.Volunteer.ReadAllByType(CallType)!;
         }
 
         /// <summary>
@@ -96,7 +98,7 @@ namespace PL.Volunteer
         private void lsvVolunteersList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             if (SelectedVolunteer != null)
-                new VolunteerWindow(SelectedVolunteer.Id).Show();
+                new VolunteerWindow(SelectedVolunteer.Id, Admin.Id).Show();
         }
 
         /// <summary>
@@ -124,6 +126,33 @@ namespace PL.Volunteer
                 {
                     MessageBox.Show($"Failed to delete volunteer: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
+            }
+        }
+        /// <summary>
+        /// Handles the Checked event of the CheckBox.
+        /// Updates the IsActive property of the selected volunteer.
+        /// </summary>
+        private void CheckBox_Checked(object sender, RoutedEventArgs e)
+        {
+            if (sender is CheckBox checkBox && checkBox.DataContext is BO.VolunteerInList volunteer)
+            {
+                checkBox.Click += (s, args) =>
+                {
+                    try
+                    {
+                        var volunteerDetails = s_bl.Volunteer.Read(volunteer.Id);
+                        volunteerDetails.IsActive = checkBox.IsChecked ?? false;
+                        s_bl.Volunteer.Update(volunteer.Id, volunteerDetails);
+                    }
+                    catch (BlInvalidOperationException ex)
+                    {
+                        MessageBox.Show($"Failed to update volunteer: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                    catch (BlDoesNotExistException ex)
+                    {
+                        MessageBox.Show($"Failed to update volunteer: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                };
             }
         }
     }

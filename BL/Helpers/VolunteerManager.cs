@@ -194,7 +194,7 @@ internal static class VolunteerManager
         bool hasUpperCase = Regex.IsMatch(password, "[A-Z]");
         bool hasLowerCase = Regex.IsMatch(password, "[a-z]");
         bool hasDigit = Regex.IsMatch(password, "[0-9]");
-        bool hasSpecialChar = Regex.IsMatch(password, "[!@#$%^&*(),.?\":{}|<>]");
+        bool hasSpecialChar = Regex.IsMatch(password, "[!@#$%^&*(),.?\":{}|<>_]");
 
         return password.Length >= minLength && hasUpperCase && hasLowerCase && hasDigit && hasSpecialChar;
     }

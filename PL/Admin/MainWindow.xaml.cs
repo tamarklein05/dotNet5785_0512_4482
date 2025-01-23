@@ -150,7 +150,7 @@ namespace PL
         /// </summary>
         private void btnDisplayVolunteers_Click(object sender, RoutedEventArgs e)
         {
-            new VolunteerListWindow().Show();
+            new VolunteerListWindow(AdminId).Show();
         }
 
         private void btnDisplayCalls_Click(object sender, RoutedEventArgs e)

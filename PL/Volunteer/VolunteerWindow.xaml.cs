@@ -26,12 +26,13 @@ namespace PL.Volunteer
         /// Initializes a new instance of the VolunteerWindow class.
         /// </summary>
         /// <param name="id">The ID of the volunteer. If 0, a new volunteer is created.</param>
-        public VolunteerWindow(int id = 0)
+        public VolunteerWindow(int id = 0, int adminId=0)
         {
             try
             {
                 ButtonText = id == 0 ? "Add" : "Update";
                 CurrentVolunteer = (id != 0) ? s_bl.Volunteer.Read(id)! : new BO.Volunteer();
+                Admin = (adminId != 0) ? s_bl.Volunteer.Read(adminId)! : new BO.Volunteer();
                 InitializeComponent();
                 Loaded += VolunteerWindow_Loaded;
                 Unloaded += VolunteerWindow_Unloaded;
@@ -41,7 +42,7 @@ namespace PL.Volunteer
                 MessageBox.Show($"An error occurred while initializing the Volunteer Window: {ex.Message}", "Initialization Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
-
+        public BO.Volunteer? Admin { get; set; }
         /// <summary>
         /// Gets or sets the text of the button.
         /// </summary>
@@ -114,7 +115,7 @@ namespace PL.Volunteer
                 }
                 else
                 {
-                    s_bl.Volunteer.Update(CurrentVolunteer!.Id, CurrentVolunteer!);
+                    s_bl.Volunteer.Update(Admin!.Id, CurrentVolunteer!);
                     MessageBox.Show("Volunteer updated successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
 
                 }

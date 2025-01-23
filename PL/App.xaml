@@ -16,5 +16,6 @@
         <local:ConvertStatusToColor x:Key="ConvertStatusToColorKey"/>
         <local:ConvertRoleToTrue x:Key="ConvertRoleToTrueKey"/>
         <local:NullToVisibilityConverter x:Key="NullToVisibilityConverterKey" />
+        <local:ConvertZeroToTrue x:Key="ConvertZeroToTrueKey" />
     </Application.Resources>
 </Application>
