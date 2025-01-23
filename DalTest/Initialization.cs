@@ -246,22 +246,24 @@ public static class Initialization
     private static void CreateAssignments()
     {
         var calls = s_dal!.Call.ReadAll();
-        var volunteers = s_dal!.Volunteer?.ReadAll();
+        var volunteers = s_dal!.Volunteer?.ReadAll()?.ToList();
+        if (volunteers == null || calls==null||s_dal?.Config==null) return;
         for (int i = 0; i < calls.Count() - 15; i++)
         {
             Call currentCall = calls.ElementAt(i);
             int callId = currentCall.Id;
             if (volunteers == null || volunteers.Count() == 0) return;
-            int volunteerId = volunteers.ElementAt(s_rand.Next(volunteers.Count())).Id;
+            int volunteerIndex = s_rand.Next(volunteers.Count);
+            int volunteerId = volunteers[volunteerIndex].Id;
             // Calculate start and end times based on random ranges
             int range = (int)(currentCall.MaxTime?.Subtract((DateTime)currentCall.OpeningTime).TotalSeconds ?? 0);
-            if (currentCall.MaxTime < s_dal.Config?.Clock)
+            if (currentCall.MaxTime < s_dal.Config?.Clock  && currentCall.MaxTime is not null)
             {
                 range = (int)(s_dal.Config.Clock.Subtract((DateTime)currentCall.OpeningTime).TotalSeconds);
             }
             DateTime start = currentCall.OpeningTime.AddSeconds(s_rand.Next(range));
             range = (int)(currentCall.MaxTime?.Subtract(start).TotalSeconds ?? 0);
-            if (currentCall.MaxTime < s_dal.Config.Clock || currentCall.MaxTime is null)
+            if (currentCall.MaxTime < s_dal?.Config.Clock || currentCall.MaxTime is null)
             {
                 range = (int)(s_dal.Config.Clock.Subtract(start).TotalSeconds);
             }
@@ -288,6 +290,7 @@ public static class Initialization
             //    status = null;
             //    end = null;
             //}
+
 
             s_dal!.Assignment.Create(new Assignment(1, callId, volunteerId, start, end, status));
         }

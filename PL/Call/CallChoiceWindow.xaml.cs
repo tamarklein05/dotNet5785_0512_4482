@@ -74,6 +74,8 @@ namespace PL.Call
         {
             s_bl.Call.AssignCall(Volunteer.Id, SelectedCall.Id);
             MessageBox.Show($"Call assigned successfully!\nDescription: {SelectedCall.Description}\nAddress: {SelectedCall.CallAddress}", "Call Assigned", MessageBoxButton.OK, MessageBoxImage.Information);
+            DisplayCalls();
+
         }
         private void Window_Loaded(object sender, RoutedEventArgs e)
             => s_bl.Call.AddObserver(ViewChangesToList);

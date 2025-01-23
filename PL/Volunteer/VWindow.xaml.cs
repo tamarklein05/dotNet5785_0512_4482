@@ -51,7 +51,9 @@ namespace PL.Volunteer
             {
                 try
                 {
-                    s_bl.Call.CanceledCallUpdate(CurrentVolunteer.Id, call.CallId);
+                    s_bl.Call.CanceledCallUpdate(CurrentVolunteer.Id, call.Id);
+                    MessageBox.Show("Call was successfully canceled.", "Information", MessageBoxButton.OK, MessageBoxImage.Information);
+                    CurrentVolunteer.CallInProgress = null;
                 }
                 catch (BlInvalidOperationException ex)
                 {
@@ -66,7 +68,7 @@ namespace PL.Volunteer
         private void btnEnd_Click(object sender, RoutedEventArgs e)
         {
             var button = sender as Button;
-            var call = button?.DataContext as BO.CallInProgress;
+            var call = CurrentVolunteer!.CallInProgress;
 
             if (call == null)
             {

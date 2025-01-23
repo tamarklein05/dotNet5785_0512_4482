@@ -102,7 +102,7 @@ internal class AssignmentImplementation : IAssignment
     public Assignment? Read(int id)
     {
         XElement? AssignmentElem =
-        XMLTools.LoadListFromXMLElement(Config.s_assignments_xml).Elements().FirstOrDefault(asm => (int?)asm.Element("Id") == id);
+        XMLTools.LoadListFromXMLElement(Config.s_assignments_xml).Elements().LastOrDefault(asm => (int?)asm.Element("Id") == id);
         return AssignmentElem is null ? null : getAssignment(AssignmentElem);
 
     }
@@ -139,7 +139,7 @@ internal class AssignmentImplementation : IAssignment
 
         (assignmentsRootElem.Elements().FirstOrDefault(asm => (int?)asm.Element("Id") == item.Id)
         ?? throw new DO.DalDoesNotExistException($"Assignment with ID={item.Id} does Not exist")).Remove();
-        assignmentsRootElem.Add(new XElement("Assignment", CreateAssignmentElement(item)));
+        assignmentsRootElem.Add(CreateAssignmentElement(item));
 
         XMLTools.SaveListToXMLElement(assignmentsRootElem, Config.s_assignments_xml);
     }

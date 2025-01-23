@@ -376,6 +376,7 @@ internal class CallImplementation : BlApi.ICall
     public void CompletedCallUpdate(int volunteerId, int assignmentId)
     {
         // Fetch the assignment from the data layer
+        var volunteer= _dal.Volunteer.Read(volunteerId);
         var assignment = _dal.Assignment.Read(assignmentId);
         if (assignment == null)
         {
@@ -383,7 +384,7 @@ internal class CallImplementation : BlApi.ICall
         }
 
         // Check if the requester is the volunteer for whom the assignment is registered
-        if (assignment.VolunteerId != volunteerId)
+        if (assignment.VolunteerId != volunteerId && (volunteer == null || (BO.Role)volunteer.Role != BO.Role.Admin))
         {
             throw new BlUnauthorizedAccessException("Volunteer does not have permission to end this assignment.");
         }
@@ -489,7 +490,7 @@ internal class CallImplementation : BlApi.ICall
         {
             throw new BlInvalidOperationException("Call is already being handled by another volunteer.");
         }
-
+        
         // Create a new assignment entity
         var newAssignment = new DO.Assignment
         {

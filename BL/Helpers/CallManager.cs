@@ -111,7 +111,7 @@ internal static class CallManager
     {
         var assignments =
            from assignment in s_dal.Assignment.ReadAll()
-           where assignment.CallId == call.Id
+           where assignment.CallId == call.Id && assignment.EndTime == null
            orderby assignment.EntryTime
            select assignment;
 
@@ -267,51 +267,33 @@ internal static class CallManager
     /// <returns>The walking distance between the two addresses.</returns>
     /// <exception cref="ArgumentException">Thrown when addresses are null or empty.</exception>
     /// <exception cref="Exception">Thrown when an error occurs while processing the distance response.</exception>
-    private static int CalculateWalkingDistance(string address1, string address2)
+    private static double CalculateWalkingDistance(string address1, string address2)
     {
-        if (string.IsNullOrWhiteSpace(address1) || string.IsNullOrWhiteSpace(address2))
+       using(var client=new HttpClient())
         {
-            throw new ArgumentException("Addresses cannot be null or empty.");
-        }
-
-        string apiKey = $"AIzaSyDcQ2plHZNO6Lw - D1SsBeZXgXB0qF7qbhA";
-        string url = $"https://maps.googleapis.com/maps/api/distancematrix/xml?origins={Uri.EscapeDataString(address1)}&destinations={Uri.EscapeDataString(address2)}&mode=walking&key={apiKey}";
-
-        try
-        {
-            HttpWebRequest request = (HttpWebRequest)WebRequest.Create(url);
-            request.Method = "GET";
-
-            using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
-            using (Stream responseStream = response.GetResponseStream())
-            using (StreamReader reader = new StreamReader(responseStream))
+            string apiKey = "AIzaSyDcQ2plHZNO6Lw - D1SsBeZXgXB0qF7qbhA";
+            string requestUri = $"https://maps.googleapis.com/maps/api/distancematrix/xml?origins={Uri.EscapeDataString(address1)}&destinations={Uri.EscapeDataString(address2)}&mode=driving&key={apiKey}";
+            var response=client.GetAsync(requestUri).Result; 
+            if(response.IsSuccessStatusCode)
             {
-                XmlDocument xmlDoc = new XmlDocument();
-                xmlDoc.Load(reader);
-
-                XmlNode statusNode = xmlDoc.SelectSingleNode("//status");
-                if (statusNode == null || statusNode.InnerText != "OK")
+                var content=response.Content.ReadAsStringAsync().Result;
+                var xmlDoc=new System.Xml.XmlDocument();
+                xmlDoc.LoadXml(content);
+                var distanceNode = xmlDoc.SelectSingleNode("/DistanceMatrixResponse/row/element/distance/value");
+                if(distanceNode!=null)
                 {
-                    throw new Exception("Error in response from Google Distance Matrix API: " + (statusNode?.InnerText ?? "Unknown error"));
+                    double distance=double.Parse(distanceNode.InnerText);
+                    return distance / 1000;
                 }
-
-                XmlNode distanceNode = xmlDoc.SelectSingleNode("//distance/value");
-                if (distanceNode == null)
+                else
                 {
-                    throw new Exception("Unable to find distance in the response.");
+                    throw new BlInvalidOperationException("Unable to calculate walking distance using Google distance matrix api");
                 }
-
-                int distance = int.Parse(distanceNode.InnerText);
-                return distance;
             }
-        }
-        catch (WebException webEx)
-        {
-            throw new Exception("A web exception occurred while trying to reach the Distance Matrix API.", webEx);
-        }
-        catch (Exception ex)
-        {
-            throw new Exception("An error occurred while processing the distance response.", ex);
+            else
+            {
+                throw new BlInvalidOperationException("Unable to calculate walking distance using Google distance matrix api");
+            }
         }
     }
 
@@ -326,49 +308,31 @@ internal static class CallManager
     /// <exception cref="Exception">Thrown when an error occurs while processing the distance response.</exception>
     private static double CalculateDrivingDistance(string address1, string address2)
     {
-        if (string.IsNullOrWhiteSpace(address1) || string.IsNullOrWhiteSpace(address2))
+        using (var client = new HttpClient())
         {
-            throw new ArgumentException("Addresses cannot be null or empty.");
-        }
-
-        string apiKey = $"AIzaSyDcQ2plHZNO6Lw - D1SsBeZXgXB0qF7qbhA";
-        string url = $"https://maps.googleapis.com/maps/api/distancematrix/xml?origins={Uri.EscapeDataString(address1)}&destinations={Uri.EscapeDataString(address2)}&mode=driving&key={apiKey}";
-
-        try
-        {
-            HttpWebRequest request = (HttpWebRequest)WebRequest.Create(url);
-            request.Method = "GET";
-
-            using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
-            using (Stream responseStream = response.GetResponseStream())
-            using (StreamReader reader = new StreamReader(responseStream))
+            string apiKey = "AIzaSyDcQ2plHZNO6Lw - D1SsBeZXgXB0qF7qbhA";
+            string requestUri = $"https://maps.googleapis.com/maps/api/distancematrix/xml?origins={Uri.EscapeDataString(address1)}&destinations={Uri.EscapeDataString(address2)}&mode=driving&key={apiKey}";
+            var response = client.GetAsync(requestUri).Result;
+            if (response.IsSuccessStatusCode)
             {
-                XmlDocument xmlDoc = new XmlDocument();
-                xmlDoc.Load(reader);
-
-                XmlNode statusNode = xmlDoc.SelectSingleNode("//status");
-                if (statusNode == null || statusNode.InnerText != "OK")
+                var content = response.Content.ReadAsStringAsync().Result;
+                var xmlDoc = new System.Xml.XmlDocument();
+                xmlDoc.LoadXml(content);
+                var distanceNode = xmlDoc.SelectSingleNode("/DistanceMatrixResponse/row/element/distance/value");
+                if (distanceNode != null)
                 {
-                    throw new Exception("Error in response from Google Distance Matrix API: " + (statusNode?.InnerText ?? "Unknown error"));
+                    double distance = double.Parse(distanceNode.InnerText);
+                    return distance / 1000;
                 }
-
-                XmlNode distanceNode = xmlDoc.SelectSingleNode("//distance/value");
-                if (distanceNode == null)
+                else
                 {
-                    throw new Exception("Unable to find distance in the response.");
+                    throw new BlInvalidOperationException("Unable to calculate Driving distance using Google distance matrix api");
                 }
-
-                double distance = double.Parse(distanceNode.InnerText);
-                return distance;
             }
-        }
-        catch (WebException webEx)
-        {
-            throw new Exception("A web exception occurred while trying to reach the Distance Matrix API.", webEx);
-        }
-        catch (Exception ex)
-        {
-            throw new Exception("An error occurred while processing the distance response.", ex);
+            else
+            {
+                throw new BlInvalidOperationException("Unable to calculate Driving distance using Google distance matrix api");
+            }
         }
     }
 

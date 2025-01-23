@@ -125,7 +125,7 @@ internal class VolunteerImplementation : BlApi.IVolunteer
     public BO.Volunteer Read(int volunteerId)
     {
         var volunteer = _dal.Volunteer.Read(volunteerId) ?? throw new BlDoesNotExistException("Volunteer not found.");
-        var assignment = _dal.Assignment.Read(a => a.VolunteerId == volunteerId);
+        var assignment = _dal.Assignment.Read(a => a.VolunteerId == volunteerId && a.EndTime == null );
         var call = VolunteerManager.GetCurrentCall(volunteerId);
 
         return new BO.Volunteer()

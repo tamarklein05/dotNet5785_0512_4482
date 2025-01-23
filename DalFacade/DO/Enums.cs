@@ -64,6 +64,6 @@ public enum TerminationStatus
     Treated,
     SelfCancel,
     ManagerCancel,
-    Expired
+    Expired,
 };
 

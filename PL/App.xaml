@@ -17,5 +17,11 @@
         <local:ConvertRoleToTrue x:Key="ConvertRoleToTrueKey"/>
         <local:NullToVisibilityConverter x:Key="NullToVisibilityConverterKey" />
         <local:ConvertZeroToTrue x:Key="ConvertZeroToTrueKey" />
+        <ControlTemplate x:Key="ValidationErrorTemplate">
+            <DockPanel LastChildFill="True">
+                <TextBlock Foreground="Red" DockPanel.Dock="Bottom" Text="{Binding [0].ErrorContent}" />
+                <AdornedElementPlaceholder/>
+            </DockPanel>
+        </ControlTemplate>
     </Application.Resources>
 </Application>
