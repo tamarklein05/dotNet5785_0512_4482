@@ -9,7 +9,7 @@ internal class IdNumValidation: ValidationRule
     {
         string id= (string)value;
         if (!id.All(char.IsDigit))
-            return new ValidationResult(false, "Id number must contain only digits");
+            return new ValidationResult(false, "ID number must contain only digits");
         if (id.Length != 9)
             return new ValidationResult(false, "ID must be exactly 9 digits long");
         return ValidationResult.ValidResult;

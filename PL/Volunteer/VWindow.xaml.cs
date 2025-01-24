@@ -81,7 +81,8 @@ namespace PL.Volunteer
             {
                 try
                 {
-                    s_bl.Call.CompletedCallUpdate(CurrentVolunteer.Id, call.CallId);
+                    s_bl.Call.CompletedCallUpdate(CurrentVolunteer.Id, call.Id);
+                    MessageBox.Show("Call was  successfully ended .", "Information", MessageBoxButton.OK, MessageBoxImage.Information);
                 }
                 catch (BlInvalidOperationException ex)
                 {

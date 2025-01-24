@@ -5,6 +5,7 @@ using PL.Admin;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices.Marshalling;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -29,6 +30,8 @@ namespace PL.Call
         {
             Volunteer = (id != 0) ? s_bl.Volunteer.Read(id)! : new BO.Volunteer();
             InitializeComponent();
+            Loaded += Window_Loaded;
+            Closed += Window_Closed;
         }
 
         public BO.OpenCallInList? SelectedCall { get; set; }
@@ -72,13 +75,38 @@ namespace PL.Call
         }
         private void ChooseButton_Click(object sender, RoutedEventArgs e)
         {
-            s_bl.Call.AssignCall(Volunteer.Id, SelectedCall.Id);
-            MessageBox.Show($"Call assigned successfully!\nDescription: {SelectedCall.Description}\nAddress: {SelectedCall.CallAddress}", "Call Assigned", MessageBoxButton.OK, MessageBoxImage.Information);
-            DisplayCalls();
-
+            try
+            {
+                if (SelectedCall == null)
+                {
+                    MessageBox.Show("No call was selected. Please select a call before assigning.",
+                                    "Selection Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+                    s_bl.Call.AssignCall(Volunteer.Id, SelectedCall.Id);
+                this.Close();
+            }
+            catch (BlDoesNotExistException)
+            {
+                MessageBox.Show("The call you are trying to assign couldn't be found","Call not found" ,MessageBoxButton.OK , MessageBoxImage.Error );
+            }
+            catch (BlInvalidOperationException)
+            {
+                MessageBox.Show("Failed to assign call", "Operation failed", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            catch(Exception ex)
+            {
+                MessageBox.Show($"An unknown error occurred: {ex.Message}", "Unknown Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
         private void Window_Loaded(object sender, RoutedEventArgs e)
-            => s_bl.Call.AddObserver(ViewChangesToList);
+        {
+          
+            s_bl.Call.AddObserver(ViewChangesToList);
+
+          
+            DisplayCalls();
+        }
         private void Window_Closed(object sender, EventArgs e)
             => s_bl.Call.RemoveObserver(ViewChangesToList);
     }

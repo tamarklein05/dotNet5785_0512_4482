@@ -485,5 +485,15 @@
     <CallId>1</CallId>
     <VolunteerId>327720512</VolunteerId>
     <EntryTime>2025-01-24T00:46:46</EntryTime>
+    <TypeOfEnd>Treated</TypeOfEnd>
+    <EndTime>2025-01-24T00:46:46</EndTime>
+  </Assignment>
+  <Assignment>
+    <Id>62</Id>
+    <CallId>2</CallId>
+    <VolunteerId>327720512</VolunteerId>
+    <EntryTime>2025-01-24T00:46:46</EntryTime>
+    <TypeOfEnd>Treated</TypeOfEnd>
+    <EndTime>2025-01-24T00:46:46</EndTime>
   </Assignment>
 </ArrayOfAssignment>
