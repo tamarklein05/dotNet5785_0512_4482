@@ -55,16 +55,42 @@
                         <Line X1="0" Y1="0" X2="100" Y2="0" Stroke="SteelBlue" StrokeThickness="2" VerticalAlignment="Center"/>
                     </StackPanel>
                     <Label Style="{StaticResource labelStyle}" Content="Id:" Margin="5,0,0,0"/>
-                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Id}" Margin="5,0,0,0" IsReadOnly="{Binding Path=CurrentVolunteer.Id, Converter={StaticResource ConvertZeroToTrueKey}}"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Margin="5,0,0,0" Validation.ErrorTemplate= "{StaticResource ValidationErrorTemplate}"
+                             IsReadOnly="{Binding Path=CurrentVolunteer.Id, Converter={StaticResource ConvertZeroToTrueKey}}">
+                        <TextBox.Text>
+                            <Binding Path="CurrentVolunteer.Id" Mode="TwoWay" NotifyOnValidationError="True" ValidatesOnExceptions="True" UpdateSourceTrigger="PropertyChanged">
+                                <Binding.ValidationRules>
+                                    <StaticResource ResourceKey="IdNumValidationKey" />
+                                </Binding.ValidationRules>
+                            </Binding>
+                        </TextBox.Text>
+                    </TextBox>
 
                     <Label Style="{StaticResource labelStyle}" Content="Full Name:" Margin="5,20,0,0"/>
                     <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.FullName}" Margin="5,0,0,0"/>
 
                     <Label Style="{StaticResource labelStyle}" Content="Phone Number:" Margin="5,20,0,0"/>
-                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.PhoneNumber}" Margin="5,0,0,0"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Margin="5,0,0,0" Validation.ErrorTemplate= "{StaticResource ValidationErrorTemplate}">
+                        <TextBox.Text>
+                            <Binding Path="CurrentVolunteer.PhoneNumber" Mode="TwoWay" NotifyOnValidationError="True" ValidatesOnExceptions="True" UpdateSourceTrigger="PropertyChanged">
+                                <Binding.ValidationRules>
+                                    <StaticResource ResourceKey="PhoneNumberValidationKey" />
+                                </Binding.ValidationRules>
+                            </Binding>
+                        </TextBox.Text>
+                    </TextBox>
 
                     <Label Style="{StaticResource labelStyle}" Content="Email:" Margin="5,20,0,0"/>
-                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Email}" Margin="5,0,0,0"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Margin="5,0,0,0"
+                             Validation.ErrorTemplate= "{StaticResource ValidationErrorTemplate}">
+                        <TextBox.Text>
+                            <Binding Path="CurrentVolunteer.Email" Mode="TwoWay" NotifyOnValidationError="True" ValidatesOnExceptions="True" UpdateSourceTrigger="PropertyChanged">
+                                <Binding.ValidationRules>
+                                    <StaticResource ResourceKey="EmailValidationKey" />
+                                </Binding.ValidationRules>
+                            </Binding>
+                        </TextBox.Text>
+                    </TextBox>
 
                     <Label Style="{StaticResource labelStyle}" Content="Password:" Margin="5,20,0,0"/>
                     <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Password}" Margin="5,0,0,0"/>

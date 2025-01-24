@@ -20,21 +20,39 @@ namespace PL.Volunteer
     /// </summary>
     public partial class VWindow : Window
     {
+        // Static instance of the business logic interface
         static readonly BlApi.IBl s_bl = BlApi.Factory.Get();
+
+        /// <summary>
+        /// Initializes a new instance of the VWindow class.
+        /// </summary>
+        /// <param name="id">The ID of the volunteer. Default is 0.</param>
         public VWindow(int id = 0)
         {
+            // Set the current volunteer based on the provided ID
             CurrentVolunteer = (id != 0) ? s_bl.Volunteer.Read(id)! : new BO.Volunteer();
             InitializeComponent();
         }
+
+        /// <summary>
+        /// Gets or sets the current volunteer.
+        /// </summary>
         public BO.Volunteer? CurrentVolunteer
         {
             get { return (BO.Volunteer)GetValue(CurrentVolunteerProperty); }
             set { SetValue(CurrentVolunteerProperty, value); }
         }
 
+        // Dependency property for CurrentVolunteer
         public static readonly DependencyProperty CurrentVolunteerProperty =
             DependencyProperty.Register("CurrentVolunteer", typeof(BO.Volunteer), typeof(VolunteerWindow), new PropertyMetadata(null));
 
+        /// <summary>
+        /// Handles the Click event of the btnCancel control.
+        /// Cancels the current call in progress.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The RoutedEventArgs instance containing the event data.</param>
         private void btnCancel_Click(object sender, RoutedEventArgs e)
         {
             var button = sender as Button;
@@ -65,6 +83,13 @@ namespace PL.Volunteer
                 }
             }
         }
+
+        /// <summary>
+        /// Handles the Click event of the btnEnd control.
+        /// Ends the current call in progress.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The RoutedEventArgs instance containing the event data.</param>
         private void btnEnd_Click(object sender, RoutedEventArgs e)
         {
             var button = sender as Button;
@@ -82,7 +107,7 @@ namespace PL.Volunteer
                 try
                 {
                     s_bl.Call.CompletedCallUpdate(CurrentVolunteer.Id, call.Id);
-                    MessageBox.Show("Call was  successfully ended .", "Information", MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show("Call was successfully ended.", "Information", MessageBoxButton.OK, MessageBoxImage.Information);
                 }
                 catch (BlInvalidOperationException ex)
                 {
@@ -95,6 +120,12 @@ namespace PL.Volunteer
             }
         }
 
+        /// <summary>
+        /// Handles the Click event of the btnCallList control.
+        /// Displays the list of available calls.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The RoutedEventArgs instance containing the event data.</param>
         private void btnCallList_Click(object sender, RoutedEventArgs e)
         {
             try
@@ -115,6 +146,12 @@ namespace PL.Volunteer
             }
         }
 
+        /// <summary>
+        /// Handles the Click event of the btnCallHistory control.
+        /// Displays the call history of the current volunteer.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The RoutedEventArgs instance containing the event data.</param>
         private void btnCallHistory_Click(object sender, RoutedEventArgs e)
         {
             try
@@ -122,7 +159,6 @@ namespace PL.Volunteer
                 var callHistory = s_bl.Call.GetClosedCalls(CurrentVolunteer.Id, null, null).ToList();
                 if (callHistory.Any())
                 {
-
                     new CallsHistory(CurrentVolunteer.Id).Show();
                 }
                 else
@@ -135,6 +171,13 @@ namespace PL.Volunteer
                 MessageBox.Show($"Failed to retrieve call history: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
+        /// <summary>
+        /// Handles the Click event of the btnUpdate control.
+        /// Updates the current volunteer's details.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The RoutedEventArgs instance containing the event data.</param>
         private void btnUpdate_Click(object sender, RoutedEventArgs e)
         {
             try

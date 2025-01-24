@@ -17,6 +17,11 @@
         <local:ConvertRoleToTrue x:Key="ConvertRoleToTrueKey"/>
         <local:NullToVisibilityConverter x:Key="NullToVisibilityConverterKey" />
         <local:ConvertZeroToTrue x:Key="ConvertZeroToTrueKey" />
+        <local:ConvertVolunteerStatusToVisible x:Key="ConvertVolunteerStatusToVisibleKey"/>
+        <local:IdNumValidation x:Key="IdNumValidationKey" />
+        <local:PhoneNumberValidation x:Key="PhoneNumberValidationKey" />
+        <local:EmailValidation x:Key="EmailValidationKey"/>
+        <local:DateValidation x:Key="DateValidationKey" />
         <ControlTemplate x:Key="ValidationErrorTemplate">
             <DockPanel LastChildFill="True">
                 <TextBlock Foreground="Red" DockPanel.Dock="Bottom" Text="{Binding [0].ErrorContent}" />

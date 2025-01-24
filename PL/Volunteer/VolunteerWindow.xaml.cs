@@ -20,29 +20,43 @@ namespace PL.Volunteer
     /// </summary>
     public partial class VolunteerWindow : Window
     {
+        /// <summary>
+        /// Static instance of the business logic interface.
+        /// </summary>
         static readonly BlApi.IBl s_bl = BlApi.Factory.Get();
 
         /// <summary>
         /// Initializes a new instance of the VolunteerWindow class.
         /// </summary>
         /// <param name="id">The ID of the volunteer. If 0, a new volunteer is created.</param>
-        public VolunteerWindow(int id = 0, int adminId=0)
+        /// <param name="adminId">The ID of the admin. If 0, a new admin is created.</param>
+        public VolunteerWindow(int id = 0, int adminId = 0)
         {
             try
             {
+                // Set the button text based on whether a new volunteer is being created or an existing one is being updated.
                 ButtonText = id == 0 ? "Add" : "Update";
+                // Read the current volunteer details if an ID is provided, otherwise create a new volunteer.
                 CurrentVolunteer = (id != 0) ? s_bl.Volunteer.Read(id)! : new BO.Volunteer();
+                // Read the admin details if an admin ID is provided, otherwise create a new admin.
                 Admin = (adminId != 0) ? s_bl.Volunteer.Read(adminId)! : new BO.Volunteer();
                 InitializeComponent();
+                // Attach event handlers for the Loaded and Unloaded events.
                 Loaded += VolunteerWindow_Loaded;
                 Unloaded += VolunteerWindow_Unloaded;
             }
             catch (BlDoesNotExistException ex)
             {
+                // Show an error message if an exception occurs during initialization.
                 MessageBox.Show($"An error occurred while initializing the Volunteer Window: {ex.Message}", "Initialization Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
+        /// <summary>
+        /// Gets or sets the admin details.
+        /// </summary>
         public BO.Volunteer? Admin { get; set; }
+
         /// <summary>
         /// Gets or sets the text of the button.
         /// </summary>
@@ -78,6 +92,7 @@ namespace PL.Volunteer
         /// </summary>
         private void VolunteerWindow_Loaded(object sender, RoutedEventArgs e)
         {
+            // Add an observer for the current volunteer if the ID is not 0.
             if (CurrentVolunteer!.Id != 0)
                 s_bl.Volunteer.AddObserver(CurrentVolunteer!.Id, VolunteerObserver);
         }
@@ -87,6 +102,7 @@ namespace PL.Volunteer
         /// </summary>
         private void VolunteerWindow_Unloaded(object sender, RoutedEventArgs e)
         {
+            // Remove the observer for the current volunteer if the ID is not 0.
             if (CurrentVolunteer!.Id != 0)
                 s_bl.Volunteer.RemoveObserver(CurrentVolunteer!.Id, VolunteerObserver);
         }
@@ -96,6 +112,7 @@ namespace PL.Volunteer
         /// </summary>
         private void VolunteerObserver()
         {
+            // Refresh the current volunteer details.
             int id = CurrentVolunteer!.Id;
             CurrentVolunteer = null;
             CurrentVolunteer = s_bl.Volunteer.Read(id);
@@ -110,19 +127,27 @@ namespace PL.Volunteer
             {
                 if (ButtonText == "Add")
                 {
+                    // Create a new volunteer.
                     s_bl.Volunteer.Create(CurrentVolunteer!);
                     MessageBox.Show("Volunteer added successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
                 }
                 else
                 {
+                    // Update the existing volunteer details.
                     s_bl.Volunteer.Update(Admin!.Id, CurrentVolunteer!);
                     MessageBox.Show("Volunteer updated successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
-
                 }
+                this.Close();
+            }
+            catch (BlAlreadyExistsException ex)
+            {
+                // Show an error message if the volunteer already exists.
+                MessageBox.Show($"Failed to create volunteer: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 this.Close();
             }
             catch (Exception ex)
             {
+                // Show a generic error message for any other exceptions.
                 MessageBox.Show($"An error occurred: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }

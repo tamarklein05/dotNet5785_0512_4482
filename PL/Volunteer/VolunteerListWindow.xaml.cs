@@ -20,10 +20,25 @@ namespace PL.Volunteer
     /// </summary>
     public partial class VolunteerListWindow : Window
     {
+        /// <summary>
+        /// Static instance of the business logic interface.
+        /// </summary>
         static readonly BlApi.IBl s_bl = BlApi.Factory.Get();
+
+        /// <summary>
+        /// Gets or sets the selected volunteer.
+        /// </summary>
         public BO.VolunteerInList? SelectedVolunteer { get; set; }
+
+        /// <summary>
+        /// Gets or sets the admin volunteer.
+        /// </summary>
         public BO.Volunteer? Admin { get; set; }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="VolunteerListWindow"/> class.
+        /// </summary>
+        /// <param name="id">The ID of the admin volunteer.</param>
         public VolunteerListWindow(int id = 0)
         {
             Admin = (id != 0) ? s_bl.Volunteer.Read(id)! : new BO.Volunteer();
@@ -32,21 +47,32 @@ namespace PL.Volunteer
             Unloaded += Window_Closed;
         }
 
+        /// <summary>
+        /// Gets or sets the list of volunteers.
+        /// </summary>
         public IEnumerable<BO.VolunteerInList> VolunteersList
         {
             get { return (IEnumerable<BO.VolunteerInList>)GetValue(VolunteerListProperty); }
             set { SetValue(VolunteerListProperty, value); }
         }
 
+        /// <summary>
+        /// Dependency property for the list of volunteers.
+        /// </summary>
         public static readonly DependencyProperty VolunteerListProperty =
             DependencyProperty.Register("VolunteersList", typeof(IEnumerable<BO.VolunteerInList>), typeof(VolunteerListWindow), new PropertyMetadata(null));
 
+        /// <summary>
+        /// Gets or sets the type of call.
+        /// </summary>
         public BO.TypeOfCall CallType { get; set; } = BO.TypeOfCall.None;
 
         /// <summary>
         /// Handles the selection change event of the ComboBox for TypeOfCall.
         /// Refreshes the volunteers list based on the selected type of call.
         /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The event data.</param>
         private void ComboBox_TypeOfCallSelection(object sender, SelectionChangedEventArgs e)
         {
             RefreshVolunteersList();
@@ -73,6 +99,8 @@ namespace PL.Volunteer
         /// Handles the Loaded event of the window.
         /// Adds an observer to the volunteer list to view changes.
         /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The event data.</param>
         private void Window_Loaded(object sender, RoutedEventArgs e)
             => s_bl.Volunteer.AddObserver(ViewChangesToList);
 
@@ -80,12 +108,16 @@ namespace PL.Volunteer
         /// Handles the Unloaded event of the window.
         /// Removes the observer from the volunteer list.
         /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The event data.</param>
         private void Window_Closed(object sender, EventArgs e)
             => s_bl.Volunteer.RemoveObserver(ViewChangesToList);
 
         /// <summary>
         /// Handles the Click event of the button to open a new VolunteerWindow.
         /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The event data.</param>
         private void Button_Click(object sender, RoutedEventArgs e)
         {
             new VolunteerWindow().Show();
@@ -95,6 +127,8 @@ namespace PL.Volunteer
         /// Handles the MouseDoubleClick event of the volunteers list view.
         /// Opens a new VolunteerWindow with the selected volunteer's details.
         /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The event data.</param>
         private void lsvVolunteersList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             if (SelectedVolunteer != null)
@@ -105,6 +139,8 @@ namespace PL.Volunteer
         /// Handles the Click event of the delete button.
         /// Prompts the user for confirmation and deletes the selected volunteer if confirmed.
         /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The event data.</param>
         private void DeleteButton_Click(object sender, RoutedEventArgs e)
         {
             var button = sender as Button;
@@ -128,10 +164,13 @@ namespace PL.Volunteer
                 }
             }
         }
+
         /// <summary>
         /// Handles the Checked event of the CheckBox.
         /// Updates the IsActive property of the selected volunteer.
         /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The event data.</param>
         private void CheckBox_Checked(object sender, RoutedEventArgs e)
         {
             if (sender is CheckBox checkBox && checkBox.DataContext is BO.VolunteerInList volunteer)

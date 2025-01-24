@@ -21,63 +21,93 @@ namespace PL.Admin
     /// </summary>
     public partial class CallWindow : Window
     {
+        // Static instance of the business logic interface
         static readonly BlApi.IBl s_bl = BlApi.Factory.Get();
-        
+
+        /// <summary>
+        /// Constructor for CallWindow
+        /// </summary>
+        /// <param name="id">ID of the call, 0 for new call</param>
         public CallWindow(int id = 0)
         {
             try
             {
+                // Set button text based on whether it's a new call or an update
                 ButtonText = id == 0 ? "Add" : "Update";
+                // Read the call details if id is not 0, otherwise create a new call
                 SelectedCall = (id != 0) ? s_bl.Call.Read(id)! : new BO.Call();
                 InitializeComponent();
+                // Attach event handlers for Loaded and Unloaded events
                 Loaded += CallWindow_Loaded;
                 Unloaded += CallWindow_Unloaded;
             }
             catch (BlDoesNotExistException ex)
             {
+                // Show error message if call does not exist
                 MessageBox.Show($"An error occurred while initializing the Call Window: {ex.Message}", "Initialization Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
+        /// <summary>
+        /// Gets or sets the text of the button
+        /// </summary>
         public string ButtonText
         {
             get { return (string)GetValue(ButtonTextProperty); }
             set { SetValue(ButtonTextProperty, value); }
         }
 
+        // DependencyProperty for ButtonText
         public static readonly DependencyProperty ButtonTextProperty =
             DependencyProperty.Register("ButtonText", typeof(string), typeof(CallWindow));
 
+        /// <summary>
+        /// Gets or sets the selected call
+        /// </summary>
         public BO.Call? SelectedCall
         {
             get { return (BO.Call?)GetValue(SelectedCallProperty); }
             set { SetValue(SelectedCallProperty, value); }
         }
 
+        // DependencyProperty for SelectedCall
         public static readonly DependencyProperty SelectedCallProperty =
             DependencyProperty.Register("SelectedCall", typeof(BO.Call), typeof(CallWindow));
 
+        /// <summary>
+        /// Gets or sets the list of call assignments
+        /// </summary>
         public IEnumerable<BO.CallAssignInList> AssignmentsList
         {
             get { return (IEnumerable<BO.CallAssignInList>)GetValue(AssignmentsListProperty); }
             set { SetValue(AssignmentsListProperty, value); }
         }
 
+        // DependencyProperty for AssignmentsList
         public static readonly DependencyProperty AssignmentsListProperty =
             DependencyProperty.Register("AssignmentsList", typeof(IEnumerable<BO.CallAssignInList>), typeof(CallWindow));
 
+        /// <summary>
+        /// Event handler for Loaded event
+        /// </summary>
         private void CallWindow_Loaded(object sender, RoutedEventArgs e)
         {
             if (SelectedCall!.CallId != 0)
                 s_bl.Call.AddObserver(SelectedCall.CallId, CallObserver);
         }
 
+        /// <summary>
+        /// Event handler for Unloaded event
+        /// </summary>
         private void CallWindow_Unloaded(object sender, RoutedEventArgs e)
         {
             if (SelectedCall!.CallId != 0)
                 s_bl.Volunteer.RemoveObserver(SelectedCall!.CallId, CallObserver);
         }
 
+        /// <summary>
+        /// Observer method for call updates
+        /// </summary>
         private void CallObserver()
         {
             int id = SelectedCall!.CallId;
@@ -86,6 +116,9 @@ namespace PL.Admin
             AssignmentsList = SelectedCall!.CallAssigmentList;
         }
 
+        /// <summary>
+        /// Event handler for Add/Update button click
+        /// </summary>
         private void btnAddUpdate_Click(object sender, RoutedEventArgs e)
         {
             try

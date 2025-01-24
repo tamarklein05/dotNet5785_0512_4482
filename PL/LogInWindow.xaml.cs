@@ -21,22 +21,47 @@ namespace PL
     /// </summary>
     public partial class LogInWindow : Window
     {
+        /// <summary>
+        /// Static instance of the business logic interface.
+        /// </summary>
         static readonly BlApi.IBl s_bl = BlApi.Factory.Get();
+
+        /// <summary>
+        /// Gets or sets the volunteer ID.
+        /// </summary>
         public static int VolunteerId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the volunteer password.
+        /// </summary>
         public string VolunteerPassword { get; set; }
 
+        /// <summary>
+        /// Indicates whether an admin is currently logged in.
+        /// </summary>
         private static bool isAdminLoggedIn = false;
 
+        /// <summary>
+        /// Initializes a new instance of the LogInWindow class.
+        /// </summary>
         public LogInWindow()
         {
             InitializeComponent();
         }
 
+        /// <summary>
+        /// Handles the click event for the login button.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The event data.</param>
         private void LogIn_Click(object sender, RoutedEventArgs e)
         {
             try
             {
+                // Attempt to log in using the provided volunteer ID and password.
                 var role = s_bl.Volunteer.SystemLogin(VolunteerId, VolunteerPassword);
+
+                // Check the role of the user and open the appropriate window.
                 if (role == BO.Role.Volunteer)
                 {
                     VWindow volunteerWindow = new VWindow(VolunteerId);
@@ -44,12 +69,14 @@ namespace PL
                 }
                 else if (role == BO.Role.Admin)
                 {
+                    // Check if an admin is already logged in.
                     if (isAdminLoggedIn)
                     {
                         MessageBox.Show("An admin is already logged in.", "Login Error", MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
 
+                    // Prompt the user to confirm admin login.
                     MessageBoxResult result = MessageBox.Show("Would you like to log in as an Admin?", "Open Main Management Window", MessageBoxButton.YesNo, MessageBoxImage.Question);
                     if (result == MessageBoxResult.Yes)
                     {
@@ -67,28 +94,9 @@ namespace PL
             }
             catch (BlUnauthorizedAccessException ex)
             {
+                // Handle unauthorized access exception.
                 MessageBox.Show($"An error occurred while logging in: {ex.Message}", "Login Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
-        //private void LogInWindow_Unloaded(object sender, EventArgs e)
-        //{
-        //    MessageBoxResult result = MessageBox.Show("Are you sure you want to close the window?", "Confirmation", MessageBoxButton.YesNo, MessageBoxImage.Question);
-        //    if (result == MessageBoxResult.Yes)
-        //    {
-        //        if (VolunteerId != 0)
-        //        {
-        //            BO.Volunteer volunteer = s_bl.Volunteer.Read(VolunteerId);
-        //            if (s_bl.Volunteer.SystemLogin(volunteer.Id, VolunteerPassword) == BO.Role.Admin)
-        //            {
-        //                isAdminLoggedIn = false;
-        //            }
-        //            Application.Current.Shutdown();
-        //        }
-        //    }
-        //    else
-        //    {
-        //        Application.Current.Run();
-        //    }
-        //}
     }
 }

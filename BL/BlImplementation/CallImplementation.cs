@@ -76,7 +76,7 @@ internal class CallImplementation : BlApi.ICall
             _dal.Assignment.Read(a => a.CallId == id && CallManager.GetCallStatus(call) == BO.CallStatus.Open) != null);
         var neverWasAssigned = _dal.Assignment.ReadAll().Any(assignment =>
         _dal.Assignment.Read(a => a.CallId == id) == null);
-        if (!neverWasAssigned || !callStatusIsOpen)
+        if (neverWasAssigned == true || callStatusIsOpen == false)
             throw new BlInvalidOperationException("Cannot delete call that isn't currently open or never was assigned");
         try
         {

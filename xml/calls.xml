@@ -21,16 +21,6 @@
     <MaxTime>2025-01-26T02:46:46</MaxTime>
   </Call>
   <Call>
-    <Id>3</Id>
-    <TypeOfCall>PreparingMeals</TypeOfCall>
-    <Description>Planning and making nutritious dishes</Description>
-    <Adress>Yehuda HaNasi 8, Bnei Brak, Israel</Adress>
-    <Latitude>32.13511</Latitude>
-    <Longtitude>34.855501</Longtitude>
-    <OpeningTime>2025-01-31T00:46:46</OpeningTime>
-    <MaxTime>2025-01-31T01:46:46</MaxTime>
-  </Call>
-  <Call>
     <Id>4</Id>
     <TypeOfCall>ProvidingCompanionship</TypeOfCall>
     <Description>Spending quality time together, sharing conversations and creating meaningful moments.</Description>
@@ -649,5 +639,15 @@
     <Longtitude>34.83906</Longtitude>
     <OpeningTime>2025-01-22T00:46:46</OpeningTime>
     <MaxTime>2025-01-22T12:46:46</MaxTime>
+  </Call>
+  <Call>
+    <Id>66</Id>
+    <TypeOfCall>PreparingMeals</TypeOfCall>
+    <Description>lalalala</Description>
+    <Adress>Yona 3, Ramat Gan</Adress>
+    <Latitude>32.0809414</Latitude>
+    <Longtitude>34.8261195</Longtitude>
+    <OpeningTime>2025-01-24T12:04:34.8335403+02:00</OpeningTime>
+    <MaxTime>2025-02-12T17:00:00</MaxTime>
   </Call>
 </ArrayOfCall>

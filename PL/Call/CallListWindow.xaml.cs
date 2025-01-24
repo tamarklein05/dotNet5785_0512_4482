@@ -17,56 +17,101 @@ using System.Windows.Shapes;
 namespace PL.Admin
 {
   
-    /// <summary>
+/// <summary>
     /// Interaction logic for CallListManagerWindow.xaml
     /// </summary>
     public partial class CallListWindow : Window
     {
+        // Static instance of the business logic interface
         static readonly BlApi.IBl s_bl = BlApi.Factory.Get();
-        public CallListWindow(int id=0)
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CallListWindow"/> class.
+        /// </summary>
+        /// <param name="id">The ID of the admin volunteer.</param>
+        public CallListWindow(int id = 0)
         {
+            // Set the Admin property based on the provided ID
             Admin = (id != 0) ? s_bl.Volunteer.Read(id)! : new BO.Volunteer();
             InitializeComponent();
             Loaded += Window_Loaded;
             Unloaded += Window_Closed;
         }
+
+        /// <summary>
+        /// Gets or sets the admin volunteer.
+        /// </summary>
         public BO.Volunteer? Admin { get; set; }
+
+        /// <summary>
+        /// Gets or sets the list of calls.
+        /// </summary>
         public IEnumerable<BO.CallInList?> CallsList
         {
             get { return (IEnumerable<BO.CallInList>)GetValue(CallListProperty); }
             set { SetValue(CallListProperty, value); }
         }
 
+        /// <summary>
+        /// Dependency property for the list of calls.
+        /// </summary>
         public static readonly DependencyProperty CallListProperty =
             DependencyProperty.Register("CallsList", typeof(IEnumerable<BO.CallInList>), typeof(CallListWindow), new PropertyMetadata(null));
+
+        /// <summary>
+        /// Gets or sets the selected call.
+        /// </summary>
         public BO.CallInList? SelectedCall { get; set; }
+
+        /// <summary>
+        /// Gets or sets the type of call.
+        /// </summary>
         public BO.TypeOfCall Call { get; set; } = BO.TypeOfCall.None;
 
+        /// <summary>
+        /// Handles the selection changed event of the ComboBox for type of call.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The event data.</param>
         private void ComboBox_TypeOfCallSelection(object sender, SelectionChangedEventArgs e)
         {
             DisplayCallsList();
         }
 
+        /// <summary>
+        /// Updates the displayed list of calls.
+        /// </summary>
         private void ViewChangesToList()
         {
             DisplayCallsList();
         }
 
+        /// <summary>
+        /// Displays the list of calls based on the selected type of call.
+        /// </summary>
         private void DisplayCallsList()
         {
             CallsList = (Call == BO.TypeOfCall.None) ?
                 s_bl?.Call.ReadAllByType(null) : s_bl?.Call.ReadAllByType(Call);
         }
+
+        /// <summary>
+        /// Handles the mouse double-click event on the calls list.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The event data.</param>
         private void CallsList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             if (SelectedCall != null)
                 new CallWindow(SelectedCall.CallId).Show();
         }
-        
+
         /// <summary>
         /// Handles the Loaded event of the window.
         /// Adds an observer to the volunteer list to view changes.
         /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The event data.</param>
         private void Window_Loaded(object sender, RoutedEventArgs e)
             => s_bl.Call.AddObserver(ViewChangesToList);
 
@@ -74,12 +119,16 @@ namespace PL.Admin
         /// Handles the Unloaded event of the window.
         /// Removes the observer from the volunteer list.
         /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The event data.</param>
         private void Window_Closed(object sender, EventArgs e)
             => s_bl.Call.RemoveObserver(ViewChangesToList);
 
         /// <summary>
         /// Handles the Click event of the button to open a new VolunteerWindow.
         /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The event data.</param>
         private void Button_Click(object sender, RoutedEventArgs e)
         {
             new CallWindow().Show();
@@ -89,6 +138,8 @@ namespace PL.Admin
         /// Handles the Click event of the delete button.
         /// Prompts the user for confirmation and deletes the selected volunteer if confirmed.
         /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The event data.</param>
         private void DeleteButton_Click(object sender, RoutedEventArgs e)
         {
             var button = sender as Button;
@@ -112,6 +163,13 @@ namespace PL.Admin
                 }
             }
         }
+
+        /// <summary>
+        /// Handles the Click event of the cancel button.
+        /// Prompts the user for confirmation and cancels the selected call if confirmed.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The event data.</param>
         private void CancelButton_Click(object sender, RoutedEventArgs e)
         {
             var button = sender as Button;
@@ -122,7 +180,7 @@ namespace PL.Admin
             {
                 try
                 {
-                   s_bl.Call.CanceledCallUpdate(Admin.Id, call.CallId);
+                    s_bl.Call.CanceledCallUpdate(Admin.Id, call.CallId);
                 }
                 catch (BlInvalidOperationException ex)
                 {
@@ -134,7 +192,5 @@ namespace PL.Admin
                 }
             }
         }
-
-       
     }
 }

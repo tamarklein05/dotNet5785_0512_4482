@@ -18,7 +18,7 @@ internal class VolunteerImplementation : IVolunteer
     {
         List<Volunteer> Volunteers = XMLTools.LoadListFromXMLSerializer<Volunteer>(Config.s_volunteers_xml);
         if (Read(item.Id) != null)
-            throw new DalAlreadyExistsException($"Volunteer with ID={item.Id} already exist");
+            throw new DalAlreadyExistsException($"Volunteer with ID {item.Id} already exist");
         else
             Volunteers.Add(item);
         XMLTools.SaveListToXMLSerializer(Volunteers, Config.s_volunteers_xml);

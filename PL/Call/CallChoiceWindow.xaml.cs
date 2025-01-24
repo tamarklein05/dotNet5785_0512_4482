@@ -24,37 +24,69 @@ namespace PL.Call
     /// </summary>
     public partial class CallChoiceWindow : Window
     {
-
+        // Static instance of the business logic layer
         static readonly BlApi.IBl s_bl = BlApi.Factory.Get();
-        public CallChoiceWindow(int id=0)
+
+        /// <summary>
+        /// Initializes a new instance of the CallChoiceWindow class.
+        /// </summary>
+        /// <param name="id">The ID of the volunteer. Default is 0.</param>
+        public CallChoiceWindow(int id = 0)
         {
+            // Initialize the Volunteer property
             Volunteer = (id != 0) ? s_bl.Volunteer.Read(id)! : new BO.Volunteer();
             InitializeComponent();
             Loaded += Window_Loaded;
             Closed += Window_Closed;
         }
 
+        /// <summary>
+        /// Gets or sets the selected call.
+        /// </summary>
         public BO.OpenCallInList? SelectedCall { get; set; }
 
-        public BO.Volunteer Volunteer{ get; set; }
+        /// <summary>
+        /// Gets or sets the volunteer.
+        /// </summary>
+        public BO.Volunteer Volunteer { get; set; }
+
+        /// <summary>
+        /// Gets or sets the type of call.
+        /// </summary>
+        public BO.TypeOfCall CallType { get; set; } = BO.TypeOfCall.None;
+
+        /// <summary>
+        /// Gets or sets the list of open calls.
+        /// </summary>
         public IEnumerable<BO.OpenCallInList> OpenCallsList
         {
             get { return (IEnumerable<BO.OpenCallInList>)GetValue(OpenCallListProperty); }
             set { SetValue(OpenCallListProperty, value); }
         }
+
+        /// <summary>
+        /// Dependency property for OpenCallsList.
+        /// </summary>
         public static readonly DependencyProperty OpenCallListProperty =
-           DependencyProperty.Register("OpenCallsList", typeof(IEnumerable<BO.OpenCallInList>), typeof(CallChoiceWindow));
-       
+            DependencyProperty.Register("OpenCallsList", typeof(IEnumerable<BO.OpenCallInList>), typeof(CallChoiceWindow));
+
+        /// <summary>
+        /// Gets or sets the selected address.
+        /// </summary>
         public string SelectedAddress
         {
             get { return (string)GetValue(SelectedAddressProperty); }
             set { SetValue(SelectedAddressProperty, value); }
         }
+
+        /// <summary>
+        /// Dependency property for SelectedAddress.
+        /// </summary>
         public static readonly DependencyProperty SelectedAddressProperty =
             DependencyProperty.Register("SelectedAddress", typeof(string), typeof(CallChoiceWindow));
-        
+
         /// <summary>
-        /// Refreshes the volunteers list when there are changes to the list.
+        /// Updates the list of displayed calls.
         /// </summary>
         private void ViewChangesToList()
         {
@@ -62,17 +94,39 @@ namespace PL.Call
         }
 
         /// <summary>
-        /// Refreshes the volunteers list based on the selected type of call.
+        /// Handles the selection change event for the type of call combo box.
+        /// </summary>
+        /// <param name="sender">The event sender.</param>
+        /// <param name="e">The event arguments.</param>
+        private void ComboBox_TypeOfCallSelection(object sender, SelectionChangedEventArgs e)
+        {
+            DisplayCalls();
+        }
+
+        /// <summary>
+        /// Displays the list of open calls based on the volunteer ID and call type.
         /// </summary>
         private void DisplayCalls()
         {
-            OpenCallsList =  s_bl.Call.GetOpenCalls(Volunteer.Id, null, null);
+            OpenCallsList = s_bl.Call.GetOpenCalls(Volunteer.Id, CallType, null);
         }
+
+        /// <summary>
+        /// Handles the text changed event for the address text box.
+        /// </summary>
+        /// <param name="sender">The event sender.</param>
+        /// <param name="e">The event arguments.</param>
         private void AddressChanged(object sender, TextChangedEventArgs e)
         {
             Volunteer.Address = SelectedAddress;
-            OpenCallsList = s_bl.Call.GetOpenCalls(Volunteer.Id, null, null);
+            OpenCallsList = s_bl.Call.GetOpenCalls(Volunteer.Id, CallType, null);
         }
+
+        /// <summary>
+        /// Handles the click event for the choose button.
+        /// </summary>
+        /// <param name="sender">The event sender.</param>
+        /// <param name="e">The event arguments.</param>
         private void ChooseButton_Click(object sender, RoutedEventArgs e)
         {
             try
@@ -83,31 +137,42 @@ namespace PL.Call
                                     "Selection Error", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
-                    s_bl.Call.AssignCall(Volunteer.Id, SelectedCall.Id);
+                s_bl.Call.AssignCall(Volunteer.Id, SelectedCall.Id);
                 this.Close();
             }
             catch (BlDoesNotExistException)
             {
-                MessageBox.Show("The call you are trying to assign couldn't be found","Call not found" ,MessageBoxButton.OK , MessageBoxImage.Error );
+                MessageBox.Show("The call you are trying to assign couldn't be found", "Call not found", MessageBoxButton.OK, MessageBoxImage.Error);
             }
             catch (BlInvalidOperationException)
             {
                 MessageBox.Show("Failed to assign call", "Operation failed", MessageBoxButton.OK, MessageBoxImage.Error);
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 MessageBox.Show($"An unknown error occurred: {ex.Message}", "Unknown Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
+        /// <summary>
+        /// Handles the loaded event for the window.
+        /// </summary>
+        /// <param name="sender">The event sender.</param>
+        /// <param name="e">The event arguments.</param>
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-          
             s_bl.Call.AddObserver(ViewChangesToList);
-
-          
             DisplayCalls();
         }
+
+        /// <summary>
+        /// Handles the closed event for the window.
+        /// </summary>
+        /// <param name="sender">The event sender.</param>
+        /// <param name="e">The event arguments.</param>
         private void Window_Closed(object sender, EventArgs e)
-            => s_bl.Call.RemoveObserver(ViewChangesToList);
+        {
+            s_bl.Call.RemoveObserver(ViewChangesToList);
+        }
     }
 }

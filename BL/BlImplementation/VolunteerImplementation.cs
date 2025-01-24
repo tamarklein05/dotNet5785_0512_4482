@@ -154,7 +154,7 @@ internal class VolunteerImplementation : BlApi.IVolunteer
                 OpeningTime = call.OpeningTime,
                 MaxTime = call.MaxTime,
                 CallEntryTime = assignment.EntryTime,
-                CallDistance = CallManager.GetDistanceType((BO.TypeOfDistance)volunteer.TypeOfDistance, volunteer.Address, call.Adress),
+                CallDistance = CallManager.GetDistanceType((BO.TypeOfDistance)volunteer.TypeOfDistance, volunteer.Address!, call.Adress),
                 CallStatus = CallManager.GetCurrentStatus(call),
             }
         };
@@ -291,8 +291,8 @@ internal class VolunteerImplementation : BlApi.IVolunteer
                 Email = volunteer.Email,
                 Password = volunteer.Password,
                 Address = volunteer.Address,
-                Latitude = CallManager.GeocodeAddress(volunteer.Address).Item1,
-                Longitude = CallManager.GeocodeAddress(volunteer.Address).Item2,
+                Latitude = CallManager.GeocodeAddress(volunteer.Address!).Item1,
+                Longitude = CallManager.GeocodeAddress(volunteer.Address!).Item2,
                 Role = (DO.Role)volunteer.Role,
                 IsActive = volunteer.IsActive,
                 MaxDistance = volunteer.MaxDistance,
@@ -306,7 +306,7 @@ internal class VolunteerImplementation : BlApi.IVolunteer
             }
             catch (DO.DalAlreadyExistsException ex)
             {
-                throw new BlAlreadyExistsException($"Failed to create volunteer; {ex.Message}");
+                throw new BlAlreadyExistsException($"{ex.Message}");
             }
             VolunteerManager.Observers.NotifyListUpdated();
         }

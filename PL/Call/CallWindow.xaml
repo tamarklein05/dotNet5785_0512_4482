@@ -120,9 +120,17 @@
                     <TextBox Style="{StaticResource textBoxStyle }" Text="{Binding SelectedCall.OpeningTime}"  Grid.Row="13" Grid.Column="0" IsReadOnly="True"/>
 
                     <Label Style="{StaticResource labelStyle}" Content="Max Time:" Grid.Row="14" Grid.Column="0"/>
-                    <DatePicker Style="{StaticResource datePickerStyle}" SelectedDate="{Binding SelectedCall.MaxTime}"  Grid.Row="15" Grid.Column="0"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Grid.Row="15" Grid.Column="0" Validation.ErrorTemplate= "{StaticResource ValidationErrorTemplate}">
+                        <TextBox.Text>
+                            <Binding Path="SelectedCall.MaxTime" StringFormat='{}{MM/dd/yyyy HH:mm}'  Mode="TwoWay" NotifyOnValidationError="True" ValidatesOnExceptions="True" UpdateSourceTrigger="PropertyChanged">
+                                <Binding.ValidationRules>
+                                    <StaticResource ResourceKey="DateValidationKey" />
+                                </Binding.ValidationRules>
+                            </Binding>
+                        </TextBox.Text>
+                    </TextBox>
 
-                    <Label Style="{StaticResource labelStyle}" Content="Assignments:" Grid.Row="16" Grid.Column="0" VerticalAlignment="Top"/>
+                    <Label Style="{StaticResource labelStyle}" Content="Assignments:" Grid.Row="16" Grid.Column="0" VerticalAlignment="Top" Margin="0,7,0,0"/>
                     <Border Grid.Row="17" Grid.Column="0" BorderBrush="Black" BorderThickness="1" Margin="5" Width="460">
                         <StackPanel Orientation="Vertical">
                             <DataGrid ItemsSource="{Binding SelectedCall.CallAssigmentList}" 

@@ -4,6 +4,9 @@ using System.Windows.Media;
 using System.Windows;
 
 namespace PL;
+/// <summary>
+/// Converts BO.CallStatus to corresponding Brush color.
+/// </summary>
 class ConvertStatusToColor : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
@@ -35,6 +38,9 @@ class ConvertStatusToColor : IValueConverter
         throw new NotImplementedException();
     }
 }
+/// <summary>
+/// Converts BO.TypeOfCall to corresponding Brush color.
+/// </summary>
 class ConvertCallTypeToColor : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
@@ -64,6 +70,9 @@ class ConvertCallTypeToColor : IValueConverter
         throw new NotImplementedException();
     }
 }
+/// <summary>
+/// Converts a string "Update" to true, otherwise false.
+/// </summary>
 class ConvertUpdateToTrue : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
@@ -79,6 +88,9 @@ class ConvertUpdateToTrue : IValueConverter
         throw new NotImplementedException();
     }
 }
+/// <summary>
+/// Converts BO.Role to true if Admin, otherwise false.
+/// </summary>
 class ConvertRoleToTrue : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
@@ -91,6 +103,9 @@ class ConvertRoleToTrue : IValueConverter
         throw new NotImplementedException();
     }
 }
+/// <summary>
+/// Converts null value to Visibility.Collapsed, otherwise Visibility.Visible.
+/// </summary>
 class NullToVisibilityConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
@@ -103,6 +118,9 @@ class NullToVisibilityConverter : IValueConverter
         throw new NotImplementedException();
     }
 }
+/// <summary>
+/// Converts boolean value to Visibility.Visible if true, otherwise Visibility.Collapsed.
+/// </summary>
 class ConvertBoolToVisibility : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
@@ -114,6 +132,9 @@ class ConvertBoolToVisibility : IValueConverter
         throw new NotImplementedException();
     }
 }
+/// <summary>
+/// Converts integer value to true if not zero, otherwise false.
+/// </summary>
 class ConvertZeroToTrue : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
@@ -125,5 +146,22 @@ class ConvertZeroToTrue : IValueConverter
         throw new NotImplementedException();
     }
 }
+/// <summary>
+/// Converts BO.Volunteer status to Visibility.Visible if active and no call in progress, otherwise Visibility.Collapsed.
+/// </summary>
+class ConvertVolunteerStatusToVisible : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        if (value is BO.Volunteer volunteer)
+        {
+            return volunteer != null && volunteer.IsActive && volunteer.CallInProgress == null ? Visibility.Visible : Visibility.Collapsed;
+        }
+        return Visibility.Collapsed;
+    }
 
-
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        throw new NotImplementedException();
+    }
+}
