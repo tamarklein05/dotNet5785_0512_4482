@@ -83,7 +83,7 @@ namespace PL.Volunteer
         /// </summary>
         private void ViewChangesToList()
         {
-            RefreshVolunteersList();
+            //RefreshVolunteersList();
         }
 
         /// <summary>
@@ -171,28 +171,31 @@ namespace PL.Volunteer
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The event data.</param>
+        private bool _isHandlingCheckBoxEvent = false;
+
         private void CheckBox_Checked(object sender, RoutedEventArgs e)
         {
             if (sender is CheckBox checkBox && checkBox.DataContext is BO.VolunteerInList volunteer)
             {
-                checkBox.Click += (s, args) =>
+                try
                 {
-                    try
-                    {
-                        var volunteerDetails = s_bl.Volunteer.Read(volunteer.Id);
-                        volunteerDetails.IsActive = checkBox.IsChecked ?? false;
-                        s_bl.Volunteer.Update(volunteer.Id, volunteerDetails);
-                    }
-                    catch (BlInvalidOperationException ex)
-                    {
-                        MessageBox.Show($"Failed to update volunteer: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                    }
-                    catch (BlDoesNotExistException ex)
-                    {
-                        MessageBox.Show($"Failed to update volunteer: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                    }
-                };
+                
+                    var volunteerDetails = s_bl.Volunteer.Read(volunteer.Id);
+
+                 
+                    volunteerDetails.IsActive = checkBox.IsChecked ?? false;
+
+                  
+                    s_bl.Volunteer.Update(volunteer.Id, volunteerDetails);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Failed to update volunteer: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
             }
         }
+
+
+
     }
 }
