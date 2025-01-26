@@ -72,7 +72,7 @@ namespace PL.Admin
 
         // DependencyProperty for SelectedCall
         public static readonly DependencyProperty SelectedCallProperty =
-            DependencyProperty.Register("SelectedCall", typeof(BO.Call), typeof(CallWindow));
+            DependencyProperty.Register("SelectedCall", typeof(BO.Call), typeof(CallWindow), new PropertyMetadata(null));
 
         /// <summary>
         /// Gets or sets the list of call assignments

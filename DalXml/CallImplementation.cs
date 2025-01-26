@@ -86,7 +86,7 @@ internal class CallImplementation : ICall
     {
         List<Call> Calls = XMLTools.LoadListFromXMLSerializer<Call>(Config.s_calls_xml);
         if (Calls.RemoveAll(it => it.Id == item.Id) == 0)
-            throw new DalDoesNotExistException($"Call with ID={item.Id} does Not exist");
+            throw new DalDoesNotExistException($"Call with ID {item.Id} does Not exist");
         Calls.Add(item);
         XMLTools.SaveListToXMLSerializer(Calls, Config.s_calls_xml);
     }

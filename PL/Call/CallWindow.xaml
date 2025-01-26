@@ -104,14 +104,14 @@
 
                     <!-- Label and TextBox for Name -->
                     <Label Style="{StaticResource labelStyle}" Content="Description:" Grid.Row="4" Grid.Column="0"/>
-                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding SelectedCall.Description}" Grid.Row="5" Grid.Column="0"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding SelectedCall.Description, Mode=TwoWay}" Grid.Row="5" Grid.Column="0" IsReadOnly="{Binding Path=SelectedCall.CallStatus, Converter={StaticResource ConvertCallStatusToTrueKey}}"/>
 
                     <!-- Label and TextBox for Phone Number -->
                     <Label Style="{StaticResource labelStyle}" Content="Call Adress:" Grid.Row="6" Grid.Column="0"/>
-                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding SelectedCall.CallAddress}" Grid.Row="7" Grid.Column="0"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding SelectedCall.CallAddress, Mode=TwoWay}" Grid.Row="7" Grid.Column="0" IsReadOnly="{Binding Path=SelectedCall.CallStatus, Converter={StaticResource ConvertCallStatusToTrueKey}}"/>
 
                     <Label Style="{StaticResource labelStyle}" Content="Type Of Call:" Grid.Row="8" Grid.Column="0"/>
-                    <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource CallsCollectionKey}}" SelectedValue="{Binding SelectedCall.TypeOfCall}" Grid.Row="9" Grid.Column="0"/>
+                    <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource CallsCollectionKey}}" SelectedValue="{Binding SelectedCall.TypeOfCall}" Grid.Row="9" Grid.Column="0" IsEnabled="{Binding Path=SelectedCall.CallStatus, Converter={StaticResource ConvertCallStatusToFalseKey}}"/>
 
                     <Label Style="{StaticResource labelStyle}" Content="Call Status:" Grid.Row="10" Grid.Column="0"/>
                     <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource StatusCollectionKey}}" SelectedValue="{Binding SelectedCall.CallStatus}" Grid.Row="11" Grid.Column="0" IsEnabled="False"/>
@@ -120,9 +120,9 @@
                     <TextBox Style="{StaticResource textBoxStyle }" Text="{Binding SelectedCall.OpeningTime}"  Grid.Row="13" Grid.Column="0" IsReadOnly="True"/>
 
                     <Label Style="{StaticResource labelStyle}" Content="Max Time:" Grid.Row="14" Grid.Column="0"/>
-                    <TextBox Style="{StaticResource textBoxStyle}" Grid.Row="15" Grid.Column="0" Validation.ErrorTemplate= "{StaticResource ValidationErrorTemplate}">
+                    <TextBox Style="{StaticResource textBoxStyle}" Grid.Row="15" Grid.Column="0" Validation.ErrorTemplate="{StaticResource ValidationErrorTemplate}" IsReadOnly="{Binding Path=SelectedCall.CallStatus, Converter={StaticResource ConvertStatusToTrueKey}}">
                         <TextBox.Text>
-                            <Binding Path="SelectedCall.MaxTime" StringFormat='{}{MM/dd/yyyy HH:mm}'  Mode="TwoWay" NotifyOnValidationError="True" ValidatesOnExceptions="True" UpdateSourceTrigger="PropertyChanged">
+                            <Binding Path="SelectedCall.MaxTime" StringFormat="{}{0:MM/dd/yyyy HH:mm:ss}" Mode="TwoWay" NotifyOnValidationError="True" ValidatesOnExceptions="True" UpdateSourceTrigger="PropertyChanged">
                                 <Binding.ValidationRules>
                                     <StaticResource ResourceKey="DateValidationKey" />
                                 </Binding.ValidationRules>

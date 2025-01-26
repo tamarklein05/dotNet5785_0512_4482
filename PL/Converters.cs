@@ -165,3 +165,48 @@ class ConvertVolunteerStatusToVisible : IValueConverter
         throw new NotImplementedException();
     }
 }
+class ConvertCallStatusToTrue : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        if (value is BO.CallStatus status)
+        {
+            return !(status == BO.CallStatus.Open || status == BO.CallStatus.OpenInRisk);
+        }
+        return true;
+    }
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        throw new NotImplementedException();
+    }
+}
+class ConvertCallStatusToFalse : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        if (value is BO.CallStatus status)
+        {
+            return status == BO.CallStatus.Open || status == BO.CallStatus.OpenInRisk;
+        }
+        return false;
+    }
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        throw new NotImplementedException();
+    }
+}
+class ConvertStatusToTrue : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        if (value is BO.CallStatus status)
+        {
+            return !(status == BO.CallStatus.InTreatment || status == BO.CallStatus.TreatmantInRisk || status == BO.CallStatus.Open || status == BO.CallStatus.OpenInRisk);
+        }
+        return true;
+    }
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        throw new NotImplementedException();
+    }
+}
