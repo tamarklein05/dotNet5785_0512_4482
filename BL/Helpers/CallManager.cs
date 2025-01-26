@@ -30,7 +30,8 @@ internal static class CallManager
         var volunteer = s_dal.Volunteer.Read(assignment.VolunteerId);
         if (volunteer == null)
         {
-            throw new BlDoesNotExistException("Volunteer not found");
+            //throw new BlDoesNotExistException("Volunteer not found");
+            return "";
         }
 
         return volunteer.Name;

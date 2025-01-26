@@ -11,7 +11,7 @@
     <Longitude>34.826199</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>2</MaxDistance>
+    <MaxDistance>7</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -25,7 +25,7 @@
     <Longitude>34.8276657</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>3</MaxDistance>
+    <MaxDistance>4</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -39,7 +39,7 @@
     <Longitude>34.826228</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>9</MaxDistance>
+    <MaxDistance>1</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -53,7 +53,7 @@
     <Longitude>34.823386</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>10</MaxDistance>
+    <MaxDistance>4</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -81,7 +81,7 @@
     <Longitude>34.830135</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>4</MaxDistance>
+    <MaxDistance>2</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -95,7 +95,7 @@
     <Longitude>34.835532</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>1</MaxDistance>
+    <MaxDistance>7</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -109,7 +109,7 @@
     <Longitude>34.824821</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>1</MaxDistance>
+    <MaxDistance>3</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -123,7 +123,7 @@
     <Longitude>34.824798</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>6</MaxDistance>
+    <MaxDistance>2</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -151,7 +151,7 @@
     <Longitude>34.83184</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>7</MaxDistance>
+    <MaxDistance>1</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -179,7 +179,7 @@
     <Longitude>34.822515</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>10</MaxDistance>
+    <MaxDistance>7</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -193,7 +193,7 @@
     <Longitude>34.8256817</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>8</MaxDistance>
+    <MaxDistance>7</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -207,21 +207,7 @@
     <Longitude>34.82586</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>10</MaxDistance>
-    <TypeOfDistance>AirDistance</TypeOfDistance>
-  </Volunteer>
-  <Volunteer>
-    <Id>221237353</Id>
-    <Name>Chaya Azmon</Name>
-    <PhoneNumber>0525447925</PhoneNumber>
-    <Email>Ca2005@gmail.com</Email>
-    <Password>ChayaAz2005</Password>
-    <Address>Yeoshua 2, Bnei Brak, Israel</Address>
-    <Latitude>32.085771</Latitude>
-    <Longitude>34.827923</Longitude>
-    <Role>Volunteer</Role>
-    <IsActive>false</IsActive>
-    <MaxDistance>5</MaxDistance>
+    <MaxDistance>7</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -250,6 +236,20 @@
     <Role>Admin</Role>
     <IsActive>true</IsActive>
     <MaxDistance>3</MaxDistance>
+    <TypeOfDistance>AirDistance</TypeOfDistance>
+  </Volunteer>
+  <Volunteer>
+    <Id>221237357</Id>
+    <Name>Chaya Azmon</Name>
+    <PhoneNumber>0525447925</PhoneNumber>
+    <Email>Ca2005@gmail.com</Email>
+    <Password>ChayaAz_2005</Password>
+    <Address>Yeoshua 2, Bnei Brak, Israel</Address>
+    <Latitude>32.085771</Latitude>
+    <Longitude>34.827923</Longitude>
+    <Role>Volunteer</Role>
+    <IsActive>false</IsActive>
+    <MaxDistance>2</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
 </ArrayOfVolunteer>

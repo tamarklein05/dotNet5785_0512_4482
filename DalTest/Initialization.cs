@@ -23,7 +23,7 @@ public static class Initialization
     {
         int[] VolunteersId =
         { 336995816, 327704482, 215880550, 216272971, 215787300, 214820698, 214830606, 330603986, 215043332,
-          322521303, 214855330, 208750026, 324218544, 328276613, 212152276, 221237353, 218669950
+          322521303, 214855330, 208750026, 324218544, 328276613, 212152276, 221237357, 218669950
         };
         string[] VolunteerNames =
         { "Dani Levy", "Eli Amar", "Yair Lapid", "Ariel Sharon", "Ronen Bar",
@@ -46,7 +46,7 @@ public static class Initialization
         string[] VolunteersPasswords =
         {
             "Dani777!", "Amar!099", "Yaya@12!", "Sharon_70", "Ronen!69", "Moshe_G55", "V0lunteer$", "T3stP@sswrd",
-            "P@ssw0rd3", "S3cur3P@ss", "P@ssw0rd4", "V0lunt33r!", "H3lpM3Out$", "S3cur3P@ss2", "P@ssw0rd5", "ChayaAz2005",
+            "P@ssw0rd3", "S3cur3P@ss", "P@ssw0rd4", "V0lunt33r!", "H3lpM3Out$", "S3cur3P@ss2", "P@ssw0rd5", "ChayaAz_2005",
             "T3stP@sswrd2"
         };
 
@@ -227,10 +227,10 @@ public static class Initialization
                 end = start.AddHours(s_rand.Next(1, 24));
             if (i % 2 != 0 && i < 20)
                 end = start.AddHours(s_rand.Next(24, 48));
-            if(i<25)
+            if (i < 25)
             {
-                start=s_dal?.Config?.Clock.Add(TimeSpan.FromDays(s_rand.Next(1, 10))) ?? DateTime.Now.AddDays(s_rand.Next(1, 10));
-                end= start.AddHours(s_rand.Next(1, 5));
+                start = s_dal?.Config?.Clock.Add(TimeSpan.FromDays(s_rand.Next(1, 10))) ?? DateTime.Now.AddDays(s_rand.Next(1, 10));
+                end = start.AddHours(s_rand.Next(1, 5));
             }
             TypeOfCall type = (TypeOfCall)(i % 15 / 3);
             string? Address = addresses[i];
@@ -247,8 +247,8 @@ public static class Initialization
     {
         var calls = s_dal!.Call.ReadAll();
         var volunteers = s_dal!.Volunteer?.ReadAll()?.ToList();
-        if (volunteers == null || calls==null||s_dal?.Config==null) return;
-        for (int i = 0; i < calls.Count() - 15; i++)
+        if (volunteers == null || calls == null || s_dal?.Config == null) return;
+        for (int i = 0; i < calls.Count(); i++)
         {
             Call currentCall = calls.ElementAt(i);
             int callId = currentCall.Id;
@@ -257,7 +257,7 @@ public static class Initialization
             int volunteerId = volunteers[volunteerIndex].Id;
             // Calculate start and end times based on random ranges
             int range = (int)(currentCall.MaxTime?.Subtract((DateTime)currentCall.OpeningTime).TotalSeconds ?? 0);
-            if (currentCall.MaxTime < s_dal.Config?.Clock  && currentCall.MaxTime is not null)
+            if (currentCall.MaxTime < s_dal.Config?.Clock && currentCall.MaxTime is not null)
             {
                 range = (int)(s_dal.Config.Clock.Subtract((DateTime)currentCall.OpeningTime).TotalSeconds);
             }

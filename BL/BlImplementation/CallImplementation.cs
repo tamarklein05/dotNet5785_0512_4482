@@ -96,24 +96,19 @@ internal class CallImplementation : BlApi.ICall
     /// <returns>The call details.</returns>
     public BO.Call Read(int callId)
     {
-        var call = _dal.Call.Read(callId);
         try
         {
-            if (call == null)
-            {
-                throw new BlDoesNotExistException($"Call with ID {callId} not found.");
-            }
+            var call = _dal.Call.Read(callId) ?? throw new BlDoesNotExistException($"Call with ID {callId} not found.");
 
             var assignments = _dal.Assignment.ReadAll(a => a.CallId == callId)
-           .Where(a => a != null)
-           .Select(a => new BO.CallAssignInList
-            {
-              VolunteerId = a.VolunteerId,
-              VolunteerName = CallManager.GetVolunteerNameByAssignmentId(a.Id),
-              EntryTime = a.EntryTime,
-              EndTime = a.EndTime,
-              TerminationStatus = (BO.TerminationStatus?)a.TypeOfEnd
-            }).ToList();
+                .Select(a => new BO.CallAssignInList
+                {
+                    VolunteerId = a.VolunteerId,
+                    VolunteerName = CallManager.GetVolunteerNameByAssignmentId(a.Id),
+                    EntryTime = a.EntryTime,
+                    EndTime = a.EndTime,
+                    TerminationStatus = (BO.TerminationStatus?)a.TypeOfEnd
+                }).ToList();
 
             return new BO.Call
             {
@@ -126,7 +121,7 @@ internal class CallImplementation : BlApi.ICall
                 OpeningTime = call.OpeningTime,
                 MaxTime = call.MaxTime,
                 CallStatus = CallManager.GetCallStatus(call),
-                CallAssigmentList = (assignments == null || !assignments.Any()) ? new List<BO.CallAssignInList>() : assignments
+                CallAssigmentList = assignments
             };
         }
         catch (BlDoesNotExistException ex)
