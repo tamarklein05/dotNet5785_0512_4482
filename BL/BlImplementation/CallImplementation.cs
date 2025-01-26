@@ -105,14 +105,15 @@ internal class CallImplementation : BlApi.ICall
             }
 
             var assignments = _dal.Assignment.ReadAll(a => a.CallId == callId)
-                .Select(a => new BO.CallAssignInList
-                {
-                    VolunteerId = a.VolunteerId,
-                    VolunteerName = CallManager.GetVolunteerNameByAssignmentId(a.Id),
-                    EntryTime = a.EntryTime,
-                    EndTime = a.EndTime,
-                    TerminationStatus = (BO.TerminationStatus?)a.TypeOfEnd
-                }).ToList();
+           .Where(a => a != null)
+           .Select(a => new BO.CallAssignInList
+            {
+              VolunteerId = a.VolunteerId,
+              VolunteerName = CallManager.GetVolunteerNameByAssignmentId(a.Id),
+              EntryTime = a.EntryTime,
+              EndTime = a.EndTime,
+              TerminationStatus = (BO.TerminationStatus?)a.TypeOfEnd
+            }).ToList();
 
             return new BO.Call
             {
@@ -125,7 +126,7 @@ internal class CallImplementation : BlApi.ICall
                 OpeningTime = call.OpeningTime,
                 MaxTime = call.MaxTime,
                 CallStatus = CallManager.GetCallStatus(call),
-                CallAssigmentList = assignments
+                CallAssigmentList = (assignments == null || !assignments.Any()) ? new List<BO.CallAssignInList>() : assignments
             };
         }
         catch (BlDoesNotExistException ex)
@@ -186,19 +187,19 @@ internal class CallImplementation : BlApi.ICall
     {
         var calls = _dal.Call.ReadAll();
         var boCalls = from call in calls
-                          let lastAssignment = AssignmentManager.FindLastAssignment(call.Id)
-                          select new BO.CallInList()
-                          {
-                              AssignmentId = lastAssignment == null ? null : lastAssignment.Id,
-                              CallId = call.Id,
-                              TypeOfCall = (BO.TypeOfCall)call.TypeOfCall,
-                              EntryTime = call.OpeningTime,
-                              TimeRemaining = (call.MaxTime - DateTime.Now) < TimeSpan.Zero ? TimeSpan.Zero : (call.MaxTime - DateTime.Now),
-                              LastVolunteer = lastAssignment == null ? null : _dal.Volunteer.Read(lastAssignment.VolunteerId)?.Name,
-                              TotalCallDuration = lastAssignment == null ? null : lastAssignment.EndTime - call.OpeningTime,
-                              CallStatus = CallManager.GetCallStatus(call),
-                              TotalAssignments = _dal.Assignment.ReadAll(item => item.CallId == call.Id).Count()
-                          };
+                      let lastAssignment = AssignmentManager.FindLastAssignment(call.Id)
+                      select new BO.CallInList()
+                      {
+                          AssignmentId = lastAssignment == null ? null : lastAssignment.Id,
+                          CallId = call.Id,
+                          TypeOfCall = (BO.TypeOfCall)call.TypeOfCall,
+                          EntryTime = call.OpeningTime,
+                          TimeRemaining = (call.MaxTime - DateTime.Now) < TimeSpan.Zero ? TimeSpan.Zero : (call.MaxTime - DateTime.Now),
+                          LastVolunteer = lastAssignment == null ? null : _dal.Volunteer.Read(lastAssignment.VolunteerId)?.Name,
+                          TotalCallDuration = lastAssignment == null ? null : lastAssignment.EndTime - call.OpeningTime,
+                          CallStatus = CallManager.GetCallStatus(call),
+                          TotalAssignments = _dal.Assignment.ReadAll(item => item.CallId == call.Id).Count()
+                      };
         boCalls = typeOfCall switch
         {
             BO.TypeOfCall.PreparingMeals => boCalls.Where(call => call.TypeOfCall == BO.TypeOfCall.PreparingMeals),
@@ -256,7 +257,7 @@ internal class CallImplementation : BlApi.ICall
                 // Rethrow a suitable exception towards the display layer
                 throw new BlDoesNotExistException($"Call with ID {call.CallId} not found.", ex);
             }
-            CallManager.Observers.NotifyItemUpdated(doCall.Id); 
+            CallManager.Observers.NotifyItemUpdated(doCall.Id);
             CallManager.Observers.NotifyListUpdated();
         }
         catch (BlInvalidValueException ex)
@@ -376,7 +377,7 @@ internal class CallImplementation : BlApi.ICall
     public void CompletedCallUpdate(int volunteerId, int assignmentId)
     {
         // Fetch the assignment from the data layer
-        var volunteer= _dal.Volunteer.Read(volunteerId);
+        var volunteer = _dal.Volunteer.Read(volunteerId);
         var assignment = _dal.Assignment.Read(assignmentId);
         if (assignment == null)
         {
@@ -402,7 +403,7 @@ internal class CallImplementation : BlApi.ICall
             CallId = assignment.CallId,
             VolunteerId = assignment.VolunteerId,
             EntryTime = assignment.EntryTime,
-            EndTime =AdminManager.Now,
+            EndTime = AdminManager.Now,
             TypeOfEnd = DO.TerminationStatus.Treated
         };
         try
@@ -414,8 +415,8 @@ internal class CallImplementation : BlApi.ICall
         {
             throw new BlAlreadyExistsException("Failed to update assignment.", ex);
         }
-        CallManager.Observers.NotifyItemUpdated(newAssignment.Id);  
-        CallManager.Observers.NotifyListUpdated(); 
+        CallManager.Observers.NotifyItemUpdated(newAssignment.Id);
+        CallManager.Observers.NotifyListUpdated();
     }
 
     /// <summary>
@@ -460,8 +461,8 @@ internal class CallImplementation : BlApi.ICall
             // Rethrow a suitable exception towards the display layer
             throw new BlDoesNotExistException($"Failed to update assignment.", ex);
         }
-        CallManager.Observers.NotifyItemUpdated(newAssignment.Id);  
-        CallManager.Observers.NotifyListUpdated();  
+        CallManager.Observers.NotifyItemUpdated(newAssignment.Id);
+        CallManager.Observers.NotifyListUpdated();
     }
 
     /// <summary>
@@ -490,7 +491,7 @@ internal class CallImplementation : BlApi.ICall
         {
             throw new BlInvalidOperationException("Call is already being handled by another volunteer.");
         }
-        
+
         // Create a new assignment entity
         var newAssignment = new DO.Assignment
         {
@@ -511,7 +512,7 @@ internal class CallImplementation : BlApi.ICall
         {
             throw new BlAlreadyExistsException("Failed to create call.", ex);
         }
-        
+
     }
 }
 
