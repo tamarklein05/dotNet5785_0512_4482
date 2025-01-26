@@ -24,7 +24,7 @@
     <Latitude>32.0790639</Latitude>
     <Longitude>34.8276657</Longitude>
     <Role>Volunteer</Role>
-    <IsActive>true</IsActive>
+    <IsActive>false</IsActive>
     <MaxDistance>4</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
@@ -38,64 +38,8 @@
     <Latitude>32.081888</Latitude>
     <Longitude>34.826228</Longitude>
     <Role>Volunteer</Role>
-    <IsActive>true</IsActive>
+    <IsActive>false</IsActive>
     <MaxDistance>1</MaxDistance>
-    <TypeOfDistance>AirDistance</TypeOfDistance>
-  </Volunteer>
-  <Volunteer>
-    <Id>216272971</Id>
-    <Name>Ariel Sharon</Name>
-    <PhoneNumber>0548789756</PhoneNumber>
-    <Email>Ariel15@gmail.com</Email>
-    <Password>Sharon_70</Password>
-    <Address>Avishai 3, Ramat Gan, Israel</Address>
-    <Latitude>32.071749</Latitude>
-    <Longitude>34.823386</Longitude>
-    <Role>Volunteer</Role>
-    <IsActive>true</IsActive>
-    <MaxDistance>4</MaxDistance>
-    <TypeOfDistance>AirDistance</TypeOfDistance>
-  </Volunteer>
-  <Volunteer>
-    <Id>215787300</Id>
-    <Name>Ronen Bar</Name>
-    <PhoneNumber>0543678921</PhoneNumber>
-    <Email>RBar@gmail.com</Email>
-    <Password>Ronen!69</Password>
-    <Address>Rabi Akiva 102, Bnei Brak, Israel</Address>
-    <Latitude>32.085832</Latitude>
-    <Longitude>34.832693</Longitude>
-    <Role>Volunteer</Role>
-    <IsActive>true</IsActive>
-    <MaxDistance>9</MaxDistance>
-    <TypeOfDistance>AirDistance</TypeOfDistance>
-  </Volunteer>
-  <Volunteer>
-    <Id>214820698</Id>
-    <Name>Moshe Gafni</Name>
-    <PhoneNumber>0528754333</PhoneNumber>
-    <Email>Gafni@gmail.com</Email>
-    <Password>Moshe_G55</Password>
-    <Address>Golomb 4, Ramat Gan, Israel</Address>
-    <Latitude>32.075549</Latitude>
-    <Longitude>34.830135</Longitude>
-    <Role>Volunteer</Role>
-    <IsActive>true</IsActive>
-    <MaxDistance>2</MaxDistance>
-    <TypeOfDistance>AirDistance</TypeOfDistance>
-  </Volunteer>
-  <Volunteer>
-    <Id>214830606</Id>
-    <Name>Shaul Menachem</Name>
-    <PhoneNumber>0547668797</PhoneNumber>
-    <Email>Shaul222@gmail.com</Email>
-    <Password>V0lunteer$</Password>
-    <Address>Rashi 3, Bnei Brak, Israel</Address>
-    <Latitude>32.085477</Latitude>
-    <Longitude>34.835532</Longitude>
-    <Role>Volunteer</Role>
-    <IsActive>true</IsActive>
-    <MaxDistance>7</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -247,6 +191,62 @@
     <Address>Amiel 8, Bnei Brak, Israel</Address>
     <Latitude>32.0790011</Latitude>
     <Longitude>34.8274486</Longitude>
+    <Role>Volunteer</Role>
+    <IsActive>true</IsActive>
+    <MaxDistance>7</MaxDistance>
+    <TypeOfDistance>AirDistance</TypeOfDistance>
+  </Volunteer>
+  <Volunteer>
+    <Id>216272971</Id>
+    <Name>Ariel Sharon</Name>
+    <PhoneNumber>0548789756</PhoneNumber>
+    <Email>Ariel15@gmail.com</Email>
+    <Password>Sharon_70</Password>
+    <Address>Avishai 3, Ramat Gan, Israel</Address>
+    <Latitude>32.071749</Latitude>
+    <Longitude>34.823386</Longitude>
+    <Role>Volunteer</Role>
+    <IsActive>true</IsActive>
+    <MaxDistance>4</MaxDistance>
+    <TypeOfDistance>AirDistance</TypeOfDistance>
+  </Volunteer>
+  <Volunteer>
+    <Id>215787300</Id>
+    <Name>Ronen Bar</Name>
+    <PhoneNumber>0543678921</PhoneNumber>
+    <Email>RBar@gmail.com</Email>
+    <Password>Ronen!69</Password>
+    <Address>Rabi Akiva 102, Bnei Brak, Israel</Address>
+    <Latitude>32.085832</Latitude>
+    <Longitude>34.832693</Longitude>
+    <Role>Volunteer</Role>
+    <IsActive>true</IsActive>
+    <MaxDistance>9</MaxDistance>
+    <TypeOfDistance>AirDistance</TypeOfDistance>
+  </Volunteer>
+  <Volunteer>
+    <Id>214820698</Id>
+    <Name>Moshe Gafni</Name>
+    <PhoneNumber>0528754333</PhoneNumber>
+    <Email>Gafni@gmail.com</Email>
+    <Password>Moshe_G55</Password>
+    <Address>Golomb 4, Ramat Gan, Israel</Address>
+    <Latitude>32.075549</Latitude>
+    <Longitude>34.830135</Longitude>
+    <Role>Volunteer</Role>
+    <IsActive>true</IsActive>
+    <MaxDistance>2</MaxDistance>
+    <TypeOfDistance>AirDistance</TypeOfDistance>
+  </Volunteer>
+  <Volunteer>
+    <Id>214830606</Id>
+    <Name>Shaul Menachem</Name>
+    <PhoneNumber>0547668797</PhoneNumber>
+    <Email>Shaul222@gmail.com</Email>
+    <Password>V0lunteer$</Password>
+    <Address>Rashi 3, Bnei Brak, Israel</Address>
+    <Latitude>32.085477</Latitude>
+    <Longitude>34.835532</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
     <MaxDistance>7</MaxDistance>
