@@ -20,7 +20,9 @@ public interface IVolunteer : IObservable
     /// <returns>A list of volunteers.</returns>
     IEnumerable<BO.VolunteerInList> ReadAll(bool? isActive, BO.VolunteerInListProperties? volunteerProperties);
 
-    public IEnumerable<BO.VolunteerInList> ReadAllByType(BO.TypeOfCall? typeOfCall);
+    IEnumerable<BO.VolunteerInList> ReadAllVolunteersList(bool? isActive, BO.VolunteerInListProperties? volunteerProperties = null, object? filter = null);
+
+    IEnumerable<BO.VolunteerInList> ReadAllByType(BO.TypeOfCall? typeOfCall);
 
     /// <summary>
     /// Reads a volunteer by ID.

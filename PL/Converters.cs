@@ -60,7 +60,7 @@ class ConvertCallTypeToColor : IValueConverter
                 case BO.TypeOfCall.TechnologicalHelp:
                     return Brushes.MidnightBlue;
                 default:
-                    return Brushes.White;
+                    return Brushes.LightSteelBlue;
             }
         }
         return Brushes.White;

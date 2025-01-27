@@ -34,6 +34,7 @@ namespace PL.Volunteer
         /// Gets or sets the admin volunteer.
         /// </summary>
         public BO.Volunteer? Admin { get; set; }
+        public bool IsActive { get; set; }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="VolunteerListWindow"/> class.
@@ -78,6 +79,11 @@ namespace PL.Volunteer
             RefreshVolunteersList();
         }
 
+        private void CheckBox_ActiveSelection(object sender, SelectionChangedEventArgs e)
+        {
+            RefreshVolunteersList();
+        }
+
         /// <summary>
         /// Refreshes the volunteers list when there are changes to the list.
         /// </summary>
@@ -91,6 +97,17 @@ namespace PL.Volunteer
         /// </summary>
         private void RefreshVolunteersList()
         {
+            if (IsActive == true)
+            {
+                VolunteersList = (CallType == BO.TypeOfCall.None) ? s_bl?.Volunteer.ReadAllVolunteersList(true)! :
+                     s_bl?.Volunteer.ReadAllVolunteersList(true, BO.VolunteerInListProperties.TypeOfCurrentCall, CallType)!;
+            }
+            if (IsActive == false)
+            {
+                VolunteersList = (CallType == BO.TypeOfCall.None) ? s_bl?.Volunteer.ReadAllVolunteersList(true)! :
+                     s_bl?.Volunteer.ReadAllVolunteersList(true, BO.VolunteerInListProperties.TypeOfCurrentCall, CallType)!;
+            }
+
             VolunteersList = (CallType == BO.TypeOfCall.None) ?
                 s_bl?.Volunteer.ReadAllByType(null)! : s_bl?.Volunteer.ReadAllByType(CallType)!;
         }
@@ -179,13 +196,13 @@ namespace PL.Volunteer
             {
                 try
                 {
-                
+
                     var volunteerDetails = s_bl.Volunteer.Read(volunteer.Id);
 
-                 
+
                     volunteerDetails.IsActive = checkBox.IsChecked ?? false;
 
-                  
+
                     s_bl.Volunteer.Update(volunteer.Id, volunteerDetails);
                 }
                 catch (Exception ex)
