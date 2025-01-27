@@ -64,14 +64,16 @@
         <!-- Button to add one year to the current time -->
         <Button Style="{StaticResource buttonStyle}" Content="Add One Year"  Grid.Row="5" Grid.Column="2" Width="200" Height="50" Margin="0,10,0,0" Click="btnAddOneYear_Click" VerticalAlignment="Top" HorizontalAlignment="Center" FontFamily="Tunga"/>
         <!-- Button to display volunteers -->
-        <Button Style="{StaticResource buttonStyle}" Content="Display Volunteers"  Grid.Row="1" VerticalAlignment="Top" Height="50" Width="161" Margin="49,30,0,0" Click="btnDisplayVolunteers_Click" Grid.RowSpan="2" FontFamily="Tunga"/>
+        <Button Style="{StaticResource buttonStyle}" Content="Display Volunteers"  Grid.Row="1" VerticalAlignment="Top" Height="50" Width="161" Margin="49,20,0,0" Click="btnDisplayVolunteers_Click" Grid.RowSpan="2" FontFamily="Tunga"/>
         <!-- Button to display calls -->
-        <Button Style="{StaticResource buttonStyle}" Content="Display Calls" Grid.Row="1" Height="50" Width="159" Margin="228,30,0,0" Grid.ColumnSpan="2" VerticalAlignment="Top" Grid.RowSpan="2" Click="btnDisplayCalls_Click" FontFamily="Tunga"/>
+        <Button Style="{StaticResource buttonStyle}" Content="Display Calls" Grid.Row="1" Height="50" Width="159" Margin="228,20,0,0" Grid.ColumnSpan="2" VerticalAlignment="Top" Grid.RowSpan="2" Click="btnDisplayCalls_Click" FontFamily="Tunga"/>
         <!-- Button to initialize the database -->
-        <Button Style="{StaticResource buttonStyle}" Content="Database Initialization " Grid.Row="2" Height="50" Width="161" Margin="49,40,0,0" Click="btnInitializeDatabase_Click" Grid.RowSpan="2" VerticalAlignment="Top" FontFamily="Tunga"/>
+        <Button Style="{StaticResource buttonStyle}" Content="Database Initialization " Grid.Row="2" Height="50" Width="161" Margin="49,30,0,0" Click="btnInitializeDatabase_Click" Grid.RowSpan="2" VerticalAlignment="Top" FontFamily="Tunga"/>
         <!-- Button to reset the database -->
-        <Button Style="{StaticResource buttonStyle}" Content="Reset Database" Grid.Row="2" Height="50" Width="159" Margin="228,40,0,0" Click="btnResetDatabase_Click" Grid.ColumnSpan="2" Grid.RowSpan="2" VerticalAlignment="Top" FontFamily="Tunga"/>
-        <Border Grid.Row="4" BorderBrush="Gray" BorderThickness="2" Margin="94,13,183,-25" Grid.ColumnSpan="2" Grid.RowSpan="4">
+        <Button Style="{StaticResource buttonStyle}" Content="Reset Database" Grid.Row="2" Height="50" Width="159" Margin="228,30,0,0" Click="btnResetDatabase_Click" Grid.ColumnSpan="2" Grid.RowSpan="2" VerticalAlignment="Top" FontFamily="Tunga"/>
+        <Button Style="{StaticResource buttonStyle}" Content="Display Calls Count" Grid.Row="3" Height="50" Width="159" Margin="143,0,0,0" Click="btnCallsCount_Click" Grid.ColumnSpan="2" Grid.RowSpan="2" FontFamily="Tunga"/>
+        <Border Grid.Row="4" BorderBrush="Gray" BorderThickness="2" Margin="84,41,192,-53" Grid.ColumnSpan="2" Grid.RowSpan="4">
+
             <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="0,1,0,-1">
                 <!-- Button to update the risk range -->
                 <Label Content="Call Risk Range:" Width="99" Foreground="SteelBlue" FontFamily="Tunga" FontWeight="Bold"/>
