@@ -32,6 +32,8 @@ namespace PL.Volunteer
             // Set the current volunteer based on the provided ID
             CurrentVolunteer = (id != 0) ? s_bl.Volunteer.Read(id)! : new BO.Volunteer();
             InitializeComponent();
+            Loaded += VolunteerWindow_Loaded;
+            Unloaded += VolunteerWindow_Unloaded;
         }
 
         /// <summary>
@@ -192,5 +194,32 @@ namespace PL.Volunteer
                 MessageBox.Show($"An error occurred: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+        /// <summary>
+        /// Event handler for the Loaded event.
+        /// </summary>
+        private void VolunteerWindow_Loaded(object sender, RoutedEventArgs e)
+        {
+            // Add an observer for the current volunteer if the ID is not 0.
+            if (CurrentVolunteer!.Id != 0)
+                s_bl.Volunteer.AddObserver(CurrentVolunteer!.Id, VolunteerObserver);
+        }
+
+        /// <summary>
+        /// Event handler for the Unloaded event.
+        /// </summary>
+        private void VolunteerWindow_Unloaded(object sender, RoutedEventArgs e)
+        {
+            // Remove the observer for the current volunteer if the ID is not 0.
+            if (CurrentVolunteer!.Id != 0)
+                s_bl.Volunteer.RemoveObserver(CurrentVolunteer!.Id, VolunteerObserver);
+        }
+        private void VolunteerObserver()
+        {
+            // Refresh the current volunteer details.
+            int id = CurrentVolunteer!.Id;
+            CurrentVolunteer = null;
+            CurrentVolunteer = s_bl.Volunteer.Read(id);
+        }
+
     }
 }

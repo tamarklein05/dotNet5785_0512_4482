@@ -197,7 +197,7 @@ internal class Program
                         int statusIndex = 1;
                         foreach (var call in calls)
                         {
-                            BO.TerminationStatus status = (BO.TerminationStatus)statusIndex;
+                            BO.CallStatus status = (BO.CallStatus)statusIndex;
                             Console.WriteLine($"Status: {status} has {call} calls");
                             statusIndex++;
                         }

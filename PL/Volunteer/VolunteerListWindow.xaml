@@ -85,7 +85,7 @@
                 <DataGridTemplateColumn Header="Is Active" HeaderStyle="{StaticResource SteelBlueHeaderStyle}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <CheckBox IsChecked="{Binding Path=IsActive,Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Checked="CheckBox_Checked"  Unchecked="CheckBox_Checked"/>
+                            <CheckBox IsChecked="{Binding Path=IsActive,Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>

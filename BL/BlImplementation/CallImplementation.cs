@@ -271,21 +271,18 @@ internal class CallImplementation : BlApi.ICall
     /// <returns>A collection of call statuses.</returns>
     public IEnumerable<int> GetCallsByStatus()
     {
-        var assignments = _dal.Assignment.ReadAll();
-        var groupedCalls = assignments
-            .GroupBy(assignment => assignment.TypeOfEnd)
+        var calls = _dal.Call.ReadAll();
+        var groupedCalls = calls
+            .GroupBy(call => CallManager.GetCallStatus(call))
             .OrderBy(group => group.Key)
             .Select(group => new { Status = group.Key, Count = group.Count() });
 
-        int maxStatus = Enum.GetValues(typeof(DO.TerminationStatus)).Cast<int>().Max();
+        int maxStatus = Enum.GetValues(typeof(BO.CallStatus)).Cast<int>().Max();
         int[] statusCounts = new int[maxStatus + 1];
 
         foreach (var group in groupedCalls)
         {
-            if (group.Status.HasValue)
-            {
-                statusCounts[(int)group.Status.Value] = group.Count;
-            }
+            statusCounts[(int)group.Status] = group.Count;
         }
 
         return statusCounts;

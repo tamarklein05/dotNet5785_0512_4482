@@ -20,6 +20,13 @@ namespace PL.Volunteer
     /// </summary>
     public partial class VolunteerListWindow : Window
     {
+        public VolunteerListWindow(int id = 0)
+        {
+            Admin = (id != 0) ? s_bl.Volunteer.Read(id)! : new BO.Volunteer();
+            InitializeComponent();
+            Loaded += Window_Loaded;
+            Unloaded += Window_Closed;
+        }
         /// <summary>
         /// Static instance of the business logic interface.
         /// </summary>
@@ -39,13 +46,6 @@ namespace PL.Volunteer
         /// Initializes a new instance of the <see cref="VolunteerListWindow"/> class.
         /// </summary>
         /// <param name="id">The ID of the admin volunteer.</param>
-        public VolunteerListWindow(int id = 0)
-        {
-            Admin = (id != 0) ? s_bl.Volunteer.Read(id)! : new BO.Volunteer();
-            InitializeComponent();
-            Loaded += Window_Loaded;
-            Unloaded += Window_Closed;
-        }
 
         /// <summary>
         /// Gets or sets the list of volunteers.
@@ -165,35 +165,8 @@ namespace PL.Volunteer
             }
         }
 
-        /// <summary>
-        /// Handles the Checked event of the CheckBox.
-        /// Updates the IsActive property of the selected volunteer.
-        /// </summary>
-        /// <param name="sender">The source of the event.</param>
-        /// <param name="e">The event data.</param>
-        private bool _isHandlingCheckBoxEvent = false;
-
-        private void CheckBox_Checked(object sender, RoutedEventArgs e)
-        {
-            if (sender is CheckBox checkBox && checkBox.DataContext is BO.VolunteerInList volunteer)
-            {
-                try
-                {
-                
-                    var volunteerDetails = s_bl.Volunteer.Read(volunteer.Id);
-
-                 
-                    volunteerDetails.IsActive = checkBox.IsChecked ?? false;
-
-                  
-                    s_bl.Volunteer.Update(volunteer.Id, volunteerDetails);
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show($"Failed to update volunteer: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
-            }
-        }
+       
+      
 
 
 

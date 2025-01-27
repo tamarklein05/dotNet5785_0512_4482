@@ -33,6 +33,8 @@ namespace PL.Volunteer
             // Set the current volunteer based on the provided ID
             CurrentVolunteer = (id != 0) ? s_bl.Volunteer.Read(id)! : new BO.Volunteer();
             InitializeComponent();
+            Loaded += Window_Loaded;
+            Unloaded += Window_Closed;
         }
 
         /// <summary>
