@@ -1,4 +1,6 @@
-﻿namespace Dal;
+﻿using System.Runtime.CompilerServices;
+
+namespace Dal;
 /// <summary>
 /// A static class for managing configuration settings such as unique ID generation and system clock.
 /// </summary>
@@ -24,21 +26,26 @@ internal static class Config
     /// <summary>
     /// Gets the next available unique ID for an assignment, and increments it.
     /// </summary>
-    internal static int NextAssignmentId  => nextAssignmentId++; 
+    internal static int NextAssignmentId  => nextAssignmentId++;
 
     /// <summary>
     /// The current system clock, defaulting to the current time.
     /// </summary>
-    internal static DateTime Clock { get; set; } = DateTime.Now;
+    /// 
     
+    internal static DateTime Clock { get; set; } = DateTime.Now;
+
     /// <summary>
     /// A time range used for risk calculations, defaulting to zero.
     /// </summary>
-    internal static TimeSpan RiskRange { get; set; } 
-    
+   
+    internal static TimeSpan RiskRange { get; set; }
+
     /// <summary>
     /// Resets all configuration values to their default states.
     /// </summary>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     internal static void Reset()
     {
         nextCallId = startCallId;

@@ -4,6 +4,7 @@ using DO;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 
 /// <summary>
 /// Implementation of the IVolunteer interface for managing volunteers using XML data storage.
@@ -14,6 +15,8 @@ internal class VolunteerImplementation : IVolunteer
     /// Adds a new volunteer to the data store.
     /// </summary>
     /// <param name="item">The volunteer to create.</param>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public void Create(Volunteer item)
     {
         List<Volunteer> Volunteers = XMLTools.LoadListFromXMLSerializer<Volunteer>(Config.s_volunteers_xml);
@@ -28,6 +31,8 @@ internal class VolunteerImplementation : IVolunteer
     /// Deletes a volunteer by their unique identifier.
     /// </summary>
     /// <param name="id">The unique identifier of the volunteer to delete.</param>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public void Delete(int id)
     {
         List<Volunteer> Volunteers = XMLTools.LoadListFromXMLSerializer<Volunteer>(Config.s_volunteers_xml);
@@ -39,6 +44,8 @@ internal class VolunteerImplementation : IVolunteer
     /// <summary>
     /// Deletes all volunteers from the data store.
     /// </summary>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public void DeleteAll()
     {
         XMLTools.SaveListToXMLSerializer(new List<Volunteer>(), Config.s_volunteers_xml);
@@ -49,6 +56,8 @@ internal class VolunteerImplementation : IVolunteer
     /// </summary>
     /// <param name="id">The unique identifier of the volunteer to retrieve.</param>
     /// <returns>The volunteer if found; otherwise, null.</returns>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public Volunteer? Read(int id)
     {
         List<Volunteer> Volunteers = XMLTools.LoadListFromXMLSerializer<Volunteer>(Config.s_volunteers_xml);
@@ -60,6 +69,8 @@ internal class VolunteerImplementation : IVolunteer
     /// </summary>
     /// <param name="filter">A function to filter the volunteers.</param>
     /// <returns>The matching volunteer if found; otherwise, null.</returns>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public Volunteer? Read(Func<Volunteer, bool> filter)
     {
         List<Volunteer> Volunteers = XMLTools.LoadListFromXMLSerializer<Volunteer>(Config.s_volunteers_xml);
@@ -71,6 +82,8 @@ internal class VolunteerImplementation : IVolunteer
     /// </summary>
     /// <param name="filter">An optional function to filter the volunteers.</param>
     /// <returns>An enumerable collection of volunteers.</returns>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public IEnumerable<Volunteer> ReadAll(Func<Volunteer, bool>? filter = null)
     {
         List<Volunteer> Volunteers = XMLTools.LoadListFromXMLSerializer<Volunteer>(Config.s_volunteers_xml);
@@ -81,6 +94,8 @@ internal class VolunteerImplementation : IVolunteer
     /// Updates an existing volunteer in the data store.
     /// </summary>
     /// <param name="item">The updated volunteer.</param>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public void Update(Volunteer item)
     {
         List<Volunteer> Volunteers = XMLTools.LoadListFromXMLSerializer<Volunteer>(Config.s_volunteers_xml);

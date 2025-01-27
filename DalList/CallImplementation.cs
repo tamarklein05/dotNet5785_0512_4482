@@ -2,6 +2,7 @@
 using DalApi;
 using DO;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 
 /// <summary>
 /// Implementation of the ICall interface for managing Call objects.
@@ -13,6 +14,8 @@ internal class CallImplementation : ICall
     /// The call ID is automatically assigned by the configuration.
     /// </summary>
     /// <param name="item">The call object to create.</param>
+    /// 
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public void Create(Call item)
     {
         int newId = Config.NextCallId; // Get next unique ID for the call.
@@ -20,12 +23,14 @@ internal class CallImplementation : ICall
         DataSource.Calls.Add(copy);
 
     }
-    
+
     /// <summary>
     /// Deletes a call by its ID from the data source. 
     /// Throws an exception if the call does not exist.
     /// </summary>
     /// <param name="id">The ID of the call to delete.</param>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public void Delete(int id)
     {
         if (Read(id) == null)
@@ -40,6 +45,8 @@ internal class CallImplementation : ICall
     /// <summary>
     /// Deletes all calls from the data source.
     /// </summary>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public void DeleteAll()
     {
         DataSource.Calls.Clear();
@@ -50,6 +57,8 @@ internal class CallImplementation : ICall
     /// </summary>
     /// <param name="id">The ID of the call to read.</param>
     /// <returns>The call object if found, otherwise null.</returns>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public Call? Read(int id)
     {
 
@@ -63,12 +72,14 @@ internal class CallImplementation : ICall
     /// <returns>
     /// The first Call object that satisfies the filter condition, or null if no matching object is found.
     /// </returns>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public Call? Read(Func<Call, bool> filter)
     {
         return DataSource.Calls.FirstOrDefault(filter);
        
     }
-    
+
     /// <summary>
     /// Retrieves all Call objects from the data source, optionally filtered by a specified condition.
     /// </summary>
@@ -79,6 +90,8 @@ internal class CallImplementation : ICall
     /// <returns>
     /// An IEnumerable of Call objects that match the filter condition, or all Call objects if no filter is specified.
     /// </returns>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public IEnumerable<Call> ReadAll(Func< Call, bool>? filter = null)
        => filter != null
         ? from item in DataSource.Calls
@@ -91,6 +104,8 @@ internal class CallImplementation : ICall
     /// Updates an existing call. If the call doesn't exist, throws an exception.
     /// </summary>
     /// <param name="item">The updated call object.</param>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public void Update(Call item)
     {
         if (Read(item.Id) != null)

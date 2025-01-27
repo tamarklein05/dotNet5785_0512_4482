@@ -221,6 +221,7 @@ internal class VolunteerImplementation : BlApi.IVolunteer
     {
         try
         {
+             AdminManager.ThrowOnSimulatorIsRunning();
             // Check if the requester is an admin or the volunteer himself
             var requester = _dal.Volunteer.Read(volunteerId);
             if (requester == null || ((int)requester.Role != (int)BO.Role.Admin && requester.Id != volunteerId))
@@ -296,6 +297,7 @@ internal class VolunteerImplementation : BlApi.IVolunteer
     /// <param name="id">The ID of the volunteer.</param>
     public void Delete(int id)
     {
+        AdminManager.ThrowOnSimulatorIsRunning();
         // Check if the volunteer exists
         var volunteer = _dal.Volunteer.Read(id) ?? throw new BlDoesNotExistException("Volunteer not found.");
 
@@ -331,6 +333,7 @@ internal class VolunteerImplementation : BlApi.IVolunteer
     {
         try
         {
+            AdminManager.ThrowOnSimulatorIsRunning();
             VolunteerManager.VolunteerformatValidation(volunteer);
             VolunteerManager.VolunteerLogicValidation(volunteer);
 

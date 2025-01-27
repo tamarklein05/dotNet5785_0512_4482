@@ -29,6 +29,7 @@ internal class CallImplementation : BlApi.ICall
     {
         try
         {
+            AdminManager.ThrowOnSimulatorIsRunning();
             // Validate the address and update latitude and longitude
             if (!Tools.isValidAddress(call.CallAddress))
             {
@@ -71,6 +72,7 @@ internal class CallImplementation : BlApi.ICall
     /// <param name="id">The ID of the call to delete.</param>
     public void Delete(int id)
     {
+        AdminManager.ThrowOnSimulatorIsRunning();
         var call = _dal.Call.Read(id) ?? throw new BlDoesNotExistException("Call not found.");
         var callStatusIsOpen = _dal.Call.ReadAll().Any(call =>
             _dal.Assignment.Read(a => a.CallId == id && CallManager.GetCallStatus(call) == BO.CallStatus.Open) != null);
@@ -215,6 +217,7 @@ internal class CallImplementation : BlApi.ICall
     {
         try
         {
+            AdminManager.ThrowOnSimulatorIsRunning();
             // Validate the address and update latitude and longitude
             if (!Tools.isValidAddress(call.CallAddress))
             {
@@ -368,6 +371,7 @@ internal class CallImplementation : BlApi.ICall
     /// <param name="assignmentId">The ID of the assignment.</param>
     public void CompletedCallUpdate(int volunteerId, int assignmentId)
     {
+        AdminManager.ThrowOnSimulatorIsRunning();
         // Fetch the assignment from the data layer
         var volunteer = _dal.Volunteer.Read(volunteerId);
         var assignment = _dal.Assignment.Read(assignmentId);
@@ -395,7 +399,7 @@ internal class CallImplementation : BlApi.ICall
             CallId = assignment.CallId,
             VolunteerId = assignment.VolunteerId,
             EntryTime = assignment.EntryTime,
-            EndTime = AdminManager.Now,
+            EndTime = AdminManager.Clock,
             TypeOfEnd = DO.TerminationStatus.Treated
         };
         try
@@ -418,6 +422,7 @@ internal class CallImplementation : BlApi.ICall
     /// <param name="assignmentId">The ID of the assignment.</param>
     public void CanceledCallUpdate(int volunteerId, int assignmentId)
     {
+        AdminManager.ThrowOnSimulatorIsRunning();
         var volunteer = _dal.Volunteer.Read(volunteerId);
         var assignment = _dal.Assignment.Read(assignmentId);
         if (assignment == null)
@@ -440,7 +445,7 @@ internal class CallImplementation : BlApi.ICall
             CallId = assignment.CallId,
             VolunteerId = assignment.VolunteerId,
             EntryTime = assignment.EntryTime,
-            EndTime = AdminManager.Now,
+            EndTime = AdminManager.Clock,
             TypeOfEnd = (assignment.VolunteerId == volunteerId) ? DO.TerminationStatus.SelfCancel : DO.TerminationStatus.ManagerCancel,
         };
         try
@@ -464,6 +469,7 @@ internal class CallImplementation : BlApi.ICall
     /// <param name="callId">The ID of the call.</param>
     public void AssignCall(int volunteerId, int callId)
     {
+        AdminManager.ThrowOnSimulatorIsRunning();
         // Fetch the call from the data layer
         var call = _dal.Call.Read(callId);
         if (call == null)
@@ -472,7 +478,7 @@ internal class CallImplementation : BlApi.ICall
         }
 
         // Check if the call has expired
-        if (call.MaxTime.HasValue && call.MaxTime.Value < AdminManager.Now)
+        if (call.MaxTime.HasValue && call.MaxTime.Value < AdminManager.Clock)
         {
             throw new BlInvalidOperationException("Cannot handle an already closed call.");
         }
@@ -490,7 +496,7 @@ internal class CallImplementation : BlApi.ICall
             Id = 0,
             CallId = callId,
             VolunteerId = volunteerId,
-            EntryTime = AdminManager.Now,
+            EntryTime = AdminManager.Clock,
             EndTime = null,
             TypeOfEnd = null
         };

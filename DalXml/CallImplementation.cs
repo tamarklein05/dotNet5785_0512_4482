@@ -4,6 +4,7 @@ using DO;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 
 /// <summary>
 /// Provides implementation for managing Call entities in the data layer.
@@ -14,6 +15,8 @@ internal class CallImplementation : ICall
     /// Adds a new Call entity to the data store.
     /// </summary>
     /// <param name="item">The Call entity to create.</param>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public void Create(Call item)
     {
         List<Call> Calls = XMLTools.LoadListFromXMLSerializer<Call>(Config.s_calls_xml);
@@ -28,6 +31,8 @@ internal class CallImplementation : ICall
     /// </summary>
     /// <param name="id">The unique identifier of the Call to delete.</param>
     /// <exception cref="DalDoesNotExistException">Thrown when the Call with the specified ID does not exist.</exception>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public void Delete(int id)
     {
         List<Call> Calls = XMLTools.LoadListFromXMLSerializer<Call>(Config.s_calls_xml);
@@ -39,6 +44,8 @@ internal class CallImplementation : ICall
     /// <summary>
     /// Deletes all Call entities from the data store.
     /// </summary>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public void DeleteAll()
     {
         XMLTools.SaveListToXMLSerializer(new List<Call>(), Config.s_calls_xml);
@@ -49,6 +56,8 @@ internal class CallImplementation : ICall
     /// </summary>
     /// <param name="id">The unique identifier of the Call to retrieve.</param>
     /// <returns>The Call entity if found; otherwise, null.</returns>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public Call? Read(int id)
     {
         List<Call> Calls = XMLTools.LoadListFromXMLSerializer<Call>(Config.s_calls_xml);
@@ -60,6 +69,8 @@ internal class CallImplementation : ICall
     /// </summary>
     /// <param name="filter">A function to filter the Call entities.</param>
     /// <returns>The matching Call entity if found; otherwise, null.</returns>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public Call? Read(Func<Call, bool> filter)
     {
         List<Call> Calls = XMLTools.LoadListFromXMLSerializer<Call>(Config.s_calls_xml);
@@ -71,6 +82,8 @@ internal class CallImplementation : ICall
     /// </summary>
     /// <param name="filter">An optional function to filter the Call entities.</param>
     /// <returns>An enumerable collection of Call entities.</returns>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public IEnumerable<Call> ReadAll(Func<Call, bool>? filter = null)
     {
         List<Call> Calls = XMLTools.LoadListFromXMLSerializer<Call>(Config.s_calls_xml);
@@ -82,6 +95,8 @@ internal class CallImplementation : ICall
     /// </summary>
     /// <param name="item">The updated Call entity.</param>
     /// <exception cref="DalDoesNotExistException">Thrown when the Call with the specified ID does not exist.</exception>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public void Update(Call item)
     {
         List<Call> Calls = XMLTools.LoadListFromXMLSerializer<Call>(Config.s_calls_xml);

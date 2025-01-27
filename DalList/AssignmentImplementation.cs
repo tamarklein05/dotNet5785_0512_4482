@@ -3,6 +3,7 @@ using DalApi;
 using DO;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 
 /// <summary>
 /// Implementation of the IAssignment interface for managing Assignment objects.
@@ -13,6 +14,8 @@ internal class AssignmentImplementation : IAssignment
     /// Creates a new assignment. Throws an exception if an assignment with the same ID already exists.
     /// </summary>
     /// <param name="item">The assignment to create.</param>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public void Create(Assignment item)
     {
         if (Read(item.Id) != null)
@@ -28,6 +31,8 @@ internal class AssignmentImplementation : IAssignment
     /// Deletes an assignment by ID. Throws an exception if the assignment does not exist.
     /// </summary>
     /// <param name="id">The ID of the assignment to delete.</param>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public void Delete(int id)
     {
         if (Read(id) == null)
@@ -43,6 +48,8 @@ internal class AssignmentImplementation : IAssignment
     /// <summary>
     /// Deletes all assignments.
     /// </summary>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public void DeleteAll()
     {
         DataSource.Assignments.Clear();
@@ -53,6 +60,8 @@ internal class AssignmentImplementation : IAssignment
     /// </summary>
     /// <param name="id">The ID of the assignment to read.</param>
     /// <returns>The assignment if found; otherwise, null.</returns>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public Assignment? Read(int id)
     {
       return DataSource.Assignments.FirstOrDefault(item => item.Id == id);
@@ -65,6 +74,8 @@ internal class AssignmentImplementation : IAssignment
     /// <returns>
     /// The first Assignment object that satisfies the filter condition, or null if no matching object is found.
     /// </returns>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public Assignment? Read(Func<Assignment, bool> filter)
     {
         // Uses LINQ's FirstOrDefault to find the first Assignment object that matches the filter.
@@ -81,6 +92,8 @@ internal class AssignmentImplementation : IAssignment
     /// <returns>
     /// An IEnumerable of Assignment objects that match the filter condition, or all Assignment objects if no filter is specified.
     /// </returns>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public IEnumerable<Assignment> ReadAll(Func<Assignment, bool>? filter = null)
        => filter != null
         ? from item in DataSource.Assignments
@@ -93,6 +106,8 @@ internal class AssignmentImplementation : IAssignment
     /// Updates an existing assignment. Throws an exception if the assignment does not exist.
     /// </summary>
     /// <param name="item">The assignment to update.</param>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public void Update(Assignment item)
     {
         if (Read(item.Id) != null)

@@ -15,20 +15,6 @@
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
-    <Id>218669950</Id>
-    <Name>Rachel Orlik</Name>
-    <PhoneNumber>0545232379</PhoneNumber>
-    <Email>Orlikr@gmail.com</Email>
-    <Password>T3stP@sswrd2</Password>
-    <Address>Amiel 8, Bnei Brak, Israel</Address>
-    <Latitude>32.0790011</Latitude>
-    <Longitude>34.8274486</Longitude>
-    <Role>Volunteer</Role>
-    <IsActive>false</IsActive>
-    <MaxDistance>5</MaxDistance>
-    <TypeOfDistance>AirDistance</TypeOfDistance>
-  </Volunteer>
-  <Volunteer>
     <Id>327704482</Id>
     <Name>Eli Amar</Name>
     <PhoneNumber>0545832866</PhoneNumber>
@@ -39,7 +25,7 @@
     <Longitude>34.8276657</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>7</MaxDistance>
+    <MaxDistance>2</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -53,7 +39,7 @@
     <Longitude>34.826228</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>7</MaxDistance>
+    <MaxDistance>1</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -67,7 +53,7 @@
     <Longitude>34.823386</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>2</MaxDistance>
+    <MaxDistance>10</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -95,7 +81,7 @@
     <Longitude>34.830135</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>8</MaxDistance>
+    <MaxDistance>3</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -123,7 +109,7 @@
     <Longitude>34.824821</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>5</MaxDistance>
+    <MaxDistance>2</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -137,7 +123,7 @@
     <Longitude>34.824798</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>7</MaxDistance>
+    <MaxDistance>1</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -151,7 +137,7 @@
     <Longitude>34.830205</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>5</MaxDistance>
+    <MaxDistance>2</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -165,7 +151,7 @@
     <Longitude>34.83184</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>9</MaxDistance>
+    <MaxDistance>2</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -179,7 +165,7 @@
     <Longitude>34.826343</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>5</MaxDistance>
+    <MaxDistance>3</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -193,7 +179,7 @@
     <Longitude>34.822515</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>5</MaxDistance>
+    <MaxDistance>9</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -221,7 +207,7 @@
     <Longitude>34.82586</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>3</MaxDistance>
+    <MaxDistance>8</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -235,7 +221,7 @@
     <Longitude>34.827923</Longitude>
     <Role>Volunteer</Role>
     <IsActive>false</IsActive>
-    <MaxDistance>10</MaxDistance>
+    <MaxDistance>2</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -249,7 +235,7 @@
     <Longitude>34.8274486</Longitude>
     <Role>Volunteer</Role>
     <IsActive>false</IsActive>
-    <MaxDistance>8</MaxDistance>
+    <MaxDistance>5</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -263,21 +249,7 @@
     <Longitude>34.82586</Longitude>
     <Role>Admin</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>4</MaxDistance>
-    <TypeOfDistance>AirDistance</TypeOfDistance>
-  </Volunteer>
-  <Volunteer>
-    <Id>336995816</Id>
-    <Name>Dani Levy</Name>
-    <PhoneNumber>0525744777</PhoneNumber>
-    <Email>Dani2000@gmail.com</Email>
-    <Password>Dani777!</Password>
-    <Address>Chevron 22, Bnei Brak, Israel</Address>
-    <Latitude>32.08566</Latitude>
-    <Longitude>34.826199</Longitude>
-    <Role>Volunteer</Role>
-    <IsActive>true</IsActive>
-    <MaxDistance>5</MaxDistance>
+    <MaxDistance>8</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
 </ArrayOfVolunteer>

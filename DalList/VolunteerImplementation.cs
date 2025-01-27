@@ -3,6 +3,7 @@ using DalApi;
 using DO;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 
 /// <summary>
 /// Implementation of the IVolunteer interface for managing Volunteer objects.
@@ -15,6 +16,8 @@ internal class VolunteerImplementation : IVolunteer
     /// Throws an exception if a volunteer with the same ID already exists.
     /// </summary>
     /// <param name="item">The volunteer object to create.</param>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public void Create(Volunteer item)
     {
         if (Read(item.Id) != null)
@@ -32,6 +35,8 @@ internal class VolunteerImplementation : IVolunteer
     /// Throws an exception if the volunteer does not exist.
     /// </summary>
     /// <param name="id">The ID of the volunteer to delete.</param>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public void Delete(int id)
     {
         if (Read(id) == null)
@@ -47,6 +52,8 @@ internal class VolunteerImplementation : IVolunteer
     /// <summary>
     /// Deletes all volunteers from the data source.
     /// </summary>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public void DeleteAll()
     {
         DataSource.Volunteers.Clear();
@@ -58,6 +65,8 @@ internal class VolunteerImplementation : IVolunteer
     /// </summary>
     /// <param name="id">The ID of the volunteer to read.</param>
     /// <returns>The volunteer object if found, otherwise null.</returns>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public Volunteer? Read(int id)
     {
 
@@ -71,6 +80,8 @@ internal class VolunteerImplementation : IVolunteer
     /// <returns>
     /// The first Volunteer object that satisfies the filter condition, or null if no matching object is found.
     /// </returns>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public Volunteer? Read (Func<Volunteer, bool> filter)
     {
         return DataSource.Volunteers.FirstOrDefault(filter);
@@ -86,6 +97,8 @@ internal class VolunteerImplementation : IVolunteer
     /// <returns>
     /// An IEnumerable of Volunteer objects that match the filter condition, or all Volunteer objects if no filter is specified.
     /// </returns>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public IEnumerable<Volunteer> ReadAll(Func<Volunteer, bool>? filter = null)
         // If a filter is provided, use LINQ to return only the items that satisfy the filter condition.
         => filter != null
@@ -95,13 +108,15 @@ internal class VolunteerImplementation : IVolunteer
           // If no filter is provided, return all items in the data source.
         : from item in DataSource.Volunteers
           select item;
-        
+
 
     /// <summary>
     /// Updates an existing volunteer in the data source.
     /// Throws an exception if the volunteer does not exist.
     /// </summary>
     /// <param name="item">The updated volunteer object.</param>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public void Update(Volunteer item)
     {
         if(Read(item.Id) != null)

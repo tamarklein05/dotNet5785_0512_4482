@@ -3,6 +3,7 @@ using DalApi;
 using DO;
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Xml.Linq;
 
 /// <summary>
@@ -16,6 +17,8 @@ internal class AssignmentImplementation : IAssignment
     /// <param name="element">The XElement representing an assignment.</param>
     /// <returns>An Assignment object.</returns>
     /// <exception cref="DO.FormatException">Thrown if required fields cannot be converted.</exception>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     static Assignment getAssignment(XElement element)
     {
         return new DO.Assignment()
@@ -35,6 +38,8 @@ internal class AssignmentImplementation : IAssignment
     /// </summary>
     /// <param name="assignment">The Assignment object to convert.</param>
     /// <returns>The XElement representing the assignment.</returns>
+    
+     [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     static XElement CreateAssignmentElement(Assignment assignment)
     {
         XElement element = new("Assignment",
@@ -54,6 +59,8 @@ internal class AssignmentImplementation : IAssignment
     /// Creates a new assignment and saves it to the XML data store.
     /// </summary>
     /// <param name="item">The Assignment to create.</param>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public void Create(Assignment item)
     {
         int nextId = Config.NextAssignmentId;
@@ -69,6 +76,8 @@ internal class AssignmentImplementation : IAssignment
     /// </summary>
     /// <param name="id">The ID of the assignment to delete.</param>
     /// <exception cref="DalDoesNotExistException">Thrown if the assignment does not exist.</exception>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public void Delete(int id)
     {
         XElement? AssignmentElem =
@@ -87,6 +96,8 @@ internal class AssignmentImplementation : IAssignment
     /// <summary>
     /// Deletes all assignments from the XML data store.
     /// </summary>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public void DeleteAll()
     {
         XElement assignmentsRootElem = XMLTools.LoadListFromXMLElement(Config.s_assignments_xml);
@@ -99,6 +110,8 @@ internal class AssignmentImplementation : IAssignment
     /// </summary>
     /// <param name="id">The ID of the assignment to read.</param>
     /// <returns>The Assignment object, or null if not found.</returns>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public Assignment? Read(int id)
     {
         XElement? AssignmentElem =
@@ -112,6 +125,8 @@ internal class AssignmentImplementation : IAssignment
     /// </summary>
     /// <param name="filter">A filter function to apply.</param>
     /// <returns>The matching Assignment, or null if none found.</returns>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public Assignment? Read(Func<Assignment, bool> filter)
     {
         return XMLTools.LoadListFromXMLElement(Config.s_assignments_xml).Elements().Select(s => getAssignment(s)).FirstOrDefault(filter);
@@ -122,6 +137,8 @@ internal class AssignmentImplementation : IAssignment
     /// </summary>
     /// <param name="filter">An optional filter function.</param>
     /// <returns>An IEnumerable of matching assignments.</returns>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public IEnumerable<Assignment> ReadAll(Func<Assignment, bool>? filter = null)
         => filter == null ?
             XMLTools.LoadListFromXMLElement(Config.s_assignments_xml).Elements().Select(s => getAssignment(s)) :
@@ -133,6 +150,8 @@ internal class AssignmentImplementation : IAssignment
     /// </summary>
     /// <param name="item">The updated Assignment object.</param>
     /// <exception cref="DO.DalDoesNotExistException">Thrown if the assignment does not exist.</exception>
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public void Update(Assignment item)
     {
         XElement assignmentsRootElem = XMLTools.LoadListFromXMLElement(Config.s_assignments_xml);

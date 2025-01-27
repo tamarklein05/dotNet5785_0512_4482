@@ -12,6 +12,9 @@ public interface IAdmin
     void RemoveClockObserver(Action clockObserver);
     #endregion Stage 5
 
+    void StartSimulator(int interval); //stage 7
+    void StopSimulator(); //stage 7
+
     /// <summary>
     /// Requests the current clock time.
     /// </summary>

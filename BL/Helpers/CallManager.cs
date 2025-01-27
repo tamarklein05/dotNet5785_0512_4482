@@ -121,7 +121,7 @@ internal static class CallManager
 
         if (isInCare)
         {
-            if (call.MaxTime.HasValue && call.MaxTime.Value - AdminManager.Now <= s_dal.Config.RiskRange)
+            if (call.MaxTime.HasValue && call.MaxTime.Value - AdminManager.Clock <= s_dal.Config.RiskRange)
             {
                 return BO.CurrentStatus.TreatmantInRisk;
             }
@@ -137,7 +137,7 @@ internal static class CallManager
     internal static void UpdateExpiredCalls()
     {
 
-        var expiredCalls = s_dal.Call.ReadAll().Where(c => c.MaxTime < AdminManager.Now);
+        var expiredCalls = s_dal.Call.ReadAll().Where(c => c.MaxTime < AdminManager.Clock);
         foreach (var call in expiredCalls)
         {
             var assignments = s_dal.Assignment.ReadAll(a => a.CallId == call.Id);
@@ -149,8 +149,8 @@ internal static class CallManager
                     Id = 0,
                     CallId = call.Id,
                     VolunteerId = 0,
-                    EntryTime = AdminManager.Now,
-                    EndTime = AdminManager.Now,
+                    EntryTime = AdminManager.Clock,
+                    EndTime = AdminManager.Clock,
                     TypeOfEnd = DO.TerminationStatus.Expired
                 });
             }
@@ -163,7 +163,7 @@ internal static class CallManager
                     CallId = assignmentInProgress.CallId,
                     VolunteerId = assignmentInProgress.VolunteerId,
                     EntryTime = assignmentInProgress.EntryTime,
-                    EndTime = AdminManager.Now,
+                    EndTime = AdminManager.Clock,
                     TypeOfEnd = DO.TerminationStatus.Expired,
                 });
             }
@@ -184,7 +184,7 @@ internal static class CallManager
             return false;
         }
 
-        return maxTime.Value > AdminManager.Now;
+        return maxTime.Value > AdminManager.Clock;
     }
 
     /// <summary>
