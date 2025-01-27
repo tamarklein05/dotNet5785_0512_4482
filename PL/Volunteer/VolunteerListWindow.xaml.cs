@@ -83,7 +83,7 @@ namespace PL.Volunteer
         /// </summary>
         private void ViewChangesToList()
         {
-            //RefreshVolunteersList();
+            RefreshVolunteersList();
         }
 
         /// <summary>

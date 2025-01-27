@@ -43,48 +43,6 @@
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
-    <Id>330603986</Id>
-    <Name>Shiri Shabtay</Name>
-    <PhoneNumber>0547653222</PhoneNumber>
-    <Email>11Shiri@gmail.com</Email>
-    <Password>T3stP@sswrd</Password>
-    <Address>Habanim 5, Ramat Gan, Israel</Address>
-    <Latitude>32.084998</Latitude>
-    <Longitude>34.824821</Longitude>
-    <Role>Volunteer</Role>
-    <IsActive>true</IsActive>
-    <MaxDistance>3</MaxDistance>
-    <TypeOfDistance>AirDistance</TypeOfDistance>
-  </Volunteer>
-  <Volunteer>
-    <Id>215043332</Id>
-    <Name>Orly Lev</Name>
-    <PhoneNumber>0523455678</PhoneNumber>
-    <Email>OrlyLev@gmail.com</Email>
-    <Password>P@ssw0rd3</Password>
-    <Address>Habanim 3,Ramat Gan,Israel</Address>
-    <Latitude>32.085179</Latitude>
-    <Longitude>34.824798</Longitude>
-    <Role>Volunteer</Role>
-    <IsActive>true</IsActive>
-    <MaxDistance>2</MaxDistance>
-    <TypeOfDistance>AirDistance</TypeOfDistance>
-  </Volunteer>
-  <Volunteer>
-    <Id>322521303</Id>
-    <Name>Ishay Shimon</Name>
-    <PhoneNumber>0525677844</PhoneNumber>
-    <Email>IS7844@gmail.com</Email>
-    <Password>S3cur3P@ss</Password>
-    <Address>Gordon 8, Bnei Brak, Israel</Address>
-    <Latitude>32.077245</Latitude>
-    <Longitude>34.830205</Longitude>
-    <Role>Volunteer</Role>
-    <IsActive>true</IsActive>
-    <MaxDistance>6</MaxDistance>
-    <TypeOfDistance>AirDistance</TypeOfDistance>
-  </Volunteer>
-  <Volunteer>
     <Id>214855330</Id>
     <Name>Tamar Ashkenazi</Name>
     <PhoneNumber>0546899768</PhoneNumber>
@@ -250,6 +208,48 @@
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
     <MaxDistance>7</MaxDistance>
+    <TypeOfDistance>AirDistance</TypeOfDistance>
+  </Volunteer>
+  <Volunteer>
+    <Id>330603986</Id>
+    <Name>Shiri Shabtay</Name>
+    <PhoneNumber>0547653222</PhoneNumber>
+    <Email>11Shiri@gmail.com</Email>
+    <Password>T3stP@sswrd</Password>
+    <Address>Habanim 5, Ramat Gan, Israel</Address>
+    <Latitude>32.084998</Latitude>
+    <Longitude>34.824821</Longitude>
+    <Role>Volunteer</Role>
+    <IsActive>true</IsActive>
+    <MaxDistance>3</MaxDistance>
+    <TypeOfDistance>AirDistance</TypeOfDistance>
+  </Volunteer>
+  <Volunteer>
+    <Id>215043332</Id>
+    <Name>Orly Lev</Name>
+    <PhoneNumber>0523455678</PhoneNumber>
+    <Email>OrlyLev@gmail.com</Email>
+    <Password>P@ssw0rd3</Password>
+    <Address>Habanim 3,Ramat Gan,Israel</Address>
+    <Latitude>32.085179</Latitude>
+    <Longitude>34.824798</Longitude>
+    <Role>Volunteer</Role>
+    <IsActive>true</IsActive>
+    <MaxDistance>2</MaxDistance>
+    <TypeOfDistance>AirDistance</TypeOfDistance>
+  </Volunteer>
+  <Volunteer>
+    <Id>322521303</Id>
+    <Name>Ishay Shimon</Name>
+    <PhoneNumber>0525677844</PhoneNumber>
+    <Email>IS7844@gmail.com</Email>
+    <Password>S3cur3P@ss</Password>
+    <Address>Gordon 8, Bnei Brak, Israel</Address>
+    <Latitude>32.077245</Latitude>
+    <Longitude>34.830205</Longitude>
+    <Role>Volunteer</Role>
+    <IsActive>true</IsActive>
+    <MaxDistance>6</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
 </ArrayOfVolunteer>

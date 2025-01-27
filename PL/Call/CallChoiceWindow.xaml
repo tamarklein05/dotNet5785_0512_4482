@@ -68,7 +68,8 @@
                 <DataGridTemplateColumn Header="Actions" Width="*"  HeaderStyle="{StaticResource HeaderStyle}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <Button Content="Choose" Click="ChooseButton_Click" DataContext="{Binding}" Foreground="LightSteelBlue" Background="SteelBlue" FontFamily="Tunga" FontWeight="Bold"/>
+                            <Button Content="Choose" Click="ChooseButton_Click" DataContext="{Binding}" Foreground="LightSteelBlue" Background="SteelBlue" FontFamily="Tunga" FontWeight="Bold" 
+                             />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
