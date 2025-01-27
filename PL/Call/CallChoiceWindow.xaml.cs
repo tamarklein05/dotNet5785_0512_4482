@@ -53,7 +53,7 @@ namespace PL.Call
         /// <summary>
         /// Gets or sets the type of call.
         /// </summary>
-        public BO.TypeOfCall CallType { get; set; } = BO.TypeOfCall.None;
+        public BO.TypeOfCall CallType { get; set; } = BO.TypeOfCall.PreparingMeals;
 
         /// <summary>
         /// Gets or sets the list of open calls.

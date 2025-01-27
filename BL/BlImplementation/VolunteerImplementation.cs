@@ -1,6 +1,7 @@
 ﻿namespace BlImplementation;
 using BlApi;
 using BO;
+using DalApi;
 using DO;
 using Helpers;
 using System.Collections.Generic;
@@ -90,6 +91,57 @@ internal class VolunteerImplementation : BlApi.IVolunteer
         }
         return boVolunteers;
     }
+    public IEnumerable<BO.VolunteerInList> ReadAllVolunteersList(bool? isActive, BO.VolunteerInListProperties? volunteerProperties, object? filter)
+    {
+        IEnumerable<DO.Volunteer> volunteers = _dal.Volunteer.ReadAll();
+        if (isActive != null)
+        {
+            volunteers = _dal.Volunteer.ReadAll().Where(st => st.IsActive == isActive);
+        }
+        IEnumerable<BO.VolunteerInList> boVolunteers = volunteers.Select(v => new BO.VolunteerInList()
+        {
+            Id = v.Id,
+            FullName = v.Name,
+            IsActive = v.IsActive,
+            TotalTreatedCalls = VolunteerManager.GetTreatedCallsCount(v.Id),
+            TotalCanceledCalls = VolunteerManager.GetCanceledCallsCount(v.Id),
+            TotalExpiredCalls = VolunteerManager.GetExpiredCallsCount(v.Id),
+            CurrentCallId = VolunteerManager.GetCurrentCall(v.Id)?.Id,
+            TypeOfCurrentCall = ((BO.TypeOfCall?)VolunteerManager.GetCurrentCall(v.Id)?.TypeOfCall) ?? BO.TypeOfCall.None
+        });
+        if (volunteerProperties != null && filter != null)
+        {
+            switch (volunteerProperties)
+            {
+                case BO.VolunteerInListProperties.TypeOfCurrentCall:
+                    if (Enum.TryParse(typeof(BO.TypeOfCall), filter.ToString(), out var result))
+                    {
+                        if ((BO.TypeOfCall)result != BO.TypeOfCall.None)
+                            boVolunteers = boVolunteers.Where(c => c.TypeOfCurrentCall == (BO.TypeOfCall)result);
+                        else boVolunteers = boVolunteers.Select(c => c);
+                    }
+                    break;
+                case BO.VolunteerInListProperties.TotalTreatedCalls:
+                    if (!int.TryParse(filter.ToString(), out int resultT))
+                        throw new BlFormatException("invalid input");
+                    boVolunteers = boVolunteers.Where(c => c.TotalTreatedCalls == resultT); 
+                    break;
+                case BO.VolunteerInListProperties.TotalCanceledCalls:
+                    if (!int.TryParse(filter.ToString(), out int resultC))
+                        throw new BlFormatException("invalid input");
+                    boVolunteers = boVolunteers.Where(c => c.TotalCanceledCalls == resultC);
+                    break;
+                case BO.VolunteerInListProperties.TotalExpiredCalls:
+                    if (!int.TryParse(filter.ToString(), out int resultE))
+                        throw new FormatException("invalid input");
+                    boVolunteers = boVolunteers.Where(c => c.TotalExpiredCalls == resultE);
+                    break;
+                default: 
+                    break;
+            }
+        }
+        return boVolunteers;
+    }
     public IEnumerable<BO.VolunteerInList> ReadAllByType(BO.TypeOfCall? typeOfCall)
     {
         var volunteers = _dal.Volunteer.ReadAll();
@@ -125,7 +177,7 @@ internal class VolunteerImplementation : BlApi.IVolunteer
     public BO.Volunteer Read(int volunteerId)
     {
         var volunteer = _dal.Volunteer.Read(volunteerId) ?? throw new BlDoesNotExistException("Volunteer not found.");
-        var assignment = _dal.Assignment.Read(a => a.VolunteerId == volunteerId && a.EndTime == null );
+        var assignment = _dal.Assignment.Read(a => a.VolunteerId == volunteerId && a.EndTime == null);
         var call = VolunteerManager.GetCurrentCall(volunteerId);
 
         return new BO.Volunteer()
@@ -190,7 +242,7 @@ internal class VolunteerImplementation : BlApi.IVolunteer
             {
                 throw new BlInvalidOperationException("Cannot remove the last administrator.");
             }
-            
+
             // Check if the volunteer is currently handling any calls
             var isCurrentlyHandlingCall = _dal.Assignment.Read(a => a.VolunteerId == volunteerId && a.TypeOfEnd == null) != null;
 
@@ -268,7 +320,7 @@ internal class VolunteerImplementation : BlApi.IVolunteer
         {
             throw new BlInvalidOperationException($"Failed to delete volunteer: {ex.Message}");
         }
-         VolunteerManager.Observers.NotifyListUpdated();
+        VolunteerManager.Observers.NotifyListUpdated();
     }
 
     /// <summary>

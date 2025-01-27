@@ -167,7 +167,7 @@
 
             <!-- Buttons at the bottom -->
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10,0,0,10">
-                <Button Content="Calls List" Click="btnCallList_Click" Width="150" Height="60" Foreground="SteelBlue" FontFamily="Tunga" BorderBrush="SteelBlue" Background="LightSteelBlue" Margin="10,0,0,10" FontWeight="ExtraBold"/>
+                <Button Content="Calls List" Click="btnCallList_Click" Width="150" Height="60" Foreground="SteelBlue" FontFamily="Tunga" BorderBrush="SteelBlue" Background="LightSteelBlue" Margin="10,0,0,10" FontWeight="ExtraBold" Visibility="{Binding Path=CurrentVolunteer, Converter={StaticResource ConvertVolunteerStatusToVisibleKey}}"/>
                 <Button Content="Calls History" Click="btnCallHistory_Click" Width="150" Height="60" Foreground="SteelBlue" FontFamily="Tunga" BorderBrush="SteelBlue" Background="LightSteelBlue" Margin="10,0,0,10" FontWeight="ExtraBold"/>
             </StackPanel>
         </StackPanel>
