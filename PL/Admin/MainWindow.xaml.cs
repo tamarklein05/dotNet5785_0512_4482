@@ -212,5 +212,10 @@ namespace PL
                 }
             }
         }
+
+        private void btnCallsCount_Click(object sender, RoutedEventArgs e)
+        {
+            new CallsCount().Show();
+        }
     }
 }
