@@ -202,50 +202,12 @@ public static class Initialization
 
         };
 
-        //for (int i = 0; i < 65; i++)
-        //{
-
-        //    TypeOfCall TypeOfCall = (TypeOfCall)(i % 15 / 3);
-        //    string? Description = Descriptions[i % 15];
-        //    string? Adress = addresses[i];
-        //    double Latitude = latitudes[i];
-        //    double Longtitude = longtitudes[i];
-        //    DateTime OpeningTime = DateTime.Today.AddHours(s_rand.Next(0, 480)).AddMinutes(s_rand.Next(0, 60));
-        //    DateTime? MaxTime = OpeningTime.AddHours(s_rand.Next(1, 5));
-
-        //    s_dal!.Call?.Create(new(1, TypeOfCall, Description, Adress, Latitude,
-        //    Longtitude, OpeningTime, MaxTime));
-        //}
-        ////for (int i = 0; i < 65; i++)
-        ////{
-        ////    string description = Descriptions[i % 15];
-        ////    //Start time is a random date between 1 and 400 days ago (in relation to the system clock)
-        ////    DateTime start = s_dal?.Config?.Clock.Subtract(TimeSpan.FromDays(s_rand.Next(1, 10))) ?? DateTime.Now;
-        ////    //End time is a random date between 1 and 10 days after the start date
-        ////    DateTime? end = start.AddDays(s_rand.Next(1, 20));
-        ////    if (i % 2 == 0)
-        ////        end = start.AddHours(s_rand.Next(1, 24));
-        ////    if (i % 2 != 0 && i < 20)
-        ////        end = start.AddHours(s_rand.Next(24, 48));
-        ////    if (i < 25)
-        ////    {
-        ////        start = s_dal?.Config?.Clock.Add(TimeSpan.FromDays(s_rand.Next(1, 10))) ?? DateTime.Now.AddDays(s_rand.Next(1, 10));
-        ////        end = start.AddHours(s_rand.Next(1, 5));
-        ////    }
-        ////    TypeOfCall type = (TypeOfCall)(i % 15 / 3);
-        ////    string? Address = addresses[i];
-        ////    double Latitude = latitudes[i];
-        ////    double Longtitude = longtitudes[i];
-        ////    s_dal?.Call?.Create(new Call(1, type, description, Address, Latitude, Longtitude, start, end));
-        ////}
-
         int index = 0;
         //Copy the enum values into an array
         TypeOfCall[] optionsArray = (TypeOfCall[])Enum.GetValues(typeof(TypeOfCall));
         foreach (var address in addresses) //iterate over the addresses
         {
-
-            int indexCallOptions = s_rand.Next(0, 6); //randomly select a call option
+            int indexCallOptions = s_rand.Next(0, 5); //randomly select a call option
             DateTime start = s_dal!.Config.Clock.AddMinutes(-s_rand.Next(1, 31)); //make the call time before the current time
             DateTime? endCall;
             //15 unallocated calls
@@ -264,8 +226,8 @@ public static class Initialization
                 endCall = s_dal!.Config.Clock.AddMinutes(s_rand.Next(1, 31));
             }
             //create the call object
-            if(index<65)
-            s_dal!.Call.Create(new(1, optionsArray[indexCallOptions], Descriptions[indexCallOptions], address, latitudes[index], longtitudes[index], start, endCall));
+            if (index < 65)
+                s_dal!.Call.Create(new(1, optionsArray[indexCallOptions], Descriptions[indexCallOptions], address, latitudes[index], longtitudes[index], start, endCall));
             index++;
         }
     }
@@ -335,15 +297,15 @@ public static class Initialization
             if (volunteers == null || volunteers.Count() == 0) return; // Ensure there are volunteers available
             int volunteerId = volunteers.ElementAt(s_rand.Next(volunteers.Count())).Id; // Random volunteer from list
                                                                                         // Random start time between the call creation time and the deadline or the current system time
-            int range = (int)(current.MaxTime?.Subtract(current.OpeningTime).TotalSeconds ?? 0);
+            int range = (int)(current.MaxTime?.Subtract(current.OpeningTime).TotalSeconds)!;
             if (current.MaxTime is not null && current.MaxTime < s_dal?.Config.Clock)
                 range = (int)(s_dal.Config.Clock.Subtract(current.OpeningTime).TotalSeconds);
             DateTime start = current.OpeningTime.AddSeconds(s_rand.Next(range));
 
             // Random end time between the start time and the deadline or the current system time
-            range = (int)(current.MaxTime?.Subtract(start).TotalSeconds ?? 0);
+            range = (int)(current.MaxTime?.Subtract(start).TotalSeconds)!;
             if (current.MaxTime is null || current.MaxTime < s_dal?.Config.Clock)
-                range = (int)s_dal.Config.Clock.Subtract(start).TotalSeconds;
+                range = (int)s_dal!.Config.Clock.Subtract(start).TotalSeconds;
             DateTime? end = start.AddSeconds(s_rand.Next(range));
             TerminationStatus? reason = null;
 
@@ -357,7 +319,7 @@ public static class Initialization
             }
             else if (i >= 15 && i < 35) // Expired
             {
-                if (current.MaxTime < s_dal.Config.Clock)
+                if (current.MaxTime < s_dal!.Config.Clock)
                 {
                     end = current.MaxTime;
                     reason = TerminationStatus.Expired;

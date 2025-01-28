@@ -24,15 +24,6 @@ public class DalAlreadyExistsException : Exception
     public DalAlreadyExistsException(string? message) : base(message) { }
 }
 
-/// <summary>
-/// Exception thrown when deletion of an entity is not possible (e.g., due to dependencies or constraints).
-/// </summary>
-/// <param name="message">The error message describing the exception.</param>
-[Serializable]
-public class DalDeletionImpossibleException : Exception
-{
-    public DalDeletionImpossibleException(string? message) : base(message) { }
-}
 
 /// <summary>
 /// Exception thrown when the input provided to a DAL operation is invalid.

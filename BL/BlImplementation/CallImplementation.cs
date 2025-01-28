@@ -282,7 +282,7 @@ internal class CallImplementation : BlApi.ICall
 
         int maxStatus = Enum.GetValues(typeof(BO.CallStatus)).Cast<int>().Max();
         int[] statusCounts = new int[maxStatus + 1];
-
+        
         foreach (var group in groupedCalls)
         {
             statusCounts[(int)group.Status] = group.Count;

@@ -169,11 +169,10 @@ class ConvertCallStatusToTrue : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
-        if (value is BO.CallStatus status)
-        {
-            return !(status == BO.CallStatus.Open || status == BO.CallStatus.OpenInRisk);
-        }
-        return true;
+        var status = (BO.CallStatus)value;
+        if (status == 0)
+            return false;
+        return !(status == BO.CallStatus.Open || status == BO.CallStatus.OpenInRisk);
     }
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
     {
@@ -184,11 +183,10 @@ class ConvertCallStatusToFalse : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
-        if (value is BO.CallStatus status)
-        {
-            return status == BO.CallStatus.Open || status == BO.CallStatus.OpenInRisk;
-        }
-        return false;
+        var status = (BO.CallStatus)value;
+        if (status == 0)
+            return false;
+        return status == BO.CallStatus.Open || status == BO.CallStatus.OpenInRisk;
     }
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
     {
@@ -199,11 +197,11 @@ class ConvertStatusToTrue : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
-        if (value is BO.CallStatus status)
-        {
-            return !(status == BO.CallStatus.InTreatment || status == BO.CallStatus.TreatmantInRisk || status == BO.CallStatus.Open || status == BO.CallStatus.OpenInRisk);
-        }
-        return true;
+        var status = (BO.CallStatus)value;
+        if (status == 0)
+            return false;
+        return !(status == BO.CallStatus.InTreatment || status == BO.CallStatus.TreatmantInRisk || status == BO.CallStatus.Open || status == BO.CallStatus.OpenInRisk);
+
     }
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
     {

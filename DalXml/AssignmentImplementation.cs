@@ -38,8 +38,8 @@ internal class AssignmentImplementation : IAssignment
     /// </summary>
     /// <param name="assignment">The Assignment object to convert.</param>
     /// <returns>The XElement representing the assignment.</returns>
-    
-     [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
+
+    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     static XElement CreateAssignmentElement(Assignment assignment)
     {
         XElement element = new("Assignment",

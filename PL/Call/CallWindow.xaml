@@ -122,7 +122,7 @@
                     <Label Style="{StaticResource labelStyle}" Content="Max Time:" Grid.Row="14" Grid.Column="0"/>
                     <TextBox Style="{StaticResource textBoxStyle}" Grid.Row="15" Grid.Column="0" Validation.ErrorTemplate="{StaticResource ValidationErrorTemplate}" IsReadOnly="{Binding Path=SelectedCall.CallStatus, Converter={StaticResource ConvertStatusToTrueKey}}">
                         <TextBox.Text>
-                            <Binding Path="SelectedCall.MaxTime" StringFormat="{}{0:MM/dd/yyyy HH:mm:ss}" Mode="TwoWay" NotifyOnValidationError="True" ValidatesOnExceptions="True" UpdateSourceTrigger="PropertyChanged">
+                            <Binding Path="SelectedCall.MaxTime" StringFormat="{}{0:dd/MM/yyyy HH:mm:ss}" Mode="TwoWay" NotifyOnValidationError="True" ValidatesOnExceptions="True" UpdateSourceTrigger="PropertyChanged">
                                 <Binding.ValidationRules>
                                     <StaticResource ResourceKey="DateValidationKey" />
                                 </Binding.ValidationRules>

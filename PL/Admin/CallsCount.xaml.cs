@@ -24,8 +24,9 @@ public partial class CallsCount : Window
 {
     public CallsCount()
     {
-        InitializeComponent();
+        RefreshCallsCountList();
         Loaded += Window_Loaded;
+        InitializeComponent();
         Unloaded += Window_Closed;
     }
     static readonly BlApi.IBl s_bl = BlApi.Factory.Get();
@@ -50,8 +51,10 @@ public partial class CallsCount : Window
         CallsCountList =s_bl.Call.GetCallsByStatus();
     }
     private void Window_Loaded(object sender, RoutedEventArgs e)
-            => s_bl.Volunteer.AddObserver(ViewChangesToList);
+    {
+        s_bl.Call.AddObserver(ViewChangesToList);
+    }
     private void Window_Closed(object sender, EventArgs e)
-            => s_bl.Volunteer.RemoveObserver(ViewChangesToList);
+            => s_bl.Call.RemoveObserver(ViewChangesToList);
 }
 
