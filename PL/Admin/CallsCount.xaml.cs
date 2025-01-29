@@ -56,5 +56,10 @@ public partial class CallsCount : Window
     }
     private void Window_Closed(object sender, EventArgs e)
             => s_bl.Call.RemoveObserver(ViewChangesToList);
+
+    private void Button_Click(object sender, RoutedEventArgs e)
+    {
+
+    }
 }
 
