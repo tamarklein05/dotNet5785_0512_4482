@@ -29,10 +29,11 @@ namespace PL.Admin
         /// Initializes a new instance of the <see cref="CallListWindow"/> class.
         /// </summary>
         /// <param name="id">The ID of the admin volunteer.</param>
-        public CallListWindow(int id = 0)
+        public CallListWindow(int id = 0, BO.CallStatus status = BO.CallStatus.None)
         {
             // Set the Admin property based on the provided ID
             Admin = (id != 0) ? s_bl.Volunteer.Read(id)! : new BO.Volunteer();
+            CallStatus = status;
             InitializeComponent();
             Loaded += Window_Loaded;
             Unloaded += Window_Closed;
@@ -66,14 +67,14 @@ namespace PL.Admin
         /// <summary>
         /// Gets or sets the type of call.
         /// </summary>
-        public BO.TypeOfCall Call { get; set; } = BO.TypeOfCall.None;
+        public BO.CallStatus CallStatus { get; set; } = BO.CallStatus.None;
 
         /// <summary>
         /// Handles the selection changed event of the ComboBox for type of call.
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The event data.</param>
-        private void ComboBox_TypeOfCallSelection(object sender, SelectionChangedEventArgs e)
+        private void ComboBox_CallStatusSelection(object sender, SelectionChangedEventArgs e)
         {
             DisplayCallsList();
         }
@@ -91,8 +92,8 @@ namespace PL.Admin
         /// </summary>
         private void DisplayCallsList()
         {
-            CallsList = (Call == BO.TypeOfCall.None) ?
-                s_bl?.Call.ReadAllByType(null) : s_bl?.Call.ReadAllByType(Call);
+            CallsList = (CallStatus == BO.CallStatus.None) ?
+                s_bl?.Call.ReadAll(null,null,null) : s_bl?.Call.ReadAll(BO.FilterCallInListProperties.CallStatus, CallStatus, null);
         }
 
         /// <summary>

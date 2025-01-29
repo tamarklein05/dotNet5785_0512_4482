@@ -33,21 +33,21 @@
                 <!-- Column for the ComboBox -->
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <Label Content="Choose Call Type:" 
+            <Label Content="Choose Call Status:" 
         HorizontalAlignment="Right" 
-        Margin="0,10,146,0" 
+        Margin="0,10,141,0" 
         Grid.Row="0" 
         VerticalAlignment="Top" 
         FontFamily="Tunga"  FontWeight="Bold" Foreground="SteelBlue"
-        FontSize="16" Width="145" Grid.Column="1"/>
+        FontSize="16" Width="154" Grid.Column="1"/>
         <ComboBox 
            Grid.Row="0" 
            Grid.Column="1"
            HorizontalAlignment="Right"
            Margin="0,10,10,0"
-           ItemsSource="{Binding Source={StaticResource CallsCollectionKey}}"
-           SelectedValue="{Binding Path=Call, Mode=TwoWay}" 
-           SelectionChanged="ComboBox_TypeOfCallSelection" 
+           ItemsSource="{Binding Source={StaticResource CallsStatusCollectionKey}}"
+           SelectedValue="{Binding Path=CallStatus, Mode=TwoWay}" 
+           SelectionChanged="ComboBox_CallStatusSelection" 
            Width="128" 
            Background="LightSteelBlue"/>
         </Grid>

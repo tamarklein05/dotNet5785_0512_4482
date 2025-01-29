@@ -55,32 +55,32 @@
                 <Label Style="{StaticResource labelStyle}" Content="Open:"/>
                 <TextBlock Style="{StaticResource textBlockStyle}" Text="{Binding CallsCountList[1]}" Margin="5,19,0,0"/>
             </StackPanel>
-            <Button Style="{StaticResource buttonStyle}" Content="Show" Click="Button_Click" />
+            <Button Style="{StaticResource buttonStyle}" Content="Show" Click="BtnOpenShow_Click" />
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="5,40,0,0">
                 <Label Style="{StaticResource labelStyle}" Content="Open In Risk:"/>
-                <TextBlock Style="{StaticResource textBlockStyle}" Text="{Binding CallsCountList[5]}" Margin="5,19,0,0"/>
+                <TextBlock Style="{StaticResource textBlockStyle}"  Text="{Binding CallsCountList[5]}" Margin="5,19,0,0"/>
             </StackPanel>
-            <Button  Style="{StaticResource buttonStyle}" Content="Show" />
+            <Button  Style="{StaticResource buttonStyle}" Content="Show" Click="BtnOpenInRisk_Click" />
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="5,40,0,0">
                 <Label Style="{StaticResource labelStyle}" Content="Treatment:"/>
                 <TextBlock Style="{StaticResource textBlockStyle}" Text="{Binding CallsCountList[2]}" Margin="5,19,0,0"/>
             </StackPanel>
-            <Button Style="{StaticResource buttonStyle}" Content="Show"/>
+            <Button Style="{StaticResource buttonStyle}" Content="Show" Click="BtnTreatment_Click"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="5,40,0,0">
                 <Label Style="{StaticResource labelStyle}" Content="Treatment In Risk:"/>
                 <TextBlock Style="{StaticResource textBlockStyle}" Text="{Binding CallsCountList[6]}" Margin="5,19,0,0"/>
             </StackPanel>
-            <Button Style="{StaticResource buttonStyle}" Content="Show" />
+            <Button Style="{StaticResource buttonStyle}" Content="Show" Click="BtnTreatmentInRisk_Click"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="5,40,0,0">
                 <Label Style="{StaticResource labelStyle}" Content="Close:"/>
                 <TextBlock Style="{StaticResource textBlockStyle}" Text="{Binding CallsCountList[3]}" Margin="5,19,0,0"/>
             </StackPanel>
-            <Button Style="{StaticResource buttonStyle}" Content="Show" />
+            <Button Style="{StaticResource buttonStyle}" Content="Show" Click="BtnClose_Click"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="5,40,0,0">
                 <Label Style="{StaticResource labelStyle}" Content="Expired:"/>
                 <TextBlock Style="{StaticResource textBlockStyle}" Text="{Binding CallsCountList[4]}" Margin="5,19,0,0"/>
             </StackPanel>
-            <Button Style="{StaticResource buttonStyle}" Content="Show" />
+            <Button Style="{StaticResource buttonStyle}" Content="Show" Click="BtnExpired_Click"/>
         </StackPanel>
     </Border>
 </Window>

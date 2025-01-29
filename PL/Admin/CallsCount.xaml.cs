@@ -22,17 +22,18 @@ namespace PL.Admin;
 /// </summary>
 public partial class CallsCount : Window
 {
-    public CallsCount()
+    public CallsCount(int id=0)
     {
+        AdminId = id;
         RefreshCallsCountList();
         Loaded += Window_Loaded;
         InitializeComponent();
         Unloaded += Window_Closed;
     }
     static readonly BlApi.IBl s_bl = BlApi.Factory.Get();
-    public IEnumerable<int> CallsCountList
+    public List<int> CallsCountList
     {
-        get { return (IEnumerable<int>)GetValue(CallsCountProperty); }
+        get { return (List<int>)GetValue(CallsCountProperty); }
         set { SetValue(CallsCountProperty, value); }
     }
 
@@ -40,15 +41,16 @@ public partial class CallsCount : Window
     /// Dependency property for the list of volunteers.
     /// </summary>
     public static readonly DependencyProperty CallsCountProperty =
-        DependencyProperty.Register("CallsCountList", typeof(IEnumerable<int>), typeof(CallsCount), new PropertyMetadata(null));
+        DependencyProperty.Register("CallsCountList", typeof(List<int>), typeof(CallsCount), new PropertyMetadata(null));
 
+    public int AdminId { get; set; }
     private void ViewChangesToList()
     {
         RefreshCallsCountList();
     }
     private void RefreshCallsCountList()
     {
-        CallsCountList =s_bl.Call.GetCallsByStatus();
+        CallsCountList =s_bl.Call.GetCallsByStatus().ToList();
     }
     private void Window_Loaded(object sender, RoutedEventArgs e)
     {
@@ -57,9 +59,30 @@ public partial class CallsCount : Window
     private void Window_Closed(object sender, EventArgs e)
             => s_bl.Call.RemoveObserver(ViewChangesToList);
 
-    private void Button_Click(object sender, RoutedEventArgs e)
+    private void BtnOpenShow_Click(object sender, RoutedEventArgs e)
     {
-
+        new CallListWindow(AdminId,(BO.CallStatus)CallsCountList[1]).Show();
     }
+    private void BtnOpenInRisk_Click(object sender, RoutedEventArgs e)
+    {
+        new CallListWindow(AdminId, (BO.CallStatus)CallsCountList[5]).Show();
+    }
+    private void BtnTreatment_Click(object sender, RoutedEventArgs e)
+    {
+        new CallListWindow(AdminId, (BO.CallStatus)CallsCountList[2]).Show();
+    }
+    private void BtnTreatmentInRisk_Click(object sender, RoutedEventArgs e)
+    {
+        new CallListWindow(AdminId, (BO.CallStatus)CallsCountList[6]).Show();
+    }
+    private void BtnClose_Click(object sender, RoutedEventArgs e)
+    {
+        new CallListWindow(AdminId, (BO.CallStatus)CallsCountList[3]).Show();
+    }
+    private void BtnExpired_Click(object sender, RoutedEventArgs e)
+    {
+        new CallListWindow(AdminId, (BO.CallStatus)CallsCountList[4]).Show();
+    }
+
 }
 

@@ -56,7 +56,8 @@ public enum CallStatus
     Close,
     Expired,
     OpenInRisk,
-    TreatmantInRisk
+    TreatmantInRisk,
+    None
 };
 /// <summary>
 /// Represents the unit of time.
