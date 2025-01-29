@@ -28,7 +28,8 @@ internal class AdminImplementation : IAdmin
     /// <returns>The current DateTime.</returns>
     public DateTime ClockRequest()
     {
-        return AdminManager.Clock;
+        lock (AdminManager.BlMutex)
+            return AdminManager.Clock;
     }
 
     /// <summary>
@@ -36,8 +37,8 @@ internal class AdminImplementation : IAdmin
     /// </summary>
     public void InitializeDatabase()
     {
-      AdminManager.ThrowOnSimulatorIsRunning();  //stage 7
-      AdminManager.InitializeDB(); //stage 7
+        AdminManager.ThrowOnSimulatorIsRunning();  //stage 7
+            AdminManager.InitializeDB(); //stage 7
     }
 
     /// <summary>
@@ -56,25 +57,28 @@ internal class AdminImplementation : IAdmin
     public void ClockIncrementation(TimeUnit incrementation)
     {
         AdminManager.ThrowOnSimulatorIsRunning();
-        switch (incrementation)
+        lock (AdminManager.BlMutex)
         {
-            case TimeUnit.Minute:
-                AdminManager.UpdateClock(AdminManager.Clock.AddMinutes(1));
-                break;
-            case TimeUnit.Hour:
-                AdminManager.UpdateClock(AdminManager.Clock.AddHours(1));
-                break;
-            case TimeUnit.Day:
-                AdminManager.UpdateClock(AdminManager.Clock.AddDays(1));
-                break;
-            case TimeUnit.Month:
-                AdminManager.UpdateClock(AdminManager.Clock.AddMonths(1));
-                break;
-            case TimeUnit.Year:
-                AdminManager.UpdateClock(AdminManager.Clock.AddYears(1));
-                break;
-            default:
-                throw new BlInvalidValueException("Invalid incremetation unit");
+            switch (incrementation)
+            {
+                case TimeUnit.Minute:
+                    AdminManager.UpdateClock(AdminManager.Clock.AddMinutes(1));
+                    break;
+                case TimeUnit.Hour:
+                    AdminManager.UpdateClock(AdminManager.Clock.AddHours(1));
+                    break;
+                case TimeUnit.Day:
+                    AdminManager.UpdateClock(AdminManager.Clock.AddDays(1));
+                    break;
+                case TimeUnit.Month:
+                    AdminManager.UpdateClock(AdminManager.Clock.AddMonths(1));
+                    break;
+                case TimeUnit.Year:
+                    AdminManager.UpdateClock(AdminManager.Clock.AddYears(1));
+                    break;
+                default:
+                    throw new BlInvalidValueException("Invalid incremetation unit");
+            }
         }
     }
 
@@ -86,7 +90,10 @@ internal class AdminImplementation : IAdmin
     public void SetRiskRangeTime(TimeSpan riskRange)
     {
         AdminManager.ThrowOnSimulatorIsRunning();
-        AdminManager.RiskRange = riskRange;
+        lock (AdminManager.BlMutex)
+        {
+            AdminManager.RiskRange = riskRange;
+        }
     }
 
     /// <summary>
@@ -95,7 +102,8 @@ internal class AdminImplementation : IAdmin
     /// <returns>The TimeSpan representing the risk range time.</returns>
     public TimeSpan GetRiskRangeTime()
     {
-        return AdminManager.RiskRange;
+        lock (AdminManager.BlMutex)
+            return AdminManager.RiskRange;
     }
 
     public void StartSimulator(int interval)  //stage 7

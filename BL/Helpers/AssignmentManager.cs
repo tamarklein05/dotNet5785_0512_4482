@@ -18,9 +18,9 @@ internal static class AssignmentManager
     internal static DO.Assignment? FindLastAssignment(int id)
     {
         lock (AdminManager.BlMutex)
-        { 
-        var assignments = s_dal.Assignment.ReadAll(a => a.CallId == id);
-        return assignments?.OrderByDescending(a => a.Id)?.FirstOrDefault();
+        {
+            var assignments = s_dal.Assignment.ReadAll(a => a.CallId == id);
+            return assignments?.OrderByDescending(a => a.Id)?.FirstOrDefault();
         }
     }
 }

@@ -110,12 +110,21 @@ namespace PL.Volunteer
         /// <summary>
         /// Observer method for volunteer updates.
         /// </summary>
+        private volatile bool _observerWorking = false; //stage 7
+
         private void VolunteerObserver()
         {
-            // Refresh the current volunteer details.
-            int id = CurrentVolunteer!.Id;
-            CurrentVolunteer = null;
-            CurrentVolunteer = s_bl.Volunteer.Read(id);
+            if (!_observerWorking)
+            {
+                _observerWorking = true;
+                _ = Dispatcher.BeginInvoke(() =>
+                {
+                    int id = CurrentVolunteer!.Id;
+                    CurrentVolunteer = null;
+                    CurrentVolunteer = s_bl.Volunteer.Read(id);
+                    _observerWorking = false;
+                });
+            }
         }
 
         /// <summary>

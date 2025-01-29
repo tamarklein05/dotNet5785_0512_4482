@@ -88,9 +88,18 @@ namespace PL.Call
         /// <summary>
         /// Updates the list of displayed calls.
         /// </summary>
+        private volatile bool _observerWorking = false; //stage 7
         private void ViewChangesToList()
         {
-            DisplayCalls();
+            if (!_observerWorking)
+            {
+                _observerWorking = true;
+                _ = Dispatcher.BeginInvoke(() =>
+                {
+                     DisplayCalls();
+                    _observerWorking = false;
+                });
+            }
         }
 
         /// <summary>

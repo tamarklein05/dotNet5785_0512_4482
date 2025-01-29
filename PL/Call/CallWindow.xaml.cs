@@ -108,12 +108,21 @@ namespace PL.Admin
         /// <summary>
         /// Observer method for call updates
         /// </summary>
+        private volatile bool _observerWorking = false;
         private void CallObserver()
         {
-            int id = SelectedCall!.CallId;
-            SelectedCall = null;
-            SelectedCall = s_bl.Call.Read(id);
-            AssignmentsList = SelectedCall!.CallAssigmentList;
+            if (!_observerWorking)
+            {
+                _observerWorking = true;
+                _ = Dispatcher.BeginInvoke(() =>
+                {
+                    int id = SelectedCall!.CallId;
+                    SelectedCall = null;
+                    SelectedCall = s_bl.Call.Read(id);
+                    AssignmentsList = SelectedCall!.CallAssigmentList;
+                    _observerWorking = false;
+                });
+            }
         }
 
         /// <summary>

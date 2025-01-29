@@ -82,9 +82,18 @@ namespace PL.Admin
         /// <summary>
         /// Updates the displayed list of calls.
         /// </summary>
+        private volatile bool _observerWorking = false; //stage 7
         private void ViewChangesToList()
         {
-            DisplayCallsList();
+            if (!_observerWorking)
+            {
+                _observerWorking = true;
+                _ = Dispatcher.BeginInvoke(() =>
+                {
+                    DisplayCallsList();
+                    _observerWorking = false;
+                });
+            }
         }
 
         /// <summary>

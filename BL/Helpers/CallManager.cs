@@ -21,20 +21,23 @@ internal static class CallManager
     /// <exception cref="BlDoesNotExistException">Thrown when the assignment or volunteer does not exist.</exception>
     internal static string GetVolunteerNameByAssignmentId(int assignmentId)
     {
-        var assignment = s_dal.Assignment.Read(assignmentId);
-        if (assignment == null)
+        lock (AdminManager.BlMutex)
         {
-            throw new BlDoesNotExistException("Assignment not found");
-        }
+            var assignment = s_dal.Assignment.Read(assignmentId);
+            if (assignment == null)
+            {
+                throw new BlDoesNotExistException("Assignment not found");
+            }
 
-        var volunteer = s_dal.Volunteer.Read(assignment.VolunteerId);
-        if (volunteer == null)
-        {
-            //throw new BlDoesNotExistException("Volunteer not found");
-            return "";
+            var volunteer = s_dal.Volunteer.Read(assignment.VolunteerId);
+            if (volunteer == null)
+            {
+                //throw new BlDoesNotExistException("Volunteer not found");
+                return "";
+            }
+            return volunteer.Name;
         }
-
-        return volunteer.Name;
+        
     }
 
     /// <summary>
@@ -44,18 +47,20 @@ internal static class CallManager
     /// <returns>The status of the call.</returns>
     internal static BO.CallStatus GetCallStatus(DO.Call call)
     {
-        bool isInRisk = call?.MaxTime - AdminManager.Clock < AdminManager.RiskRange;
-        if (call?.MaxTime < AdminManager.Clock)
-            return BO.CallStatus.Expired;
-        var assignmentsList = s_dal.Assignment.ReadAll(a => a.CallId == call!.Id);
-        if (!assignmentsList.Any())
-            return isInRisk ? BO.CallStatus.TreatmantInRisk : BO.CallStatus.Open;
-        if (assignmentsList?.Any(a => a.TypeOfEnd == DO.TerminationStatus.Treated) == true)
-            return BO.CallStatus.Close;
-        if (assignmentsList?.Any(a => a.EndTime == null && a.TypeOfEnd == null) == true)
-            return isInRisk ? BO.CallStatus.TreatmantInRisk : BO.CallStatus.InTreatment;
-        return isInRisk ? BO.CallStatus.OpenInRisk : BO.CallStatus.Open;
-
+        lock (AdminManager.BlMutex)
+        {
+            bool isInRisk = call?.MaxTime - AdminManager.Clock < AdminManager.RiskRange;
+            if (call?.MaxTime < AdminManager.Clock)
+                return BO.CallStatus.Expired;
+            var assignmentsList = s_dal.Assignment.ReadAll(a => a.CallId == call!.Id);
+            if (!assignmentsList.Any())
+                return isInRisk ? BO.CallStatus.TreatmantInRisk : BO.CallStatus.Open;
+            if (assignmentsList?.Any(a => a.TypeOfEnd == DO.TerminationStatus.Treated) == true)
+                return BO.CallStatus.Close;
+            if (assignmentsList?.Any(a => a.EndTime == null && a.TypeOfEnd == null) == true)
+                return isInRisk ? BO.CallStatus.TreatmantInRisk : BO.CallStatus.InTreatment;
+            return isInRisk ? BO.CallStatus.OpenInRisk : BO.CallStatus.Open;
+        }
     }
 
     /// <summary>
@@ -65,13 +70,15 @@ internal static class CallManager
     /// <returns>The duration of the treated call, or null if not treated.</returns>
     internal static TimeSpan? GetTreatedCallDuration(DO.Call call)
     {
-        var assignment = s_dal.Assignment.ReadAll().FirstOrDefault(a => a.CallId == call.Id && a.TypeOfEnd == DO.TerminationStatus.Treated);
-        if (assignment != null && assignment.EndTime.HasValue)
+        lock (AdminManager.BlMutex)
         {
-            return assignment.EndTime.Value - call.OpeningTime;
+            var assignment = s_dal.Assignment.ReadAll().FirstOrDefault(a => a.CallId == call.Id && a.TypeOfEnd == DO.TerminationStatus.Treated);
+            if (assignment != null && assignment.EndTime.HasValue)
+            {
+                return assignment.EndTime.Value - call.OpeningTime;
+            }
+            return null;
         }
-
-        return null;
     }
 
     /// <summary>
@@ -82,25 +89,29 @@ internal static class CallManager
     /// <exception cref="BlNotImplementedException">Thrown when the call is not in treatment.</exception>
     internal static BO.CurrentStatus GetCurrentStatus(DO.Call call)
     {
-        var assignments =
-           from assignment in s_dal.Assignment.ReadAll()
-           where assignment.CallId == call.Id && assignment.EndTime == null
-           orderby assignment.EntryTime
-           select assignment;
-
-        var lastAssignment = assignments.FirstOrDefault();
-        var isInCare = lastAssignment != null && !lastAssignment.EndTime.HasValue;
-
-        if (isInCare)
+        lock (AdminManager.BlMutex)
         {
-            if (call.MaxTime.HasValue && call.MaxTime.Value - AdminManager.Clock <= s_dal.Config.RiskRange)
-            {
-                return BO.CurrentStatus.TreatmantInRisk;
-            }
-            return BO.CurrentStatus.Treatment;
-        }
+            var assignments =
+               from assignment in s_dal.Assignment.ReadAll()
+               where assignment.CallId == call.Id && assignment.EndTime == null
+               orderby assignment.EntryTime
+               select assignment;
 
-        throw new BlNotImplementedException("The call isn't in treatment at all");
+            var lastAssignment = assignments.FirstOrDefault();
+            var isInCare = lastAssignment != null && !lastAssignment.EndTime.HasValue;
+
+            if (isInCare)
+            {
+                if (call.MaxTime.HasValue && call.MaxTime.Value - AdminManager.Clock <= s_dal.Config.RiskRange)
+                {
+                    return BO.CurrentStatus.TreatmantInRisk;
+                }
+                return BO.CurrentStatus.Treatment;
+            }
+
+
+            throw new BlNotImplementedException("The call isn't in treatment at all");
+        }
     }
 
     /// <summary>
@@ -108,41 +119,70 @@ internal static class CallManager
     /// </summary>
     internal static void UpdateExpiredCalls()
     {
+        List<DO.Call> expiredCalls;  
+        List<int> updatedCallIds = new(); 
 
-        var expiredCalls = s_dal.Call.ReadAll().Where(c => c.MaxTime < AdminManager.Clock);
+       
+        lock (AdminManager.BlMutex)
+        {
+            expiredCalls = s_dal.Call.ReadAll()
+                .Where(c => c.MaxTime < AdminManager.Clock)
+                .ToList(); 
+        }
+
+       
         foreach (var call in expiredCalls)
         {
-            var assignments = s_dal.Assignment.ReadAll(a => a.CallId == call.Id);
+            
+            lock (AdminManager.BlMutex)
+            {
+                var assignments = s_dal.Assignment.ReadAll(a => a.CallId == call.Id);
 
-            if (!assignments.Any())
-            {
-                s_dal.Assignment.Create(new DO.Assignment
+               
+                if (!assignments.Any())
                 {
-                    Id = 0,
-                    CallId = call.Id,
-                    VolunteerId = 0,
-                    EntryTime = AdminManager.Clock,
-                    EndTime = AdminManager.Clock,
-                    TypeOfEnd = DO.TerminationStatus.Expired
-                });
-            }
-            DO.Assignment? assignmentInProgress = assignments.FirstOrDefault(a => a.EndTime == null && a.TypeOfEnd == null);
-            if (assignmentInProgress != null)
-            {
-                s_dal.Assignment.Update(new DO.Assignment
+                    s_dal.Assignment.Create(new DO.Assignment
+                    {
+                        Id = 0,
+                        CallId = call.Id,
+                        VolunteerId = 0,
+                        EntryTime = AdminManager.Clock,
+                        EndTime = AdminManager.Clock,
+                        TypeOfEnd = DO.TerminationStatus.Expired
+                    });
+                }
+
+             
+                DO.Assignment? assignmentInProgress = assignments.FirstOrDefault(a => a.EndTime == null && a.TypeOfEnd == null);
+                if (assignmentInProgress != null)
                 {
-                    Id = assignmentInProgress.Id,
-                    CallId = assignmentInProgress.CallId,
-                    VolunteerId = assignmentInProgress.VolunteerId,
-                    EntryTime = assignmentInProgress.EntryTime,
-                    EndTime = AdminManager.Clock,
-                    TypeOfEnd = DO.TerminationStatus.Expired,
-                });
+                    s_dal.Assignment.Update(new DO.Assignment
+                    {
+                        Id = assignmentInProgress.Id,
+                        CallId = assignmentInProgress.CallId,
+                        VolunteerId = assignmentInProgress.VolunteerId,
+                        EntryTime = assignmentInProgress.EntryTime,
+                        EndTime = AdminManager.Clock,
+                        TypeOfEnd = DO.TerminationStatus.Expired,
+                    });
+                }
+
+              
+                updatedCallIds.Add(call.Id);
             }
-            Observers.NotifyItemUpdated(call.Id);
         }
+
+        
+        foreach (var callId in updatedCallIds)
+        {
+            Observers.NotifyItemUpdated(callId);
+        }
+
+      
         Observers.NotifyListUpdated();
     }
+
+
 
     /// <summary>
     /// Validates the maximum time of a call.
@@ -156,7 +196,10 @@ internal static class CallManager
             return false;
         }
 
-        return maxTime.Value > AdminManager.Clock;
+        lock (AdminManager.BlMutex) 
+        {
+            return maxTime.Value > AdminManager.Clock;
+        }
     }
 
     /// <summary>

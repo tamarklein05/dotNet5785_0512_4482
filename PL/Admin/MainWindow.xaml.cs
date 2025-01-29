@@ -106,17 +106,40 @@ namespace PL
         /// <summary>
         /// Observer method to update the current time.
         /// </summary>
+
+        private volatile bool _observerWorking = false; //stage 7
+
+
         private void clockObserver()
         {
-            CurrentTime = s_bl.Admin.ClockRequest();
+            if (!_observerWorking)
+            {
+                _observerWorking = true;
+                _ = Dispatcher.BeginInvoke(() =>
+                {
+                    RiskRange = s_bl.Admin.GetRiskRangeTime();
+                    _observerWorking = false;
+                });
+            }
         }
 
         /// <summary>
         /// Observer method to update the risk range.
         /// </summary>
+        private volatile bool _observerWorking2 = false; //stage 7
+
+
         private void configObserver()
         {
-            RiskRange = s_bl.Admin.GetRiskRangeTime();
+            if (!_observerWorking2)
+            {
+                _observerWorking2 = true;
+                _ = Dispatcher.BeginInvoke(() =>
+                {
+                    RiskRange = s_bl.Admin.GetRiskRangeTime();
+                    _observerWorking2 = false;
+                });
+            }
         }
 
         /// <summary>

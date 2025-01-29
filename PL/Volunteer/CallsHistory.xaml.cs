@@ -75,9 +75,20 @@ namespace PL.Volunteer
         /// <summary>
         /// Updates the list view when changes occur.
         /// </summary>
+
+        private volatile bool _observerWorking = false; //stage 7
+
         private void ViewChangesToList()
         {
-            DisplayCallsHistory();
+            if (!_observerWorking)
+            {
+                _observerWorking = true;
+                _ = Dispatcher.BeginInvoke(() =>
+                {
+                     DisplayCallsHistory();
+                    _observerWorking = false;
+                });
+            }
         }
 
         /// <summary>

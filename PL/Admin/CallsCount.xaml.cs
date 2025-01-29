@@ -44,9 +44,21 @@ public partial class CallsCount : Window
         DependencyProperty.Register("CallsCountList", typeof(List<int>), typeof(CallsCount), new PropertyMetadata(null));
 
     public int AdminId { get; set; }
+
+    private volatile bool _observerWorking = false; //stage 7
     private void ViewChangesToList()
     {
-        RefreshCallsCountList();
+        if (!_observerWorking)
+        {
+            _observerWorking = true;
+            _ = Dispatcher.BeginInvoke(() =>
+            {
+                 RefreshCallsCountList();
+                _observerWorking = false;
+            });
+        }
+
+     
     }
     private void RefreshCallsCountList()
     {
@@ -61,27 +73,27 @@ public partial class CallsCount : Window
 
     private void BtnOpenShow_Click(object sender, RoutedEventArgs e)
     {
-        new CallListWindow(AdminId,(BO.CallStatus)CallsCountList[1]).Show();
+        new CallListWindow(AdminId,BO.CallStatus.Open).Show();
     }
     private void BtnOpenInRisk_Click(object sender, RoutedEventArgs e)
     {
-        new CallListWindow(AdminId, (BO.CallStatus)CallsCountList[5]).Show();
+        new CallListWindow(AdminId, BO.CallStatus.OpenInRisk).Show();
     }
     private void BtnTreatment_Click(object sender, RoutedEventArgs e)
     {
-        new CallListWindow(AdminId, (BO.CallStatus)CallsCountList[2]).Show();
+        new CallListWindow(AdminId, BO.CallStatus.InTreatment).Show();
     }
     private void BtnTreatmentInRisk_Click(object sender, RoutedEventArgs e)
     {
-        new CallListWindow(AdminId, (BO.CallStatus)CallsCountList[6]).Show();
+        new CallListWindow(AdminId, BO.CallStatus.TreatmantInRisk).Show();
     }
     private void BtnClose_Click(object sender, RoutedEventArgs e)
     {
-        new CallListWindow(AdminId, (BO.CallStatus)CallsCountList[3]).Show();
+        new CallListWindow(AdminId, BO.CallStatus.Close).Show();
     }
     private void BtnExpired_Click(object sender, RoutedEventArgs e)
     {
-        new CallListWindow(AdminId, (BO.CallStatus)CallsCountList[4]).Show();
+        new CallListWindow(AdminId, BO.CallStatus.Expired).Show();
     }
 
 }

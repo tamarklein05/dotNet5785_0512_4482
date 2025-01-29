@@ -4,6 +4,7 @@ using System.Net.Mail;
 using System.Text.RegularExpressions;
 using BO;
 using DO;
+using BlImplementation;
 
 internal static class VolunteerManager
 {
@@ -16,12 +17,17 @@ internal static class VolunteerManager
     /// <returns>The count of treated calls.</returns>
     internal static int GetTreatedCallsCount(int id)
     {
-        var assignments =
+        int callCount=0;
+        lock (AdminManager.BlMutex)
+        {
+            var assignments =
             from assignment in s_dal.Assignment.ReadAll()
             where assignment.VolunteerId == id && assignment.TypeOfEnd == DO.TerminationStatus.Treated
             select assignment;
-        var callCount = assignments.Count();
-        return callCount;
+            callCount = assignments.Count();
+        }
+            return callCount;
+        
     }
 
     /// <summary>
@@ -31,12 +37,15 @@ internal static class VolunteerManager
     /// <returns>The count of canceled calls.</returns>
     internal static int GetCanceledCallsCount(int id)
     {
-        var assignments =
-            from assignment in s_dal.Assignment.ReadAll()
-            where assignment.VolunteerId == id && assignment.TypeOfEnd == DO.TerminationStatus.SelfCancel
-            select assignment;
-        var callCount = assignments.Count();
-        return callCount;
+        lock (AdminManager.BlMutex)
+        {
+            var assignments =
+                from assignment in s_dal.Assignment.ReadAll()
+                where assignment.VolunteerId == id && assignment.TypeOfEnd == DO.TerminationStatus.SelfCancel
+                select assignment;
+            var callCount = assignments.Count();
+            return callCount;
+        }
     }
 
     /// <summary>
@@ -46,12 +55,15 @@ internal static class VolunteerManager
     /// <returns>The count of expired calls.</returns>
     internal static int GetExpiredCallsCount(int id)
     {
-        var assignments =
+        lock (AdminManager.BlMutex)
+        {
+            var assignments =
             from assignment in s_dal.Assignment.ReadAll()
             where assignment.VolunteerId == id && assignment.TypeOfEnd == DO.TerminationStatus.Expired
             select assignment;
-        var callCount = assignments.Count();
-        return callCount;
+            var callCount = assignments.Count();
+            return callCount;
+        }
     }
 
     /// <summary>
@@ -61,11 +73,14 @@ internal static class VolunteerManager
     /// <returns>The current call or null if no current call exists.</returns>
     internal static DO.Call? GetCurrentCall(int id)
     {
-        var assignment = s_dal.Assignment.ReadAll()
-       .Where(a => a.VolunteerId == id && a.TypeOfEnd == null)
-       .FirstOrDefault();
+        lock (AdminManager.BlMutex)
+        {
+            var assignment = s_dal.Assignment.ReadAll()
+           .Where(a => a.VolunteerId == id && a.TypeOfEnd == null)
+           .FirstOrDefault();
 
-        return assignment == null ? null : s_dal.Call.Read(assignment.CallId);
+            return assignment == null ? null : s_dal.Call.Read(assignment.CallId);
+        }
     }
 
     /// <summary>
@@ -211,4 +226,69 @@ internal static class VolunteerManager
     {
         return (CallManager.GetDistanceType((BO.TypeOfDistance)typeOfDistance, volunteerAddress, callAddress) <= maxDistance);
     }
+    private static readonly Random s_rand = new();
+
+    internal static void SimulateVolunteerActivity()
+    {
+         BlApi.IBl s_bl = BlApi.Factory.Get();
+        var activeVolunteers = s_dal.Volunteer.ReadAll(v => v.IsActive).ToList();
+
+       
+        LinkedList<int> volunteersToUpdate = new();
+
+        foreach (var volunteer in activeVolunteers)
+        {
+            int volunteerId = volunteer.Id;
+
+           
+            var openCalls = s_bl.Call.GetOpenCalls(volunteerId,null,null).ToList(); 
+
+            if (!openCalls.Any()) continue; 
+
+           
+            var call = openCalls[s_rand.Next(openCalls.Count)];
+
+         
+            if (s_rand.Next(100) < 20)
+            {
+             
+                s_bl.Call.AssignCall(volunteerId, call.Id);
+                volunteersToUpdate.AddLast(volunteerId);
+            }
+            else
+            {
+              
+                var ongoingAssignment = s_dal.Assignment.ReadAll(a => a.VolunteerId == volunteerId && a.EndTime == null).FirstOrDefault();
+                if (ongoingAssignment != null)
+                {
+                    
+                    if (HasEnoughTimePassed(ongoingAssignment))
+                    {
+
+                        s_bl.Call.CompletedCallUpdate(volunteerId,ongoingAssignment.CallId);
+                    }
+                  
+                    else if (s_rand.Next(100) < 10)
+                    {
+
+                        s_bl.Call.CanceledCallUpdate(volunteerId, ongoingAssignment.CallId);
+                    }
+                }
+            }
+        }
+
+        
+        foreach (int volunteerId in volunteersToUpdate)
+        {
+            Observers.NotifyItemUpdated(volunteerId);
+        }
+    }
+
+    
+    private static bool HasEnoughTimePassed(DO.Assignment assignment)
+    {
+        var elapsed = DateTime.Now - assignment.EntryTime;
+        return elapsed.TotalMinutes >= 30; 
+    }
+
 }

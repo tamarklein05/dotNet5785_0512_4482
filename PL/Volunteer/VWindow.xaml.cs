@@ -213,12 +213,20 @@ namespace PL.Volunteer
             if (CurrentVolunteer!.Id != 0)
                 s_bl.Volunteer.RemoveObserver(CurrentVolunteer!.Id, VolunteerObserver);
         }
+        private volatile bool _observerWorking = false; //stage 7
         private void VolunteerObserver()
         {
-            // Refresh the current volunteer details.
-            int id = CurrentVolunteer!.Id;
-            CurrentVolunteer = null;
-            CurrentVolunteer = s_bl.Volunteer.Read(id);
+            if (!_observerWorking)
+            {
+                _observerWorking = true;
+                _ = Dispatcher.BeginInvoke(() =>
+                {
+                    int id = CurrentVolunteer!.Id;
+                    CurrentVolunteer = null;
+                    CurrentVolunteer = s_bl.Volunteer.Read(id);
+                    _observerWorking = false;
+                });
+            }
         }
 
     }
