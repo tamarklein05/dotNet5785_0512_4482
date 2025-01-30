@@ -21,23 +21,22 @@ internal static class CallManager
     /// <exception cref="BlDoesNotExistException">Thrown when the assignment or volunteer does not exist.</exception>
     internal static string GetVolunteerNameByAssignmentId(int assignmentId)
     {
+        DO.Assignment? assignment;
+        DO.Volunteer? volunteer;
         lock (AdminManager.BlMutex)
+            assignment = s_dal.Assignment.Read(assignmentId);
+        if (assignment == null)
         {
-            var assignment = s_dal.Assignment.Read(assignmentId);
-            if (assignment == null)
-            {
-                throw new BlDoesNotExistException("Assignment not found");
-            }
-
-            var volunteer = s_dal.Volunteer.Read(assignment.VolunteerId);
-            if (volunteer == null)
-            {
-                //throw new BlDoesNotExistException("Volunteer not found");
-                return "";
-            }
-            return volunteer.Name;
+            throw new BlDoesNotExistException("Assignment not found");
         }
-        
+        lock (AdminManager.BlMutex)
+            volunteer = s_dal.Volunteer.Read(assignment.VolunteerId);
+        if (volunteer == null)
+        {
+            //throw new BlDoesNotExistException("Volunteer not found");
+            return "";
+        }
+        return volunteer.Name;
     }
 
     /// <summary>
@@ -47,39 +46,37 @@ internal static class CallManager
     /// <returns>The status of the call.</returns>
     internal static BO.CallStatus GetCallStatus(DO.Call call)
     {
+        IEnumerable<DO.Assignment>? assignmentsList;
+        bool isInRisk = call?.MaxTime - AdminManager.Clock < AdminManager.RiskRange;
+        if (call?.MaxTime < AdminManager.Clock)
+            return BO.CallStatus.Expired;
         lock (AdminManager.BlMutex)
-        {
-            bool isInRisk = call?.MaxTime - AdminManager.Clock < AdminManager.RiskRange;
-            if (call?.MaxTime < AdminManager.Clock)
-                return BO.CallStatus.Expired;
-            var assignmentsList = s_dal.Assignment.ReadAll(a => a.CallId == call!.Id);
-            if (!assignmentsList.Any())
-                return isInRisk ? BO.CallStatus.TreatmantInRisk : BO.CallStatus.Open;
-            if (assignmentsList?.Any(a => a.TypeOfEnd == DO.TerminationStatus.Treated) == true)
-                return BO.CallStatus.Close;
-            if (assignmentsList?.Any(a => a.EndTime == null && a.TypeOfEnd == null) == true)
-                return isInRisk ? BO.CallStatus.TreatmantInRisk : BO.CallStatus.InTreatment;
-            return isInRisk ? BO.CallStatus.OpenInRisk : BO.CallStatus.Open;
-        }
+            assignmentsList = s_dal.Assignment.ReadAll(a => a.CallId == call!.Id);
+        if (!assignmentsList.Any())
+            return isInRisk ? BO.CallStatus.TreatmantInRisk : BO.CallStatus.Open;
+        if (assignmentsList?.Any(a => a.TypeOfEnd == DO.TerminationStatus.Treated) == true)
+            return BO.CallStatus.Close;
+        if (assignmentsList?.Any(a => a.EndTime == null && a.TypeOfEnd == null) == true)
+            return isInRisk ? BO.CallStatus.TreatmantInRisk : BO.CallStatus.InTreatment;
+        return isInRisk ? BO.CallStatus.OpenInRisk : BO.CallStatus.Open;
     }
 
-    /// <summary>
-    /// Gets the duration of a treated call.
-    /// </summary>
-    /// <param name="call">The call to get the duration for.</param>
-    /// <returns>The duration of the treated call, or null if not treated.</returns>
-    internal static TimeSpan? GetTreatedCallDuration(DO.Call call)
-    {
-        lock (AdminManager.BlMutex)
-        {
-            var assignment = s_dal.Assignment.ReadAll().FirstOrDefault(a => a.CallId == call.Id && a.TypeOfEnd == DO.TerminationStatus.Treated);
-            if (assignment != null && assignment.EndTime.HasValue)
-            {
-                return assignment.EndTime.Value - call.OpeningTime;
-            }
-            return null;
-        }
-    }
+    ///// <summary>
+    ///// Gets the duration of a treated call.
+    ///// </summary>
+    ///// <param name="call">The call to get the duration for.</param>
+    ///// <returns>The duration of the treated call, or null if not treated.</returns>
+    //internal static TimeSpan? GetTreatedCallDuration(DO.Call call)
+    //{
+    //    DO.Assignment? assignment;
+    //    lock (AdminManager.BlMutex)
+    //        assignment = s_dal.Assignment.ReadAll().FirstOrDefault(a => a.CallId == call.Id && a.TypeOfEnd == DO.TerminationStatus.Treated);
+    //    if (assignment != null && assignment.EndTime.HasValue)
+    //    {
+    //        return assignment.EndTime.Value - call.OpeningTime;
+    //    }
+    //    return null;
+    //}
 
     /// <summary>
     /// Gets the current status of a specific call.
@@ -89,29 +86,30 @@ internal static class CallManager
     /// <exception cref="BlNotImplementedException">Thrown when the call is not in treatment.</exception>
     internal static BO.CurrentStatus GetCurrentStatus(DO.Call call)
     {
+        IOrderedEnumerable<DO.Assignment>? assignments;
         lock (AdminManager.BlMutex)
         {
-            var assignments =
+            assignments =
                from assignment in s_dal.Assignment.ReadAll()
                where assignment.CallId == call.Id && assignment.EndTime == null
                orderby assignment.EntryTime
                select assignment;
-
-            var lastAssignment = assignments.FirstOrDefault();
-            var isInCare = lastAssignment != null && !lastAssignment.EndTime.HasValue;
-
-            if (isInCare)
-            {
-                if (call.MaxTime.HasValue && call.MaxTime.Value - AdminManager.Clock <= s_dal.Config.RiskRange)
-                {
-                    return BO.CurrentStatus.TreatmantInRisk;
-                }
-                return BO.CurrentStatus.Treatment;
-            }
-
-
-            throw new BlNotImplementedException("The call isn't in treatment at all");
         }
+
+        var lastAssignment = assignments.FirstOrDefault();
+        var isInCare = lastAssignment != null && !lastAssignment.EndTime.HasValue;
+
+        if (isInCare)
+        {
+            if (call.MaxTime.HasValue && call.MaxTime.Value - AdminManager.Clock <= s_dal.Config.RiskRange)
+            {
+                return BO.CurrentStatus.TreatmantInRisk;
+            }
+            return BO.CurrentStatus.Treatment;
+        }
+
+
+        throw new BlNotImplementedException("The call isn't in treatment at all");
     }
 
     /// <summary>
@@ -119,27 +117,26 @@ internal static class CallManager
     /// </summary>
     internal static void UpdateExpiredCalls()
     {
-        List<DO.Call> expiredCalls;  
-        List<int> updatedCallIds = new(); 
+        List<DO.Call> expiredCalls;
+        List<int> updatedCallIds = new();
+        IEnumerable<DO.Assignment> assignments;
 
-       
         lock (AdminManager.BlMutex)
         {
             expiredCalls = s_dal.Call.ReadAll()
                 .Where(c => c.MaxTime < AdminManager.Clock)
-                .ToList(); 
+                .ToList();
         }
 
-       
         foreach (var call in expiredCalls)
         {
-            
             lock (AdminManager.BlMutex)
-            {
-                var assignments = s_dal.Assignment.ReadAll(a => a.CallId == call.Id);
+                assignments = s_dal.Assignment.ReadAll(a => a.CallId == call.Id);
 
-               
-                if (!assignments.Any())
+
+            if (!assignments.Any())
+            {
+                lock (AdminManager.BlMutex)
                 {
                     s_dal.Assignment.Create(new DO.Assignment
                     {
@@ -151,10 +148,13 @@ internal static class CallManager
                         TypeOfEnd = DO.TerminationStatus.Expired
                     });
                 }
+            }
 
-             
-                DO.Assignment? assignmentInProgress = assignments.FirstOrDefault(a => a.EndTime == null && a.TypeOfEnd == null);
-                if (assignmentInProgress != null)
+
+            DO.Assignment? assignmentInProgress = assignments.FirstOrDefault(a => a.EndTime == null && a.TypeOfEnd == null);
+            if (assignmentInProgress != null)
+            {
+                lock (AdminManager.BlMutex)
                 {
                     s_dal.Assignment.Update(new DO.Assignment
                     {
@@ -166,19 +166,18 @@ internal static class CallManager
                         TypeOfEnd = DO.TerminationStatus.Expired,
                     });
                 }
-
-              
-                updatedCallIds.Add(call.Id);
             }
+
+
+            updatedCallIds.Add(call.Id);
         }
 
-        
         foreach (var callId in updatedCallIds)
         {
             Observers.NotifyItemUpdated(callId);
         }
 
-      
+
         Observers.NotifyListUpdated();
     }
 
@@ -196,7 +195,7 @@ internal static class CallManager
             return false;
         }
 
-        lock (AdminManager.BlMutex) 
+        lock (AdminManager.BlMutex)
         {
             return maxTime.Value > AdminManager.Clock;
         }
@@ -285,20 +284,20 @@ internal static class CallManager
     /// <exception cref="Exception">Thrown when an error occurs while processing the distance response.</exception>
     private static double CalculateWalkingDistance(string address1, string address2)
     {
-       using(var client=new HttpClient())
+        using (var client = new HttpClient())
         {
             string apiKey = "AIzaSyDcQ2plHZNO6Lw - D1SsBeZXgXB0qF7qbhA";
             string requestUri = $"https://maps.googleapis.com/maps/api/distancematrix/xml?origins={Uri.EscapeDataString(address1)}&destinations={Uri.EscapeDataString(address2)}&mode=driving&key={apiKey}";
-            var response=client.GetAsync(requestUri).Result; 
-            if(response.IsSuccessStatusCode)
+            var response = client.GetAsync(requestUri).Result;
+            if (response.IsSuccessStatusCode)
             {
-                var content=response.Content.ReadAsStringAsync().Result;
-                var xmlDoc=new System.Xml.XmlDocument();
+                var content = response.Content.ReadAsStringAsync().Result;
+                var xmlDoc = new System.Xml.XmlDocument();
                 xmlDoc.LoadXml(content);
                 var distanceNode = xmlDoc.SelectSingleNode("/DistanceMatrixResponse/row/element/distance/value");
-                if(distanceNode!=null)
+                if (distanceNode != null)
                 {
-                    double distance=double.Parse(distanceNode.InnerText);
+                    double distance = double.Parse(distanceNode.InnerText);
                     return distance / 1000;
                 }
                 else

@@ -34,9 +34,9 @@ namespace PL.Admin
             {
                 // Set button text based on whether it's a new call or an update
                 ButtonText = id == 0 ? "Add" : "Update";
+                InitializeComponent();
                 // Read the call details if id is not 0, otherwise create a new call
                 SelectedCall = (id != 0) ? s_bl.Call.Read(id)! : new BO.Call();
-                InitializeComponent();
                 // Attach event handlers for Loaded and Unloaded events
                 Loaded += CallWindow_Loaded;
                 Unloaded += CallWindow_Unloaded;

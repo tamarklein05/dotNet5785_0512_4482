@@ -9,12 +9,21 @@
         DataContext="{Binding RelativeSource={RelativeSource Mode=Self}}">
     <Window.Resources>
         <Style x:Key="SteelBlueHeaderStyle" TargetType="DataGridColumnHeader">
-            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="Foreground" Value="SteelBlue"/>
             <Setter Property="FontFamily" Value="Tunga"/>
+            <Setter Property="FontWeight" Value="Bold"/>
             <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Width" Value="auto"/>
+            <Setter Property="Height" Value="auto"/>
         </Style>
         <Style TargetType="DataGridCell">
             <Setter Property="FontFamily" Value="Tunga"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Width" Value="auto"/>
+            <Setter Property="Height" Value="auto"/>
         </Style>
     </Window.Resources>
     <Grid>
@@ -53,7 +62,8 @@
         </Grid>
         <DataGrid ItemsSource="{Binding Path=CallsList}" 
            SelectedItem="{Binding SelectedCall}" IsReadOnly ="True" AutoGenerateColumns="False" 
-           EnableRowVirtualization="True" RowDetailsVisibilityMode="VisibleWhenSelected"  Grid.Row="1" MouseDoubleClick="CallsList_MouseDoubleClick" Margin="0,0,0,10" >
+           EnableRowVirtualization="True" RowDetailsVisibilityMode="VisibleWhenSelected"  Grid.Row="1" MouseDoubleClick="CallsList_MouseDoubleClick" Margin="0,0,0,10"
+                  RowHeight="50" ColumnWidth="*" >
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding AssignmentId}" Header="Id" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
                 <DataGridTextColumn Binding="{Binding CallId}" Header="Call Id" Width="Auto" HeaderStyle="{StaticResource SteelBlueHeaderStyle}" />

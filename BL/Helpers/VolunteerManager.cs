@@ -10,6 +10,7 @@ internal static class VolunteerManager
 {
     private static IDal s_dal = Factory.Get;
     internal static ObserverManager Observers = new();
+
     /// <summary>
     /// Gets the count of treated calls for a specific volunteer.
     /// </summary>
@@ -17,17 +18,16 @@ internal static class VolunteerManager
     /// <returns>The count of treated calls.</returns>
     internal static int GetTreatedCallsCount(int id)
     {
-        int callCount=0;
+        int callCount = 0;
         lock (AdminManager.BlMutex)
         {
             var assignments =
-            from assignment in s_dal.Assignment.ReadAll()
-            where assignment.VolunteerId == id && assignment.TypeOfEnd == DO.TerminationStatus.Treated
-            select assignment;
+                from assignment in s_dal.Assignment.ReadAll()
+                where assignment.VolunteerId == id && assignment.TypeOfEnd == DO.TerminationStatus.Treated
+                select assignment;
             callCount = assignments.Count();
         }
-            return callCount;
-        
+        return callCount;
     }
 
     /// <summary>
@@ -58,9 +58,9 @@ internal static class VolunteerManager
         lock (AdminManager.BlMutex)
         {
             var assignments =
-            from assignment in s_dal.Assignment.ReadAll()
-            where assignment.VolunteerId == id && assignment.TypeOfEnd == DO.TerminationStatus.Expired
-            select assignment;
+                from assignment in s_dal.Assignment.ReadAll()
+                where assignment.VolunteerId == id && assignment.TypeOfEnd == DO.TerminationStatus.Expired
+                select assignment;
             var callCount = assignments.Count();
             return callCount;
         }
@@ -76,8 +76,8 @@ internal static class VolunteerManager
         lock (AdminManager.BlMutex)
         {
             var assignment = s_dal.Assignment.ReadAll()
-           .Where(a => a.VolunteerId == id && a.TypeOfEnd == null)
-           .FirstOrDefault();
+                .Where(a => a.VolunteerId == id && a.TypeOfEnd == null)
+                .FirstOrDefault();
 
             return assignment == null ? null : s_dal.Call.Read(assignment.CallId);
         }
@@ -226,69 +226,57 @@ internal static class VolunteerManager
     {
         return (CallManager.GetDistanceType((BO.TypeOfDistance)typeOfDistance, volunteerAddress, callAddress) <= maxDistance);
     }
+
     private static readonly Random s_rand = new();
 
     internal static void SimulateVolunteerActivity()
     {
-         BlApi.IBl s_bl = BlApi.Factory.Get();
+        BlApi.IBl s_bl = BlApi.Factory.Get();
         var activeVolunteers = s_dal.Volunteer.ReadAll(v => v.IsActive).ToList();
 
-       
         LinkedList<int> volunteersToUpdate = new();
 
         foreach (var volunteer in activeVolunteers)
         {
             int volunteerId = volunteer.Id;
 
-           
-            var openCalls = s_bl.Call.GetOpenCalls(volunteerId,null,null).ToList(); 
+            var openCalls = s_bl.Call.GetOpenCalls(volunteerId, null, null).ToList();
 
-            if (!openCalls.Any()) continue; 
+            if (!openCalls.Any()) continue;
 
-           
             var call = openCalls[s_rand.Next(openCalls.Count)];
 
-         
             if (s_rand.Next(100) < 20)
             {
-             
                 s_bl.Call.AssignCall(volunteerId, call.Id);
                 volunteersToUpdate.AddLast(volunteerId);
             }
             else
             {
-              
                 var ongoingAssignment = s_dal.Assignment.ReadAll(a => a.VolunteerId == volunteerId && a.EndTime == null).FirstOrDefault();
                 if (ongoingAssignment != null)
                 {
-                    
                     if (HasEnoughTimePassed(ongoingAssignment))
                     {
-
-                        s_bl.Call.CompletedCallUpdate(volunteerId,ongoingAssignment.CallId);
+                        s_bl.Call.CompletedCallUpdate(volunteerId, ongoingAssignment.CallId);
                     }
-                  
                     else if (s_rand.Next(100) < 10)
                     {
-
                         s_bl.Call.CanceledCallUpdate(volunteerId, ongoingAssignment.CallId);
                     }
                 }
             }
         }
 
-        
         foreach (int volunteerId in volunteersToUpdate)
         {
             Observers.NotifyItemUpdated(volunteerId);
         }
     }
 
-    
     private static bool HasEnoughTimePassed(DO.Assignment assignment)
     {
         var elapsed = DateTime.Now - assignment.EntryTime;
-        return elapsed.TotalMinutes >= 30; 
+        return elapsed.TotalMinutes >= 30;
     }
-
 }

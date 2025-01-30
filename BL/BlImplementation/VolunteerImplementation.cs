@@ -26,7 +26,9 @@ internal class VolunteerImplementation : BlApi.IVolunteer
     /// <returns>The role of the user.</returns>
     public BO.Role SystemLogin(int id, string password)
     {
-        var volunteer = _dal.Volunteer.Read(v => (v.Id == id && v.Password == password));
+        DO.Volunteer? volunteer;
+        lock (AdminManager.BlMutex)
+            volunteer = _dal.Volunteer.Read(v => (v.Id == id && v.Password == password));
         if (volunteer == null)
         {
             throw new BlUnauthorizedAccessException("Invalid ID or password.");
@@ -42,7 +44,9 @@ internal class VolunteerImplementation : BlApi.IVolunteer
     /// <returns>A list of volunteers.</returns>
     public IEnumerable<BO.VolunteerInList> ReadAll(bool? isActive, BO.VolunteerInListProperties? volunteerProperties)
     {
-        var volunteers = _dal.Volunteer.ReadAll();
+        IEnumerable<DO.Volunteer>? volunteers;
+        lock (AdminManager.BlMutex)
+            volunteers = _dal.Volunteer.ReadAll();
         if (isActive != null)
         {
             volunteers = volunteers.Where(v => v.IsActive == isActive);
@@ -93,10 +97,13 @@ internal class VolunteerImplementation : BlApi.IVolunteer
     }
     public IEnumerable<BO.VolunteerInList> ReadAllVolunteersList(bool? isActive, BO.VolunteerInListProperties? volunteerProperties, object? filter)
     {
-        IEnumerable<DO.Volunteer> volunteers = _dal.Volunteer.ReadAll();
+        IEnumerable<DO.Volunteer> volunteers;
+        lock (AdminManager.BlMutex)
+            volunteers = _dal.Volunteer.ReadAll();
         if (isActive != null)
         {
-            volunteers = _dal.Volunteer.ReadAll().Where(st => st.IsActive == isActive);
+            lock (AdminManager.BlMutex)
+                volunteers = _dal.Volunteer.ReadAll().Where(st => st.IsActive == isActive);
         }
         IEnumerable<BO.VolunteerInList> boVolunteers = volunteers.Select(v => new BO.VolunteerInList()
         {
@@ -144,7 +151,9 @@ internal class VolunteerImplementation : BlApi.IVolunteer
     }
     public IEnumerable<BO.VolunteerInList> ReadAllByType(BO.TypeOfCall? typeOfCall)
     {
-        var volunteers = _dal.Volunteer.ReadAll();
+        IEnumerable<DO.Volunteer>? volunteers;
+        lock (AdminManager.BlMutex)
+            volunteers = _dal.Volunteer.ReadAll();
         var boVolunteers = volunteers.Select(v => new BO.VolunteerInList()
         {
             Id = v.Id,
@@ -176,8 +185,13 @@ internal class VolunteerImplementation : BlApi.IVolunteer
     /// <returns>The volunteer details.</returns>
     public BO.Volunteer Read(int volunteerId)
     {
-        var volunteer = _dal.Volunteer.Read(volunteerId) ?? throw new BlDoesNotExistException("Volunteer not found.");
-        var assignment = _dal.Assignment.Read(a => a.VolunteerId == volunteerId && a.EndTime == null);
+        DO.Volunteer? volunteer;
+        DO.Assignment? assignment;
+        lock (AdminManager.BlMutex)
+        {
+            volunteer = _dal.Volunteer.Read(volunteerId) ?? throw new BlDoesNotExistException("Volunteer not found.");
+            assignment = _dal.Assignment.Read(a => a.VolunteerId == volunteerId && a.EndTime == null);
+        }
         var call = VolunteerManager.GetCurrentCall(volunteerId);
 
         return new BO.Volunteer()
@@ -221,31 +235,41 @@ internal class VolunteerImplementation : BlApi.IVolunteer
     {
         try
         {
-             AdminManager.ThrowOnSimulatorIsRunning();
+            DO.Volunteer? requester;
+            DO.Volunteer? existingVolunteer;
+            int numOfAdmins;
+            bool isCurrentlyHandlingCall;
+            AdminManager.ThrowOnSimulatorIsRunning();
+            
             // Check if the requester is an admin or the volunteer himself
-            var requester = _dal.Volunteer.Read(volunteerId);
+            lock (AdminManager.BlMutex)
+                requester = _dal.Volunteer.Read(volunteerId);
             if (requester == null || ((int)requester.Role != (int)BO.Role.Admin && requester.Id != volunteerId))
             {
                 throw new BlUnauthorizedAccessException("Unauthorized to update volunteer details.");
             }
             VolunteerManager.VolunteerformatValidation(volunteer);
             VolunteerManager.VolunteerLogicValidation(volunteer);
+
             // Fetch the existing volunteer record
-            var existingVolunteer = _dal.Volunteer.Read(volunteer.Id) ?? throw new BlDoesNotExistException("Volunteer not found.");
+            lock (AdminManager.BlMutex)
+                existingVolunteer = _dal.Volunteer.Read(volunteer.Id) ?? throw new BlDoesNotExistException("Volunteer not found.");
 
             // Check which fields have changed and if they are allowed to be changed
             if ((int)requester.Role != (int)BO.Role.Admin && (int)existingVolunteer.Role != (int)volunteer.Role)
             {
                 throw new BlUnauthorizedAccessException("Only an administrator can update the volunteer's role.");
             }
-            int numOfAdmins = _dal.Volunteer.ReadAll().Count(v => (int)v.Role == (int)BO.Role.Admin);
+            lock (AdminManager.BlMutex)
+                numOfAdmins = _dal.Volunteer.ReadAll().Count(v => (int)v.Role == (int)BO.Role.Admin);
             if (numOfAdmins == 1 && (int)existingVolunteer.Role == (int)BO.Role.Admin && (int)volunteer.Role != (int)BO.Role.Admin)
             {
                 throw new BlInvalidOperationException("Cannot remove the last administrator.");
             }
 
             // Check if the volunteer is currently handling any calls
-            var isCurrentlyHandlingCall = _dal.Assignment.Read(a => a.VolunteerId == volunteerId && a.TypeOfEnd == null) != null;
+            lock (AdminManager.BlMutex)
+                isCurrentlyHandlingCall = _dal.Assignment.Read(a => a.VolunteerId == volunteerId && a.TypeOfEnd == null) != null;
 
             if (isCurrentlyHandlingCall && existingVolunteer.IsActive == true && volunteer.IsActive == false)
             {
@@ -272,7 +296,8 @@ internal class VolunteerImplementation : BlApi.IVolunteer
             // Attempt to update the volunteer in the data layer
             try
             {
-                _dal.Volunteer.Update(updatedVolunteer);
+                lock (AdminManager.BlMutex)
+                    _dal.Volunteer.Update(updatedVolunteer);
             }
             catch (DO.DalDoesNotExistException ex)
             {
@@ -297,16 +322,23 @@ internal class VolunteerImplementation : BlApi.IVolunteer
     /// <param name="id">The ID of the volunteer.</param>
     public void Delete(int id)
     {
+        DO.Volunteer? volunteer;
+        bool hasTreatedCalls;
+        bool isCurrentlyHandlingCall;
         AdminManager.ThrowOnSimulatorIsRunning();
+        
         // Check if the volunteer exists
-        var volunteer = _dal.Volunteer.Read(id) ?? throw new BlDoesNotExistException("Volunteer not found.");
+        lock (AdminManager.BlMutex)
+            volunteer = _dal.Volunteer.Read(id) ?? throw new BlDoesNotExistException("Volunteer not found.");
 
         // Check if the volunteer is currently handling or has handled any calls
-        var hasTreatedCalls = _dal.Call.ReadAll().Any(call =>
+        lock (AdminManager.BlMutex)
+            hasTreatedCalls = _dal.Call.ReadAll().Any(call =>
             _dal.Assignment.Read(a => a.VolunteerId == id && a.CallId == call.Id && a.TypeOfEnd == DO.TerminationStatus.Treated) != null);
 
         // Check if the volunteer is currently handling any calls
-        var isCurrentlyHandlingCall = _dal.Assignment.Read(a => a.VolunteerId == id && a.TypeOfEnd == null) != null;
+        lock (AdminManager.BlMutex)
+            isCurrentlyHandlingCall = _dal.Assignment.Read(a => a.VolunteerId == id && a.TypeOfEnd == null) != null;
 
         if (hasTreatedCalls || isCurrentlyHandlingCall)
         {
@@ -316,7 +348,8 @@ internal class VolunteerImplementation : BlApi.IVolunteer
         // Attempt to delete the volunteer
         try
         {
-            _dal.Volunteer.Delete(id);
+            lock (AdminManager.BlMutex)
+                _dal.Volunteer.Delete(id);
         }
         catch (DO.DalDoesNotExistException ex)
         {
@@ -357,7 +390,10 @@ internal class VolunteerImplementation : BlApi.IVolunteer
             // Attempt to add the new volunteer to the data layer
             try
             {
-                _dal.Volunteer.Create(newVolunteer);
+                lock (AdminManager.BlMutex)
+                {
+                    _dal.Volunteer.Create(newVolunteer);
+                }
             }
             catch (DO.DalAlreadyExistsException ex)
             {

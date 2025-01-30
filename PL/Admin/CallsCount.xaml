@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PL.Admin"
         mc:Ignorable="d"
-        Title="CallsCount" Height="1000" Width="600" Background= "#F0F4F8"
+        Title="CallsCount" Height="700" Width="600" Background= "#F0F4F8"
         DataContext="{Binding RelativeSource={RelativeSource Mode=Self}}">
 
     <Window.Resources>
@@ -14,7 +14,7 @@
             <Setter Property="HorizontalAlignment" Value="Right" />
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="Margin" Value="5" />
-            <Setter Property="Width" Value="200" />
+            <Setter Property="Width" Value="100" />
             <Setter Property="Height" Value="35" />
             <Setter Property="Background" Value= "#F0F4F8" />
             <Setter Property="Foreground" Value="Black" />
@@ -44,43 +44,43 @@
             <Setter Property="FontWeight" Value="Bold" />
         </Style>
     </Window.Resources>
-    <Border BorderBrush="SteelBlue" BorderThickness="1" CornerRadius="10" Margin="10,10,10,10">
-        <StackPanel HorizontalAlignment="Center" Margin="10,10,10,10">
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,10">
+    <Border BorderBrush="SteelBlue" BorderThickness="1" CornerRadius="10" Margin="10,10,10,10" Height="640">
+        <StackPanel HorizontalAlignment="Center" Margin="0,10,0,10" Width="560">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,10" Width="400">
                 <Line X1="0" Y1="0" X2="100" Y2="0" Stroke="SteelBlue" StrokeThickness="2" VerticalAlignment="Center"/>
                 <Label Style="{StaticResource labelStyle}" Content="Calls Count:" FontSize="30" Margin="10,0"/>
                 <Line X1="0" Y1="0" X2="100" Y2="0" Stroke="SteelBlue" StrokeThickness="2" VerticalAlignment="Center"/>
             </StackPanel>
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="5,40,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="5,40,0,0" Width="400">
                 <Label Style="{StaticResource labelStyle}" Content="Open:"/>
                 <TextBlock Style="{StaticResource textBlockStyle}" Text="{Binding CallsCountList[1]}" Margin="5,19,0,0"/>
+                <Button Style="{StaticResource buttonStyle}" Content="Show" Click="BtnOpenShow_Click" Margin="120,10,10,10"/>
             </StackPanel>
-            <Button Style="{StaticResource buttonStyle}" Content="Show" Click="BtnOpenShow_Click" />
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="5,40,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="5,40,0,0" Width="400">
                 <Label Style="{StaticResource labelStyle}" Content="Open In Risk:"/>
                 <TextBlock Style="{StaticResource textBlockStyle}"  Text="{Binding CallsCountList[5]}" Margin="5,19,0,0"/>
+                <Button  Style="{StaticResource buttonStyle}" Content="Show" Click="BtnOpenInRisk_Click" Margin="50,10,10,10"/>
             </StackPanel>
-            <Button  Style="{StaticResource buttonStyle}" Content="Show" Click="BtnOpenInRisk_Click" />
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="5,40,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="5,40,0,0" Width="400">
                 <Label Style="{StaticResource labelStyle}" Content="Treatment:"/>
                 <TextBlock Style="{StaticResource textBlockStyle}" Text="{Binding CallsCountList[2]}" Margin="5,19,0,0"/>
+                <Button Style="{StaticResource buttonStyle}" Content="Show" Click="BtnTreatment_Click" Margin="72,10,10,10"/>
             </StackPanel>
-            <Button Style="{StaticResource buttonStyle}" Content="Show" Click="BtnTreatment_Click"/>
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="5,40,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="5,40,0,0" Width="400">
                 <Label Style="{StaticResource labelStyle}" Content="Treatment In Risk:"/>
                 <TextBlock Style="{StaticResource textBlockStyle}" Text="{Binding CallsCountList[6]}" Margin="5,19,0,0"/>
+                <Button Style="{StaticResource buttonStyle}" Content="Show" Click="BtnTreatmentInRisk_Click" Margin="3,10,10,10"/>
             </StackPanel>
-            <Button Style="{StaticResource buttonStyle}" Content="Show" Click="BtnTreatmentInRisk_Click"/>
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="5,40,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="5,40,0,0" Width="400">
                 <Label Style="{StaticResource labelStyle}" Content="Close:"/>
                 <TextBlock Style="{StaticResource textBlockStyle}" Text="{Binding CallsCountList[3]}" Margin="5,19,0,0"/>
+                <Button Style="{StaticResource buttonStyle}" Content="Show" Click="BtnClose_Click" Margin="118,10,10,10"/>
             </StackPanel>
-            <Button Style="{StaticResource buttonStyle}" Content="Show" Click="BtnClose_Click"/>
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="5,40,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="5,40,0,0" Width="400">
                 <Label Style="{StaticResource labelStyle}" Content="Expired:"/>
                 <TextBlock Style="{StaticResource textBlockStyle}" Text="{Binding CallsCountList[4]}" Margin="5,19,0,0"/>
+                <Button Style="{StaticResource buttonStyle}" Content="Show" Click="BtnExpired_Click" Margin="100,10,10,10"/>
             </StackPanel>
-            <Button Style="{StaticResource buttonStyle}" Content="Show" Click="BtnExpired_Click"/>
         </StackPanel>
     </Border>
 </Window>

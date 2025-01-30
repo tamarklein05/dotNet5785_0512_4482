@@ -21,6 +21,7 @@
         <local:ConvertCallStatusToTrue x:Key="ConvertCallStatusToTrueKey"/>
         <local:ConvertCallStatusToFalse x:Key="ConvertCallStatusToFalseKey"/>
         <local:ConvertStatusToTrue x:Key="ConvertStatusToTrueKey"/>
+        <local:ConvertBoolToText x:Key="ConvertBoolToTextKey"/>
         <local:IdNumValidation x:Key="IdNumValidationKey" />
         <local:PhoneNumberValidation x:Key="PhoneNumberValidationKey" />
         <local:EmailValidation x:Key="EmailValidationKey"/>

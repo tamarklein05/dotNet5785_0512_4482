@@ -45,6 +45,8 @@ class ConvertCallTypeToColor : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
+        Color pastelDarkBlue = Color.FromRgb(100, 120, 200);
+        SolidColorBrush pastelBrush = new SolidColorBrush(pastelDarkBlue);
         if (value is BO.TypeOfCall status)
         {
             switch (status)
@@ -56,7 +58,7 @@ class ConvertCallTypeToColor : IValueConverter
                 case BO.TypeOfCall.ProvidingCompanionship:
                     return Brushes.CornflowerBlue;
                 case BO.TypeOfCall.LaundryPreparation:
-                    return Brushes.DarkBlue;
+                    return pastelBrush;
                 case BO.TypeOfCall.TechnologicalHelp:
                     return Brushes.MidnightBlue;
                 default:
@@ -202,6 +204,21 @@ class ConvertStatusToTrue : IValueConverter
             return false;
         return !(status == BO.CallStatus.InTreatment || status == BO.CallStatus.TreatmantInRisk || status == BO.CallStatus.Open || status == BO.CallStatus.OpenInRisk);
 
+    }
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        throw new NotImplementedException();
+    }
+}
+
+class ConvertBoolToText : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        if ((bool)value)
+            return "Stop Simulator";
+        else
+            return "Start Simulator";
     }
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
     {

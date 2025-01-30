@@ -20,9 +20,10 @@ namespace PL
     {
         static readonly BlApi.IBl s_bl = BlApi.Factory.Get();
 
-        public MainWindow(int id=0)
+        public MainWindow(int id = 0)
         {
             AdminId = id;
+            IsRunning = false;
             InitializeComponent();
             Loaded += MainWindow_Loaded;
             Closed += MainWindow_Closed;
@@ -41,6 +42,34 @@ namespace PL
         public static readonly DependencyProperty CurrentTimeProperty =
             DependencyProperty.Register("CurrentTime", typeof(DateTime), typeof(MainWindow));
 
+        /// <summary>
+        /// Gets or sets the risk range.
+        /// </summary>
+        public TimeSpan RiskRange
+        {
+            get { return (TimeSpan)GetValue(RiskRangeProperty); }
+            set { SetValue(RiskRangeProperty, value); }
+        }
+
+        public static readonly DependencyProperty RiskRangeProperty =
+            DependencyProperty.Register("RiskRange", typeof(TimeSpan), typeof(MainWindow));
+
+        public int Interval
+        {
+            get { return (int)GetValue(IntervalProperty); }
+            set { SetValue(IntervalProperty, value); }
+        }
+        public static readonly DependencyProperty IntervalProperty =
+            DependencyProperty.Register("Interval", typeof(int), typeof(MainWindow));
+
+        public bool IsRunning
+        {
+            get { return (bool)GetValue(IsRunningProperty); }
+            set { SetValue(IsRunningProperty, value); }
+        }
+        public static readonly DependencyProperty IsRunningProperty =
+            DependencyProperty.Register("IsRunning", typeof(bool), typeof(MainWindow));
+        
         /// <summary>
         /// Increments the clock by one minute.
         /// </summary>
@@ -82,26 +111,13 @@ namespace PL
         }
 
         /// <summary>
-        /// Gets or sets the risk range.
-        /// </summary>
-        public TimeSpan RiskRange
-        {
-            get { return (TimeSpan)GetValue(RiskRangeProperty); }
-            set { SetValue(RiskRangeProperty, value); }
-        }
-
-        public static readonly DependencyProperty Clock =
-            DependencyProperty.Register("Clock", typeof(DateTime), typeof(MainWindow));
-        public static readonly DependencyProperty RiskRangeProperty =
-            DependencyProperty.Register("RiskRange", typeof(TimeSpan), typeof(MainWindow));
-
-        /// <summary>
         /// Updates the risk range time.
         /// </summary>
         private void btnUpdateRiskRange_Click(object sender, RoutedEventArgs e)
         {
             s_bl.Admin.SetRiskRangeTime(RiskRange);
         }
+
 
         /// <summary>
         /// Observer method to update the current time.
@@ -239,6 +255,19 @@ namespace PL
         private void btnCallsCount_Click(object sender, RoutedEventArgs e)
         {
             new CallsCount(AdminId).Show();
+        }
+        private void btnSimulator_Click(object sender, RoutedEventArgs e)
+        {
+            if(IsRunning)
+            {
+                IsRunning = false;
+                s_bl.Admin.StopSimulator();
+            }
+            else
+            {
+                IsRunning = true;
+                s_bl.Admin.StartSimulator(Interval);
+            }
         }
     }
 }

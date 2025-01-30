@@ -63,7 +63,7 @@
         <DataGrid ItemsSource="{Binding Path=VolunteersList}" 
                   SelectedItem="{Binding SelectedVolunteer}" IsReadOnly="True" AutoGenerateColumns="False" Background="WhiteSmoke"
                   EnableRowVirtualization="True" RowDetailsVisibilityMode="VisibleWhenSelected" Grid.Row="1" MouseDoubleClick="lsvVolunteersList_MouseDoubleClick"
-                  RowHeight="40" ColumnWidth="*">
+                  RowHeight="50" ColumnWidth="*">
             <DataGrid.Columns>
                 <!-- Column for Volunteer Id -->
                 <DataGridTextColumn Binding="{Binding Id}" Header="Id" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
@@ -75,9 +75,10 @@
                 <DataGridTemplateColumn Header="Type Of Call" HeaderStyle="{StaticResource SteelBlueHeaderStyle}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding TypeOfCurrentCall}" 
-                                       Background="{Binding Path=TypeOfCurrentCall, Converter={StaticResource ConvertCallTypeToColorKey}}" 
-                                       FontFamily="Tunga" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <Border Background="{Binding Path=TypeOfCurrentCall, Converter={StaticResource ConvertCallTypeToColorKey}}">
+                                <TextBlock Text="{Binding TypeOfCurrentCall}" 
+                                           FontFamily="Tunga" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>

@@ -73,26 +73,30 @@ internal class CallImplementation : BlApi.ICall
     /// <param name="id">The ID of the call to delete.</param>
     public void Delete(int id)
     {
+        DO.Call? call;
+        bool callStatusIsOpen;
+        bool neverWasAssigned;
         AdminManager.ThrowOnSimulatorIsRunning();
         lock (AdminManager.BlMutex)
+            call = _dal.Call.Read(id) ?? throw new BlDoesNotExistException("Call not found.");
+        lock (AdminManager.BlMutex)
+            callStatusIsOpen = _dal.Call.ReadAll().Any(call =>
+            _dal.Assignment.Read(a => a.CallId == id && CallManager.GetCallStatus(call) == BO.CallStatus.Open) != null);
+        lock (AdminManager.BlMutex)
+            neverWasAssigned = _dal.Assignment.ReadAll().Any(assignment =>
+        _dal.Assignment.Read(a => a.CallId == id) == null);
+        if (neverWasAssigned == true || callStatusIsOpen == false)
+            throw new BlInvalidOperationException("Cannot delete call that isn't currently open or never was assigned");
+        try
         {
-            var call = _dal.Call.Read(id) ?? throw new BlDoesNotExistException("Call not found.");
-            var callStatusIsOpen = _dal.Call.ReadAll().Any(call =>
-                _dal.Assignment.Read(a => a.CallId == id && CallManager.GetCallStatus(call) == BO.CallStatus.Open) != null);
-            var neverWasAssigned = _dal.Assignment.ReadAll().Any(assignment =>
-            _dal.Assignment.Read(a => a.CallId == id) == null);
-            if (neverWasAssigned == true || callStatusIsOpen == false)
-                throw new BlInvalidOperationException("Cannot delete call that isn't currently open or never was assigned");
-            try
-            {
+            lock (AdminManager.BlMutex)
                 _dal.Call.Delete(id);
-            }
-            catch (DO.DalDoesNotExistException ex)
-            {
-                throw new BlDoesNotExistException("Failed to delete call.", ex);
-            }
-            CallManager.Observers.NotifyListUpdated();
         }
+        catch (DO.DalDoesNotExistException ex)
+        {
+            throw new BlDoesNotExistException("Failed to delete call.", ex);
+        }
+        CallManager.Observers.NotifyListUpdated();
     }
 
     /// <summary>
@@ -102,40 +106,41 @@ internal class CallImplementation : BlApi.ICall
     /// <returns>The call details.</returns>
     public BO.Call Read(int callId)
     {
-        lock (AdminManager.BlMutex)
+        try
         {
-            try
-            {
-                var call = _dal.Call.Read(callId) ?? throw new BlDoesNotExistException($"Call with ID {callId} not found.");
+            DO.Call? call;
+            List<CallAssignInList>? assignments;
+            lock (AdminManager.BlMutex)
+                call = _dal.Call.Read(callId) ?? throw new BlDoesNotExistException($"Call with ID {callId} not found.");
 
-                var assignments = _dal.Assignment.ReadAll(a => a.CallId == callId)
-                    .Select(a => new BO.CallAssignInList
-                    {
-                        VolunteerId = a.VolunteerId,
-                        VolunteerName = CallManager.GetVolunteerNameByAssignmentId(a.Id),
-                        EntryTime = a.EntryTime,
-                        EndTime = a.EndTime,
-                        TerminationStatus = (BO.TerminationStatus?)a.TypeOfEnd
-                    }).ToList();
-
-                return new BO.Call
+            lock (AdminManager.BlMutex)
+                assignments = _dal.Assignment.ReadAll(a => a.CallId == callId)
+                .Select(a => new BO.CallAssignInList
                 {
-                    CallId = call.Id,
-                    TypeOfCall = (BO.TypeOfCall)call.TypeOfCall,
-                    Description = call.Description,
-                    CallAddress = call.Adress,
-                    Latitude = call.Latitude,
-                    Longitude = call.Longtitude,
-                    OpeningTime = call.OpeningTime,
-                    MaxTime = call.MaxTime,
-                    CallStatus = CallManager.GetCallStatus(call),
-                    CallAssigmentList = assignments
-                };
-            }
-            catch (BlDoesNotExistException ex)
+                    VolunteerId = a.VolunteerId,
+                    VolunteerName = CallManager.GetVolunteerNameByAssignmentId(a.Id),
+                    EntryTime = a.EntryTime,
+                    EndTime = a.EndTime,
+                    TerminationStatus = (BO.TerminationStatus?)a.TypeOfEnd
+                }).ToList();
+
+            return new BO.Call
             {
-                throw new BlDoesNotExistException("An error occurred while fetching call details.", ex);
-            }
+                CallId = call.Id,
+                TypeOfCall = (BO.TypeOfCall)call.TypeOfCall,
+                Description = call.Description,
+                CallAddress = call.Adress,
+                Latitude = call.Latitude,
+                Longitude = call.Longtitude,
+                OpeningTime = call.OpeningTime,
+                MaxTime = call.MaxTime,
+                CallStatus = CallManager.GetCallStatus(call),
+                CallAssigmentList = assignments
+            };
+        }
+        catch (BlDoesNotExistException ex)
+        {
+            throw new BlDoesNotExistException("An error occurred while fetching call details.", ex);
         }
     }
 
@@ -148,55 +153,14 @@ internal class CallImplementation : BlApi.ICall
     /// <returns>A collection of calls.</returns>
     public IEnumerable<BO.CallInList> ReadAll(BO.FilterCallInListProperties? filterByProperty, object? filterValue, BO.SortCallInListProperties? sortByproperty)
     {
+        IEnumerable<DO.Call>? calls;
+        IEnumerable<CallInList>? callsInList;
+        DO.Volunteer? volunteer;
+        lock (AdminManager.BlMutex)
+            calls = _dal.Call.ReadAll();
         lock (AdminManager.BlMutex)
         {
-            var calls = _dal.Call.ReadAll();
-            var callsInList = from call in calls
-                              let lastAssignment = AssignmentManager.FindLastAssignment(call.Id)
-                              select new BO.CallInList()
-                              {
-                                  AssignmentId = lastAssignment == null ? null : lastAssignment.Id,
-                                  CallId = call.Id,
-                                  TypeOfCall = (BO.TypeOfCall)call.TypeOfCall,
-                                  EntryTime = call.OpeningTime,
-                                  TimeRemaining = call.MaxTime - DateTime.Now,
-                                  LastVolunteer = lastAssignment == null ? null : _dal.Volunteer.Read(lastAssignment.VolunteerId)?.Name,
-                                  TotalCallDuration = lastAssignment == null ? null : lastAssignment.EndTime - call.OpeningTime,
-                                  CallStatus = CallManager.GetCallStatus(call),
-                                  TotalAssignments = _dal.Assignment.ReadAll(item => item.CallId == call.Id).Count()
-                              };
-
-            callsInList = filterByProperty switch
-            {
-                BO.FilterCallInListProperties.TypeOfCall => callsInList.Where(call => call.TypeOfCall == (BO.TypeOfCall?)filterValue),
-                BO.FilterCallInListProperties.TimeRemaining => callsInList.Where(call => call.TimeRemaining == (TimeSpan?)filterValue),
-                BO.FilterCallInListProperties.LastVolunteer => callsInList.Where(call => call.LastVolunteer == (string?)filterValue),
-                BO.FilterCallInListProperties.TotalCallDuration => callsInList.Where(call => call.TotalCallDuration == (TimeSpan?)filterValue),
-                BO.FilterCallInListProperties.CallStatus => callsInList.Where(call => call.CallStatus == (BO.CallStatus?)filterValue),
-                BO.FilterCallInListProperties.TotalAssignments => callsInList.Where(call => call.TotalAssignments == (int?)filterValue),
-                _ => callsInList
-            };
-
-            callsInList = sortByproperty switch
-            {
-                BO.SortCallInListProperties.EntryTime => callsInList.OrderBy(call => call.EntryTime),
-                BO.SortCallInListProperties.TimeRemaining => callsInList.OrderBy(call => call.TimeRemaining),
-                BO.SortCallInListProperties.LastVolunteer => callsInList.OrderBy(call => call.LastVolunteer),
-                BO.SortCallInListProperties.TotalCallDuration => callsInList.OrderBy(call => call.TotalCallDuration),
-                BO.SortCallInListProperties.TotalAssignments => callsInList.OrderBy(call => call.TotalAssignments),
-                _ => callsInList.OrderBy(call => call.CallId),
-            };
-
-
-            return callsInList;
-        }
-    }
-    public IEnumerable<BO.CallInList> ReadAllByType(BO.TypeOfCall? typeOfCall)
-    {
-        lock (AdminManager.BlMutex)
-        {
-            var calls = _dal.Call.ReadAll();
-            var boCalls = from call in calls
+            callsInList = from call in calls
                           let lastAssignment = AssignmentManager.FindLastAssignment(call.Id)
                           select new BO.CallInList()
                           {
@@ -204,23 +168,70 @@ internal class CallImplementation : BlApi.ICall
                               CallId = call.Id,
                               TypeOfCall = (BO.TypeOfCall)call.TypeOfCall,
                               EntryTime = call.OpeningTime,
-                              TimeRemaining = (call.MaxTime - DateTime.Now) < TimeSpan.Zero ? TimeSpan.Zero : (call.MaxTime - DateTime.Now),
+                              TimeRemaining = call.MaxTime - DateTime.Now,
                               LastVolunteer = lastAssignment == null ? null : _dal.Volunteer.Read(lastAssignment.VolunteerId)?.Name,
                               TotalCallDuration = lastAssignment == null ? null : lastAssignment.EndTime - call.OpeningTime,
                               CallStatus = CallManager.GetCallStatus(call),
                               TotalAssignments = _dal.Assignment.ReadAll(item => item.CallId == call.Id).Count()
                           };
-            boCalls = typeOfCall switch
-            {
-                BO.TypeOfCall.PreparingMeals => boCalls.Where(call => call.TypeOfCall == BO.TypeOfCall.PreparingMeals),
-                BO.TypeOfCall.ProvidingCompanionship => boCalls.Where(call => call.TypeOfCall == BO.TypeOfCall.ProvidingCompanionship),
-                BO.TypeOfCall.LaundryPreparation => boCalls.Where(call => call.TypeOfCall == BO.TypeOfCall.LaundryPreparation),
-                BO.TypeOfCall.HomeMaintenance => boCalls.Where(call => call.TypeOfCall == BO.TypeOfCall.HomeMaintenance),
-                BO.TypeOfCall.TechnologicalHelp => boCalls.Where(call => call.TypeOfCall == BO.TypeOfCall.TechnologicalHelp),
-                _ => boCalls
-            };
-            return boCalls;
         }
+        callsInList = filterByProperty switch
+        {
+            BO.FilterCallInListProperties.TypeOfCall => callsInList.Where(call => call.TypeOfCall == (BO.TypeOfCall?)filterValue),
+            BO.FilterCallInListProperties.TimeRemaining => callsInList.Where(call => call.TimeRemaining == (TimeSpan?)filterValue),
+            BO.FilterCallInListProperties.LastVolunteer => callsInList.Where(call => call.LastVolunteer == (string?)filterValue),
+            BO.FilterCallInListProperties.TotalCallDuration => callsInList.Where(call => call.TotalCallDuration == (TimeSpan?)filterValue),
+            BO.FilterCallInListProperties.CallStatus => callsInList.Where(call => call.CallStatus == (BO.CallStatus?)filterValue),
+            BO.FilterCallInListProperties.TotalAssignments => callsInList.Where(call => call.TotalAssignments == (int?)filterValue),
+            _ => callsInList
+        };
+
+        callsInList = sortByproperty switch
+        {
+            BO.SortCallInListProperties.EntryTime => callsInList.OrderBy(call => call.EntryTime),
+            BO.SortCallInListProperties.TimeRemaining => callsInList.OrderBy(call => call.TimeRemaining),
+            BO.SortCallInListProperties.LastVolunteer => callsInList.OrderBy(call => call.LastVolunteer),
+            BO.SortCallInListProperties.TotalCallDuration => callsInList.OrderBy(call => call.TotalCallDuration),
+            BO.SortCallInListProperties.TotalAssignments => callsInList.OrderBy(call => call.TotalAssignments),
+            _ => callsInList.OrderBy(call => call.CallId),
+        };
+
+
+        return callsInList;
+    }
+    public IEnumerable<BO.CallInList> ReadAllByType(BO.TypeOfCall? typeOfCall)
+    {
+        IEnumerable<DO.Call>? calls;
+        IEnumerable<BO.CallInList>? boCalls;
+        lock (AdminManager.BlMutex)
+            calls = _dal.Call.ReadAll();
+        lock (AdminManager.BlMutex)
+        {
+            boCalls = from call in calls
+                      let lastAssignment = AssignmentManager.FindLastAssignment(call.Id)
+                      select new BO.CallInList()
+                      {
+                          AssignmentId = lastAssignment == null ? null : lastAssignment.Id,
+                          CallId = call.Id,
+                          TypeOfCall = (BO.TypeOfCall)call.TypeOfCall,
+                          EntryTime = call.OpeningTime,
+                          TimeRemaining = (call.MaxTime - DateTime.Now) < TimeSpan.Zero ? TimeSpan.Zero : (call.MaxTime - DateTime.Now),
+                          LastVolunteer = lastAssignment == null ? null : _dal.Volunteer.Read(lastAssignment.VolunteerId)?.Name,
+                          TotalCallDuration = lastAssignment == null ? null : lastAssignment.EndTime - call.OpeningTime,
+                          CallStatus = CallManager.GetCallStatus(call),
+                          TotalAssignments = _dal.Assignment.ReadAll(item => item.CallId == call.Id).Count()
+                      };
+        }
+        boCalls = typeOfCall switch
+        {
+            BO.TypeOfCall.PreparingMeals => boCalls.Where(call => call.TypeOfCall == BO.TypeOfCall.PreparingMeals),
+            BO.TypeOfCall.ProvidingCompanionship => boCalls.Where(call => call.TypeOfCall == BO.TypeOfCall.ProvidingCompanionship),
+            BO.TypeOfCall.LaundryPreparation => boCalls.Where(call => call.TypeOfCall == BO.TypeOfCall.LaundryPreparation),
+            BO.TypeOfCall.HomeMaintenance => boCalls.Where(call => call.TypeOfCall == BO.TypeOfCall.HomeMaintenance),
+            BO.TypeOfCall.TechnologicalHelp => boCalls.Where(call => call.TypeOfCall == BO.TypeOfCall.TechnologicalHelp),
+            _ => boCalls
+        };
+        return boCalls;
 
     }
 
@@ -291,7 +302,7 @@ internal class CallImplementation : BlApi.ICall
     /// <returns>A collection of call statuses.</returns>
     public IEnumerable<int> GetCallsByStatus()
     {
-        IEnumerable<DO.Call>? calls=null;
+        IEnumerable<DO.Call>? calls = null;
         lock (AdminManager.BlMutex)
             calls = _dal.Call.ReadAll();
         var groupedCalls = calls
@@ -301,7 +312,7 @@ internal class CallImplementation : BlApi.ICall
 
         int maxStatus = Enum.GetValues(typeof(BO.CallStatus)).Cast<int>().Max();
         int[] statusCounts = new int[maxStatus + 1];
-        
+
         foreach (var group in groupedCalls)
         {
             statusCounts[(int)group.Status] = group.Count;
@@ -322,11 +333,11 @@ internal class CallImplementation : BlApi.ICall
         IEnumerable<Assignment>? assignments = null;
         IEnumerable<BO.ClosedCallInList>? calls = null;
         lock (AdminManager.BlMutex)
-        {
             assignments = _dal.Assignment.ReadAll(a => a.VolunteerId == volunteerId && a.TypeOfEnd != null);
+        lock (AdminManager.BlMutex)
+        {
             calls = from assignment in assignments
                     let call = _dal.Call.Read(assignment.CallId)
-
                     where filterByProperty == null || call.TypeOfCall == (DO.TypeOfCall)filterByProperty
                     select new BO.ClosedCallInList()
                     {
@@ -338,16 +349,16 @@ internal class CallImplementation : BlApi.ICall
                         EndTime = assignment.EndTime,
                         TerminationStatus = (BO.TerminationStatus)assignment.TypeOfEnd
                     };
-            calls = sortByproperty switch
-            {
-                BO.ClosedCallInListProperties.CallAdress => calls.OrderBy(call => call.CallAddress),
-                BO.ClosedCallInListProperties.OpeningTime => calls.OrderBy(call => call.OpeningTime),
-                BO.ClosedCallInListProperties.EntryTime => calls.OrderBy(call => call.EntryTime),
-                BO.ClosedCallInListProperties.EndTime => calls.OrderBy(call => call.EndTime),
-                _ => calls.OrderBy(call => call.CallId)
-            };
-            return calls.ToList();
         }
+        calls = sortByproperty switch
+        {
+            BO.ClosedCallInListProperties.CallAdress => calls.OrderBy(call => call.CallAddress),
+            BO.ClosedCallInListProperties.OpeningTime => calls.OrderBy(call => call.OpeningTime),
+            BO.ClosedCallInListProperties.EntryTime => calls.OrderBy(call => call.EntryTime),
+            BO.ClosedCallInListProperties.EndTime => calls.OrderBy(call => call.EndTime),
+            _ => calls.OrderBy(call => call.CallId)
+        };
+        return calls.ToList();
     }
     /// <summary>
     /// Gets open calls for a specific volunteer with optional filtering and sorting.
@@ -358,37 +369,40 @@ internal class CallImplementation : BlApi.ICall
     /// <returns>A collection of open calls.</returns>
     public IEnumerable<BO.OpenCallInList> GetOpenCalls(int volunteerId, BO.TypeOfCall? filterByProperty, BO.OpenCallInListProperties? sortByproperty)
     {
+        DO.Volunteer? volunteer;
+        IEnumerable<BO.OpenCallInList>? calls;
+        lock (AdminManager.BlMutex)
+            volunteer = _dal.Volunteer.Read(volunteerId);
         lock (AdminManager.BlMutex)
         {
-            var volunteer = _dal.Volunteer.Read(volunteerId);
-            var calls = from call in _dal.Call.ReadAll(
+            calls = from call in _dal.Call.ReadAll(
                 call => CallManager.GetCallStatus(call) == BO.CallStatus.Open ||
                 CallManager.GetCallStatus(call) == BO.CallStatus.OpenInRisk)
-                        let distance = CallManager.GetDistanceType((BO.TypeOfDistance)volunteer.TypeOfDistance, call.Adress, volunteer.Address)
-                        where distance <= volunteer.MaxDistance
-                        select new BO.OpenCallInList()
-                        {
-                            Id = call.Id,
-                            TypeOfCall = (BO.TypeOfCall)call.TypeOfCall,
-                            Description = call.Description,
-                            CallAddress = call.Adress,
-                            OpeningTime = call.OpeningTime,
-                            MaxTime = call.MaxTime,
-                            CallDistance = CallManager.GetDistanceType((BO.TypeOfDistance)volunteer.TypeOfDistance, call.Adress, volunteer.Address)
-                        };
-            calls = calls.Where(call => filterByProperty == null || call.TypeOfCall == filterByProperty);
-            calls = sortByproperty switch
-            {
-                BO.OpenCallInListProperties.TypeOfCall => calls.OrderBy(call => call.TypeOfCall),
-                BO.OpenCallInListProperties.Description => calls.OrderBy(call => call.Description),
-                BO.OpenCallInListProperties.CallAdress => calls.OrderBy(call => call.CallAddress),
-                BO.OpenCallInListProperties.OpeningTime => calls.OrderBy(call => call.OpeningTime),
-                BO.OpenCallInListProperties.MaxTime => calls.OrderBy(call => call.MaxTime),
-                BO.OpenCallInListProperties.CallDistance => calls.OrderBy(call => call.CallDistance),
-                _ => calls.OrderBy(call => call.Id)
-            };
-            return calls;
+                    let distance = CallManager.GetDistanceType((BO.TypeOfDistance)volunteer.TypeOfDistance, call.Adress, volunteer.Address)
+                    where distance <= volunteer.MaxDistance
+                    select new BO.OpenCallInList()
+                    {
+                        Id = call.Id,
+                        TypeOfCall = (BO.TypeOfCall)call.TypeOfCall,
+                        Description = call.Description,
+                        CallAddress = call.Adress,
+                        OpeningTime = call.OpeningTime,
+                        MaxTime = call.MaxTime,
+                        CallDistance = CallManager.GetDistanceType((BO.TypeOfDistance)volunteer.TypeOfDistance, call.Adress, volunteer.Address)
+                    };
         }
+        calls = calls.Where(call => filterByProperty == null || call.TypeOfCall == filterByProperty);
+        calls = sortByproperty switch
+        {
+            BO.OpenCallInListProperties.TypeOfCall => calls.OrderBy(call => call.TypeOfCall),
+            BO.OpenCallInListProperties.Description => calls.OrderBy(call => call.Description),
+            BO.OpenCallInListProperties.CallAdress => calls.OrderBy(call => call.CallAddress),
+            BO.OpenCallInListProperties.OpeningTime => calls.OrderBy(call => call.OpeningTime),
+            BO.OpenCallInListProperties.MaxTime => calls.OrderBy(call => call.MaxTime),
+            BO.OpenCallInListProperties.CallDistance => calls.OrderBy(call => call.CallDistance),
+            _ => calls.OrderBy(call => call.Id)
+        };
+        return calls;
 
     }
 
@@ -400,52 +414,54 @@ internal class CallImplementation : BlApi.ICall
     public void CompletedCallUpdate(int volunteerId, int assignmentId)
     {
         AdminManager.ThrowOnSimulatorIsRunning();
+        DO.Volunteer? volunteer;
+        DO.Assignment? assignment;
         // Fetch the assignment from the data layer
         lock (AdminManager.BlMutex)
+            volunteer = _dal.Volunteer.Read(volunteerId);
+        lock (AdminManager.BlMutex)
+            assignment = _dal.Assignment.Read(assignmentId);
+        if (assignment == null)
         {
-            var volunteer = _dal.Volunteer.Read(volunteerId);
-            var assignment = _dal.Assignment.Read(assignmentId);
-            if (assignment == null)
-            {
-                throw new BlDoesNotExistException($"Assignment with ID {assignmentId} not found.");
-            }
+            throw new BlDoesNotExistException($"Assignment with ID {assignmentId} not found.");
+        }
 
-            // Check if the requester is the volunteer for whom the assignment is registered
-            if (assignment.VolunteerId != volunteerId && (volunteer == null || (BO.Role)volunteer.Role != BO.Role.Admin))
-            {
-                throw new BlUnauthorizedAccessException("Volunteer does not have permission to end this assignment.");
-            }
+        // Check if the requester is the volunteer for whom the assignment is registered
+        if (assignment.VolunteerId != volunteerId && (volunteer == null || (BO.Role)volunteer.Role != BO.Role.Admin))
+        {
+            throw new BlUnauthorizedAccessException("Volunteer does not have permission to end this assignment.");
+        }
 
-            // Check if the assignment is open
-            if (assignment.EndTime.HasValue || assignment.TypeOfEnd.HasValue)
-            {
-                throw new BlInvalidOperationException("Assignment is already closed or canceled.");
-            }
+        // Check if the assignment is open
+        if (assignment.EndTime.HasValue || assignment.TypeOfEnd.HasValue)
+        {
+            throw new BlInvalidOperationException("Assignment is already closed or canceled.");
+        }
 
-            // Update the assignment with end time and status
-            var newAssignment = new DO.Assignment
-            {
-                Id = assignmentId,
-                CallId = assignment.CallId,
-                VolunteerId = assignment.VolunteerId,
-                EntryTime = assignment.EntryTime,
-                EndTime = AdminManager.Clock,
-                TypeOfEnd = DO.TerminationStatus.Treated
-            };
-            try
-            {
-                // Attempt to update the assignment in the data layer
+        // Update the assignment with end time and status
+        var newAssignment = new DO.Assignment
+        {
+            Id = assignmentId,
+            CallId = assignment.CallId,
+            VolunteerId = assignment.VolunteerId,
+            EntryTime = assignment.EntryTime,
+            EndTime = AdminManager.Clock,
+            TypeOfEnd = DO.TerminationStatus.Treated
+        };
+        try
+        {
+            // Attempt to update the assignment in the data layer
+            lock (AdminManager.BlMutex)
                 _dal.Assignment.Update(newAssignment);
 
-            }
-
-            catch (DO.DalAlreadyExistsException ex)
-            {
-                throw new BlAlreadyExistsException("Failed to update assignment.", ex);
-            }
-            CallManager.Observers.NotifyItemUpdated(newAssignment.Id);
-            CallManager.Observers.NotifyListUpdated();
         }
+
+        catch (DO.DalAlreadyExistsException ex)
+        {
+            throw new BlAlreadyExistsException("Failed to update assignment.", ex);
+        }
+        CallManager.Observers.NotifyItemUpdated(newAssignment.Id);
+        CallManager.Observers.NotifyListUpdated();
     }
 
     /// <summary>
@@ -456,46 +472,48 @@ internal class CallImplementation : BlApi.ICall
     public void CanceledCallUpdate(int volunteerId, int assignmentId)
     {
         AdminManager.ThrowOnSimulatorIsRunning();
+        DO.Volunteer? volunteer;
+        DO.Assignment? assignment;
         lock (AdminManager.BlMutex)
+            volunteer = _dal.Volunteer.Read(volunteerId);
+        lock (AdminManager.BlMutex)
+            assignment = _dal.Assignment.Read(assignmentId);
+        if (assignment == null)
         {
-            var volunteer = _dal.Volunteer.Read(volunteerId);
-            var assignment = _dal.Assignment.Read(assignmentId);
-            if (assignment == null)
-            {
-                throw new BlDoesNotExistException($"Assignment with ID {assignmentId} not found.");
-            }
-
-            // Check if the requester is the volunteer for whom the assignment is registered
-            if (assignment.VolunteerId != volunteerId && volunteer!.Role != DO.Role.Admin)
-            {
-                throw new BlUnauthorizedAccessException("Volunteer does not have permission to end this assignment.");
-            }
-            if (assignment.EndTime.HasValue || assignment.TypeOfEnd.HasValue)
-            {
-                throw new BlInvalidOperationException("Assignment is already closed or canceled.");
-            }
-            var newAssignment = new DO.Assignment
-            {
-                Id = assignmentId,
-                CallId = assignment.CallId,
-                VolunteerId = assignment.VolunteerId,
-                EntryTime = assignment.EntryTime,
-                EndTime = AdminManager.Clock,
-                TypeOfEnd = (assignment.VolunteerId == volunteerId) ? DO.TerminationStatus.SelfCancel : DO.TerminationStatus.ManagerCancel,
-            };
-            try
-            {
-                // Attempt to update the assignment in the data layer
-                _dal.Assignment.Update(newAssignment);
-            }
-            catch (DO.DalDoesNotExistException ex)
-            {
-                // Rethrow a suitable exception towards the display layer
-                throw new BlDoesNotExistException($"Failed to update assignment.", ex);
-            }
-            CallManager.Observers.NotifyItemUpdated(newAssignment.Id);
-            CallManager.Observers.NotifyListUpdated();
+            throw new BlDoesNotExistException($"Assignment with ID {assignmentId} not found.");
         }
+
+        // Check if the requester is the volunteer for whom the assignment is registered
+        if (assignment.VolunteerId != volunteerId && volunteer!.Role != DO.Role.Admin)
+        {
+            throw new BlUnauthorizedAccessException("Volunteer does not have permission to end this assignment.");
+        }
+        if (assignment.EndTime.HasValue || assignment.TypeOfEnd.HasValue)
+        {
+            throw new BlInvalidOperationException("Assignment is already closed or canceled.");
+        }
+        var newAssignment = new DO.Assignment
+        {
+            Id = assignmentId,
+            CallId = assignment.CallId,
+            VolunteerId = assignment.VolunteerId,
+            EntryTime = assignment.EntryTime,
+            EndTime = AdminManager.Clock,
+            TypeOfEnd = (assignment.VolunteerId == volunteerId) ? DO.TerminationStatus.SelfCancel : DO.TerminationStatus.ManagerCancel,
+        };
+        try
+        {
+            // Attempt to update the assignment in the data layer
+            lock (AdminManager.BlMutex)
+                _dal.Assignment.Update(newAssignment);
+        }
+        catch (DO.DalDoesNotExistException ex)
+        {
+            // Rethrow a suitable exception towards the display layer
+            throw new BlDoesNotExistException($"Failed to update assignment.", ex);
+        }
+        CallManager.Observers.NotifyItemUpdated(newAssignment.Id);
+        CallManager.Observers.NotifyListUpdated();
     }
 
     /// <summary>
@@ -506,10 +524,11 @@ internal class CallImplementation : BlApi.ICall
     public void AssignCall(int volunteerId, int callId)
     {
         AdminManager.ThrowOnSimulatorIsRunning();
+        DO.Call? call;
+        IEnumerable<DO.Assignment>? openAssignments;
         // Fetch the call from the data layer
         lock (AdminManager.BlMutex)
-        {
-            var call = _dal.Call.Read(callId);
+            call = _dal.Call.Read(callId);
             if (call == null)
             {
                 throw new BlDoesNotExistException($"Call with ID {callId} not found.");
@@ -521,8 +540,9 @@ internal class CallImplementation : BlApi.ICall
                 throw new BlInvalidOperationException("Cannot handle an already closed call.");
             }
 
-            // Check if the call is already being handled
-            var openAssignments = _dal.Assignment.ReadAll(a => a.CallId == callId && !a.EndTime.HasValue && !a.TypeOfEnd.HasValue);
+        // Check if the call is already being handled
+        lock (AdminManager.BlMutex)
+            openAssignments = _dal.Assignment.ReadAll(a => a.CallId == callId && !a.EndTime.HasValue && !a.TypeOfEnd.HasValue);
             if (openAssignments.Any())
             {
                 throw new BlInvalidOperationException("Call is already being handled by another volunteer.");
@@ -541,7 +561,8 @@ internal class CallImplementation : BlApi.ICall
 
             try
             {
-                // Attempt to add the new assignment to the data layer
+            // Attempt to add the new assignment to the data layer
+            lock (AdminManager.BlMutex)
                 _dal.Assignment.Create(newAssignment);
             }
 
@@ -550,6 +571,5 @@ internal class CallImplementation : BlApi.ICall
                 throw new BlAlreadyExistsException("Failed to create call.", ex);
             }
         }
-    }
 }
 
