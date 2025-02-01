@@ -97,17 +97,6 @@ namespace PL.Volunteer
         /// </summary>
         private void RefreshVolunteersList()
         {
-            if (IsActive == true)
-            {
-                VolunteersList = (CallType == BO.TypeOfCall.None) ? s_bl?.Volunteer.ReadAllVolunteersList(true)! :
-                     s_bl?.Volunteer.ReadAllVolunteersList(true, BO.VolunteerInListProperties.TypeOfCurrentCall, CallType)!;
-            }
-            if (IsActive == false)
-            {
-                VolunteersList = (CallType == BO.TypeOfCall.None) ? s_bl?.Volunteer.ReadAllVolunteersList(true)! :
-                     s_bl?.Volunteer.ReadAllVolunteersList(true, BO.VolunteerInListProperties.TypeOfCurrentCall, CallType)!;
-            }
-
             VolunteersList = (CallType == BO.TypeOfCall.None) ?
                 s_bl?.Volunteer.ReadAllByType(null)! : s_bl?.Volunteer.ReadAllByType(CallType)!;
         }

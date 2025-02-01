@@ -28,7 +28,7 @@ internal class VolunteerImplementation : BlApi.IVolunteer
     {
         DO.Volunteer? volunteer;
         lock (AdminManager.BlMutex)
-            volunteer = _dal.Volunteer.Read(v => (v.Id == id && v.Password == password));
+            volunteer = _dal.Volunteer.Read(v => v.Id == id && v.Password == password);
         if (volunteer == null)
         {
             throw new BlUnauthorizedAccessException("Invalid ID or password.");
@@ -95,60 +95,7 @@ internal class VolunteerImplementation : BlApi.IVolunteer
         }
         return boVolunteers;
     }
-    public IEnumerable<BO.VolunteerInList> ReadAllVolunteersList(bool? isActive, BO.VolunteerInListProperties? volunteerProperties, object? filter)
-    {
-        IEnumerable<DO.Volunteer> volunteers;
-        lock (AdminManager.BlMutex)
-            volunteers = _dal.Volunteer.ReadAll();
-        if (isActive != null)
-        {
-            lock (AdminManager.BlMutex)
-                volunteers = _dal.Volunteer.ReadAll().Where(st => st.IsActive == isActive);
-        }
-        IEnumerable<BO.VolunteerInList> boVolunteers = volunteers.Select(v => new BO.VolunteerInList()
-        {
-            Id = v.Id,
-            FullName = v.Name,
-            IsActive = v.IsActive,
-            TotalTreatedCalls = VolunteerManager.GetTreatedCallsCount(v.Id),
-            TotalCanceledCalls = VolunteerManager.GetCanceledCallsCount(v.Id),
-            TotalExpiredCalls = VolunteerManager.GetExpiredCallsCount(v.Id),
-            CurrentCallId = VolunteerManager.GetCurrentCall(v.Id)?.Id,
-            TypeOfCurrentCall = ((BO.TypeOfCall?)VolunteerManager.GetCurrentCall(v.Id)?.TypeOfCall) ?? BO.TypeOfCall.None
-        });
-        if (volunteerProperties != null && filter != null)
-        {
-            switch (volunteerProperties)
-            {
-                case BO.VolunteerInListProperties.TypeOfCurrentCall:
-                    if (Enum.TryParse(typeof(BO.TypeOfCall), filter.ToString(), out var result))
-                    {
-                        if ((BO.TypeOfCall)result != BO.TypeOfCall.None)
-                            boVolunteers = boVolunteers.Where(c => c.TypeOfCurrentCall == (BO.TypeOfCall)result);
-                        else boVolunteers = boVolunteers.Select(c => c);
-                    }
-                    break;
-                case BO.VolunteerInListProperties.TotalTreatedCalls:
-                    if (!int.TryParse(filter.ToString(), out int resultT))
-                        throw new BlFormatException("invalid input");
-                    boVolunteers = boVolunteers.Where(c => c.TotalTreatedCalls == resultT); 
-                    break;
-                case BO.VolunteerInListProperties.TotalCanceledCalls:
-                    if (!int.TryParse(filter.ToString(), out int resultC))
-                        throw new BlFormatException("invalid input");
-                    boVolunteers = boVolunteers.Where(c => c.TotalCanceledCalls == resultC);
-                    break;
-                case BO.VolunteerInListProperties.TotalExpiredCalls:
-                    if (!int.TryParse(filter.ToString(), out int resultE))
-                        throw new FormatException("invalid input");
-                    boVolunteers = boVolunteers.Where(c => c.TotalExpiredCalls == resultE);
-                    break;
-                default: 
-                    break;
-            }
-        }
-        return boVolunteers;
-    }
+
     public IEnumerable<BO.VolunteerInList> ReadAllByType(BO.TypeOfCall? typeOfCall)
     {
         IEnumerable<DO.Volunteer>? volunteers;
@@ -285,8 +232,8 @@ internal class VolunteerImplementation : BlApi.IVolunteer
                 Email = volunteer.Email,
                 Password = volunteer.Password,
                 Address = volunteer.Address,
-                Latitude = volunteer.Latitude,
-                Longitude = volunteer.Longitude,
+                Latitude = CallManager.GeocodeAddress(volunteer.Address!).Item1,
+                Longitude = CallManager.GeocodeAddress(volunteer.Address!).Item2,
                 Role = (DO.Role)volunteer.Role,
                 IsActive = volunteer.IsActive,
                 MaxDistance = volunteer.MaxDistance,

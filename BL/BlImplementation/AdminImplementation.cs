@@ -28,7 +28,6 @@ internal class AdminImplementation : IAdmin
     /// <returns>The current DateTime.</returns>
     public DateTime ClockRequest()
     {
-        lock (AdminManager.BlMutex)
             return AdminManager.Clock;
     }
 
@@ -57,8 +56,7 @@ internal class AdminImplementation : IAdmin
     public void ClockIncrementation(TimeUnit incrementation)
     {
         AdminManager.ThrowOnSimulatorIsRunning();
-        lock (AdminManager.BlMutex)
-        {
+       
             switch (incrementation)
             {
                 case TimeUnit.Minute:
@@ -79,7 +77,7 @@ internal class AdminImplementation : IAdmin
                 default:
                     throw new BlInvalidValueException("Invalid incremetation unit");
             }
-        }
+        
     }
 
     /// <summary>
@@ -102,7 +100,6 @@ internal class AdminImplementation : IAdmin
     /// <returns>The TimeSpan representing the risk range time.</returns>
     public TimeSpan GetRiskRangeTime()
     {
-        lock (AdminManager.BlMutex)
             return AdminManager.RiskRange;
     }
 

@@ -124,8 +124,6 @@ namespace PL
         /// </summary>
 
         private volatile bool _observerWorking = false; //stage 7
-
-
         private void clockObserver()
         {
             if (!_observerWorking)
@@ -133,7 +131,7 @@ namespace PL
                 _observerWorking = true;
                 _ = Dispatcher.BeginInvoke(() =>
                 {
-                    RiskRange = s_bl.Admin.GetRiskRangeTime();
+                   CurrentTime=s_bl.Admin.ClockRequest();
                     _observerWorking = false;
                 });
             }
@@ -142,18 +140,16 @@ namespace PL
         /// <summary>
         /// Observer method to update the risk range.
         /// </summary>
-        private volatile bool _observerWorking2 = false; //stage 7
-
-
+        private volatile bool _secondObserverWorking = false; //stage 7
         private void configObserver()
         {
-            if (!_observerWorking2)
+            if (!_secondObserverWorking)
             {
-                _observerWorking2 = true;
+                _secondObserverWorking = true;
                 _ = Dispatcher.BeginInvoke(() =>
                 {
                     RiskRange = s_bl.Admin.GetRiskRangeTime();
-                    _observerWorking2 = false;
+                    _secondObserverWorking = false;
                 });
             }
         }
@@ -168,8 +164,6 @@ namespace PL
 
             // Set the value of the configuration variable
             RiskRange = s_bl.Admin.GetRiskRangeTime();
-
-            // Add observers
             s_bl.Admin.AddClockObserver(clockObserver);
             s_bl.Admin.AddConfigObserver(configObserver);
         }
@@ -180,6 +174,11 @@ namespace PL
         private void MainWindow_Closed(object sender, EventArgs e)
         {
             // Remove observers
+            if (IsRunning)
+            {
+                IsRunning = false;
+                s_bl.Admin.StopSimulator();
+            }
             s_bl.Admin.RemoveClockObserver(clockObserver);
             s_bl.Admin.RemoveConfigObserver(configObserver);
         }
@@ -234,20 +233,6 @@ namespace PL
                 finally
                 {
                     Mouse.OverrideCursor = null;
-                }
-            }
-        }
-
-        /// <summary>
-        /// Closes all windows except the main window.
-        /// </summary>
-        private void CloseAllWindowsExceptMain()
-        {
-            foreach (Window window in Application.Current.Windows)
-            {
-                if (window != this)
-                {
-                    window.Close();
                 }
             }
         }

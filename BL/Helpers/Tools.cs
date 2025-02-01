@@ -8,6 +8,7 @@ using System.Xml;
 
 internal static class Tools
 {
+   
     /// <summary>
     /// This method is implemented with the help of GitHub Copilot
     /// Converts the properties of an object to a string representation.
@@ -106,7 +107,69 @@ internal static class Tools
             }
         }
     }
+    //By chat gpt
+    /// <summary>
+    /// Encrypts a string using AES encryption
+    /// </summary>
+    /// <param name="plainText">The unencrypted password</param>
+    /// <returns>The encrypted password<returns>
+    //public static string Encrypt(string? plainText)
+    //{
+    //    using (Aes aes = Aes.Create())
+    //    {
+    //        aes.Key = Key;
+    //        aes.IV = IV;
 
+    //        ICryptoTransform encryptor = aes.CreateEncryptor(aes.Key, aes.IV);
+
+    //        byte[] plainBytes = Encoding.UTF8.GetBytes(plainText);
+    //        byte[] encryptedBytes = encryptor.TransformFinalBlock(plainBytes, 0, plainBytes.Length);
+
+    //        return Convert.ToBase64String(encryptedBytes);
+    //    }
+    //}
+    ///// <summary>
+    ///// Decrypts encrypted password
+    ///// </summary>
+    ///// <param name="encryptedText">The encrypted password</param>
+    ///// <returns>The unencrypted password<returns>
+    //public static string Decrypt(string? encryptedText)
+    //{
+
+    //    if (IsEncrypted(encryptedText))
+    //    {
+    //        using (Aes aes = Aes.Create())
+    //        {
+    //            aes.Key = Key;
+    //            aes.IV = IV;
+
+    //            ICryptoTransform decryptor = aes.CreateDecryptor(aes.Key, aes.IV);
+
+    //            byte[] encryptedBytes = Convert.FromBase64String(encryptedText);
+    //            byte[] plainBytes = decryptor.TransformFinalBlock(encryptedBytes, 0, encryptedBytes.Length);
+
+    //            return Encoding.UTF8.GetString(plainBytes);
+    //        }
+    //    }
+    //    else
+    //    {
+    //        return encryptedText;
+    //    }
+    //}
+
+
+    //private static bool IsEncrypted(string text)
+    //{
+    //    try
+    //    {
+    //        Convert.FromBase64String(text);
+    //        return true;
+    //    }
+    //    catch (FormatException)
+    //    {
+    //        return false;
+    //    }
+    //}
     /// <summary>
     /// This method is implemented with the help of GitHub Copilot
     /// Encrypts the given plain text using AES encryption.
@@ -114,78 +177,73 @@ internal static class Tools
     /// <param name="plainText">The plain text to encrypt.</param>
     /// <returns>The encrypted text in Base64 format.</returns>
     /// <exception cref="ArgumentException">Thrown when the plain text is null or empty.</exception>
-    //public static string Encrypt(string plainText)
-    //{
-    //    if (string.IsNullOrEmpty(plainText))
-    //    {
-    //        throw new ArgumentException("Password cannot be null or empty", nameof(plainText));
-    //    }
+    public static string Encrypt(string plainText)
+    {
+        if (string.IsNullOrEmpty(plainText))
+        {
+            throw new ArgumentException("Password cannot be null or empty", nameof(plainText));
+        }
 
-    //    using (Aes aes = Aes.Create())
-    //    {
-    //        aes.GenerateKey(); // Automatically generate a random key
-    //        aes.GenerateIV(); // Generate a new IV for each encryption
+        byte[] key = Encoding.UTF8.GetBytes("1234567890123456"); // 16-byte key for AES encryption
 
-    //        byte[] key = aes.Key; // Use the generated key
-    //        ICryptoTransform encryptor = aes.CreateEncryptor(key, aes.IV);
-    //        byte[] plainBytes = Encoding.UTF8.GetBytes(plainText);
+        using (Aes aes = Aes.Create())
+        {
+            aes.Key = key;
+            aes.GenerateIV(); // Generate a new IV for each encryption
 
-    //        using (var ms = new MemoryStream())
-    //        {
-    //            ms.Write(BitConverter.GetBytes(key.Length), 0, sizeof(int)); // Store key length
-    //            ms.Write(key, 0, key.Length); // Prepend the key to the encrypted data
-    //            ms.Write(aes.IV, 0, aes.IV.Length); // Prepend the IV to the encrypted data
-    //            using (var cs = new CryptoStream(ms, encryptor, CryptoStreamMode.Write))
-    //            {
-    //                cs.Write(plainBytes, 0, plainBytes.Length);
-    //            }
+            ICryptoTransform encryptor = aes.CreateEncryptor(aes.Key, aes.IV);
+            byte[] passwordBytes = Encoding.UTF8.GetBytes(plainText);
+            byte[] encryptedBytes;
 
-    //            return Convert.ToBase64String(ms.ToArray());
-    //        }
-    //    }
-    //}
-    ///// <summary>
-    ///// This method is implemented with the help of GitHub Copilot
-    ///// Decrypts the given encrypted text using AES decryption.
-    ///// </summary>
-    ///// <param name="encryptedText">The encrypted text in Base64 format.</param>
-    ///// <returns>The decrypted plain text.</returns>
-    ///// <exception cref="ArgumentException">Thrown when the encrypted text is null or empty.</exception>
-    //public static string Decrypt(string encryptedText)
-    //{
-    //    if (string.IsNullOrEmpty(encryptedText))
-    //    {
-    //        throw new ArgumentException("Encrypted password cannot be null or empty", nameof(encryptedText));
-    //    }
+            using (var ms = new System.IO.MemoryStream())
+            {
+                ms.Write(aes.IV, 0, aes.IV.Length); // Prepend the IV to the encrypted data
+                using (var cs = new CryptoStream(ms, encryptor, CryptoStreamMode.Write))
+                {
+                    cs.Write(passwordBytes, 0, passwordBytes.Length);
+                }
+                encryptedBytes = ms.ToArray();
+            }
 
-    //    byte[] encryptedBytes = Convert.FromBase64String(encryptedText);
+            return Convert.ToBase64String(encryptedBytes);
+        }
+    }
 
-    //    using (var ms = new MemoryStream(encryptedBytes))
-    //    {
-    //        byte[] keyLengthBytes = new byte[sizeof(int)];
-    //        ms.Read(keyLengthBytes, 0, sizeof(int));
-    //        int keyLength = BitConverter.ToInt32(keyLengthBytes, 0);
+    /// <summary>
+    /// This method is implemented with the help of GitHub Copilot
+    /// Decrypts the given encrypted text using AES decryption.
+    /// </summary>
+    /// <param name="encryptedText">The encrypted text in Base64 format.</param>
+    /// <returns>The decrypted plain text.</returns>
+    /// <exception cref="ArgumentException">Thrown when the encrypted text is null or empty.</exception>
+    public static string Decrypt(string encryptedText)
+    {
+        if (string.IsNullOrEmpty(encryptedText))
+        {
+            throw new ArgumentException("Encrypted password cannot be null or empty", nameof(encryptedText));
+        }
 
-    //        byte[] key = new byte[keyLength];
-    //        ms.Read(key, 0, key.Length);
+        byte[] key = Encoding.UTF8.GetBytes("1234567890123456"); // 16-byte key for AES encryption
+        byte[] encryptedBytes = Convert.FromBase64String(encryptedText);
 
-    //        byte[] iv = new byte[16]; // AES block size
-    //        ms.Read(iv, 0, iv.Length);
+        using (Aes aes = Aes.Create())
+        {
+            aes.Key = key;
+            byte[] iv = new byte[16];
+            Array.Copy(encryptedBytes, 0, iv, 0, iv.Length);
+            aes.IV = iv;
 
-    //        using (Aes aes = Aes.Create())
-    //        {
-    //            aes.Key = key;
-    //            aes.IV = iv;
-    //            ICryptoTransform decryptor = aes.CreateDecryptor(aes.Key, aes.IV);
+            ICryptoTransform decryptor = aes.CreateDecryptor(aes.Key, aes.IV);
 
-    //            using (var cs = new CryptoStream(ms, decryptor, CryptoStreamMode.Read))
-    //            using (var reader = new StreamReader(cs))
-    //            {
-    //                return reader.ReadToEnd();
-    //            }
-    //        }
-    //    }
-    //}
+            using (var ms = new System.IO.MemoryStream(encryptedBytes, 16, encryptedBytes.Length - 16))
+            using (var cs = new CryptoStream(ms, decryptor, CryptoStreamMode.Read))
+            using (var reader = new System.IO.StreamReader(cs))
+            {
+                string decryptedPassword = reader.ReadToEnd();
+                return decryptedPassword;
+            }
+        }
+    }
 }
 
 
