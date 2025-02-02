@@ -61,22 +61,6 @@ internal static class CallManager
         return isInRisk ? BO.CallStatus.OpenInRisk : BO.CallStatus.Open;
     }
 
-    ///// <summary>
-    ///// Gets the duration of a treated call.
-    ///// </summary>
-    ///// <param name="call">The call to get the duration for.</param>
-    ///// <returns>The duration of the treated call, or null if not treated.</returns>
-    //internal static TimeSpan? GetTreatedCallDuration(DO.Call call)
-    //{
-    //    DO.Assignment? assignment;
-    //    lock (AdminManager.BlMutex)
-    //        assignment = s_dal.Assignment.ReadAll().FirstOrDefault(a => a.CallId == call.Id && a.TypeOfEnd == DO.TerminationStatus.Treated);
-    //    if (assignment != null && assignment.EndTime.HasValue)
-    //    {
-    //        return assignment.EndTime.Value - call.OpeningTime;
-    //    }
-    //    return null;
-    //}
 
     /// <summary>
     /// Gets the current status of a specific call.
@@ -260,26 +244,17 @@ internal static class CallManager
     /// <exception cref="Exception">Thrown when an error occurs while calculating the air distance.</exception>
     internal static double CalculateAirDistance(string address1, string address2)
     {
-        if (string.IsNullOrWhiteSpace(address1) || string.IsNullOrWhiteSpace(address2))
-        {
-            throw new ArgumentException("Addresses cannot be null or empty.");
-        }
+        var callCoordinates = GeocodeAddressAsync(address2);
+        var volunteerCoordinates = GeocodeAddressAsync(address1);
 
-        string apiKey = $"AIzaSyDcQ2plHZNO6Lw - D1SsBeZXgXB0qF7qbhA";
-        string url1 = $"https://maps.googleapis.com/maps/api/geocode/xml?address={Uri.EscapeDataString(address1)}&key={apiKey}";
-        string url2 = $"https://maps.googleapis.com/maps/api/geocode/xml?address={Uri.EscapeDataString(address2)}&key={apiKey}";
-
-        try
-        {
-            (double lat1, double lng1) = GetCoordinates(url1);
-            (double lat2, double lng2) = GetCoordinates(url2);
-
-            return HaversineDistance(lat1, lng1, lat2, lng2);
-        }
-        catch (Exception ex)
-        {
-            throw new Exception("An error occurred while calculating the air distance.", ex);
-        }
+        double Ra = 6371;
+        double dLat = DegreesToRadians(volunteerCoordinates.Result.Latitude - callCoordinates.Result.Latitude);
+        double dLon = DegreesToRadians(volunteerCoordinates.Result.Longitude - callCoordinates.Result.Longitude);
+        double a=Math.Sin(dLat/2)* Math.Sin(dLat / 2)+Math.Cos(DegreesToRadians(callCoordinates.Result.Latitude))* Math.Cos(DegreesToRadians(volunteerCoordinates.Result.Latitude))
+            * Math.Sin(dLon / 2) * Math.Sin(dLon / 2);
+        double c = 2 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1-a));
+        double distance = Ra * c;
+        return distance;
     }
 
     /// <summary>
