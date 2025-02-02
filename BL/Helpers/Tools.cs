@@ -1,5 +1,6 @@
 ﻿namespace Helpers;
 using BO;
+using System.Net;
 using System.Net.Mail;
 using System.Reflection;
 using System.Security.Cryptography;
@@ -8,7 +9,7 @@ using System.Xml;
 
 internal static class Tools
 {
-   
+
     /// <summary>
     /// This method is implemented with the help of GitHub Copilot
     /// Converts the properties of an object to a string representation.
@@ -51,6 +52,7 @@ internal static class Tools
     /// <exception cref="BlDoesNotExistException">Thrown when the address is not found.</exception>
     internal static bool isValidAddress(string address)
     {
+
         if (string.IsNullOrWhiteSpace(address))
         {
             return true;
@@ -66,7 +68,8 @@ internal static class Tools
 
             if (!response.IsSuccessStatusCode)
             {
-                throw new BlInvalidOperationException($"Error connecting to Google Maps API: {response.StatusCode}");
+                return false;
+                //throw new BlInvalidOperationException($"Error connecting to Google Maps API: {response.StatusCode}");
             }
 
             string responseBody = response.Content.ReadAsStringAsync().Result;
@@ -79,7 +82,8 @@ internal static class Tools
             XmlNode statusNode = xmlDoc.SelectSingleNode("/GeocodeResponse/status");
             if (statusNode == null)
             {
-                throw new BlInvalidOperationException("Invalid response from Google Maps API.");
+                return false;
+                //throw new BlInvalidOperationException("Invalid response from Google Maps API.");
             }
 
             string status = statusNode.InnerText;
@@ -87,11 +91,13 @@ internal static class Tools
             {
                 if (status == "ZERO_RESULTS")
                 {
-                    throw new BlDoesNotExistException("Address not found.");
+                    return false;
+                    // throw new BlDoesNotExistException("Address not found.");
                 }
                 else
                 {
-                    throw new BlInvalidOperationException($"Error from Google Maps API: {status}");
+                    return false;
+                    // throw new BlInvalidOperationException($"Error from Google Maps API: {status}");
                 }
             }
 
@@ -106,7 +112,118 @@ internal static class Tools
                 return false; // Address does not exist
             }
         }
+        //if (string.IsNullOrWhiteSpace(address))
+        //{
+        //    return false;  // null or empty address is considered invalid
+        //}
+
+        //string apiKey = "AIzaSyDcQ2plHZNO6Lw-D1SsBeZXgXB0qF7qbhA";
+        //string url = $"https://maps.googleapis.com/maps/api/geocode/xml?address={Uri.EscapeDataString(address)}&key={apiKey}";
+
+        //try
+        //{
+        //    using (HttpClient client = new HttpClient())
+        //    {
+        //        HttpResponseMessage response = client.GetAsync(url).Result; // Synchronous call to API
+
+        //        if (response.IsSuccessStatusCode)
+        //        {
+        //            string responseBody = response.Content.ReadAsStringAsync().Result; // Get XML response
+
+        //            XmlDocument xmlDoc = new XmlDocument();
+        //            xmlDoc.LoadXml(responseBody); // Load XML
+
+        //            // Check if the status is OK
+        //            XmlNode statusNode = xmlDoc.SelectSingleNode("//GeocodeResponse/status");
+        //            if (statusNode != null && statusNode.InnerText == "OK")
+        //            {
+        //                // If status is OK, check for the "result" node (which indicates address exists)
+        //                XmlNodeList results = xmlDoc.SelectNodes("//GeocodeResponse/result");
+        //                if (results.Count > 0)
+        //                {
+        //                    return true; // Address found
+        //                }
+        //            }
+        //            else if (statusNode != null && statusNode.InnerText == "ZERO_RESULTS")
+        //            {
+        //                return false; // Address not found
+        //            }
+        //            else
+        //            {
+        //                throw new Exception($"Google Geocoding API returned an error: {statusNode.InnerText}");
+        //            }
+        //        }
+        //        else
+        //        {
+        //            throw new Exception($"Error connecting to Google Maps API: {response.StatusCode}");
+        //        }
+        //    }
+        //}
+        //catch (Exception ex)
+        //{
+        //    // Handle any unexpected errors (network issues, etc.)
+        //    Console.WriteLine($"An error occurred: {ex.Message}");
+        //    return false;
+        //}
+        //return true;
     }
+
+        //if (string.IsNullOrWhiteSpace(address))
+        //{
+        //    return true;
+        //}
+
+        //string apiKey = "AIzaSyDcQ2plHZNO6Lw-D1SsBeZXgXB0qF7qbhA";
+        //string url = $"https://maps.googleapis.com/maps/api/geocode/xml?address={Uri.EscapeDataString(address)}&key={apiKey}";
+
+        //using (HttpClient client = new HttpClient())
+        //{
+        //    // Synchronous HTTP request
+        //    HttpResponseMessage response = client.GetAsync(url).Result;
+
+        //    if (!response.IsSuccessStatusCode)
+        //    {
+        //        throw new BlInvalidOperationException($"Error connecting to Google Maps API: {response.StatusCode}");
+        //    }
+
+        //    string responseBody = response.Content.ReadAsStringAsync().Result;
+
+        //    // Load the XML response
+        //    XmlDocument xmlDoc = new XmlDocument();
+        //    xmlDoc.LoadXml(responseBody);
+
+        //    // Check if the API response indicates success
+        //    XmlNode statusNode = xmlDoc.SelectSingleNode("/GeocodeResponse/status");
+        //    if (statusNode == null)
+        //    {
+        //        throw new BlInvalidOperationException("Invalid response from Google Maps API.");
+        //    }
+
+        //    string status = statusNode.InnerText;
+        //    if (status != "OK")
+        //    {
+        //        if (status == "ZERO_RESULTS")
+        //        {
+        //            throw new BlDoesNotExistException("Address not found.");
+        //        }
+        //        else
+        //        {
+        //            throw new BlInvalidOperationException($"Error from Google Maps API: {status}");
+        //        }
+        //    }
+
+        //    // Check if the "result" node exists
+        //    XmlNodeList results = xmlDoc.SelectNodes("/GeocodeResponse/result");
+        //    if (results != null && results.Count > 0)
+        //    {
+        //        return true; // Address exists
+        //    }
+        //    else
+        //    {
+        //        return false; // Address does not exist
+        //    }
+        //}
+    
     //By chat gpt
     /// <summary>
     /// Encrypts a string using AES encryption
