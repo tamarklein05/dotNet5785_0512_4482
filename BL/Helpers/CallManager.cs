@@ -242,15 +242,12 @@ internal static class CallManager
     /// <returns>The air distance between the two addresses.</returns>
     /// <exception cref="ArgumentException">Thrown when addresses are null or empty.</exception>
     /// <exception cref="Exception">Thrown when an error occurs while calculating the air distance.</exception>
-    internal static double CalculateAirDistance(string address1, string address2)
+    internal static double CalculateAirDistance((double longtitude,double latitude)volunteerCooardinates, (double longtitude, double latitude) callCooardinates)
     {
-        var callCoordinates = GeocodeAddressAsync(address2);
-        var volunteerCoordinates = GeocodeAddressAsync(address1);
-
         double Ra = 6371;
-        double dLat = DegreesToRadians(volunteerCoordinates.Result.Latitude - callCoordinates.Result.Latitude);
-        double dLon = DegreesToRadians(volunteerCoordinates.Result.Longitude - callCoordinates.Result.Longitude);
-        double a=Math.Sin(dLat/2)* Math.Sin(dLat / 2)+Math.Cos(DegreesToRadians(callCoordinates.Result.Latitude))* Math.Cos(DegreesToRadians(volunteerCoordinates.Result.Latitude))
+        double dLat = DegreesToRadians(volunteerCooardinates.latitude - callCooardinates.latitude);
+        double dLon = DegreesToRadians(volunteerCooardinates.longtitude - callCooardinates.longtitude);
+        double a=Math.Sin(dLat/2)* Math.Sin(dLat / 2)+Math.Cos(DegreesToRadians(callCooardinates.latitude))* Math.Cos(DegreesToRadians(volunteerCooardinates.latitude))
             * Math.Sin(dLon / 2) * Math.Sin(dLon / 2);
         double c = 2 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1-a));
         double distance = Ra * c;
@@ -342,14 +339,14 @@ internal static class CallManager
     /// <param name="volunteerAdress">The address of the volunteer.</param>
     /// <param name="callAdress">The address of the call.</param>
     /// <returns>The distance between the two addresses.</returns>
-    internal static double GetDistanceType(BO.TypeOfDistance typeOfDistance, string volunteerAdress, string callAdress)
+    internal static double GetDistanceType(BO.TypeOfDistance typeOfDistance, double longtitude, double latitude)
     {
         switch (typeOfDistance)
         {
             case BO.TypeOfDistance.AirDistance:
-                return CalculateAirDistance(volunteerAdress, callAdress);
+                return CalculateAirDistance(longtitude, latitude);
             case BO.TypeOfDistance.WalkingDistance:
-                return CalculateWalkingDistance(volunteerAdress, callAdress);
+                return CalculateWalkingDistance(volunteerAdress, latitude);
             case BO.TypeOfDistance.DrivingDistance:
                 return CalculateDrivingDistance(volunteerAdress, callAdress);
             default:
@@ -357,38 +354,7 @@ internal static class CallManager
         }
     }
 
-    /// <summary>
-    /// This method is implemented with the help of GitHub Copilot
-    /// Gets the coordinates (latitude and longitude) for a given URL.
-    /// </summary>
-    /// <param name="url">The URL to get the coordinates from.</param>
-    /// <returns>The latitude and longitude.</returns>
-    /// <exception cref="Exception">Thrown when unable to get coordinates from Google Maps API.</exception>
-    private static (double Latitude, double Longitude) GetCoordinates(string url)
-    {
-        HttpWebRequest request = (HttpWebRequest)WebRequest.Create(url);
-        request.Method = "GET";
-
-        using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
-        using (Stream responseStream = response.GetResponseStream())
-        using (StreamReader reader = new StreamReader(responseStream))
-        {
-            XmlDocument xmlDoc = new XmlDocument();
-            xmlDoc.Load(reader);
-
-            XmlNode locationNode = xmlDoc.SelectSingleNode("//GeocodeResponse/result/geometry/location");
-            if (locationNode != null)
-            {
-                double latitude = double.Parse(locationNode.SelectSingleNode("lat").InnerText);
-                double longitude = double.Parse(locationNode.SelectSingleNode("lng").InnerText);
-                return (latitude, longitude);
-            }
-            else
-            {
-                throw new Exception("Unable to get coordinates from Google Maps API.");
-            }
-        }
-    }
+    
 
     /// <summary>
     /// This method is implemented with the help of GitHub Copilot
