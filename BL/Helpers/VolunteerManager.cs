@@ -279,4 +279,13 @@ internal static class VolunteerManager
         var elapsed = DateTime.Now - assignment.EntryTime;
         return elapsed.TotalMinutes >= 30;
     }
+    internal static async Task VolunteerUpdateCoordinatesAsync(DO.Volunteer volunteer)
+    {
+        var coordinates = await CallManager.GeocodeAddressAsync(volunteer.Address);
+        volunteer = volunteer with { Latitude = coordinates.Latitude, Longitude = coordinates.Longitude };
+        lock (AdminManager.BlMutex)
+            s_dal.Volunteer.Update(volunteer);
+        Observers.NotifyItemUpdated(volunteer.Id);
+        Observers.NotifyListUpdated();
+    }
 }

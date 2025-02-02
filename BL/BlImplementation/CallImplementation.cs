@@ -35,26 +35,27 @@ internal class CallImplementation : BlApi.ICall
             {
                 throw new BlInvalidValueException("Invalid address.");
             }
-            (double, double) coordinates = CallManager.GeocodeAddress(call.CallAddress);
-            call.Latitude = coordinates.Item1;
-            call.Longitude = coordinates.Item2;
 
             if (!CallManager.IsValidMaxTime(call.MaxTime))
             {
                 throw new BlInvalidValueException("Invalid Maximum time.");
             }
-            var newCall = new DO.Call
+            var doCall = new DO.Call
             {
                 TypeOfCall = (DO.TypeOfCall)call.TypeOfCall,
                 Description = call.Description,
                 Adress = call.CallAddress,
-                Latitude = call.Latitude,
-                Longtitude = call.Longitude,
                 OpeningTime = DateTime.Now,
                 MaxTime = call.MaxTime
             };
+            DO.Call newCall;
             lock (AdminManager.BlMutex)
-                _dal.Call.Create(newCall);
+            {
+                _dal.Call.Create(doCall);
+                newCall = _dal.Call.ReadAll().Last();
+
+            }
+            _ = CallManager.CallUpdateCoordinatesAsync(newCall);
             CallManager.Observers.NotifyListUpdated();
         }
         catch (BlInvalidValueException ex)
@@ -250,10 +251,7 @@ internal class CallImplementation : BlApi.ICall
             {
                 throw new BlInvalidValueException("Invalid address.");
             }
-            (double, double) coordinates = CallManager.GeocodeAddress(call.CallAddress);
-            call.Latitude = coordinates.Item1;
-            call.Longitude = coordinates.Item2;
-
+            
             if (!CallManager.IsValidMaxTime(call.MaxTime))
             {
                 throw new BlInvalidValueException("Invalid Maximum time.");
@@ -266,24 +264,27 @@ internal class CallImplementation : BlApi.ICall
                 TypeOfCall = (DO.TypeOfCall)call.TypeOfCall,
                 Description = call.Description,
                 Adress = call.CallAddress,
-                Latitude = call.Latitude,
-                Longtitude = call.Longitude,
                 OpeningTime = call.OpeningTime,
                 MaxTime = call.MaxTime
             };
 
+            DO.Call newCall;
             try
             {
                 // Attempt to update the call in the data layer
                 lock (AdminManager.BlMutex)
+                {
                     _dal.Call.Update(doCall);
+                    newCall = _dal.Call.ReadAll().Last();
+                }
+                _ = CallManager.CallUpdateCoordinatesAsync(newCall);
             }
             catch (DO.DalDoesNotExistException ex)
             {
                 // Rethrow a suitable exception towards the display layer
                 throw new BlDoesNotExistException($"Call with ID {call.CallId} not found.", ex);
             }
-            CallManager.Observers.NotifyItemUpdated(doCall.Id);
+            CallManager.Observers.NotifyItemUpdated(newCall.Id);
             CallManager.Observers.NotifyListUpdated();
         }
         catch (BlInvalidValueException ex)

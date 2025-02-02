@@ -7,6 +7,45 @@
         mc:Ignorable="d"
         Title="LogInWindow" Height="450" Width="450" Background= "#F0F4F8"
         DataContext="{Binding RelativeSource={RelativeSource Mode=Self}}" >
+    
+    <!-- Window resources: Styles for TextBox and Button -->
+    <Window.Resources>
+        
+        <!-- Global style for all TextBoxes in this window -->
+        <Style TargetType="TextBox">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}" 
+                            BorderBrush="{TemplateBinding BorderBrush}" 
+                            BorderThickness="{TemplateBinding BorderThickness}" 
+                            CornerRadius="5">
+                            <ScrollViewer Margin="0" x:Name="PART_ContentHost"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <!-- Global style for all Buttons in this window -->
+        <Style TargetType="Button">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}" 
+                                CornerRadius="10">
+                            <!-- Rounds the corners of buttons -->
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    
+    <!-- Main Grid layout -->
     <Grid HorizontalAlignment="Center"  VerticalAlignment="Center">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -16,60 +55,30 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
+        
+        <!-- Label for ID input -->
         <Label Grid.Row="0" Content="ID:" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="39,0,0,0" Foreground="SteelBlue"  FontFamily="Tunga" FontSize="18" FontWeight="Bold"/>
-        <TextBox Text="{Binding VolunteerId, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=PropertyChanged}"  Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Top" Width="250" Height="40" 
-                 Margin="0,0,0,0" Background="LightGray" BorderThickness="2" BorderBrush="SteelBlue" FontSize="12" IsReadOnly="False" Validation.ErrorTemplate= "{StaticResource ValidationErrorTemplate}">
-            <TextBox.Style>
-                <Style TargetType="TextBox">
-                    <Setter Property="Control.Template">
-                        <Setter.Value>
-                            <ControlTemplate TargetType="TextBox">
-                                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="5">
-                                    <ScrollViewer Margin="0" x:Name="PART_ContentHost"/>
-                                </Border>
-                            </ControlTemplate>
-                        </Setter.Value>
-                    </Setter>
-                </Style>
-            </TextBox.Style>
-        </TextBox>
-        <Label Grid.Row="2" Content="Password:" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="39,10,0,0" Foreground="SteelBlue" FontFamily="Tunga" FontSize="18" FontWeight="Bold"/>
-        <TextBox Text="{Binding VolunteerPassword}"  Grid.Row="3" HorizontalAlignment="Center" VerticalAlignment="Center" Width="250" Height="40" Background="LightGray" BorderThickness="2" BorderBrush="SteelBlue" FontSize="12">
-            <TextBox.Style>
-                <Style TargetType="TextBox">
-                    <Setter Property="Control.Template">
-                        <Setter.Value>
-                            <ControlTemplate TargetType="TextBox">
-                                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="5">
-                                    <ScrollViewer Margin="0"  x:Name="PART_ContentHost"/>
-                                </Border>
-                            </ControlTemplate>
-                        </Setter.Value>
-                    </Setter>
-                </Style>
-            </TextBox.Style>
-        </TextBox>
-        <Grid Grid.Row="4" HorizontalAlignment="Center" VerticalAlignment="Top">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-        </Grid>
+        
+        <!-- TextBox for ID input with data binding -->
+        <TextBox Grid.Row="1" Text="{Binding VolunteerId, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True, UpdateSourceTrigger=PropertyChanged}"
+                 HorizontalAlignment="Center" VerticalAlignment="Top" Width="250" Height="40" 
+                 Margin="0,0,0,0" Background="LightGray" BorderThickness="2" BorderBrush="SteelBlue" FontSize="12"
+                 IsReadOnly="False" Validation.ErrorTemplate= "{StaticResource ValidationErrorTemplate}"/>
+       
+        <!-- Label for Password input -->
+        <Label Grid.Row="2" Content="Password:" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="39,10,0,0"
+               Foreground="SteelBlue" FontFamily="Tunga" FontSize="18" FontWeight="Bold"/>
+
+        <!-- TextBox for Password input -->
+        <TextBox Text="{Binding VolunteerPassword}"  Grid.Row="3" HorizontalAlignment="Center" VerticalAlignment="Center"
+                 Width="250" Height="40" Background="LightGray" BorderThickness="2" BorderBrush="SteelBlue" FontSize="12"/>
+        
+        <!-- Image (logo) -->
         <Image Source="/Images/logo-removebg.png" Width="225" Height="200" Margin="47,-17,53,17"/>
-        <Button Grid.Row="5" Content="Log In" HorizontalAlignment="Center" Width="100" Height="50" Margin="0,30,0,0" Grid.RowSpan="2" Click="LogIn_Click" Foreground="SteelBlue"  FontFamily="Tunga" BorderBrush="SteelBlue" Background="LightSteelBlue" FontSize="12" FontWeight="Bold">
-            <Button.Style>
-                <Style TargetType="Button">
-                    <Setter Property="Control.Template">
-                        <Setter.Value>
-                            <ControlTemplate TargetType="Button">
-                                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10">
-                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                </Border>
-                            </ControlTemplate>
-                        </Setter.Value>
-                    </Setter>
-                </Style>
-            </Button.Style>
-        </Button>
+
+        <!-- Login Button -->
+        <Button Grid.Row="5" Content="Log In" HorizontalAlignment="Center" Width="100" Height="50" Margin="0,21,0,9"
+                Click="LogIn_Click" Foreground="SteelBlue"  FontFamily="Tunga" BorderBrush="SteelBlue"
+                Background="LightSteelBlue" FontSize="12" FontWeight="Bold" />
     </Grid>
 </Window>

@@ -11,15 +11,16 @@ using System.Xml.Linq;
 /// </summary>
 internal class AssignmentImplementation : IAssignment
 {
+    #region Private Methods
+
     /// <summary>
     /// Converts an XElement to an Assignment object.
     /// </summary>
     /// <param name="element">The XElement representing an assignment.</param>
     /// <returns>An Assignment object.</returns>
     /// <exception cref="DO.FormatException">Thrown if required fields cannot be converted.</exception>
-
-    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
-    static Assignment getAssignment(XElement element)
+    [MethodImpl(MethodImplOptions.Synchronized)] // stage 7
+    static Assignment ConvertToAssignment(XElement element)
     {
         return new DO.Assignment()
         {
@@ -30,7 +31,6 @@ internal class AssignmentImplementation : IAssignment
             EndTime = element.ToDateTimeNullable("EndTime"),
             TypeOfEnd = element.ToEnumNullable<DO.TerminationStatus>("TypeOfEnd")
         };
-
     }
 
     /// <summary>
@@ -38,9 +38,8 @@ internal class AssignmentImplementation : IAssignment
     /// </summary>
     /// <param name="assignment">The Assignment object to convert.</param>
     /// <returns>The XElement representing the assignment.</returns>
-
-    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
-    static XElement CreateAssignmentElement(Assignment assignment)
+    [MethodImpl(MethodImplOptions.Synchronized)] // stage 7
+    static XElement ConvertToElement(Assignment assignment)
     {
         XElement element = new("Assignment",
             new XElement("Id", assignment.Id),
@@ -52,23 +51,24 @@ internal class AssignmentImplementation : IAssignment
         if (assignment.EndTime is not null)
             element.Add(new XElement("EndTime", assignment.EndTime));
         return element;
-
     }
+
+    #endregion
+
+    #region CRUD Methods
 
     /// <summary>
     /// Creates a new assignment and saves it to the XML data store.
     /// </summary>
     /// <param name="item">The Assignment to create.</param>
-
-    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
+    [MethodImpl(MethodImplOptions.Synchronized)] // stage 7
     public void Create(Assignment item)
     {
         int nextId = Config.NextAssignmentId;
         Assignment assignment = item with { Id = nextId };
         XElement assignmentsRootElem = XMLTools.LoadListFromXMLElement(Config.s_assignments_xml);
-        assignmentsRootElem.Add(CreateAssignmentElement(assignment));
+        assignmentsRootElem.Add(ConvertToElement(assignment));
         XMLTools.SaveListToXMLElement(assignmentsRootElem, Config.s_assignments_xml);
-
     }
 
     /// <summary>
@@ -76,8 +76,7 @@ internal class AssignmentImplementation : IAssignment
     /// </summary>
     /// <param name="id">The ID of the assignment to delete.</param>
     /// <exception cref="DalDoesNotExistException">Thrown if the assignment does not exist.</exception>
-
-    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
+    [MethodImpl(MethodImplOptions.Synchronized)] // stage 7
     public void Delete(int id)
     {
         XElement? AssignmentElem =
@@ -96,13 +95,12 @@ internal class AssignmentImplementation : IAssignment
     /// <summary>
     /// Deletes all assignments from the XML data store.
     /// </summary>
-
-    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
+    [MethodImpl(MethodImplOptions.Synchronized)] // stage 7
     public void DeleteAll()
     {
         XElement assignmentsRootElem = XMLTools.LoadListFromXMLElement(Config.s_assignments_xml);
         assignmentsRootElem.RemoveAll();
-        XMLTools.SaveListToXMLElement(assignmentsRootElem, Config.s_assignments_xml); //check
+        XMLTools.SaveListToXMLElement(assignmentsRootElem, Config.s_assignments_xml);
     }
 
     /// <summary>
@@ -110,14 +108,12 @@ internal class AssignmentImplementation : IAssignment
     /// </summary>
     /// <param name="id">The ID of the assignment to read.</param>
     /// <returns>The Assignment object, or null if not found.</returns>
-
-    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
+    [MethodImpl(MethodImplOptions.Synchronized)] // stage 7
     public Assignment? Read(int id)
     {
         XElement? AssignmentElem =
         XMLTools.LoadListFromXMLElement(Config.s_assignments_xml).Elements().LastOrDefault(asm => (int?)asm.Element("Id") == id);
-        return AssignmentElem is null ? null : getAssignment(AssignmentElem);
-
+        return AssignmentElem is null ? null : ConvertToAssignment(AssignmentElem);
     }
 
     /// <summary>
@@ -125,11 +121,10 @@ internal class AssignmentImplementation : IAssignment
     /// </summary>
     /// <param name="filter">A filter function to apply.</param>
     /// <returns>The matching Assignment, or null if none found.</returns>
-
-    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
+    [MethodImpl(MethodImplOptions.Synchronized)] // stage 7
     public Assignment? Read(Func<Assignment, bool> filter)
     {
-        return XMLTools.LoadListFromXMLElement(Config.s_assignments_xml).Elements().Select(s => getAssignment(s)).FirstOrDefault(filter);
+        return XMLTools.LoadListFromXMLElement(Config.s_assignments_xml).Elements().Select(s => ConvertToAssignment(s)).FirstOrDefault(filter);
     }
 
     /// <summary>
@@ -137,29 +132,28 @@ internal class AssignmentImplementation : IAssignment
     /// </summary>
     /// <param name="filter">An optional filter function.</param>
     /// <returns>An IEnumerable of matching assignments.</returns>
-
-    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
+    [MethodImpl(MethodImplOptions.Synchronized)] // stage 7
     public IEnumerable<Assignment> ReadAll(Func<Assignment, bool>? filter = null)
         => filter == null ?
-            XMLTools.LoadListFromXMLElement(Config.s_assignments_xml).Elements().Select(s => getAssignment(s)) :
-            XMLTools.LoadListFromXMLElement(Config.s_assignments_xml).Elements().Select(s => getAssignment(s)).Where(filter);
-
+            XMLTools.LoadListFromXMLElement(Config.s_assignments_xml).Elements().Select(s => ConvertToAssignment(s)) :
+            XMLTools.LoadListFromXMLElement(Config.s_assignments_xml).Elements().Select(s => ConvertToAssignment(s)).Where(filter);
 
     /// <summary>
     /// Updates an existing assignment.
     /// </summary>
     /// <param name="item">The updated Assignment object.</param>
     /// <exception cref="DO.DalDoesNotExistException">Thrown if the assignment does not exist.</exception>
-
-    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
+    [MethodImpl(MethodImplOptions.Synchronized)] // stage 7
     public void Update(Assignment item)
     {
         XElement assignmentsRootElem = XMLTools.LoadListFromXMLElement(Config.s_assignments_xml);
 
         (assignmentsRootElem.Elements().FirstOrDefault(asm => (int?)asm.Element("Id") == item.Id)
         ?? throw new DO.DalDoesNotExistException($"Assignment with ID={item.Id} does Not exist")).Remove();
-        assignmentsRootElem.Add(CreateAssignmentElement(item));
+        assignmentsRootElem.Add(ConvertToElement(item));
 
         XMLTools.SaveListToXMLElement(assignmentsRootElem, Config.s_assignments_xml);
     }
+
+    #endregion
 }

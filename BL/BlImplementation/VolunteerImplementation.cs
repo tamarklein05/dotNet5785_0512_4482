@@ -28,7 +28,7 @@ internal class VolunteerImplementation : BlApi.IVolunteer
     {
         DO.Volunteer? volunteer;
         lock (AdminManager.BlMutex)
-            volunteer = _dal.Volunteer.Read(v => v.Id == id && v.Password == password);
+            volunteer = _dal.Volunteer.Read(v => v.Id == id && Tools.Decrypt(v.Password) == password);
         if (volunteer == null)
         {
             throw new BlUnauthorizedAccessException("Invalid ID or password.");
@@ -147,7 +147,7 @@ internal class VolunteerImplementation : BlApi.IVolunteer
             FullName = volunteer.Name,
             PhoneNumber = volunteer.PhoneNumber,
             Email = volunteer.Email,
-            Password = volunteer.Password,
+            Password = Tools.Decrypt(volunteer.Password),
             Address = volunteer.Address,
             Latitude = volunteer.Latitude,
             Longitude = volunteer.Longitude,
@@ -230,27 +230,31 @@ internal class VolunteerImplementation : BlApi.IVolunteer
                 Name = volunteer.FullName,
                 PhoneNumber = volunteer.PhoneNumber,
                 Email = volunteer.Email,
-                Password = volunteer.Password,
+                Password = Tools.Encrypt(volunteer.Password),
                 Address = volunteer.Address,
-                Latitude = CallManager.GeocodeAddress(volunteer.Address!).Item1,
-                Longitude = CallManager.GeocodeAddress(volunteer.Address!).Item2,
                 Role = (DO.Role)volunteer.Role,
                 IsActive = volunteer.IsActive,
                 MaxDistance = volunteer.MaxDistance,
                 TypeOfDistance = (DO.TypeOfDistance)volunteer.TypeOfDistance
             };
 
+            DO.Volunteer? volunteerToNotify = null;
             // Attempt to update the volunteer in the data layer
             try
             {
                 lock (AdminManager.BlMutex)
+                {
                     _dal.Volunteer.Update(updatedVolunteer);
+                    volunteerToNotify = _dal.Volunteer.Read(volunteerId);
+                }
+                _ = VolunteerManager.VolunteerUpdateCoordinatesAsync(volunteerToNotify!);
+
             }
             catch (DO.DalDoesNotExistException ex)
             {
                 throw new BlInvalidOperationException($"Failed to update volunteer: {ex.Message}");
             }
-            VolunteerManager.Observers.NotifyItemUpdated(updatedVolunteer.Id);
+            VolunteerManager.Observers.NotifyItemUpdated(volunteerToNotify.Id);
             VolunteerManager.Observers.NotifyListUpdated();
         }
         catch (BlFormatException ex)
@@ -324,23 +328,24 @@ internal class VolunteerImplementation : BlApi.IVolunteer
                 Name = volunteer.FullName,
                 PhoneNumber = volunteer.PhoneNumber,
                 Email = volunteer.Email,
-                Password = volunteer.Password,
+                Password = Tools.Encrypt(volunteer.Password),
                 Address = volunteer.Address,
-                Latitude = CallManager.GeocodeAddress(volunteer.Address!).Item1,
-                Longitude = CallManager.GeocodeAddress(volunteer.Address!).Item2,
                 Role = (DO.Role)volunteer.Role,
                 IsActive = volunteer.IsActive,
                 MaxDistance = volunteer.MaxDistance,
                 TypeOfDistance = (DO.TypeOfDistance)volunteer.TypeOfDistance
             };
 
+            DO.Volunteer? volunteerToNotify = null;
             // Attempt to add the new volunteer to the data layer
             try
             {
                 lock (AdminManager.BlMutex)
                 {
                     _dal.Volunteer.Create(newVolunteer);
+                    volunteerToNotify = _dal.Volunteer.Read(volunteer.Id);
                 }
+                _ = VolunteerManager.VolunteerUpdateCoordinatesAsync(volunteerToNotify!);
             }
             catch (DO.DalAlreadyExistsException ex)
             {

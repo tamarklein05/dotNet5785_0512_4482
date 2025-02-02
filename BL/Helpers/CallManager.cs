@@ -208,17 +208,17 @@ internal static class CallManager
     /// <param name="address">The address to geocode.</param>
     /// <returns>The latitude and longitude of the address.</returns>
     /// <exception cref="Exception">Thrown when unable to get coordinates from Google Maps API.</exception>
-    internal static (double Latitude, double Longitude) GeocodeAddress(string address)
+    internal static async Task<(double Latitude, double Longitude)> GeocodeAddressAsync(string address)
     {
         using (var client = new HttpClient())
         {
-            string apiKey = $"AIzaSyDcQ2plHZNO6Lw - D1SsBeZXgXB0qF7qbhA";
+            string apiKey = "AIzaSyDcQ2plHZNO6Lw - D1SsBeZXgXB0qF7qbhA";
             string requestUri = $"https://maps.googleapis.com/maps/api/geocode/xml?address={Uri.EscapeDataString(address)}&key={apiKey}";
 
-            var response = client.GetAsync(requestUri).Result;
+            var response = await client.GetAsync(requestUri);
             if (response.IsSuccessStatusCode)
             {
-                var content = response.Content.ReadAsStringAsync().Result;
+                var content = await response.Content.ReadAsStringAsync();
                 var xmlDoc = new System.Xml.XmlDocument();
                 xmlDoc.LoadXml(content);
                 var locationNode = xmlDoc.SelectSingleNode("//GeocodeResponse/result/geometry/location");
@@ -238,6 +238,15 @@ internal static class CallManager
                 throw new Exception("Unable to get coordinates from Google Maps API.");
             }
         }
+    }
+    internal static async Task CallUpdateCoordinatesAsync(DO.Call call)
+    {
+        var coordinates = await GeocodeAddressAsync(call.Adress);
+        call = call with { Latitude = coordinates.Latitude, Longtitude = coordinates.Longitude };
+        lock (AdminManager.BlMutex)
+            s_dal.Call.Update(call);
+        Observers.NotifyItemUpdated(call.Id);
+        Observers.NotifyListUpdated();
     }
 
     /// <summary>

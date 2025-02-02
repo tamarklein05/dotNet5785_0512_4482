@@ -4,8 +4,12 @@ using DO;
 using Microsoft.VisualBasic;
 using System.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Net;
+using System.Reflection.Metadata;
 using System.Runtime.InteropServices;
+using System.Security.Cryptography;
+using System.Text;
 using System.Xml.Linq;
 
 /// <summary>
@@ -82,7 +86,7 @@ public static class Initialization
             string name = VolunteerNames[i];
             string phoneNumber = VolunteerPhoneNumbers[i];
             string email = VolunteerEmails[i];
-            string password = VolunteersPasswords[i];
+            string password = Encrypt(VolunteersPasswords[i]);
             string address = VolunteerAddress[i];
             double Latitude = Latitudes[i];
             double Longitude = Longitudes[i];
@@ -104,7 +108,7 @@ public static class Initialization
             string name = VolunteerNames[i];
             string phoneNumber = VolunteerPhoneNumbers[i];
             string email = VolunteerEmails[i];
-            string password = VolunteersPasswords[i];
+            string password = Encrypt(VolunteersPasswords[i]);
             string adress = VolunteerAddress[i];
             double latitude = Latitudes[i];
             double longitude = Longitudes[i];
@@ -125,7 +129,7 @@ public static class Initialization
         double _maxDistance = s_rand.Next(1, 10);
         TypeOfDistance _typeOfDistance = DO.TypeOfDistance.AirDistance;
         if (s_dal!.Volunteer.Read(_id) == null)
-            s_dal!.Volunteer.Create(new(_id, "Yoni Meshulam", "0525667897", "Yoni7897@gmail.com", "YoniM97!", "Hagilgal 3, Ramat Gan,Israel"
+            s_dal!.Volunteer.Create(new(_id, "Yoni Meshulam", "0525667897", "Yoni7897@gmail.com", Encrypt("YoniM97!"), "Hagilgal 3, Ramat Gan,Israel"
        , _latitude, _longitude, _job, _isActive, _maxDistance, _typeOfDistance));
     }
 
@@ -237,55 +241,6 @@ public static class Initialization
     /// </summary>
     private static void CreateAssignments()
     {
-        //var calls = s_dal!.Call.ReadAll();
-        //var volunteers = s_dal!.Volunteer?.ReadAll()?.ToList();
-        //if (volunteers == null || calls == null || s_dal?.Config == null) return;
-        //for (int i = 0; i < calls.Count(); i++)
-        //{
-        //    Call currentCall = calls.ElementAt(i);
-        //    int callId = currentCall.Id;
-        //    if (volunteers == null || volunteers.Count() == 0) return;
-        //    int volunteerIndex = s_rand.Next(volunteers.Count);
-        //    int volunteerId = volunteers[volunteerIndex].Id;
-        //    // Calculate start and end times based on random ranges
-        //    int range = (int)(currentCall.MaxTime?.Subtract((DateTime)currentCall.OpeningTime).TotalSeconds ?? 0);
-        //    if (currentCall.MaxTime < s_dal.Config?.Clock && currentCall.MaxTime is not null)
-        //    {
-        //        range = (int)(s_dal.Config.Clock.Subtract((DateTime)currentCall.OpeningTime).TotalSeconds);
-        //    }
-        //    DateTime start = currentCall.OpeningTime.AddSeconds(s_rand.Next(range));
-        //    range = (int)(currentCall.MaxTime?.Subtract(start).TotalSeconds ?? 0);
-        //    if (currentCall.MaxTime < s_dal?.Config.Clock || currentCall.MaxTime is null)
-        //    {
-        //        range = (int)(s_dal.Config.Clock.Subtract(start).TotalSeconds);
-        //    }
-        //    DateTime? end = start.AddSeconds(s_rand.Next(range));
-
-        //    // Set call status based on the index
-        //    TerminationStatus? status = null;
-        //    status = TerminationStatus.Treated;
-        //    if (i < 10)
-        //    {
-        //        status = TerminationStatus.ManagerCancel;
-        //    }
-        //    if (i > 9 && i < 15)
-        //    {
-        //        status = TerminationStatus.SelfCancel;
-        //    }
-        //    if (i > 14 && i < 25)
-        //    {
-        //        status = TerminationStatus.Expired;
-        //        end = currentCall.MaxTime?.AddSeconds(s_rand.Next(Math.Max(1, (int)(s_dal.Config.Clock.Subtract(currentCall.MaxTime ?? s_dal!.Config.Clock).TotalSeconds)))); // ChatGPT
-        //    }
-        //    //if (i > 24 && i < 30)
-        //    //{
-        //    //    status = null;
-        //    //    end = null;
-        //    //}
-
-
-        //    s_dal!.Assignment.Create(new Assignment(1, callId, volunteerId, start, end, status));
-        //}
         var volunteers = s_dal?.Volunteer?.ReadAll();
         var calls = s_dal?.Call?.ReadAll();
         if (volunteers == null || calls == null || s_dal?.Config == null) return; // Ensure volunteers, calls, and config are not null
@@ -367,5 +322,78 @@ public static class Initialization
 
 
     }
+    /// <summary>
+    /// This method is implemented with the help of GitHub Copilot
+    /// Encrypts the given plain text using AES encryption.
+    /// </summary>
+    /// <param name="plainText">The plain text to encrypt.</param>
+    /// <returns>The encrypted text in Base64 format.</returns>
+    /// <exception cref="ArgumentException">Thrown when the plain text is null or empty.</exception>
+    public static string Encrypt(string plainText)
+    {
+        if (string.IsNullOrEmpty(plainText))
+        {
+            throw new ArgumentException("Password cannot be null or empty", nameof(plainText));
+        }
 
+        byte[] key = Encoding.UTF8.GetBytes("1234567890123456"); // 16-byte key for AES encryption
+
+        using (Aes aes = Aes.Create())
+        {
+            aes.Key = key;
+            aes.GenerateIV(); // Generate a new IV for each encryption
+
+            ICryptoTransform encryptor = aes.CreateEncryptor(aes.Key, aes.IV);
+            byte[] passwordBytes = Encoding.UTF8.GetBytes(plainText);
+            byte[] encryptedBytes;
+
+            using (var ms = new System.IO.MemoryStream())
+            {
+                ms.Write(aes.IV, 0, aes.IV.Length); // Prepend the IV to the encrypted data
+                using (var cs = new CryptoStream(ms, encryptor, CryptoStreamMode.Write))
+                {
+                    cs.Write(passwordBytes, 0, passwordBytes.Length);
+                }
+                encryptedBytes = ms.ToArray();
+            }
+
+            return Convert.ToBase64String(encryptedBytes);
+        }
+    }
+
+    /// <summary>
+    /// This method is implemented with the help of GitHub Copilot
+    /// Decrypts the given encrypted text using AES decryption.
+    /// </summary>
+    /// <param name="encryptedText">The encrypted text in Base64 format.</param>
+    /// <returns>The decrypted plain text.</returns>
+    /// <exception cref="ArgumentException">Thrown when the encrypted text is null or empty.</exception>
+    public static string Decrypt(string encryptedText)
+    {
+        if (string.IsNullOrEmpty(encryptedText))
+        {
+            throw new ArgumentException("Encrypted password cannot be null or empty", nameof(encryptedText));
+        }
+
+        byte[] key = Encoding.UTF8.GetBytes("1234567890123456"); // 16-byte key for AES encryption
+        byte[] encryptedBytes = Convert.FromBase64String(encryptedText);
+
+        using (Aes aes = Aes.Create())
+        {
+            aes.Key = key;
+            byte[] iv = new byte[16];
+            Array.Copy(encryptedBytes, 0, iv, 0, iv.Length);
+            aes.IV = iv;
+
+            ICryptoTransform decryptor = aes.CreateDecryptor(aes.Key, aes.IV);
+
+            using (var ms = new System.IO.MemoryStream(encryptedBytes, 16, encryptedBytes.Length - 16))
+            using (var cs = new CryptoStream(ms, decryptor, CryptoStreamMode.Read))
+            using (var reader = new System.IO.StreamReader(cs))
+            {
+                string decryptedPassword = reader.ReadToEnd();
+                return decryptedPassword;
+            }
+        }
+    }
 };
