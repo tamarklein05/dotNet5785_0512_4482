@@ -141,7 +141,8 @@ class ConvertZeroToTrue : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
-        return (int)value != 0;
+        string text = value.ToString();
+        return text == "Update";
     }
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
     {

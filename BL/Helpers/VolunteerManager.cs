@@ -90,13 +90,13 @@ internal static class VolunteerManager
     /// <returns>True if the format is valid, otherwise throws an exception.</returns>
     internal static bool VolunteerformatValidation(BO.Volunteer volunteer)
     {
-        if (!IsValidId(volunteer.Id) && !(volunteer.Id == null))
+        if (!IsValidId(volunteer.Id))
             throw new BlFormatException("Id format is unvalid");
-        if (!IsValidPhoneNumber(volunteer.PhoneNumber) && (!(volunteer.PhoneNumber == null)))
+        if (!IsValidPhoneNumber(volunteer.PhoneNumber))
             throw new BlFormatException("Phone Number format is unvalid");
-        if (!IsValidEmail(volunteer.Email) && (!(volunteer.Email == null)))
+        if (!IsValidEmail(volunteer.Email))
             throw new BlFormatException("Email format is unvalid");
-        if (!IsValidPassword(volunteer.Password) && (!(volunteer.Password == null)))
+        if (volunteer.Password != null && !IsValidPassword(volunteer.Password))
             throw new BlFormatException("Password format is unvalid");
         return true;
     }
@@ -108,13 +108,13 @@ internal static class VolunteerManager
     /// <returns>True if the logic is valid, otherwise throws an exception.</returns>
     internal static bool VolunteerLogicValidation(BO.Volunteer volunteer)
     {
-        if (!Tools.isValidAddress(volunteer.Address))
+        if (volunteer.Address != null && !Tools.isValidAddress(volunteer.Address))
             throw new BlLogicException("address doesn't exists");
 
-        int callId = (int)volunteer.CallInProgress?.CallId;
+        int? callId = volunteer.CallInProgress?.CallId;
         if (callId == null)
             return true;
-        if (!IsValidMaxDistance(volunteer.MaxDistance, volunteer.Id, callId))
+        if (volunteer.MaxDistance != null && !IsValidMaxDistance(volunteer.MaxDistance, volunteer.Id, (int)callId))
             return false;
 
         return true;

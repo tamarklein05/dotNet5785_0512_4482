@@ -184,7 +184,7 @@ namespace PL.Volunteer
         {
             try
             {
-                s_bl.Volunteer.Update(CurrentVolunteer!.Id, CurrentVolunteer!);
+                s_bl.Volunteer.Update(CurrentVolunteer.Id, CurrentVolunteer);
                 MessageBox.Show("Volunteer updated successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
                 // Refresh the window to reflect the updated details
                 CurrentVolunteer = s_bl.Volunteer.Read(CurrentVolunteer.Id);

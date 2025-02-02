@@ -96,7 +96,7 @@ namespace PL.Call
                 _observerWorking = true;
                 _ = Dispatcher.BeginInvoke(() =>
                 {
-                     DisplayCalls();
+                    DisplayCalls();
                     _observerWorking = false;
                 });
             }
@@ -130,7 +130,6 @@ namespace PL.Call
             Volunteer.Address = SelectedAddress;
             OpenCallsList = s_bl.Call.GetOpenCalls(Volunteer.Id, CallType, null);
         }
-
         /// <summary>
         /// Handles the click event for the choose button.
         /// </summary>
@@ -171,7 +170,7 @@ namespace PL.Call
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             s_bl.Call.AddObserver(ViewChangesToList);
-            DisplayCalls();
+            //DisplayCalls();
         }
 
         /// <summary>

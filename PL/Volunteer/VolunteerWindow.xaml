@@ -56,7 +56,7 @@
                     </StackPanel>
                     <Label Style="{StaticResource labelStyle}" Content="Id:" Margin="5,0,0,0"/>
                     <TextBox Style="{StaticResource textBoxStyle}" Margin="5,0,0,0" Validation.ErrorTemplate= "{StaticResource ValidationErrorTemplate}"
-                             IsReadOnly="{Binding Path=CurrentVolunteer.Id, Converter={StaticResource ConvertZeroToTrueKey}}">
+                             IsReadOnly="{Binding Path=ButtonText, Converter={StaticResource ConvertZeroToTrueKey}}">
                         <TextBox.Text>
                             <Binding Path="CurrentVolunteer.Id" Mode="TwoWay" NotifyOnValidationError="True" ValidatesOnExceptions="True" UpdateSourceTrigger="PropertyChanged">
                                 <Binding.ValidationRules>

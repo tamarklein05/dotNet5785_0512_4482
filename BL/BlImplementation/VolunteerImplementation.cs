@@ -187,7 +187,7 @@ internal class VolunteerImplementation : BlApi.IVolunteer
             int numOfAdmins;
             bool isCurrentlyHandlingCall;
             AdminManager.ThrowOnSimulatorIsRunning();
-            
+
             // Check if the requester is an admin or the volunteer himself
             lock (AdminManager.BlMutex)
                 requester = _dal.Volunteer.Read(volunteerId);
@@ -230,13 +230,13 @@ internal class VolunteerImplementation : BlApi.IVolunteer
                 Name = volunteer.FullName,
                 PhoneNumber = volunteer.PhoneNumber,
                 Email = volunteer.Email,
-                Password = Tools.Encrypt(volunteer.Password),
-                Address = volunteer.Address,
+                Password = volunteer.Password != null ? Tools.Encrypt(volunteer.Password) : null,
+                Address = volunteer.Address != null ? volunteer.Address : null,
                 Latitude = 190,
                 Longitude = 190,
                 Role = (DO.Role)volunteer.Role,
                 IsActive = volunteer.IsActive,
-                MaxDistance = volunteer.MaxDistance,
+                MaxDistance = volunteer.MaxDistance != null ? volunteer.MaxDistance : null,
                 TypeOfDistance = (DO.TypeOfDistance)volunteer.TypeOfDistance
             };
 
@@ -330,13 +330,13 @@ internal class VolunteerImplementation : BlApi.IVolunteer
                 Name = volunteer.FullName,
                 PhoneNumber = volunteer.PhoneNumber,
                 Email = volunteer.Email,
-                Password = Tools.Encrypt(volunteer.Password),
-                Address = volunteer.Address,
+                Password = volunteer.Password != null ? Tools.Encrypt(volunteer.Password) : null,
+                Address = volunteer.Address != null ? volunteer.Address : null,
                 Latitude = 190,
                 Longitude = 190,
                 Role = (DO.Role)volunteer.Role,
                 IsActive = volunteer.IsActive,
-                MaxDistance = volunteer.MaxDistance,
+                MaxDistance = volunteer.MaxDistance != null ? volunteer.MaxDistance! : null,
                 TypeOfDistance = (DO.TypeOfDistance)volunteer.TypeOfDistance
             };
 
