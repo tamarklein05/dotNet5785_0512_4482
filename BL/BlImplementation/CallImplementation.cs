@@ -45,6 +45,8 @@ internal class CallImplementation : BlApi.ICall
                 TypeOfCall = (DO.TypeOfCall)call.TypeOfCall,
                 Description = call.Description,
                 Adress = call.CallAddress,
+                Latitude = 190,
+                Longtitude = 190,
                 OpeningTime = DateTime.Now,
                 MaxTime = call.MaxTime
             };
@@ -251,7 +253,7 @@ internal class CallImplementation : BlApi.ICall
             {
                 throw new BlInvalidValueException("Invalid address.");
             }
-            
+
             if (!CallManager.IsValidMaxTime(call.MaxTime))
             {
                 throw new BlInvalidValueException("Invalid Maximum time.");
@@ -264,6 +266,8 @@ internal class CallImplementation : BlApi.ICall
                 TypeOfCall = (DO.TypeOfCall)call.TypeOfCall,
                 Description = call.Description,
                 Adress = call.CallAddress,
+                Latitude = 190,
+                Longtitude = 190,
                 OpeningTime = call.OpeningTime,
                 MaxTime = call.MaxTime
             };
@@ -379,7 +383,7 @@ internal class CallImplementation : BlApi.ICall
             calls = from call in _dal.Call.ReadAll(
                 call => CallManager.GetCallStatus(call) == BO.CallStatus.Open ||
                 CallManager.GetCallStatus(call) == BO.CallStatus.OpenInRisk)
-                    let distance = CallManager.GetDistanceType((BO.TypeOfDistance)volunteer.TypeOfDistance, call.Adress, volunteer.Address)
+                    let distance = CallManager.GetDistanceType(volunteerId, call.Id)
                     where distance <= volunteer.MaxDistance
                     select new BO.OpenCallInList()
                     {
@@ -389,7 +393,7 @@ internal class CallImplementation : BlApi.ICall
                         CallAddress = call.Adress,
                         OpeningTime = call.OpeningTime,
                         MaxTime = call.MaxTime,
-                        CallDistance = CallManager.GetDistanceType((BO.TypeOfDistance)volunteer.TypeOfDistance, call.Adress, volunteer.Address)
+                        CallDistance = CallManager.GetDistanceType(volunteerId, call.Id)
                     };
         }
         calls = calls.Where(call => filterByProperty == null || call.TypeOfCall == filterByProperty);
@@ -530,47 +534,47 @@ internal class CallImplementation : BlApi.ICall
         // Fetch the call from the data layer
         lock (AdminManager.BlMutex)
             call = _dal.Call.Read(callId);
-            if (call == null)
-            {
-                throw new BlDoesNotExistException($"Call with ID {callId} not found.");
-            }
+        if (call == null)
+        {
+            throw new BlDoesNotExistException($"Call with ID {callId} not found.");
+        }
 
-            // Check if the call has expired
-            if (call.MaxTime.HasValue && call.MaxTime.Value < AdminManager.Clock)
-            {
-                throw new BlInvalidOperationException("Cannot handle an already closed call.");
-            }
+        // Check if the call has expired
+        if (call.MaxTime.HasValue && call.MaxTime.Value < AdminManager.Clock)
+        {
+            throw new BlInvalidOperationException("Cannot handle an already closed call.");
+        }
 
         // Check if the call is already being handled
         lock (AdminManager.BlMutex)
             openAssignments = _dal.Assignment.ReadAll(a => a.CallId == callId && !a.EndTime.HasValue && !a.TypeOfEnd.HasValue);
-            if (openAssignments.Any())
-            {
-                throw new BlInvalidOperationException("Call is already being handled by another volunteer.");
-            }
+        if (openAssignments.Any())
+        {
+            throw new BlInvalidOperationException("Call is already being handled by another volunteer.");
+        }
 
-            // Create a new assignment entity
-            var newAssignment = new DO.Assignment
-            {
-                Id = 0,
-                CallId = callId,
-                VolunteerId = volunteerId,
-                EntryTime = AdminManager.Clock,
-                EndTime = null,
-                TypeOfEnd = null
-            };
+        // Create a new assignment entity
+        var newAssignment = new DO.Assignment
+        {
+            Id = 0,
+            CallId = callId,
+            VolunteerId = volunteerId,
+            EntryTime = AdminManager.Clock,
+            EndTime = null,
+            TypeOfEnd = null
+        };
 
-            try
-            {
+        try
+        {
             // Attempt to add the new assignment to the data layer
             lock (AdminManager.BlMutex)
                 _dal.Assignment.Create(newAssignment);
-            }
-
-            catch (DO.DalAlreadyExistsException ex)
-            {
-                throw new BlAlreadyExistsException("Failed to create call.", ex);
-            }
         }
+
+        catch (DO.DalAlreadyExistsException ex)
+        {
+            throw new BlAlreadyExistsException("Failed to create call.", ex);
+        }
+    }
 }
 

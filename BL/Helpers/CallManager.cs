@@ -4,6 +4,8 @@ using Dal;
 using BO;
 using System.Net;
 using System.Xml;
+using Microsoft.EntityFrameworkCore.ChangeTracking.Internal;
+using Microsoft.EntityFrameworkCore.Storage.Json;
 
 /// <summary>
 /// Manages various call-related operations.
@@ -242,16 +244,16 @@ internal static class CallManager
     /// <returns>The air distance between the two addresses.</returns>
     /// <exception cref="ArgumentException">Thrown when addresses are null or empty.</exception>
     /// <exception cref="Exception">Thrown when an error occurs while calculating the air distance.</exception>
-    internal static double CalculateAirDistance((double longtitude,double latitude)volunteerCooardinates, (double longtitude, double latitude) callCooardinates)
+    internal static double CalculateAirDistance((double latitude, double longtitude) volunteerCoordinates, (double latitude, double longtitude) callCoordinates)
     {
-        double Ra = 6371;
-        double dLat = DegreesToRadians(volunteerCooardinates.latitude - callCooardinates.latitude);
-        double dLon = DegreesToRadians(volunteerCooardinates.longtitude - callCooardinates.longtitude);
-        double a=Math.Sin(dLat/2)* Math.Sin(dLat / 2)+Math.Cos(DegreesToRadians(callCooardinates.latitude))* Math.Cos(DegreesToRadians(volunteerCooardinates.latitude))
-            * Math.Sin(dLon / 2) * Math.Sin(dLon / 2);
-        double c = 2 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1-a));
-        double distance = Ra * c;
-        return distance;
+        double R = 6371; // Radius of the Earth in kilometers
+        double dLat = DegreesToRadians(volunteerCoordinates.latitude - callCoordinates.latitude);
+        double dLng = DegreesToRadians(volunteerCoordinates.longtitude - callCoordinates.longtitude);
+        double a = Math.Sin(dLat / 2) * Math.Sin(dLat / 2) +
+                   Math.Cos(DegreesToRadians(volunteerCoordinates.latitude)) * Math.Cos(DegreesToRadians(callCoordinates.latitude)) *
+                   Math.Sin(dLng / 2) * Math.Sin(dLng / 2);
+        double c = 2 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1 - a));
+        return R * c;
     }
 
     /// <summary>
@@ -339,19 +341,32 @@ internal static class CallManager
     /// <param name="volunteerAdress">The address of the volunteer.</param>
     /// <param name="callAdress">The address of the call.</param>
     /// <returns>The distance between the two addresses.</returns>
-    internal static double GetDistanceType(BO.TypeOfDistance typeOfDistance, double longtitude, double latitude)
+    internal static double GetDistanceType(int volunteerId, int callId)
     {
-        switch (typeOfDistance)
+        DO.Volunteer volunteer;
+        lock(AdminManager.BlMutex)
+            volunteer = s_dal.Volunteer.Read(volunteerId) ?? throw new BlDoesNotExistException("Volunteer with ID " + volunteerId + " does not exist");
+        if (string.IsNullOrEmpty(volunteer.Address)) return 0;
+        string volunteerAddress = volunteer.Address ?? "";
+
+        DO.Call? call;
+        lock(AdminManager.BlMutex)
+            call = s_dal.Call.Read(callId);
+        if (string.IsNullOrEmpty(call?.Adress)) throw new BlInvalidValueException("Call address in null");
+        string callAddress = call?.Adress ?? "";
+
+        while(call?.Latitude == 190 || call?.Longtitude == 190)
         {
-            case BO.TypeOfDistance.AirDistance:
-                return CalculateAirDistance(longtitude, latitude);
-            case BO.TypeOfDistance.WalkingDistance:
-                return CalculateWalkingDistance(volunteerAdress, latitude);
-            case BO.TypeOfDistance.DrivingDistance:
-                return CalculateDrivingDistance(volunteerAdress, callAdress);
-            default:
-                return CalculateAirDistance(volunteerAdress, callAdress);
+            Task.Delay(1000).Wait();
+            lock(AdminManager.BlMutex)
+                call = s_dal.Call.Read(callId);
         }
+        return(volunteer?.TypeOfDistance) switch
+        {
+            DO.TypeOfDistance.WalkingDistance => CalculateWalkingDistance(volunteerAddress, callAddress),
+            DO.TypeOfDistance.DrivingDistance => CalculateDrivingDistance(volunteerAddress, callAddress),
+            _ => CalculateAirDistance((volunteer?.Latitude ?? throw new BlInvalidValueException("Latitude is null"), volunteer.Longitude ?? throw new BlInvalidValueException("Longtitude is null")), (call.Latitude, call.Longtitude)),
+        };
     }
 
     

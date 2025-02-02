@@ -111,10 +111,10 @@ internal static class VolunteerManager
         if (!Tools.isValidAddress(volunteer.Address))
             throw new BlLogicException("address doesn't exists");
 
-        string callAddress = volunteer.CallInProgress?.CallAddress ?? null;
-        if (callAddress == null)
+        int callId = (int)volunteer.CallInProgress?.CallId;
+        if (callId == null)
             return true;
-        if (!IsValidMaxDistance(volunteer.MaxDistance, volunteer.Address, callAddress, (DO.TypeOfDistance)volunteer.TypeOfDistance))
+        if (!IsValidMaxDistance(volunteer.MaxDistance, volunteer.Id, callId))
             return false;
 
         return true;
@@ -222,9 +222,9 @@ internal static class VolunteerManager
     /// <param name="callAddress">The address of the call.</param>
     /// <param name="typeOfDistance">The type of distance measurement.</param>
     /// <returns>True if the distance is valid, otherwise false.</returns>
-    public static bool IsValidMaxDistance(double? maxDistance, string volunteerAddress, string callAddress, DO.TypeOfDistance typeOfDistance)
+    public static bool IsValidMaxDistance(double? maxDistance, int volunteerId, int callId)
     {
-        return (CallManager.GetDistanceType((BO.TypeOfDistance)typeOfDistance, volunteerAddress, callAddress) <= maxDistance);
+        return (CallManager.GetDistanceType(volunteerId, callId) <= maxDistance);
     }
 
     private static readonly Random s_rand = new();

@@ -7,13 +7,23 @@ using System.Diagnostics;
 /// </summary>
 sealed internal class DalXml : IDal
 {
-        private DalXml() { }
-        public static DalXml Instance => Nested.instance;
-        private static class Nested
-        {
-            internal static readonly DalXml instance = new DalXml();
-        }
-    
+    private DalXml() { }
+    public static DalXml Instance => Nested.instance;
+
+    /// <summary>
+    /// Nested class to implement lazy initialization of the DalXml singleton instance.
+    /// This ensures that the instance is created only when it is first accessed.
+    /// </summary>
+    private static class Nested
+    {
+        /// <summary>
+        /// The singleton instance of DalXml, created lazily.
+        /// </summary>
+        internal static readonly DalXml instance = new DalXml();
+    }
+
+    #region Properties
+
     /// <summary>
     /// Gets the volunteer management implementation.
     /// </summary>
@@ -34,6 +44,10 @@ sealed internal class DalXml : IDal
     /// </summary>
     public IConfig Config { get; } = new ConfigImplementation();
 
+    #endregion
+
+    #region Methods
+
     /// <summary>
     /// Resets the entire database by deleting all data from the XML storage and resetting configurations.
     /// </summary>
@@ -44,5 +58,7 @@ sealed internal class DalXml : IDal
         Assignment.DeleteAll();
         Config.Reset();
     }
+
+    #endregion
 }
 

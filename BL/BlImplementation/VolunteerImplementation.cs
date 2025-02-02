@@ -167,7 +167,7 @@ internal class VolunteerImplementation : BlApi.IVolunteer
                 OpeningTime = call.OpeningTime,
                 MaxTime = call.MaxTime,
                 CallEntryTime = assignment.EntryTime,
-                CallDistance = CallManager.GetDistanceType((BO.TypeOfDistance)volunteer.TypeOfDistance, volunteer.Address!, call.Adress),
+                CallDistance = CallManager.GetDistanceType(volunteer.Id!, call.Id),
                 CallStatus = CallManager.GetCurrentStatus(call),
             }
         };
@@ -232,6 +232,8 @@ internal class VolunteerImplementation : BlApi.IVolunteer
                 Email = volunteer.Email,
                 Password = Tools.Encrypt(volunteer.Password),
                 Address = volunteer.Address,
+                Latitude = 190,
+                Longitude = 190,
                 Role = (DO.Role)volunteer.Role,
                 IsActive = volunteer.IsActive,
                 MaxDistance = volunteer.MaxDistance,
@@ -330,6 +332,8 @@ internal class VolunteerImplementation : BlApi.IVolunteer
                 Email = volunteer.Email,
                 Password = Tools.Encrypt(volunteer.Password),
                 Address = volunteer.Address,
+                Latitude = 190,
+                Longitude = 190,
                 Role = (DO.Role)volunteer.Role,
                 IsActive = volunteer.IsActive,
                 MaxDistance = volunteer.MaxDistance,

@@ -299,12 +299,6 @@
     <EntryTime>2025-02-02T12:26:25</EntryTime>
   </Assignment>
   <Assignment>
-    <Id>39</Id>
-    <CallId>39</CallId>
-    <VolunteerId>327720512</VolunteerId>
-    <EntryTime>2025-02-02T12:14:11</EntryTime>
-  </Assignment>
-  <Assignment>
     <Id>40</Id>
     <CallId>40</CallId>
     <VolunteerId>324218544</VolunteerId>
@@ -459,5 +453,13 @@
     <CallId>65</CallId>
     <VolunteerId>221237357</VolunteerId>
     <EntryTime>2025-02-02T12:18:10</EntryTime>
+  </Assignment>
+  <Assignment>
+    <Id>39</Id>
+    <CallId>39</CallId>
+    <VolunteerId>327720512</VolunteerId>
+    <EntryTime>2025-02-02T12:14:11</EntryTime>
+    <TypeOfEnd>Treated</TypeOfEnd>
+    <EndTime>2025-02-02T12:17:02</EndTime>
   </Assignment>
 </ArrayOfAssignment>

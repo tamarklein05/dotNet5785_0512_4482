@@ -7,7 +7,7 @@ namespace DO;
 /// <param name="Id">ID number of the call</param>
 /// <param name="TypeOfCall">The type of the call</param>
 /// <param name="Description">Detailed details on the call</param>
-/// <param name="Adress">Location of the call</param>
+/// <param name="Address">Location of the call</param>
 /// <param name="Latitude">A number indicating how far a point on Earth is south or north of the equator.</param>
 /// <param name="Longtitude">A number indicating how far a point on Earth is east or west of the equator.</param>
 /// <param name="OpeningTime">Time when the call was opened by the manager</param>
