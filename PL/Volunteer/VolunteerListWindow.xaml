@@ -8,6 +8,8 @@
         Title="VolunteerListWindow" Height="800" Width="900"
         DataContext="{Binding RelativeSource={RelativeSource Mode=Self}}" >
     <Window.Resources>
+        
+        <!-- Styles for DataGrid headers and cells -->
         <Style x:Key="SteelBlueHeaderStyle" TargetType="DataGridColumnHeader">
             <Setter Property="Foreground" Value="SteelBlue"/>
             <Setter Property="FontFamily" Value="Tunga"/>
@@ -26,23 +28,19 @@
             <Setter Property="Height" Value="auto"/>
         </Style>
     </Window.Resources>
-    <!--External Grid-->
+    
+    <!-- Main Grid Layout -->
     <Grid>
         <Grid.RowDefinitions>
-            <!-- Row for the header or any top content -->
             <RowDefinition Height="Auto"/>
-            <!-- Row for the main content, such as the DataGrid -->
             <RowDefinition Height="*"/>
-            <!-- Row for the footer or any bottom content -->
             <RowDefinition Height="Auto" MinHeight="60.04"/>
         </Grid.RowDefinitions>
 
-        <!--Internal, Upper Grid-->
+        <!-- Upper Grid for ComboBox and Label -->
         <Grid Height="auto" Grid.Row="0" Width="auto" Margin="0,0,0,5">
             <Grid.ColumnDefinitions>
-                <!-- Column for the label -->
                 <ColumnDefinition Width="*"/>
-                <!-- Column for the ComboBox -->
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
             <Label Content="Choose Call Type:" 
@@ -60,29 +58,26 @@
                       SelectedValue="{Binding CallType, Mode=TwoWay}" SelectionChanged="ComboBox_TypeOfCallSelection" Margin="225,0,0,0"  
                       FontFamily="Tunga" FontSize="16" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
         </Grid>
+
+        <!-- DataGrid for displaying volunteers -->
         <DataGrid ItemsSource="{Binding Path=VolunteersList}" 
                   SelectedItem="{Binding SelectedVolunteer}" IsReadOnly="True" AutoGenerateColumns="False" Background="WhiteSmoke"
                   EnableRowVirtualization="True" RowDetailsVisibilityMode="VisibleWhenSelected" Grid.Row="1" MouseDoubleClick="lsvVolunteersList_MouseDoubleClick"
                   RowHeight="50" ColumnWidth="*">
             <DataGrid.Columns>
-                <!-- Column for Volunteer Id -->
                 <DataGridTextColumn Binding="{Binding Id}" Header="Id" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
-                <!-- Column for Volunteer Full Name -->
                 <DataGridTextColumn Binding="{Binding FullName}" Header="Name" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
-                <!-- Column for Current Call Id -->
                 <DataGridTextColumn Binding="{Binding CurrentCallId}" Header="Current Call Id" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
-                <!-- Column for Type of Current Call -->
                 <DataGridTemplateColumn Header="Type Of Call" HeaderStyle="{StaticResource SteelBlueHeaderStyle}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Border Background="{Binding Path=TypeOfCurrentCall, Converter={StaticResource ConvertCallTypeToColorKey}}">
-                                <TextBlock Text="{Binding TypeOfCurrentCall}" 
-                                           FontFamily="Tunga" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding TypeOfCurrentCall}" FontFamily="Tunga" FontSize="14"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
-                <!-- Column for Is Active status -->
                 <DataGridTemplateColumn Header="Is Active" HeaderStyle="{StaticResource SteelBlueHeaderStyle}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
@@ -90,22 +85,38 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
-                <!-- Column for Total Treated Calls -->
                 <DataGridTextColumn Binding="{Binding TotalTreatedCalls}" Header="Treated Calls" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
-                <!-- Column for Total Canceled Calls -->
                 <DataGridTextColumn Binding="{Binding TotalCanceledCalls}" Header="Canceled Calls" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
-                <!-- Column for Total Expired Calls -->
                 <DataGridTextColumn Binding="{Binding TotalExpiredCalls}" Header="Expired Calls" HeaderStyle="{StaticResource SteelBlueHeaderStyle}"/>
-                <!-- Column for Actions (Delete button) -->
                 <DataGridTemplateColumn Header="Actions" HeaderStyle="{StaticResource SteelBlueHeaderStyle}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <Button Content="Delete" Click="DeleteButton_Click" DataContext="{Binding}" Foreground="LightSteelBlue" Background="SteelBlue" FontFamily="Tunga" FontWeight="Bold" />
+                            <Button Content="Delete" Click="DeleteButton_Click" DataContext="{Binding}"
+                    Foreground="LightSteelBlue" Background="SteelBlue" FontFamily="Tunga" FontWeight="Bold">
+                                <Button.Style>
+                                    <Style TargetType="Button">
+                                        <!-- Initially hide the button -->
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <!-- Show the button only if CurrentCallId is null and TotalTreatedCalls is 0 -->
+                                                    <Condition Binding="{Binding CurrentCallId}" Value="{x:Null}"/>
+                                                    <Condition Binding="{Binding TotalTreatedCalls}" Value="0"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
             </DataGrid.Columns>
         </DataGrid>
+
+        <!-- Add Button -->
         <Button Content="Add" 
                 Grid.Row="2" 
                 HorizontalAlignment="Center" 

@@ -11,6 +11,8 @@ class ConvertStatusToColor : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
+        Color pastelDarkBlue = Color.FromRgb(100, 120, 200);
+        SolidColorBrush pastelBrush = new SolidColorBrush(pastelDarkBlue);
         if (value is BO.CallStatus status)
         {
             switch (status)
@@ -18,17 +20,17 @@ class ConvertStatusToColor : IValueConverter
                 case BO.CallStatus.Open:
                     return Brushes.AliceBlue;
                 case BO.CallStatus.InTreatment:
-                    return Brushes.BlueViolet;
+                    return Brushes.DeepSkyBlue;
                 case BO.CallStatus.Close:
                     return Brushes.CornflowerBlue;
                 case BO.CallStatus.Expired:
-                    return Brushes.DarkBlue;
+                    return Brushes.SteelBlue;
                 case BO.CallStatus.OpenInRisk:
-                    return Brushes.MediumBlue;
+                    return pastelBrush;
                 case BO.CallStatus.TreatmantInRisk:
                     return Brushes.MidnightBlue;
                 default:
-                    return Brushes.White;
+                    return Brushes.LightSteelBlue;
             }
         }
         return Brushes.White;

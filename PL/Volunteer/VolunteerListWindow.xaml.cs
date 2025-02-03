@@ -20,13 +20,8 @@ namespace PL.Volunteer
     /// </summary>
     public partial class VolunteerListWindow : Window
     {
-        public VolunteerListWindow(int id = 0)
-        {
-            Admin = (id != 0) ? s_bl.Volunteer.Read(id)! : new BO.Volunteer();
-            InitializeComponent();
-            Loaded += Window_Loaded;
-            Unloaded += Window_Closed;
-        }
+        #region Properties
+
         /// <summary>
         /// Static instance of the business logic interface.
         /// </summary>
@@ -41,12 +36,11 @@ namespace PL.Volunteer
         /// Gets or sets the admin volunteer.
         /// </summary>
         public BO.Volunteer? Admin { get; set; }
-        public bool IsActive { get; set; }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="VolunteerListWindow"/> class.
+        /// Gets or sets the type of call.
         /// </summary>
-        /// <param name="id">The ID of the admin volunteer.</param>
+        public BO.TypeOfCall CallType { get; set; } = BO.TypeOfCall.None;
 
         /// <summary>
         /// Gets or sets the list of volunteers.
@@ -63,10 +57,25 @@ namespace PL.Volunteer
         public static readonly DependencyProperty VolunteerListProperty =
             DependencyProperty.Register("VolunteersList", typeof(IEnumerable<BO.VolunteerInList>), typeof(VolunteerListWindow), new PropertyMetadata(null));
 
+        #endregion
+
+        #region Constructors
+
         /// <summary>
-        /// Gets or sets the type of call.
+        /// Initializes a new instance of the <see cref="VolunteerListWindow"/> class.
         /// </summary>
-        public BO.TypeOfCall CallType { get; set; } = BO.TypeOfCall.None;
+        /// <param name="id">The ID of the admin volunteer.</param>
+        public VolunteerListWindow(int id = 0)
+        {
+            Admin = (id != 0) ? s_bl.Volunteer.Read(id)! : new BO.Volunteer();
+            InitializeComponent();
+            Loaded += Window_Loaded;
+            Unloaded += Window_Closed;
+        }
+
+        #endregion
+
+        #region Methods
 
         /// <summary>
         /// Handles the selection change event of the ComboBox for TypeOfCall.
@@ -75,11 +84,6 @@ namespace PL.Volunteer
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The event data.</param>
         private void ComboBox_TypeOfCallSelection(object sender, SelectionChangedEventArgs e)
-        {
-            RefreshVolunteersList();
-        }
-
-        private void CheckBox_ActiveSelection(object sender, SelectionChangedEventArgs e)
         {
             RefreshVolunteersList();
         }
@@ -102,24 +106,6 @@ namespace PL.Volunteer
         }
 
         /// <summary>
-        /// Handles the Loaded event of the window.
-        /// Adds an observer to the volunteer list to view changes.
-        /// </summary>
-        /// <param name="sender">The source of the event.</param>
-        /// <param name="e">The event data.</param>
-        private void Window_Loaded(object sender, RoutedEventArgs e)
-            => s_bl.Volunteer.AddObserver(ViewChangesToList);
-
-        /// <summary>
-        /// Handles the Unloaded event of the window.
-        /// Removes the observer from the volunteer list.
-        /// </summary>
-        /// <param name="sender">The source of the event.</param>
-        /// <param name="e">The event data.</param>
-        private void Window_Closed(object sender, EventArgs e)
-            => s_bl.Volunteer.RemoveObserver(ViewChangesToList);
-
-        /// <summary>
         /// Handles the Click event of the button to open a new VolunteerWindow.
         /// </summary>
         /// <param name="sender">The source of the event.</param>
@@ -137,7 +123,7 @@ namespace PL.Volunteer
         /// <param name="e">The event data.</param>
         private void lsvVolunteersList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            if (SelectedVolunteer != null)
+            if (SelectedVolunteer != null && Admin != null)
                 new VolunteerWindow(SelectedVolunteer.Id, Admin.Id).Show();
         }
 
@@ -150,23 +136,26 @@ namespace PL.Volunteer
         private void DeleteButton_Click(object sender, RoutedEventArgs e)
         {
             var button = sender as Button;
-            var volunteer = button.DataContext as BO.VolunteerInList;
+            var volunteer = button?.DataContext as BO.VolunteerInList;
 
-            var result = MessageBox.Show($"Are you sure you want to delete {volunteer.FullName}?", "Confirm Delete", MessageBoxButton.YesNo, MessageBoxImage.Warning);
-            if (result == MessageBoxResult.Yes)
+            if (volunteer != null)
             {
-                try
+                var result = MessageBox.Show($"Are you sure you want to delete {volunteer.FullName}?", "Confirm Delete", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+                if (result == MessageBoxResult.Yes)
                 {
-                    // Call the delete method in BL
-                    s_bl.Volunteer.Delete(volunteer.Id);
-                }
-                catch (BlInvalidOperationException ex)
-                {
-                    MessageBox.Show($"Failed to delete volunteer: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
-                catch (BlDoesNotExistException ex)
-                {
-                    MessageBox.Show($"Failed to delete volunteer: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    try
+                    {
+                        // Call the delete method in BL
+                        s_bl.Volunteer.Delete(volunteer.Id);
+                    }
+                    catch (BlInvalidOperationException ex)
+                    {
+                        MessageBox.Show($"Failed to delete volunteer: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                    catch (BlDoesNotExistException ex)
+                    {
+                        MessageBox.Show($"Failed to delete volunteer: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
             }
         }
@@ -177,21 +166,14 @@ namespace PL.Volunteer
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The event data.</param>
-        private bool _isHandlingCheckBoxEvent = false;
-
         private void CheckBox_Checked(object sender, RoutedEventArgs e)
         {
             if (sender is CheckBox checkBox && checkBox.DataContext is BO.VolunteerInList volunteer)
             {
                 try
                 {
-                
                     var volunteerDetails = s_bl.Volunteer.Read(volunteer.Id);
-
-                 
                     volunteerDetails.IsActive = checkBox.IsChecked ?? false;
-
-                  
                     s_bl.Volunteer.Update(volunteer.Id, volunteerDetails);
                 }
                 catch (Exception ex)
@@ -201,7 +183,24 @@ namespace PL.Volunteer
             }
         }
 
+        /// <summary>
+        /// Handles the Loaded event of the window.
+        /// Adds an observer to the volunteer list to view changes.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The event data.</param>
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+            => s_bl.Volunteer.AddObserver(ViewChangesToList);
 
+        /// <summary>
+        /// Handles the Unloaded event of the window.
+        /// Removes the observer from the volunteer list.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The event data.</param>
+        private void Window_Closed(object sender, EventArgs e)
+            => s_bl.Volunteer.RemoveObserver(ViewChangesToList);
 
+        #endregion
     }
 }

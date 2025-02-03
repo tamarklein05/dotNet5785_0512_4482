@@ -60,7 +60,7 @@ namespace PL.Volunteer
         /// <summary>
         /// Gets or sets the type of call.
         /// </summary>
-        public BO.TypeOfCall Call { get; set; } = BO.TypeOfCall.None;
+        public BO.TypeOfCall CallType { get; set; } = BO.TypeOfCall.None;
 
         /// <summary>
         /// Handles the selection change event for the type of call combo box.
@@ -96,9 +96,9 @@ namespace PL.Volunteer
         /// </summary>
         private void DisplayCallsHistory()
         {
-            ClosedCallsList = (Call == BO.TypeOfCall.None)
+            ClosedCallsList = (CallType == BO.TypeOfCall.None)
                 ? s_bl?.Call.GetClosedCalls(CurrentVolunteer!.Id, null, null)!
-                : s_bl?.Call.GetClosedCalls(CurrentVolunteer!.Id, Call, null)!;
+                : s_bl?.Call.GetClosedCalls(CurrentVolunteer!.Id, CallType, null)!;
         }
 
         /// <summary>

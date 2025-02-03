@@ -252,4 +252,17 @@
     <MaxDistance>8</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
+  <Volunteer>
+    <Id>327720322</Id>
+    <Name>Lili Bloom</Name>
+    <PhoneNumber>0545832866</PhoneNumber>
+    <Email>Lil@gmail.com</Email>
+    <Password>Dfh2NiwauqUjD4qpvwAxHMjF6ala86YTdlyk1BAYKoU=</Password>
+    <Latitude>190</Latitude>
+    <Longitude>190</Longitude>
+    <Role>Volunteer</Role>
+    <IsActive>true</IsActive>
+    <MaxDistance>22</MaxDistance>
+    <TypeOfDistance>AirDistance</TypeOfDistance>
+  </Volunteer>
 </ArrayOfVolunteer>

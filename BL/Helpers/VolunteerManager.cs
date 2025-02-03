@@ -241,13 +241,13 @@ internal static class VolunteerManager
         {
             assignment = s_dal.Assignment.Read(a => a.VolunteerId == volunteer.Id && a.EndTime == null);
             var call = VolunteerManager.GetCurrentCall(volunteer.Id);
-            var BOvolunteer= new BO.Volunteer()
+            var BOvolunteer = new BO.Volunteer()
             {
                 Id = volunteer.Id,
                 FullName = volunteer.Name,
                 PhoneNumber = volunteer.PhoneNumber,
                 Email = volunteer.Email,
-                Password = Tools.Decrypt(volunteer.Password),
+                Password = volunteer.Password != null ? Tools.Decrypt(volunteer.Password) : null,
                 Address = volunteer.Address,
                 Latitude = volunteer.Latitude,
                 Longitude = volunteer.Longitude,
@@ -271,29 +271,29 @@ internal static class VolunteerManager
                     CallStatus = CallManager.GetCurrentStatus(call),
                 }
             };
-            if(BOvolunteer.CallInProgress==null || BOvolunteer.CallInProgress.TypeOfCall == BO.TypeOfCall.None)
+            if (BOvolunteer.CallInProgress == null || BOvolunteer.CallInProgress.TypeOfCall == BO.TypeOfCall.None)
             {
-                if(s_rand.NextDouble()<=0.20)
+                if (s_rand.NextDouble() <= 0.20)
                 {
                     IEnumerable<BO.OpenCallInList> openCalls;
                     lock (AdminManager.BlMutex)
-                        openCalls = s_bl.Call.GetOpenCalls(BOvolunteer.Id,null,null);
-                    var randomCall=openCalls.OrderBy(x=>Guid.NewGuid()).FirstOrDefault();
+                        openCalls = s_bl.Call.GetOpenCalls(BOvolunteer.Id, null, null);
+                    var randomCall = openCalls.OrderBy(x => Guid.NewGuid()).FirstOrDefault();
                     lock (AdminManager.BlMutex)
                         s_bl.Call.AssignCall(BOvolunteer.Id, randomCall!.Id);
                 }
             }
             else
             {
-                lock(AdminManager.BlMutex)
-                if(s_dal.Config.Clock-BOvolunteer.CallInProgress.OpeningTime>OneHour)
+                lock (AdminManager.BlMutex)
+                    if (s_dal.Config.Clock - BOvolunteer.CallInProgress.OpeningTime > OneHour)
                     {
                         lock (AdminManager.BlMutex)
                             s_bl.Call.CompletedCallUpdate(BOvolunteer.Id, BOvolunteer.CallInProgress.Id);
                     }
-                else
+                    else
                     {
-                        if(s_rand.NextDouble()<=0.10)
+                        if (s_rand.NextDouble() <= 0.10)
                         {
                             lock (AdminManager.BlMutex)
                                 s_bl.Call.CanceledCallUpdate(BOvolunteer.Id, BOvolunteer.CallInProgress.Id);
@@ -301,53 +301,6 @@ internal static class VolunteerManager
                     }
             }
         }
-       //BlApi.IBl s_bl = BlApi.Factory.Get();
-       // var activeVolunteers = s_dal.Volunteer.ReadAll(v => v.IsActive).ToList();
-
-       // LinkedList<int> volunteersToUpdate = new();
-
-       // foreach (var volunteer in activeVolunteers)
-       // {
-       //     int volunteerId = volunteer.Id;
-
-       //     var openCalls = s_bl.Call.GetOpenCalls(volunteerId, null, null).ToList();
-
-       //     if (!openCalls.Any()) continue;
-
-       //     var call = openCalls[s_rand.Next(openCalls.Count)];
-
-       //     if (s_rand.Next(100) < 20)
-       //     {
-       //         s_bl.Call.AssignCall(volunteerId, call.Id);
-       //         volunteersToUpdate.AddLast(volunteerId);
-       //     }
-       //     else
-       //     {
-       //         var ongoingAssignment = s_dal.Assignment.ReadAll(a => a.VolunteerId == volunteerId && a.EndTime == null).FirstOrDefault();
-       //         if (ongoingAssignment != null)
-       //         {
-       //             if (HasEnoughTimePassed(ongoingAssignment))
-       //             {
-       //                 s_bl.Call.CompletedCallUpdate(volunteerId, ongoingAssignment.CallId);
-       //             }
-       //             else if (s_rand.Next(100) < 10)
-       //             {
-       //                 s_bl.Call.CanceledCallUpdate(volunteerId, ongoingAssignment.CallId);
-       //             }
-       //         }
-       //     }
-       // }
-
-       // foreach (int volunteerId in volunteersToUpdate)
-       // {
-       //     Observers.NotifyItemUpdated(volunteerId);
-       // }
-    }
-
-    private static bool HasEnoughTimePassed(DO.Assignment assignment)
-    {
-        var elapsed = DateTime.Now - assignment.EntryTime;
-        return elapsed.TotalMinutes >= 30;
     }
     internal static async Task VolunteerUpdateCoordinatesAsync(DO.Volunteer volunteer)
     {

@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PL.Call"
         mc:Ignorable="d"
-        Title="CallListWindow" Height="600" Width="800" 
+        Title="CallListWindow" Height="800" Width="900" 
         DataContext="{Binding RelativeSource={RelativeSource Mode=Self}}">
     <Window.Resources>
         <Style x:Key="SteelBlueHeaderStyle" TargetType="DataGridColumnHeader">
@@ -25,24 +25,33 @@
             <Setter Property="Width" Value="auto"/>
             <Setter Property="Height" Value="auto"/>
         </Style>
+        <Style TargetType="Button">
+            <Setter Property="Width" Value="100"/>
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="Foreground" Value="LightSteelBlue"/>
+            <Setter Property="FontFamily" Value="Tunga"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="BorderBrush" Value="LightSteelBlue"/>
+            <Setter Property="Background" Value="SteelBlue"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+
+        </Style>
     </Window.Resources>
     <Grid>
         <Grid.RowDefinitions>
-            <!-- Row for the header or any top content -->
             <RowDefinition Height="Auto"/>
-            <!-- Row for the main content, such as the DataGrid -->
-            <RowDefinition/>
-            <!-- Row for the footer or any bottom content -->
+            <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
+        
         <Grid Grid.Row="0" Width="auto" Margin="0,0,0,0">
             <Grid.ColumnDefinitions>
-                <!-- Column for the label -->
                 <ColumnDefinition Width="*"/>
-                <!-- Column for the ComboBox -->
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <Label Content="Choose Call Status:" 
+        <Label Content="Choose Call Status:" 
         HorizontalAlignment="Right" 
         Margin="0,10,141,0" 
         Grid.Row="0" 
@@ -84,14 +93,14 @@
                 <DataGridTemplateColumn Width="Auto">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <Button Content="Delete" Click="DeleteButton_Click" DataContext="{Binding}" Foreground="SteelBlue"  FontFamily="Tunga" />
+                            <Button Content="Delete" Click="DeleteButton_Click" DataContext="{Binding}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
                 <DataGridTemplateColumn Width="Auto">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <Button Content="Cancel" Click="CancelButton_Click" DataContext="{Binding}" Foreground="SteelBlue"  FontFamily="Tunga" />
+                            <Button Content="Cancel" Click="CancelButton_Click" DataContext="{Binding}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
