@@ -27,6 +27,7 @@ namespace PL
             InitializeComponent();
             Loaded += MainWindow_Loaded;
             Closed += MainWindow_Closed;
+            this.Icon = new BitmapImage(new Uri("pack://application:,,,/Images/Icon.ico"));
         }
 
         public int AdminId { get; set; }

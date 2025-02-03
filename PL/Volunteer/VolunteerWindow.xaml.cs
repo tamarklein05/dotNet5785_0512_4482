@@ -44,6 +44,7 @@ namespace PL.Volunteer
                 // Attach event handlers for the Loaded and Unloaded events.
                 Loaded += VolunteerWindow_Loaded;
                 Unloaded += VolunteerWindow_Unloaded;
+                this.Icon = new BitmapImage(new Uri("pack://application:,,,/Images/Icon.ico"));
             }
             catch (BlDoesNotExistException ex)
             {

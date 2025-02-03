@@ -6,6 +6,7 @@
         xmlns:local="clr-namespace:PL.Admin"
         mc:Ignorable="d"
         Title="CallsCount" Height="700" Width="600" Background= "#F0F4F8"
+         Icon="/Images/icon.ico"
         DataContext="{Binding RelativeSource={RelativeSource Mode=Self}}">
 
     <Window.Resources>

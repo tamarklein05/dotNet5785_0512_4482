@@ -34,6 +34,7 @@ namespace PL.Volunteer
             InitializeComponent();
             Loaded += VolunteerWindow_Loaded;
             Unloaded += VolunteerWindow_Unloaded;
+            this.Icon = new BitmapImage(new Uri("pack://application:,,,/Images/Icon.ico"));
         }
 
         /// <summary>

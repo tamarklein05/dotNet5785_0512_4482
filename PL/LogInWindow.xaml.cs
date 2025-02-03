@@ -73,7 +73,9 @@ namespace PL
                     // Check if an admin is already logged in.
                     if (isAdminLoggedIn)
                     {
-                        MessageBox.Show("An admin is already logged in.", "Login Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show("An admin is already logged in, You can only login as a volunteer.", "Login Error", MessageBoxButton.OK, MessageBoxImage.Information);
+                        VWindow volunteerWindow = new VWindow(VolunteerId);
+                        volunteerWindow.Show();
                         return;
                     }
 

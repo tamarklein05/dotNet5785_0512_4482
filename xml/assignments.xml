@@ -345,5 +345,7 @@
     <CallId>44</CallId>
     <VolunteerId>327720512</VolunteerId>
     <EntryTime>2025-02-03T23:24:44</EntryTime>
+    <TypeOfEnd>Treated</TypeOfEnd>
+    <EndTime>2025-02-03T23:24:44</EndTime>
   </Assignment>
 </ArrayOfAssignment>

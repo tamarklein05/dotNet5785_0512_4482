@@ -38,6 +38,7 @@ namespace PL.Call
             InitializeComponent();
             Loaded += Window_Loaded;
             Closed += Window_Closed;
+            this.Icon = new BitmapImage(new Uri("pack://application:,,,/Images/Icon.ico"));
         }
 
         /// <summary>
@@ -151,7 +152,7 @@ namespace PL.Call
                 return;
             }
             Volunteer.Address = SelectedAddress;
-            OpenCallsList = s_bl.Call.GetOpenCalls(Volunteer.Id, CallType, null);
+            DisplayCalls();
         }
         /// <summary>
         /// Handles the click event for the choose button.
@@ -210,6 +211,11 @@ namespace PL.Call
         private void Window_Closed(object sender, EventArgs e)
         {
             s_bl.Call.RemoveObserver(ViewChangesToList);
+        }
+
+        private void UpdateButton_Click(object sender, RoutedEventArgs e)
+        {
+           
         }
     }
 }

@@ -40,6 +40,7 @@ namespace PL.Admin
                 // Attach event handlers for Loaded and Unloaded events
                 Loaded += CallWindow_Loaded;
                 Unloaded += CallWindow_Unloaded;
+                this.Icon = new BitmapImage(new Uri("pack://application:,,,/Images/Icon.ico"));
             }
             catch (BlDoesNotExistException ex)
             {

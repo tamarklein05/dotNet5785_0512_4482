@@ -29,6 +29,7 @@ public partial class CallsCount : Window
         Loaded += Window_Loaded;
         InitializeComponent();
         Unloaded += Window_Closed;
+        this.Icon = new BitmapImage(new Uri("pack://application:,,,/Images/Icon.ico"));
     }
     static readonly BlApi.IBl s_bl = BlApi.Factory.Get();
     public List<int> CallsCountList
