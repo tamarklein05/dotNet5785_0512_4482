@@ -37,7 +37,7 @@ public class ClosedCallInList
     /// <summary>
     /// Gets or sets the termination status of the call.
     /// </summary>
-    public TerminationStatus TerminationStatus { get; set; }
+    public TerminationStatus? TerminationStatus { get; set; }
 
     /// <summary>
     /// Returns a string that represents the current object.

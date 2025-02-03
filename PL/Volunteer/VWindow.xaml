@@ -58,7 +58,7 @@
                     <Label Style="{StaticResource labelStyle}" Content="Id:" Margin="5,0,0,0"/>
                     <TextBox Style="{StaticResource textBoxStyle}" Margin="5,0,0,0" IsReadOnly="True" Validation.ErrorTemplate= "{StaticResource ValidationErrorTemplate}">
                         <TextBox.Text>
-                            <Binding Path="CurrentVolunteer.Id" Mode="TwoWay" NotifyOnValidationError="True" ValidatesOnExceptions="True" UpdateSourceTrigger="PropertyChanged">
+                            <Binding Path="Volunteer.Id" Mode="TwoWay" NotifyOnValidationError="True" ValidatesOnExceptions="True" UpdateSourceTrigger="PropertyChanged">
                                 <Binding.ValidationRules>
                                     <StaticResource ResourceKey="IdNumValidationKey" />
                                 </Binding.ValidationRules>
@@ -67,13 +67,13 @@
                     </TextBox>
 
                     <Label Style="{StaticResource labelStyle}" Content="Full Name:" Margin="5,20,0,0"/>
-                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.FullName}" Margin="5,0,0,0"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding Volunteer.FullName}" Margin="5,0,0,0"/>
 
                     <Label Style="{StaticResource labelStyle}" Content="Phone Number:" Margin="5,20,0,0"/>
                     <TextBox Style="{StaticResource textBoxStyle}" Margin="5,0,0,0"
                         Validation.ErrorTemplate= "{StaticResource ValidationErrorTemplate}">
                         <TextBox.Text>
-                            <Binding Path="CurrentVolunteer.PhoneNumber" Mode="TwoWay" NotifyOnValidationError="True" ValidatesOnExceptions="True" UpdateSourceTrigger="PropertyChanged">
+                            <Binding Path="Volunteer.PhoneNumber" Mode="TwoWay" NotifyOnValidationError="True" ValidatesOnExceptions="True" UpdateSourceTrigger="PropertyChanged">
                                 <Binding.ValidationRules>
                                     <StaticResource ResourceKey="PhoneNumberValidationKey" />
                                 </Binding.ValidationRules>
@@ -84,7 +84,7 @@
                     <Label Style="{StaticResource labelStyle}" Content="Email:" Margin="5,20,0,0"/>
                     <TextBox Style="{StaticResource textBoxStyle}" Margin="5,0,0,0" Validation.ErrorTemplate= "{StaticResource ValidationErrorTemplate}">
                         <TextBox.Text>
-                            <Binding Path="CurrentVolunteer.Email" Mode="TwoWay" NotifyOnValidationError="True" ValidatesOnExceptions="True" UpdateSourceTrigger="PropertyChanged">
+                            <Binding Path="Volunteer.Email" Mode="TwoWay" NotifyOnValidationError="True" ValidatesOnExceptions="True" UpdateSourceTrigger="PropertyChanged">
                                 <Binding.ValidationRules>
                                     <StaticResource ResourceKey="EmailValidationKey" />
                                 </Binding.ValidationRules>
@@ -93,65 +93,65 @@
                     </TextBox>
                     
                     <Label Style="{StaticResource labelStyle}" Content="Password:" Margin="5,20,0,0"/>
-                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Password}" Margin="5,0,0,0"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding Volunteer.Password}" Margin="5,0,0,0"/>
 
                     <Label Style="{StaticResource labelStyle}" Content="Address:" Margin="5,20,0,0"/>
-                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.Address}" Margin="5,0,0,0"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding Volunteer.Address}" Margin="5,0,0,0"/>
 
                     <Label Style="{StaticResource labelStyle}" Content="Role:" Margin="5,20,0,0"/>
-                    <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource RolesCollectionKey}}" SelectedValue="{Binding CurrentVolunteer.Role,Mode=TwoWay}" Margin="5,0,0,0" IsEnabled="{Binding Path= CurrentVolunteer.Role, Converter={StaticResource ConvertRoleToTrueKey}}"/>
+                    <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource RolesCollectionKey}}" SelectedValue="{Binding Volunteer.Role,Mode=TwoWay}" Margin="5,0,0,0" IsEnabled="{Binding Path= Volunteer.Role, Converter={StaticResource ConvertRoleToTrueKey}}"/>
 
                     <Label Style="{StaticResource labelStyle}" Content="Activness Status:" Margin="5,20,0,0"/>
-                    <CheckBox Style="{StaticResource checkBoxStyle}" IsChecked="{Binding CurrentVolunteer.IsActive}" Margin="5,0,0,0" HorizontalAlignment="Center" RenderTransformOrigin="0.5,0.5" Width="35"/>
+                    <CheckBox Style="{StaticResource checkBoxStyle}" IsChecked="{Binding Volunteer.IsActive}" Margin="5,0,0,0" HorizontalAlignment="Center" RenderTransformOrigin="0.5,0.5" Width="35"/>
                     <Label Style="{StaticResource labelStyle}" Content="Maximum Call Distance:" Margin="5,20,0,0"/>
-                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.MaxDistance}" Margin="5,0,0,0"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding Volunteer.MaxDistance}" Margin="5,0,0,0"/>
 
                     <Label Style="{StaticResource labelStyle}" Content="Type of Distance:" Margin="5,20,0,0"/>
-                    <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource DistanceCollectionKey}}" SelectedValue="{Binding CurrentVolunteer.TypeOfDistance, Mode=TwoWay}" Margin="5,0,0,0" />
+                    <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource DistanceCollectionKey}}" SelectedValue="{Binding Volunteer.TypeOfDistance, Mode=TwoWay}" Margin="5,0,0,0" />
 
                     <Label Style="{StaticResource labelStyle}" Content="Treated Calls Count:" Margin="5,20,0,0"/>
-                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.TreatedCallCount}" Margin="5,0,0,0" IsReadOnly="True"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding Volunteer.TreatedCallCount}" Margin="5,0,0,0" IsReadOnly="True"/>
 
                     <Label Style="{StaticResource labelStyle}" Content="Canceled Calls Count:" Margin="5,20,0,0"/>
-                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CanceledCallCount}" Margin="5,0,0,0" IsReadOnly="True"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding Volunteer.CanceledCallCount}" Margin="5,0,0,0" IsReadOnly="True"/>
 
                     <Label Style="{StaticResource labelStyle}" Content="Expired Calls Count:" Margin="5,20,0,0"/>
-                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.ExpiredCallCount}" Margin="5,0,0,0"/>
+                    <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding Volunteer.ExpiredCallCount}" Margin="5,0,0,0"/>
 
                     <Border BorderBrush="SteelBlue" BorderThickness="1" CornerRadius="10" Margin="10,10,10,10" Width="500"
-                        Visibility= "{Binding Path= CurrentVolunteer.CallInProgress, Converter={StaticResource NullToVisibilityConverterKey}}" >
+                        Visibility= "{Binding Path= Volunteer.CallInProgress, Converter={StaticResource NullToVisibilityConverterKey}}" >
                         <StackPanel>
                             <Label Style="{StaticResource labelStyle}" Content="Call In Progress:" HorizontalAlignment="Left"/>
 
                             <Label Style="{StaticResource labelStyle}" Content="Assignment Id:" />
-                            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.Id}" IsReadOnly="True" />
+                            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding Volunteer.CallInProgress.Id}" IsReadOnly="True" />
 
                             <Label Style="{StaticResource labelStyle}" Content="Call Id:" />
-                            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.CallId}" IsReadOnly="True"/>
+                            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding Volunteer.CallInProgress.CallId}" IsReadOnly="True"/>
 
                             <Label Style="{StaticResource labelStyle}" Content="Type Of Call:" />
-                            <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource CallsCollectionKey}}" SelectedValue="{Binding CurrentVolunteer.CallInProgress.TypeOfCall, Mode=TwoWay}" IsEnabled="False"/>
+                            <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource CallsCollectionKey}}" SelectedValue="{Binding Volunteer.CallInProgress.TypeOfCall, Mode=TwoWay}" IsEnabled="False"/>
 
                             <Label Style="{StaticResource labelStyle}" Content="Description:"/>
-                            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.Description}" IsReadOnly="True"/>
+                            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding Volunteer.CallInProgress.Description}" IsReadOnly="True"/>
 
                             <Label Style="{StaticResource labelStyle}" Content="Adress:" />
-                            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.CallAddress}" IsReadOnly="True" />
+                            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding Volunteer.CallInProgress.CallAddress}" IsReadOnly="True" />
 
                             <Label Style="{StaticResource labelStyle}" Content="Opening Time:"/>
-                            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.OpeningTime}" IsReadOnly="True"/>
+                            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding Volunteer.CallInProgress.OpeningTime}" IsReadOnly="True"/>
 
                             <Label Style="{StaticResource labelStyle}" Content="Closing Time:"/>
-                            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.MaxTime}" IsReadOnly="True"/>
+                            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding Volunteer.CallInProgress.MaxTime}" IsReadOnly="True"/>
 
                             <Label Style="{StaticResource labelStyle}" Content="Entry Time:"/>
-                            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.CallEntryTime}" IsReadOnly="True"/>
+                            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding Volunteer.CallInProgress.CallEntryTime}" IsReadOnly="True"/>
 
                             <Label Style="{StaticResource labelStyle}" Content="Distance:" />
-                            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding CurrentVolunteer.CallInProgress.CallDistance}" IsReadOnly="True"/>
+                            <TextBox Style="{StaticResource textBoxStyle}" Text="{Binding Volunteer.CallInProgress.CallDistance}" IsReadOnly="True"/>
 
                             <Label Style="{StaticResource labelStyle}" Content="Status:"/>
-                            <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource CurrentStatusCollectionKey}}" SelectedValue="{Binding CurrentVolunteer.CallInProgress.CallStatus, Mode=TwoWay}" IsEnabled="False"/>
+                            <ComboBox Style="{StaticResource comboBoxStyle}" ItemsSource="{Binding Source={StaticResource CurrentStatusCollectionKey}}" SelectedValue="{Binding Volunteer.CallInProgress.CallStatus, Mode=TwoWay}" IsEnabled="False"/>
 
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,10">
                                 <Button Content="Cancel" Click="btnCancel_Click" Width="100" Height="40" Foreground="SteelBlue" FontFamily="Tunga" BorderBrush="SteelBlue" Background="LightSteelBlue" Margin="10,0" FontWeight="ExtraBold"/>
@@ -167,7 +167,7 @@
 
             <!-- Buttons at the bottom -->
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10,0,0,10">
-                <Button Content="Calls List" Click="btnCallList_Click" Width="150" Height="60" Foreground="SteelBlue" FontFamily="Tunga" BorderBrush="SteelBlue" Background="LightSteelBlue" Margin="10,0,0,10" FontWeight="ExtraBold" Visibility="{Binding Path=CurrentVolunteer, Converter={StaticResource ConvertVolunteerStatusToVisibleKey}}"/>
+                <Button Content="Calls List" Click="btnCallList_Click" Width="150" Height="60" Foreground="SteelBlue" FontFamily="Tunga" BorderBrush="SteelBlue" Background="LightSteelBlue" Margin="10,0,0,10" FontWeight="ExtraBold" Visibility="{Binding Path= Volunteer, Converter={StaticResource ConvertVolunteerStatusToVisibleKey}}"/>
                 <Button Content="Calls History" Click="btnCallHistory_Click" Width="150" Height="60" Foreground="SteelBlue" FontFamily="Tunga" BorderBrush="SteelBlue" Background="LightSteelBlue" Margin="10,0,0,10" FontWeight="ExtraBold"/>
             </StackPanel>
         </StackPanel>

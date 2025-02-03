@@ -2,7 +2,6 @@
 using DalApi;
 using DO;
 using System.Collections.Generic;
-using DalApi;
 /// <summary>
 /// Implementation of the IConfig interface for managing configuration settings.
 /// This class interfaces with the static Config class to manage configuration properties.

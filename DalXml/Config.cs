@@ -79,7 +79,7 @@ internal static class Config
         NextCallId = 1;
         NextAssignmentId = 1;
         Clock = DateTime.Now;
-        RiskRange = TimeSpan.FromMinutes(30);
+        RiskRange = TimeSpan.FromMinutes(10);
     }
     #endregion
 }

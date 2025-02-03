@@ -33,13 +33,14 @@ internal class CallImplementation : ICall
     [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public void Delete(int id)
     {
-        if (Read(id) == null)
+        var assignment = Read(id);
+        if (assignment == null)
         {
             throw new DalDoesNotExistException($"Call with ID={id} doesn't exist");
         }
         else
         {
-            DataSource.Calls.Remove(Read(id));
+            DataSource.Calls.Remove(assignment);
         }
     }
     /// <summary>
@@ -108,9 +109,10 @@ internal class CallImplementation : ICall
     [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public void Update(Call item)
     {
-        if (Read(item.Id) != null)
+        var assignment = Read(item.Id);
+        if (assignment != null)
         {
-            DataSource.Calls.Remove(Read(item.Id));
+            DataSource.Calls.Remove(assignment);
             DataSource.Calls.Add(item);
         }
         throw new DalDoesNotExistException($"Call with ID={item.Id} doesn't exist");

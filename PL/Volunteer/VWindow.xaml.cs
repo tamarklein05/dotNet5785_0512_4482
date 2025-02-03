@@ -30,7 +30,7 @@ namespace PL.Volunteer
         public VWindow(int id = 0)
         {
             // Set the current volunteer based on the provided ID
-            CurrentVolunteer = (id != 0) ? s_bl.Volunteer.Read(id)! : new BO.Volunteer();
+            Volunteer = (id != 0) ? s_bl.Volunteer.Read(id)! : new BO.Volunteer();
             InitializeComponent();
             Loaded += VolunteerWindow_Loaded;
             Unloaded += VolunteerWindow_Unloaded;
@@ -39,15 +39,15 @@ namespace PL.Volunteer
         /// <summary>
         /// Gets or sets the current volunteer.
         /// </summary>
-        public BO.Volunteer? CurrentVolunteer
+        public BO.Volunteer? Volunteer
         {
-            get { return (BO.Volunteer)GetValue(CurrentVolunteerProperty); }
-            set { SetValue(CurrentVolunteerProperty, value); }
+            get { return (BO.Volunteer)GetValue(VolunteerProperty); }
+            set { SetValue(VolunteerProperty, value); }
         }
 
         // Dependency property for CurrentVolunteer
-        public static readonly DependencyProperty CurrentVolunteerProperty =
-            DependencyProperty.Register("CurrentVolunteer", typeof(BO.Volunteer), typeof(VolunteerWindow), new PropertyMetadata(null));
+        public static readonly DependencyProperty VolunteerProperty =
+            DependencyProperty.Register("Volunteer", typeof(BO.Volunteer), typeof(VWindow), new PropertyMetadata(null));
 
         /// <summary>
         /// Handles the Click event of the btnCancel control.
@@ -58,7 +58,7 @@ namespace PL.Volunteer
         private void btnCancel_Click(object sender, RoutedEventArgs e)
         {
             var button = sender as Button;
-            var call = CurrentVolunteer!.CallInProgress;
+            var call = Volunteer!.CallInProgress;
 
             if (call == null)
             {
@@ -71,9 +71,9 @@ namespace PL.Volunteer
             {
                 try
                 {
-                    s_bl.Call.CanceledCallUpdate(CurrentVolunteer.Id, call.Id);
+                    s_bl.Call.CanceledCallUpdate(Volunteer.Id, call.Id);
                     MessageBox.Show("Call was successfully canceled.", "Information", MessageBoxButton.OK, MessageBoxImage.Information);
-                    CurrentVolunteer.CallInProgress = null;
+                    Volunteer.CallInProgress = null;
                 }
                 catch (BlInvalidOperationException ex)
                 {
@@ -95,7 +95,7 @@ namespace PL.Volunteer
         private void btnEnd_Click(object sender, RoutedEventArgs e)
         {
             var button = sender as Button;
-            var call = CurrentVolunteer!.CallInProgress;
+            var call = Volunteer!.CallInProgress;
 
             if (call == null)
             {
@@ -108,8 +108,9 @@ namespace PL.Volunteer
             {
                 try
                 {
-                    s_bl.Call.CompletedCallUpdate(CurrentVolunteer.Id, call.Id);
+                    s_bl.Call.CompletedCallUpdate(Volunteer.Id, call.Id);
                     MessageBox.Show("Call was successfully ended.", "Information", MessageBoxButton.OK, MessageBoxImage.Information);
+                    Volunteer.CallInProgress = null;
                 }
                 catch (BlInvalidOperationException ex)
                 {
@@ -135,7 +136,13 @@ namespace PL.Volunteer
                 var calls = s_bl.Call.ReadAllByType(null).ToList();
                 if (calls.Any())
                 {
-                    new Call.CallChoiceWindow(CurrentVolunteer.Id).Show();
+                    if(Volunteer == null)
+                    {
+                        MessageBox.Show("No volunteer was selected. Please select a volunteer before viewing call list.",
+                                        "Selection Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        return;
+                    }
+                    new Call.CallChoiceWindow(Volunteer.Id).Show();
                 }
                 else
                 {
@@ -158,10 +165,16 @@ namespace PL.Volunteer
         {
             try
             {
-                var callHistory = s_bl.Call.GetClosedCalls(CurrentVolunteer.Id, null, null).ToList();
+                if(Volunteer == null)
+                {
+                    MessageBox.Show("No volunteer was selected. Please select a volunteer before viewing call history.",
+                                    "Selection Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }   
+                var callHistory = s_bl.Call.GetClosedCalls(Volunteer.Id, null, null).ToList();
                 if (callHistory.Any())
                 {
-                    new CallsHistory(CurrentVolunteer.Id).Show();
+                    new CallsHistory(Volunteer.Id).Show();
                 }
                 else
                 {
@@ -184,10 +197,16 @@ namespace PL.Volunteer
         {
             try
             {
-                s_bl.Volunteer.Update(CurrentVolunteer.Id, CurrentVolunteer);
+                if(Volunteer == null)
+                {
+                    MessageBox.Show("No volunteer was selected. Please select a volunteer before updating details.",
+                                    "Selection Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+                s_bl.Volunteer.Update(Volunteer.Id, Volunteer);
                 MessageBox.Show("Volunteer updated successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
                 // Refresh the window to reflect the updated details
-                CurrentVolunteer = s_bl.Volunteer.Read(CurrentVolunteer.Id);
+                Volunteer = s_bl.Volunteer.Read(Volunteer.Id);
             }
             catch (Exception ex)
             {
@@ -200,8 +219,11 @@ namespace PL.Volunteer
         private void VolunteerWindow_Loaded(object sender, RoutedEventArgs e)
         {
             // Add an observer for the current volunteer if the ID is not 0.
-            if (CurrentVolunteer!.Id != 0)
-                s_bl.Volunteer.AddObserver(CurrentVolunteer!.Id, VolunteerObserver);
+            if (Volunteer!.Id != 0)
+            {
+                s_bl.Volunteer.AddObserver(Volunteer!.Id, VolunteerObserver);
+                s_bl.Volunteer.AddObserver(VolunteerObserver);
+            }
         }
 
         /// <summary>
@@ -210,8 +232,12 @@ namespace PL.Volunteer
         private void VolunteerWindow_Unloaded(object sender, RoutedEventArgs e)
         {
             // Remove the observer for the current volunteer if the ID is not 0.
-            if (CurrentVolunteer!.Id != 0)
-                s_bl.Volunteer.RemoveObserver(CurrentVolunteer!.Id, VolunteerObserver);
+            if (Volunteer!.Id != 0)
+            {
+                s_bl.Volunteer.RemoveObserver(Volunteer!.Id, VolunteerObserver);
+                s_bl.Volunteer.RemoveObserver(VolunteerObserver);
+            }
+
         }
         private volatile bool _observerWorking = false; //stage 7
         private void VolunteerObserver()
@@ -221,9 +247,9 @@ namespace PL.Volunteer
                 _observerWorking = true;
                 _ = Dispatcher.BeginInvoke(() =>
                 {
-                    int id = CurrentVolunteer!.Id;
-                    CurrentVolunteer = null;
-                    CurrentVolunteer = s_bl.Volunteer.Read(id);
+                    int id = Volunteer!.Id;
+                    Volunteer = null;
+                    Volunteer = s_bl.Volunteer.Read(id);
                     _observerWorking = false;
                 });
             }

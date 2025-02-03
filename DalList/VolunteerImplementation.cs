@@ -39,13 +39,14 @@ internal class VolunteerImplementation : IVolunteer
     [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public void Delete(int id)
     {
-        if (Read(id) == null)
+        var volunteer = Read(id);
+        if (volunteer == null)
         {
             throw new DalDoesNotExistException($"Volunteer with ID={id} does Not exist");
         }
         else
         {
-            DataSource.Volunteers.Remove(Read(id));
+            DataSource.Volunteers.Remove(volunteer);
         }
     }
 
@@ -119,9 +120,10 @@ internal class VolunteerImplementation : IVolunteer
     [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public void Update(Volunteer item)
     {
-        if(Read(item.Id) != null)
+        var volunteer = Read(item.Id);
+        if (volunteer != null)
         {
-            DataSource.Volunteers.Remove(Read(item.Id));
+            DataSource.Volunteers.Remove(volunteer);
             DataSource.Volunteers.Add(item);
         }
         throw new DalDoesNotExistException($"Volunteer with ID={item.Id} does Not exist");

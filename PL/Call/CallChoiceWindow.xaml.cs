@@ -48,7 +48,7 @@ namespace PL.Call
         /// <summary>
         /// Gets or sets the volunteer.
         /// </summary>
-        public BO.Volunteer Volunteer { get; set; }
+        public BO.Volunteer? Volunteer { get; set; }
 
         /// <summary>
         /// Gets or sets the type of call.
@@ -101,6 +101,21 @@ namespace PL.Call
                 });
             }
         }
+        private volatile bool observerWorking = false; //stage 7
+        private void VolunteerObserver()
+        {
+            if (!observerWorking)
+            {
+                observerWorking = true;
+                _ = Dispatcher.BeginInvoke(() =>
+                {
+                    int id = Volunteer!.Id;
+                    Volunteer = null;
+                    Volunteer = s_bl.Volunteer.Read(id);
+                    observerWorking = false;
+                });
+            }
+        }
 
         /// <summary>
         /// Handles the selection change event for the type of call combo box.
@@ -117,6 +132,10 @@ namespace PL.Call
         /// </summary>
         private void DisplayCalls()
         {
+            if (Volunteer == null)
+            {
+                return;
+            }
             OpenCallsList = s_bl.Call.GetOpenCalls(Volunteer.Id, CallType, null);
         }
 
@@ -127,6 +146,10 @@ namespace PL.Call
         /// <param name="e">The event arguments.</param>
         private void AddressChanged(object sender, TextChangedEventArgs e)
         {
+            if (Volunteer == null)
+            {
+                return;
+            }
             Volunteer.Address = SelectedAddress;
             OpenCallsList = s_bl.Call.GetOpenCalls(Volunteer.Id, CallType, null);
         }
@@ -145,7 +168,13 @@ namespace PL.Call
                                     "Selection Error", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
+                if (Volunteer == null)
+                {
+                    return;
+                }
                 s_bl.Call.AssignCall(Volunteer.Id, SelectedCall.Id);
+                MessageBox.Show($"The call was assigned successfully.\nDescription: {SelectedCall.Description}",
+                                "Success", MessageBoxButton.OK, MessageBoxImage.Information);
                 this.Close();
             }
             catch (BlDoesNotExistException)

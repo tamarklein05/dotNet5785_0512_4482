@@ -50,7 +50,7 @@ internal static class Config
     {
         nextCallId = startCallId;
         nextAssignmentId = startAssignmentId;
-        RiskRange = TimeSpan.Zero;
+        RiskRange = TimeSpan.FromMinutes(10);
     }
 
 }

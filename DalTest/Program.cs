@@ -298,7 +298,7 @@ internal class Program
                             s_dal.Config.Clock = s_dal.Config.Clock.AddHours(1);
                         break;
                     case "3":
-                        Console.WriteLine(s_dal.Config.Clock);
+                        Console.WriteLine(s_dal.Config?.Clock);
                         break;
                     case "4":
                         updateConfig();
@@ -307,7 +307,7 @@ internal class Program
                         displayConfig();
                         break;
                     case "6":
-                        s_dal.Config.Reset();
+                        s_dal.Config?.Reset();
                         break;
                     case "0":
                         exit = true;
@@ -505,35 +505,60 @@ internal class Program
         string name = Console.ReadLine();
         if (name=="")
         {
-            name = s_dal.Volunteer.Read(id).Name;
+            var tempvolunteer = s_dal.Volunteer?.Read(id)==null?null: s_dal.Volunteer.Read(id);
+            if (tempvolunteer == null)
+            {
+                throw new DalDoesNotExistException("Volunteer doesn't exist");
+            }
+            name = tempvolunteer.Name;
         }
 
         Console.Write("Enter phone number: ");
         string phoneNumber = Console.ReadLine();
             if (phoneNumber == "")
             {
-                phoneNumber = s_dal.Volunteer.Read(id).PhoneNumber;
+                var v= s_dal.Volunteer?.Read(id)==null?null: s_dal.Volunteer?.Read(id);
+                if (v == null)
+                {
+                  throw new DalDoesNotExistException("Volunteer doesn't exist");
+                }
+                phoneNumber = v.PhoneNumber;
             }
 
         Console.Write("Enter email address: ");
         string email = Console.ReadLine();
            if (email == "")
            {
-              email = s_dal.Volunteer.Read(id).Email;
+            var tempV = s_dal.Volunteer?.Read(id) == null ? null : s_dal.Volunteer?.Read(id);
+            if (tempV == null)
+            {
+                throw new DalDoesNotExistException("Volunteer doesn't exist");
+            }
+            email = tempV.Email;
            }
 
-        Console.Write("Enter password: ");
-        string? password = Console.ReadLine();
+           Console.Write("Enter password: ");
+           string? password = Console.ReadLine();
            if (password == "")
             {
-              password = s_dal.Volunteer.Read(id).Password;
+              var Vtemp = s_dal.Volunteer?.Read(id) == null ? null : s_dal.Volunteer?.Read(id);
+              if (Vtemp == null)
+              {
+                throw new DalDoesNotExistException("Volunteer doesn't exist");
+              }
+              password = Vtemp.Password;
             }
 
         Console.Write("Enter address: ");
         string? address = Console.ReadLine();
            if (address == "")
             {
-              address = s_dal.Volunteer.Read(id).Address;
+            var temp = s_dal.Volunteer?.Read(id) == null ? null : s_dal.Volunteer?.Read(id);
+            if (temp == null)
+            {
+                throw new DalDoesNotExistException("Volunteer doesn't exist");
+            }
+            address = temp.Address;
             }
 
         Console.Write("Enter latitude: ");
@@ -542,7 +567,12 @@ internal class Program
         double? nullableLatitude = latitude;
         if(nullableLatitude == null)
         {
-            nullableLatitude = s_dal.Volunteer.Read(id).Latitude;
+            var temp = s_dal.Volunteer?.Read(id) == null ? null : s_dal.Volunteer?.Read(id);
+            if (temp == null)
+            {
+                throw new DalDoesNotExistException("Volunteer doesn't exist");
+            }
+            nullableLatitude = temp.Latitude;
         }
 
 
@@ -552,7 +582,12 @@ internal class Program
         double? nullableLongtitude = longtitude;
         if (nullableLongtitude == null)
         {
-            nullableLongtitude = s_dal.Volunteer.Read(id).Longitude;
+            var temp = s_dal.Volunteer?.Read(id) == null ? null : s_dal.Volunteer?.Read(id);
+            if (temp == null)
+            {
+                throw new DalDoesNotExistException("Volunteer doesn't exist");
+            }
+            nullableLongtitude = temp.Longitude;
         }
 
 
@@ -561,11 +596,13 @@ internal class Program
         Console.WriteLine("1. volunteer");
         if (!int.TryParse(Console.ReadLine(), out int role))
             throw new InvalidInputException("Invalid input");
-        Role _role = (Role)role;
-        if (_role ==null)
+        var tempVolunteer = s_dal.Volunteer?.Read(id) ?? throw new DalDoesNotExistException("Volunteer doesn't exist");
+        if(tempVolunteer == null)
         {
-            _role = (Role)s_dal.Volunteer.Read(id).Role;
+            throw new DalDoesNotExistException("Volunteer doesn't exist");
         }
+        Role _role = (Role)role;
+            _role = (Role)tempVolunteer.Role;
 
 
 
@@ -575,10 +612,9 @@ internal class Program
         if (!int.TryParse(Console.ReadLine(), out int isActive))
             throw new InvalidInputException("Invalid input");
         bool isActiveStatus = (isActive == 0);
-        if(isActiveStatus==null)
-        {
-            isActiveStatus = s_dal.Volunteer.Read(id).IsActive;
-        }
+        var temporeryVolunteer = s_dal.Volunteer?.Read(id) ?? throw new DalDoesNotExistException("Volunteer doesn't exist");
+        isActiveStatus = temporeryVolunteer.IsActive;
+        
 
 
 
@@ -588,7 +624,12 @@ internal class Program
         double? nullableMaxDistance = maxDistance;
         if (nullableMaxDistance == null)
         {
-            nullableMaxDistance = s_dal.Volunteer.Read(id).MaxDistance;
+            var temporaryVolunteer=s_dal.Volunteer.Read(id);
+            if (temporaryVolunteer == null)
+            {
+                throw new DalDoesNotExistException("Volunteer doesn't exist");
+            }
+            nullableMaxDistance = temporaryVolunteer.MaxDistance;
         }
 
 
@@ -600,10 +641,8 @@ internal class Program
         if (!int.TryParse(Console.ReadLine(), out int type))
             throw new InvalidInputException("Invalid input ");
         TypeOfDistance typeOfDistance=(TypeOfDistance)type;
-        if (typeOfDistance == null)
-        {
-            typeOfDistance = s_dal.Volunteer.Read(id).TypeOfDistance;
-        }
+        var Volunteer= s_dal.Volunteer?.Read(id)??throw new DalDoesNotExistException("Volunteer doesn't exist");
+        typeOfDistance = Volunteer.TypeOfDistance;
 
         Volunteer volunteer = new Volunteer(id, name, phoneNumber, email, password, address,
           latitude, longtitude, _role, isActiveStatus, maxDistance, typeOfDistance);
@@ -796,7 +835,7 @@ internal class Program
         DateTime? nullableEndOfCall = endofcall;
         if (nullableEndOfCall == null)
         {
-            nullableEndOfCall = s_dal.Assignment.Read(id).EndTime;
+            nullableEndOfCall = s_dal.Assignment?.Read(id).EndTime;
         }
 
 
@@ -807,14 +846,15 @@ internal class Program
         Console.WriteLine("4. Expired");
         if (!int.TryParse(Console.ReadLine(), out int typeOfEnd))
             throw new InvalidInputException("Invalid tupe of call");
-        TerminationStatus type = (TerminationStatus)typeOfEnd;
+        TerminationStatus? type = (TerminationStatus)typeOfEnd;
         if (type == null)
         {
-            type = (TerminationStatus)s_dal.Assignment.Read(id).TypeOfEnd;
+            var assignment = s_dal.Assignment?.Read(id) == null ? null : s_dal.Assignment.Read(id);
+            type = assignment == null ? null : assignment.TypeOfEnd == null ? null : (TerminationStatus)assignment.TypeOfEnd;
         }
 
 
-        s_dal.Assignment.Update(new(id, callId, volunteerId, timeOfCall,nullableEndOfCall, type));
+        s_dal.Assignment?.Update(new(id, callId, volunteerId, timeOfCall,nullableEndOfCall, type));
 
 
     }

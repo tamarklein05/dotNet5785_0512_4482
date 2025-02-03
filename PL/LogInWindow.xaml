@@ -6,6 +6,7 @@
         xmlns:local="clr-namespace:PL"
         mc:Ignorable="d"
         Title="LogInWindow" Height="450" Width="450" Background= "#F0F4F8"
+        Icon="/Images/icon.ico"
         DataContext="{Binding RelativeSource={RelativeSource Mode=Self}}" >
     
     <!-- Window resources: Styles for TextBox and Button -->

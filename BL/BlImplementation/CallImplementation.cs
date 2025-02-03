@@ -158,7 +158,6 @@ internal class CallImplementation : BlApi.ICall
     {
         IEnumerable<DO.Call>? calls;
         IEnumerable<CallInList>? callsInList;
-        DO.Volunteer? volunteer;
         lock (AdminManager.BlMutex)
             calls = _dal.Call.ReadAll();
         lock (AdminManager.BlMutex)
@@ -171,9 +170,9 @@ internal class CallImplementation : BlApi.ICall
                               CallId = call.Id,
                               TypeOfCall = (BO.TypeOfCall)call.TypeOfCall,
                               EntryTime = call.OpeningTime,
-                              TimeRemaining = call.MaxTime - DateTime.Now,
+                              TimeRemaining = (CallManager.GetCallStatus(call) == CallStatus.Expired || CallManager.GetCallStatus(call) == CallStatus.Close) ? null : (call.MaxTime - DateTime.Now) < TimeSpan.Zero ? TimeSpan.Zero : (call.MaxTime - DateTime.Now),
                               LastVolunteer = lastAssignment == null ? null : _dal.Volunteer.Read(lastAssignment.VolunteerId)?.Name,
-                              TotalCallDuration = lastAssignment == null ? null : lastAssignment.EndTime - call.OpeningTime,
+                              TotalCallDuration = lastAssignment == null ? null : lastAssignment.TypeOfEnd==DO.TerminationStatus.Treated ?  lastAssignment.EndTime - call.OpeningTime : null,
                               CallStatus = CallManager.GetCallStatus(call),
                               TotalAssignments = _dal.Assignment.ReadAll(item => item.CallId == call.Id).Count()
                           };
@@ -218,7 +217,7 @@ internal class CallImplementation : BlApi.ICall
                           CallId = call.Id,
                           TypeOfCall = (BO.TypeOfCall)call.TypeOfCall,
                           EntryTime = call.OpeningTime,
-                          TimeRemaining = (call.MaxTime - DateTime.Now) < TimeSpan.Zero ? TimeSpan.Zero : (call.MaxTime - DateTime.Now),
+                          TimeRemaining = (CallManager.GetCallStatus(call) == CallStatus.Expired || CallManager.GetCallStatus(call) == CallStatus.Close) ? null : (call.MaxTime - DateTime.Now) < TimeSpan.Zero ? TimeSpan.Zero : (call.MaxTime - DateTime.Now),
                           LastVolunteer = lastAssignment == null ? null : _dal.Volunteer.Read(lastAssignment.VolunteerId)?.Name,
                           TotalCallDuration = lastAssignment == null ? null : lastAssignment.EndTime - call.OpeningTime,
                           CallStatus = CallManager.GetCallStatus(call),
@@ -352,7 +351,7 @@ internal class CallImplementation : BlApi.ICall
                         CallAddress = call.Adress,
                         EntryTime = assignment.EntryTime,
                         EndTime = assignment.EndTime,
-                        TerminationStatus = (BO.TerminationStatus)assignment.TypeOfEnd
+                        TerminationStatus = assignment.TypeOfEnd == null ? null : (BO.TerminationStatus)assignment.TypeOfEnd
                     };
         }
         calls = sortByproperty switch
@@ -378,6 +377,10 @@ internal class CallImplementation : BlApi.ICall
         IEnumerable<BO.OpenCallInList>? calls;
         lock (AdminManager.BlMutex)
             volunteer = _dal.Volunteer.Read(volunteerId);
+        if (volunteer == null)
+        {
+            throw new BlDoesNotExistException($"Volunteer with ID {volunteerId} not found.");
+        }
         lock (AdminManager.BlMutex)
         {
             calls = from call in _dal.Call.ReadAll(
@@ -408,7 +411,6 @@ internal class CallImplementation : BlApi.ICall
             _ => calls.OrderBy(call => call.Id)
         };
         return calls;
-
     }
 
     /// <summary>
@@ -467,6 +469,8 @@ internal class CallImplementation : BlApi.ICall
         }
         CallManager.Observers.NotifyItemUpdated(newAssignment.Id);
         CallManager.Observers.NotifyListUpdated();
+        VolunteerManager.Observers.NotifyItemUpdated(volunteerId);
+        VolunteerManager.Observers.NotifyListUpdated();
     }
 
     /// <summary>
@@ -519,6 +523,9 @@ internal class CallImplementation : BlApi.ICall
         }
         CallManager.Observers.NotifyItemUpdated(newAssignment.Id);
         CallManager.Observers.NotifyListUpdated();
+        VolunteerManager.Observers.NotifyItemUpdated(volunteerId);
+        VolunteerManager.Observers.NotifyListUpdated();
+
     }
 
     /// <summary>
@@ -575,6 +582,10 @@ internal class CallImplementation : BlApi.ICall
         {
             throw new BlAlreadyExistsException("Failed to create call.", ex);
         }
+        CallManager.Observers.NotifyListUpdated();
+        VolunteerManager.Observers.NotifyListUpdated();
+        VolunteerManager.Observers.NotifyItemUpdated(volunteerId);
+        CallManager.Observers.NotifyItemUpdated(callId);
     }
 }
 

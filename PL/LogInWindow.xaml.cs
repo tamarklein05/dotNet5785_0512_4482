@@ -47,6 +47,7 @@ namespace PL
         public LogInWindow()
         {
             InitializeComponent();
+            this.Icon = new BitmapImage(new Uri("pack://application:,,,/Images/Icon.ico"));
         }
 
         /// <summary>

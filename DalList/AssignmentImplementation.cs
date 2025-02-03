@@ -35,13 +35,14 @@ internal class AssignmentImplementation : IAssignment
     [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public void Delete(int id)
     {
-        if (Read(id) == null)
+        var assignment = Read(id);
+        if (assignment == null)
         {
             throw new DalDoesNotExistException($"Assignment with ID={id} doesn't exist");
         }
         else
         {
-            DataSource.Assignments.Remove(Read(id));
+             DataSource.Assignments.Remove(assignment);
         }
     }
 
@@ -110,9 +111,10 @@ internal class AssignmentImplementation : IAssignment
     [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public void Update(Assignment item)
     {
-        if (Read(item.Id) != null)
+        var assignment = Read(item.Id);
+        if (assignment != null)
         {
-            DataSource.Assignments.Remove(Read(item.Id));
+            DataSource.Assignments.Remove(assignment);
             DataSource.Assignments.Add(item);
             return;
         }

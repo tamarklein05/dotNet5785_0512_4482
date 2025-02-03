@@ -244,39 +244,56 @@ public static class Initialization
         var volunteers = s_dal?.Volunteer?.ReadAll();
         var calls = s_dal?.Call?.ReadAll();
         if (volunteers == null || calls == null || s_dal?.Config == null) return; // Ensure volunteers, calls, and config are not null
-
-        for (int i = 0; i < calls.Count(); i++)
+        for (int i = 0; i < 15; i++)
         {
-            Call current = calls.ElementAt(i);
-            int callId = current.Id;
+            Call currentCall = calls.ElementAt(i);
+            int callId = currentCall.Id;
             if (volunteers == null || volunteers.Count() == 0) return; // Ensure there are volunteers available
             int volunteerId = volunteers.ElementAt(s_rand.Next(volunteers.Count())).Id; // Random volunteer from list
-                                                                                        // Random start time between the call creation time and the deadline or the current system time
-            int range = (int)(current.MaxTime?.Subtract(current.OpeningTime).TotalSeconds)!;
-            if (current.MaxTime is not null && current.MaxTime < s_dal?.Config.Clock)
-                range = (int)(s_dal.Config.Clock.Subtract(current.OpeningTime).TotalSeconds);
-            DateTime start = current.OpeningTime.AddSeconds(s_rand.Next(range));
+            int range = (int)(currentCall.MaxTime?.Subtract(currentCall.OpeningTime).TotalSeconds)!;
+            if (currentCall.MaxTime is not null && currentCall.MaxTime < s_dal?.Config.Clock)
+                range = (int)(s_dal.Config.Clock.Subtract(currentCall.OpeningTime).TotalSeconds);
+            DateTime start = currentCall.OpeningTime.AddSeconds(s_rand.Next(range));
 
             // Random end time between the start time and the deadline or the current system time
-            range = (int)(current.MaxTime?.Subtract(start).TotalSeconds)!;
-            if (current.MaxTime is null || current.MaxTime < s_dal?.Config.Clock)
+            range = (int)(currentCall.MaxTime?.Subtract(start).TotalSeconds)!;
+            if (currentCall.MaxTime is null || currentCall.MaxTime < s_dal?.Config.Clock)
+                range = (int)s_dal!.Config.Clock.Subtract(start).TotalSeconds;
+            DateTime? end = start.AddSeconds(s_rand.Next(range));
+            TerminationStatus? reason = TerminationStatus.Treated;
+            s_dal?.Assignment?.Create(new Assignment(1, callId, volunteerId, start, end, reason));
+
+        }
+        for (int i=17; i<40; i++)
+        {
+            Call currentCall = calls.ElementAt(i);
+            int callId = currentCall.Id;
+            if (volunteers == null || volunteers.Count() == 0) return; // Ensure there are volunteers available
+            int volunteerId = volunteers.ElementAt(s_rand.Next(volunteers.Count())).Id; // Random volunteer from list
+            int range = (int)(currentCall.MaxTime?.Subtract(currentCall.OpeningTime).TotalSeconds)!;
+            if (currentCall.MaxTime is not null && currentCall.MaxTime < s_dal?.Config.Clock)
+                range = (int)(s_dal.Config.Clock.Subtract(currentCall.OpeningTime).TotalSeconds);
+            DateTime start = currentCall.OpeningTime.AddSeconds(s_rand.Next(range));
+
+            // Random end time between the start time and the deadline or the current system time
+            range = (int)(currentCall.MaxTime?.Subtract(start).TotalSeconds)!;
+            if (currentCall.MaxTime is null || currentCall.MaxTime < s_dal?.Config.Clock)
                 range = (int)s_dal!.Config.Clock.Subtract(start).TotalSeconds;
             DateTime? end = start.AddSeconds(s_rand.Next(range));
             TerminationStatus? reason = null;
-
-            if (i < 5)
+            if (i < 20)
             {
                 reason = TerminationStatus.ManagerCancel;
             }
-            else if (i >= 5 && i < 15)
+            else if (i >= 20 && i < 25)
             {
                 reason = TerminationStatus.SelfCancel;
             }
-            else if (i >= 15 && i < 35) // Expired
+            else if (i >= 25 && i < 35)
             {
-                if (current.MaxTime < s_dal!.Config.Clock)
+                if (currentCall.MaxTime < s_dal!.Config.Clock)
                 {
-                    end = current.MaxTime;
+                    end = currentCall.MaxTime;
                     reason = TerminationStatus.Expired;
                 }
                 else
@@ -284,7 +301,7 @@ public static class Initialization
                     reason = TerminationStatus.Treated;
                 }
             }
-            else if (i >= 35 && i < 50) // Still in progress
+            else if (i >= 35 && i < 40) // Still in progress
             {
                 reason = null;
                 end = null;
@@ -294,9 +311,64 @@ public static class Initialization
                 reason = null;
                 end = null;
             }
-
-            s_dal?.Assignment?.Create(new Assignment(1, callId, volunteerId, start, end, reason));
+            s_dal?.Assignment?.Create(new Assignment(14, callId, volunteerId, start, end, reason));
         }
+        //var volunteers = s_dal?.Volunteer?.ReadAll();
+        //var calls = s_dal?.Call?.ReadAll();
+        //if (volunteers == null || calls == null || s_dal?.Config == null) return; // Ensure volunteers, calls, and config are not null
+
+        //for (int i = 0; i < calls.Count() - 10; i++)
+        //{
+        //    Call current = calls.ElementAt(i);
+        //    int callId = current.Id;
+        //    if (volunteers == null || volunteers.Count() == 0) return; // Ensure there are volunteers available
+        //    int volunteerId = volunteers.ElementAt(s_rand.Next(volunteers.Count())).Id; // Random volunteer from list
+
+        //    int range = (int)(current.MaxTime?.Subtract(current.OpeningTime).TotalSeconds)!;
+        //    if (current.MaxTime is not null && current.MaxTime < s_dal?.Config.Clock)
+        //        range = (int)(s_dal.Config.Clock.Subtract(current.OpeningTime).TotalSeconds);
+        //    DateTime start = current.OpeningTime.AddSeconds(s_rand.Next(range));
+
+        //    // Random end time between the start time and the deadline or the current system time
+        //    range = (int)(current.MaxTime?.Subtract(start).TotalSeconds)!;
+        //    if (current.MaxTime is null || current.MaxTime < s_dal?.Config.Clock)
+        //        range = (int)s_dal!.Config.Clock.Subtract(start).TotalSeconds;
+        //    DateTime? end = start.AddSeconds(s_rand.Next(range));
+        //    TerminationStatus? reason = null;
+
+        //    if (i < 5)
+        //    {
+        //        reason = TerminationStatus.ManagerCancel;
+        //    }
+        //    else if (i >= 5 && i < 15)
+        //    {
+        //        reason = TerminationStatus.SelfCancel;
+        //    }
+        //    else if (i >= 15 && i < 35)
+        //    {
+        //        if (current.MaxTime < s_dal!.Config.Clock)
+        //        {
+        //            end = current.MaxTime;
+        //            reason = TerminationStatus.Expired;
+        //        }
+        //        else
+        //        {
+        //            reason = TerminationStatus.Treated;
+        //        }
+        //    }
+        //    else if (i >= 35 && i < 50) // Still in progress
+        //    {
+        //        reason = null;
+        //        end = null;
+        //    }
+        //    else // Open calls
+        //    {
+        //        reason = null;
+        //        end = null;
+        //    }
+
+        //    s_dal?.Assignment?.Create(new Assignment(1, callId, volunteerId, start, end, reason));
+        //}
     }
 
     /// <summary>
