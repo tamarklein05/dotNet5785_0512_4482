@@ -75,7 +75,10 @@ internal static class AdminManager //stage 4
 
         //CallManager.UpdateExpiredCalls(); //stage 4
         if (_periodicTask is null || _periodicTask.IsCompleted) //stage 7
+        {
             _periodicTask = Task.Run(() => VolunteerManager.SimulateVolunteerActivity());
+            _periodicTask = Task.Run(() => CallManager.UpdateExpiredCalls());
+        }
         //etc ...
 
         //Calling all the observers of clock update
