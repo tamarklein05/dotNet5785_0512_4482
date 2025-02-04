@@ -7,58 +7,58 @@
     <Adress>Ben Gurion 100, Bnei Brak, Israel</Adress>
     <Latitude>32.084675</Latitude>
     <Longtitude>34.821516</Longtitude>
-    <OpeningTime>2025-02-04T10:35:38</OpeningTime>
-    <MaxTime>2025-02-04T11:05:38</MaxTime>
+    <OpeningTime>2025-02-04T12:25:30</OpeningTime>
+    <MaxTime>2025-02-04T12:46:30</MaxTime>
   </Call>
   <Call>
     <Id>2</Id>
-    <TypeOfCall>ProvidingCompanionship</TypeOfCall>
-    <Description>Helping with meal preparation</Description>
+    <TypeOfCall>HomeMaintenance</TypeOfCall>
+    <Description>Spending quality time together, sharing conversations and creating meaningful moments.</Description>
     <Adress>Jabotinsky 5, Bnei Brak, Israel</Adress>
     <Latitude>32.0914664</Latitude>
     <Longtitude>34.8241168</Longtitude>
-    <OpeningTime>2025-02-04T10:38:38</OpeningTime>
-    <MaxTime>2025-02-04T11:18:38</MaxTime>
+    <OpeningTime>2025-02-04T12:34:30</OpeningTime>
+    <MaxTime>2025-02-04T12:47:30</MaxTime>
   </Call>
   <Call>
     <Id>3</Id>
-    <TypeOfCall>ProvidingCompanionship</TypeOfCall>
-    <Description>Helping with meal preparation</Description>
+    <TypeOfCall>HomeMaintenance</TypeOfCall>
+    <Description>Spending quality time together, sharing conversations and creating meaningful moments.</Description>
     <Adress>Yehuda HaNasi 8, Bnei Brak, Israel</Adress>
     <Latitude>32.13511</Latitude>
     <Longtitude>34.855501</Longtitude>
-    <OpeningTime>2025-02-04T10:24:38</OpeningTime>
-    <MaxTime>2025-02-04T11:04:38</MaxTime>
+    <OpeningTime>2025-02-04T12:22:30</OpeningTime>
+    <MaxTime>2025-02-04T12:51:30</MaxTime>
   </Call>
   <Call>
     <Id>4</Id>
-    <TypeOfCall>PreparingMeals</TypeOfCall>
-    <Description>Cooking healthy meals</Description>
+    <TypeOfCall>TechnologicalHelp</TypeOfCall>
+    <Description>Planning and making nutritious dishes</Description>
     <Adress>Herzl 2, Ramat Gan, Israel</Adress>
     <Latitude>32.080592</Latitude>
     <Longtitude>34.819826</Longtitude>
-    <OpeningTime>2025-02-04T10:39:38</OpeningTime>
-    <MaxTime>2025-02-04T10:55:38</MaxTime>
+    <OpeningTime>2025-02-04T12:16:30</OpeningTime>
+    <MaxTime>2025-02-04T12:42:30</MaxTime>
   </Call>
   <Call>
     <Id>5</Id>
-    <TypeOfCall>TechnologicalHelp</TypeOfCall>
-    <Description>Planning and making nutritious dishes</Description>
+    <TypeOfCall>ProvidingCompanionship</TypeOfCall>
+    <Description>Helping with meal preparation</Description>
     <Adress>Rabbi Akiva 47, Bnei Brak, Israel</Adress>
     <Latitude>32.0877865</Latitude>
     <Longtitude>34.8279864</Longtitude>
-    <OpeningTime>2025-02-04T10:23:38</OpeningTime>
-    <MaxTime>2025-02-04T10:51:38</MaxTime>
+    <OpeningTime>2025-02-04T12:15:30</OpeningTime>
+    <MaxTime>2025-02-04T12:40:30</MaxTime>
   </Call>
   <Call>
     <Id>6</Id>
-    <TypeOfCall>TechnologicalHelp</TypeOfCall>
-    <Description>Planning and making nutritious dishes</Description>
+    <TypeOfCall>HomeMaintenance</TypeOfCall>
+    <Description>Spending quality time together, sharing conversations and creating meaningful moments.</Description>
     <Adress>Bialik 8, Bnei Brak, Israel</Adress>
     <Latitude>32.093515</Latitude>
     <Longtitude>34.83658</Longtitude>
-    <OpeningTime>2025-02-04T10:22:38</OpeningTime>
-    <MaxTime>2025-02-04T11:20:38</MaxTime>
+    <OpeningTime>2025-02-04T12:24:30</OpeningTime>
+    <MaxTime>2025-02-04T12:36:30</MaxTime>
   </Call>
   <Call>
     <Id>7</Id>
@@ -67,8 +67,8 @@
     <Adress>HaRav Kook 15, Bnei Brak, Israel</Adress>
     <Latitude>32.086697</Latitude>
     <Longtitude>34.826699</Longtitude>
-    <OpeningTime>2025-02-04T10:39:38</OpeningTime>
-    <MaxTime>2025-02-04T10:51:38</MaxTime>
+    <OpeningTime>2025-02-04T12:14:30</OpeningTime>
+    <MaxTime>2025-02-04T13:01:30</MaxTime>
   </Call>
   <Call>
     <Id>8</Id>
@@ -77,138 +77,138 @@
     <Adress>Golomb 1, Ramat Gan, Israel</Adress>
     <Latitude>32.075762</Latitude>
     <Longtitude>34.829391</Longtitude>
-    <OpeningTime>2025-02-04T10:28:38</OpeningTime>
-    <MaxTime>2025-02-04T11:00:38</MaxTime>
+    <OpeningTime>2025-02-04T12:32:30</OpeningTime>
+    <MaxTime>2025-02-04T12:37:30</MaxTime>
   </Call>
   <Call>
     <Id>9</Id>
-    <TypeOfCall>HomeMaintenance</TypeOfCall>
-    <Description>Spending quality time together, sharing conversations and creating meaningful moments.</Description>
+    <TypeOfCall>ProvidingCompanionship</TypeOfCall>
+    <Description>Helping with meal preparation</Description>
     <Adress>Yehudit 3, Bnei Brak, Israel</Adress>
     <Latitude>32.077956</Latitude>
     <Longtitude>34.827675</Longtitude>
-    <OpeningTime>2025-02-04T10:38:38</OpeningTime>
-    <MaxTime>2025-02-04T11:06:38</MaxTime>
+    <OpeningTime>2025-02-04T12:32:30</OpeningTime>
+    <MaxTime>2025-02-04T12:44:30</MaxTime>
   </Call>
   <Call>
     <Id>10</Id>
-    <TypeOfCall>TechnologicalHelp</TypeOfCall>
-    <Description>Planning and making nutritious dishes</Description>
+    <TypeOfCall>HomeMaintenance</TypeOfCall>
+    <Description>Spending quality time together, sharing conversations and creating meaningful moments.</Description>
     <Adress>Hazon Ish 50, Bnei Brak, Israel</Adress>
     <Latitude>32.077956</Latitude>
     <Longtitude>34.827675</Longtitude>
-    <OpeningTime>2025-02-04T10:35:38</OpeningTime>
-    <MaxTime>2025-02-04T11:00:38</MaxTime>
+    <OpeningTime>2025-02-04T12:11:30</OpeningTime>
+    <MaxTime>2025-02-04T12:55:30</MaxTime>
   </Call>
   <Call>
     <Id>11</Id>
-    <TypeOfCall>ProvidingCompanionship</TypeOfCall>
-    <Description>Helping with meal preparation</Description>
+    <TypeOfCall>TechnologicalHelp</TypeOfCall>
+    <Description>Planning and making nutritious dishes</Description>
     <Adress>Barkai 9, Ramat Gan, Israel</Adress>
     <Latitude>32.077083</Latitude>
     <Longtitude>34.825995</Longtitude>
-    <OpeningTime>2025-02-04T10:33:38</OpeningTime>
-    <MaxTime>2025-02-04T11:03:38</MaxTime>
+    <OpeningTime>2025-02-04T12:18:30</OpeningTime>
+    <MaxTime>2025-02-04T13:04:30</MaxTime>
   </Call>
   <Call>
     <Id>12</Id>
-    <TypeOfCall>ProvidingCompanionship</TypeOfCall>
-    <Description>Helping with meal preparation</Description>
+    <TypeOfCall>HomeMaintenance</TypeOfCall>
+    <Description>Spending quality time together, sharing conversations and creating meaningful moments.</Description>
     <Adress>Gotlib 7, Bnei Brak, Israel</Adress>
     <Latitude>32.081693</Latitude>
     <Longtitude>34.828399</Longtitude>
-    <OpeningTime>2025-02-04T10:27:38</OpeningTime>
-    <MaxTime>2025-02-04T11:00:38</MaxTime>
+    <OpeningTime>2025-02-04T12:25:30</OpeningTime>
+    <MaxTime>2025-02-04T13:00:30</MaxTime>
   </Call>
   <Call>
     <Id>13</Id>
-    <TypeOfCall>LaundryPreparation</TypeOfCall>
-    <Description>Engaging in activities like reading, playing games, or simply being present to keep loneliness at bay.</Description>
+    <TypeOfCall>HomeMaintenance</TypeOfCall>
+    <Description>Spending quality time together, sharing conversations and creating meaningful moments.</Description>
     <Adress>Dakar 2, Bnei Brak, Israel</Adress>
     <Latitude>32.078989</Latitude>
     <Longtitude>34.830849</Longtitude>
-    <OpeningTime>2025-02-04T10:34:38</OpeningTime>
-    <MaxTime>2025-02-04T11:13:38</MaxTime>
+    <OpeningTime>2025-02-04T12:22:30</OpeningTime>
+    <MaxTime>2025-02-04T12:44:30</MaxTime>
   </Call>
   <Call>
     <Id>14</Id>
-    <TypeOfCall>ProvidingCompanionship</TypeOfCall>
-    <Description>Helping with meal preparation</Description>
+    <TypeOfCall>PreparingMeals</TypeOfCall>
+    <Description>Cooking healthy meals</Description>
     <Adress>Negba 10, Ramat Gan, Israel</Adress>
     <Latitude>32.070329</Latitude>
     <Longtitude>34.823737</Longtitude>
-    <OpeningTime>2025-02-04T10:47:38</OpeningTime>
-    <MaxTime>2025-02-04T10:51:38</MaxTime>
+    <OpeningTime>2025-02-04T12:29:30</OpeningTime>
+    <MaxTime>2025-02-04T12:40:30</MaxTime>
   </Call>
   <Call>
     <Id>15</Id>
-    <TypeOfCall>HomeMaintenance</TypeOfCall>
-    <Description>Spending quality time together, sharing conversations and creating meaningful moments.</Description>
+    <TypeOfCall>LaundryPreparation</TypeOfCall>
+    <Description>Engaging in activities like reading, playing games, or simply being present to keep loneliness at bay.</Description>
     <Adress>Shaul HaMelech 11, Bnei Brak, Israel</Adress>
     <Latitude>32.0780853</Latitude>
     <Longtitude>34.8409469</Longtitude>
-    <OpeningTime>2025-02-04T10:36:38</OpeningTime>
-    <MaxTime>2025-02-04T10:59:38</MaxTime>
+    <OpeningTime>2025-02-04T12:27:30</OpeningTime>
+    <MaxTime>2025-02-04T12:50:30</MaxTime>
   </Call>
   <Call>
     <Id>16</Id>
-    <TypeOfCall>LaundryPreparation</TypeOfCall>
-    <Description>Engaging in activities like reading, playing games, or simply being present to keep loneliness at bay.</Description>
+    <TypeOfCall>TechnologicalHelp</TypeOfCall>
+    <Description>Planning and making nutritious dishes</Description>
     <Adress>HaShlosha 3, Bnei Brak, Israel</Adress>
     <Latitude>32.0622476</Latitude>
     <Longtitude>34.7888893</Longtitude>
-    <OpeningTime>2025-02-04T10:41:38</OpeningTime>
-    <MaxTime>2025-02-04T10:29:38</MaxTime>
+    <OpeningTime>2025-02-04T12:30:30</OpeningTime>
+    <MaxTime>2025-02-04T11:56:30</MaxTime>
   </Call>
   <Call>
     <Id>17</Id>
-    <TypeOfCall>HomeMaintenance</TypeOfCall>
-    <Description>Spending quality time together, sharing conversations and creating meaningful moments.</Description>
+    <TypeOfCall>ProvidingCompanionship</TypeOfCall>
+    <Description>Helping with meal preparation</Description>
     <Adress>Daniel 14, Bnei Brak, Israel</Adress>
     <Latitude>32.0811406</Latitude>
     <Longtitude>34.8264513</Longtitude>
-    <OpeningTime>2025-02-04T10:38:38</OpeningTime>
-    <MaxTime>2025-02-04T10:36:38</MaxTime>
+    <OpeningTime>2025-02-04T12:08:30</OpeningTime>
+    <MaxTime>2025-02-04T12:21:30</MaxTime>
   </Call>
   <Call>
     <Id>18</Id>
-    <TypeOfCall>HomeMaintenance</TypeOfCall>
-    <Description>Spending quality time together, sharing conversations and creating meaningful moments.</Description>
+    <TypeOfCall>LaundryPreparation</TypeOfCall>
+    <Description>Engaging in activities like reading, playing games, or simply being present to keep loneliness at bay.</Description>
     <Adress>Mordechai Anielewicz 19, Bnei Brak, Israel</Adress>
     <Latitude>32.08196</Latitude>
     <Longtitude>34.830259</Longtitude>
-    <OpeningTime>2025-02-04T10:45:38</OpeningTime>
-    <MaxTime>2025-02-04T09:55:38</MaxTime>
+    <OpeningTime>2025-02-04T12:29:30</OpeningTime>
+    <MaxTime>2025-02-04T11:46:30</MaxTime>
   </Call>
   <Call>
     <Id>19</Id>
-    <TypeOfCall>LaundryPreparation</TypeOfCall>
-    <Description>Engaging in activities like reading, playing games, or simply being present to keep loneliness at bay.</Description>
+    <TypeOfCall>HomeMaintenance</TypeOfCall>
+    <Description>Spending quality time together, sharing conversations and creating meaningful moments.</Description>
     <Adress>Rabi Tarfon 6 St, Bnei Brak, Israel</Adress>
     <Latitude>32.0867008</Latitude>
     <Longtitude>34.8281908</Longtitude>
-    <OpeningTime>2025-02-04T10:24:38</OpeningTime>
-    <MaxTime>2025-02-04T10:04:38</MaxTime>
+    <OpeningTime>2025-02-04T12:24:30</OpeningTime>
+    <MaxTime>2025-02-04T11:59:30</MaxTime>
   </Call>
   <Call>
     <Id>20</Id>
-    <TypeOfCall>ProvidingCompanionship</TypeOfCall>
-    <Description>Helping with meal preparation</Description>
+    <TypeOfCall>TechnologicalHelp</TypeOfCall>
+    <Description>Planning and making nutritious dishes</Description>
     <Adress>Chagai 2, Bnei Brak, Israel</Adress>
     <Latitude>32.09331</Latitude>
     <Longtitude>34.779343</Longtitude>
-    <OpeningTime>2025-02-04T10:20:38</OpeningTime>
-    <MaxTime>2025-02-04T10:01:38</MaxTime>
+    <OpeningTime>2025-02-04T12:17:30</OpeningTime>
+    <MaxTime>2025-02-04T12:06:30</MaxTime>
   </Call>
   <Call>
     <Id>21</Id>
-    <TypeOfCall>LaundryPreparation</TypeOfCall>
-    <Description>Engaging in activities like reading, playing games, or simply being present to keep loneliness at bay.</Description>
+    <TypeOfCall>ProvidingCompanionship</TypeOfCall>
+    <Description>Helping with meal preparation</Description>
     <Adress>Amos 5, Bnei Brak, Israel</Adress>
     <Latitude>32.086915</Latitude>
     <Longtitude>34.83728</Longtitude>
-    <OpeningTime>2025-02-04T10:47:38</OpeningTime>
-    <MaxTime>2025-02-04T11:06:38</MaxTime>
+    <OpeningTime>2025-02-04T12:28:30</OpeningTime>
+    <MaxTime>2025-02-04T12:58:30</MaxTime>
   </Call>
   <Call>
     <Id>22</Id>
@@ -217,18 +217,18 @@
     <Adress>Micha 7, Bnei Brak, Israel</Adress>
     <Latitude>32.086295</Latitude>
     <Longtitude>34.837579</Longtitude>
-    <OpeningTime>2025-02-04T10:27:38</OpeningTime>
-    <MaxTime>2025-02-04T10:57:38</MaxTime>
+    <OpeningTime>2025-02-04T12:06:30</OpeningTime>
+    <MaxTime>2025-02-04T13:01:30</MaxTime>
   </Call>
   <Call>
     <Id>23</Id>
-    <TypeOfCall>ProvidingCompanionship</TypeOfCall>
-    <Description>Helping with meal preparation</Description>
+    <TypeOfCall>TechnologicalHelp</TypeOfCall>
+    <Description>Planning and making nutritious dishes</Description>
     <Adress>Yoel 4, Bnei Brak, Israel</Adress>
     <Latitude>32.089388</Latitude>
     <Longtitude>34.837857</Longtitude>
-    <OpeningTime>2025-02-04T10:29:38</OpeningTime>
-    <MaxTime>2025-02-04T10:56:38</MaxTime>
+    <OpeningTime>2025-02-04T12:23:30</OpeningTime>
+    <MaxTime>2025-02-04T12:39:30</MaxTime>
   </Call>
   <Call>
     <Id>24</Id>
@@ -237,38 +237,38 @@
     <Adress>Sokolov 17, Bnei Brak, Israel</Adress>
     <Latitude>32.087703</Latitude>
     <Longtitude>34.833752</Longtitude>
-    <OpeningTime>2025-02-04T10:41:38</OpeningTime>
-    <MaxTime>2025-02-04T11:03:38</MaxTime>
+    <OpeningTime>2025-02-04T12:11:30</OpeningTime>
+    <MaxTime>2025-02-04T12:44:30</MaxTime>
   </Call>
   <Call>
     <Id>25</Id>
-    <TypeOfCall>ProvidingCompanionship</TypeOfCall>
-    <Description>Helping with meal preparation</Description>
+    <TypeOfCall>PreparingMeals</TypeOfCall>
+    <Description>Cooking healthy meals</Description>
     <Adress>HaRav Maimon 16, Bnei Brak, Israel</Adress>
     <Latitude>32.0876658</Latitude>
     <Longtitude>34.8305319</Longtitude>
-    <OpeningTime>2025-02-04T10:40:38</OpeningTime>
-    <MaxTime>2025-02-04T11:11:38</MaxTime>
+    <OpeningTime>2025-02-04T12:13:30</OpeningTime>
+    <MaxTime>2025-02-04T12:36:30</MaxTime>
   </Call>
   <Call>
     <Id>26</Id>
-    <TypeOfCall>PreparingMeals</TypeOfCall>
-    <Description>Cooking healthy meals</Description>
+    <TypeOfCall>LaundryPreparation</TypeOfCall>
+    <Description>Engaging in activities like reading, playing games, or simply being present to keep loneliness at bay.</Description>
     <Adress>Meir Ba'al HaNes 24, Bnei Brak, Israel</Adress>
     <Latitude>32.074142</Latitude>
     <Longtitude>34.832538</Longtitude>
-    <OpeningTime>2025-02-04T10:23:38</OpeningTime>
-    <MaxTime>2025-02-04T11:06:38</MaxTime>
+    <OpeningTime>2025-02-04T12:20:30</OpeningTime>
+    <MaxTime>2025-02-04T13:00:30</MaxTime>
   </Call>
   <Call>
     <Id>27</Id>
-    <TypeOfCall>PreparingMeals</TypeOfCall>
-    <Description>Cooking healthy meals</Description>
+    <TypeOfCall>HomeMaintenance</TypeOfCall>
+    <Description>Spending quality time together, sharing conversations and creating meaningful moments.</Description>
     <Adress>Radak 8, Bnei Brak, Israel</Adress>
     <Latitude>32.088327</Latitude>
     <Longtitude>34.834502</Longtitude>
-    <OpeningTime>2025-02-04T10:41:38</OpeningTime>
-    <MaxTime>2025-02-04T11:13:38</MaxTime>
+    <OpeningTime>2025-02-04T12:19:30</OpeningTime>
+    <MaxTime>2025-02-04T12:49:30</MaxTime>
   </Call>
   <Call>
     <Id>28</Id>
@@ -277,8 +277,8 @@
     <Adress>Ami 7, Bnei Brak, Israel</Adress>
     <Latitude>32.086292</Latitude>
     <Longtitude>34.824375</Longtitude>
-    <OpeningTime>2025-02-04T10:33:38</OpeningTime>
-    <MaxTime>2025-02-04T10:57:38</MaxTime>
+    <OpeningTime>2025-02-04T12:14:30</OpeningTime>
+    <MaxTime>2025-02-04T12:47:30</MaxTime>
   </Call>
   <Call>
     <Id>29</Id>
@@ -287,128 +287,128 @@
     <Adress>Chazon Ish 22, Bnei Brak, Israel</Adress>
     <Latitude>32.083274</Latitude>
     <Longtitude>34.835551</Longtitude>
-    <OpeningTime>2025-02-04T10:41:38</OpeningTime>
-    <MaxTime>2025-02-04T11:14:38</MaxTime>
+    <OpeningTime>2025-02-04T12:28:30</OpeningTime>
+    <MaxTime>2025-02-04T12:55:30</MaxTime>
   </Call>
   <Call>
     <Id>30</Id>
-    <TypeOfCall>ProvidingCompanionship</TypeOfCall>
-    <Description>Helping with meal preparation</Description>
+    <TypeOfCall>HomeMaintenance</TypeOfCall>
+    <Description>Spending quality time together, sharing conversations and creating meaningful moments.</Description>
     <Adress>HaYarkon 13, Bnei Brak, Israel</Adress>
     <Latitude>32.095914</Latitude>
     <Longtitude>34.824769</Longtitude>
-    <OpeningTime>2025-02-04T10:38:38</OpeningTime>
-    <MaxTime>2025-02-04T11:06:38</MaxTime>
+    <OpeningTime>2025-02-04T12:11:30</OpeningTime>
+    <MaxTime>2025-02-04T12:37:30</MaxTime>
   </Call>
   <Call>
     <Id>31</Id>
-    <TypeOfCall>TechnologicalHelp</TypeOfCall>
-    <Description>Planning and making nutritious dishes</Description>
+    <TypeOfCall>LaundryPreparation</TypeOfCall>
+    <Description>Engaging in activities like reading, playing games, or simply being present to keep loneliness at bay.</Description>
     <Adress>Harel 4, Bnei Brak, Israel</Adress>
     <Latitude>32.0981822</Latitude>
     <Longtitude>34.8340824</Longtitude>
-    <OpeningTime>2025-02-04T10:32:38</OpeningTime>
-    <MaxTime>2025-02-04T11:09:38</MaxTime>
+    <OpeningTime>2025-02-04T12:33:30</OpeningTime>
+    <MaxTime>2025-02-04T12:44:30</MaxTime>
   </Call>
   <Call>
     <Id>32</Id>
-    <TypeOfCall>PreparingMeals</TypeOfCall>
-    <Description>Cooking healthy meals</Description>
+    <TypeOfCall>LaundryPreparation</TypeOfCall>
+    <Description>Engaging in activities like reading, playing games, or simply being present to keep loneliness at bay.</Description>
     <Adress>Ezra 28, Bnei Brak, Israel</Adress>
     <Latitude>32.07966</Latitude>
     <Longtitude>34.838372</Longtitude>
-    <OpeningTime>2025-02-04T10:48:38</OpeningTime>
-    <MaxTime>2025-02-04T11:01:38</MaxTime>
+    <OpeningTime>2025-02-04T12:25:30</OpeningTime>
+    <MaxTime>2025-02-04T12:45:30</MaxTime>
   </Call>
   <Call>
     <Id>33</Id>
-    <TypeOfCall>HomeMaintenance</TypeOfCall>
-    <Description>Spending quality time together, sharing conversations and creating meaningful moments.</Description>
+    <TypeOfCall>ProvidingCompanionship</TypeOfCall>
+    <Description>Helping with meal preparation</Description>
     <Adress>Ben Zacai 20, Bnei Brak, Israel</Adress>
     <Latitude>32.0829566</Latitude>
     <Longtitude>34.8305225</Longtitude>
-    <OpeningTime>2025-02-04T10:34:38</OpeningTime>
-    <MaxTime>2025-02-04T10:59:38</MaxTime>
+    <OpeningTime>2025-02-04T12:08:30</OpeningTime>
+    <MaxTime>2025-02-04T12:45:30</MaxTime>
   </Call>
   <Call>
     <Id>34</Id>
-    <TypeOfCall>PreparingMeals</TypeOfCall>
-    <Description>Cooking healthy meals</Description>
+    <TypeOfCall>LaundryPreparation</TypeOfCall>
+    <Description>Engaging in activities like reading, playing games, or simply being present to keep loneliness at bay.</Description>
     <Adress>Menachem 1, Bnei Brak, Israel</Adress>
     <Latitude>32.087025</Latitude>
     <Longtitude>34.824932</Longtitude>
-    <OpeningTime>2025-02-04T10:43:38</OpeningTime>
-    <MaxTime>2025-02-04T10:56:38</MaxTime>
+    <OpeningTime>2025-02-04T12:19:30</OpeningTime>
+    <MaxTime>2025-02-04T12:48:30</MaxTime>
   </Call>
   <Call>
     <Id>35</Id>
-    <TypeOfCall>HomeMaintenance</TypeOfCall>
-    <Description>Spending quality time together, sharing conversations and creating meaningful moments.</Description>
+    <TypeOfCall>LaundryPreparation</TypeOfCall>
+    <Description>Engaging in activities like reading, playing games, or simply being present to keep loneliness at bay.</Description>
     <Adress>Perel 5, Bnei Brak, Israel</Adress>
     <Latitude>32.09111</Latitude>
     <Longtitude>34.825372</Longtitude>
-    <OpeningTime>2025-02-04T10:47:38</OpeningTime>
-    <MaxTime>2025-02-04T11:17:38</MaxTime>
+    <OpeningTime>2025-02-04T12:23:30</OpeningTime>
+    <MaxTime>2025-02-04T12:43:30</MaxTime>
   </Call>
   <Call>
     <Id>36</Id>
-    <TypeOfCall>TechnologicalHelp</TypeOfCall>
-    <Description>Planning and making nutritious dishes</Description>
+    <TypeOfCall>PreparingMeals</TypeOfCall>
+    <Description>Cooking healthy meals</Description>
     <Adress>Mintz 15, Bnei Brak, Israel</Adress>
     <Latitude>32.0910301</Latitude>
     <Longtitude>34.8266788</Longtitude>
-    <OpeningTime>2025-02-04T10:23:38</OpeningTime>
-    <MaxTime>2025-02-04T10:55:38</MaxTime>
+    <OpeningTime>2025-02-04T12:26:30</OpeningTime>
+    <MaxTime>2025-02-04T12:50:30</MaxTime>
   </Call>
   <Call>
     <Id>37</Id>
-    <TypeOfCall>TechnologicalHelp</TypeOfCall>
-    <Description>Planning and making nutritious dishes</Description>
+    <TypeOfCall>PreparingMeals</TypeOfCall>
+    <Description>Cooking healthy meals</Description>
     <Adress>Rabi Akiva 1, Bnei Brak, Israel</Adress>
     <Latitude>32.088921</Latitude>
     <Longtitude>34.826472</Longtitude>
-    <OpeningTime>2025-02-04T10:40:38</OpeningTime>
-    <MaxTime>2025-02-04T11:05:38</MaxTime>
+    <OpeningTime>2025-02-04T12:09:30</OpeningTime>
+    <MaxTime>2025-02-04T12:44:30</MaxTime>
   </Call>
   <Call>
     <Id>38</Id>
-    <TypeOfCall>PreparingMeals</TypeOfCall>
-    <Description>Cooking healthy meals</Description>
+    <TypeOfCall>HomeMaintenance</TypeOfCall>
+    <Description>Spending quality time together, sharing conversations and creating meaningful moments.</Description>
     <Adress>Hashomer 20, Bnei Brak, Israel</Adress>
     <Latitude>32.027522</Latitude>
     <Longtitude>34.778915</Longtitude>
-    <OpeningTime>2025-02-04T10:30:38</OpeningTime>
-    <MaxTime>2025-02-04T11:16:38</MaxTime>
+    <OpeningTime>2025-02-04T12:30:30</OpeningTime>
+    <MaxTime>2025-02-04T12:45:30</MaxTime>
   </Call>
   <Call>
     <Id>39</Id>
-    <TypeOfCall>TechnologicalHelp</TypeOfCall>
-    <Description>Planning and making nutritious dishes</Description>
+    <TypeOfCall>ProvidingCompanionship</TypeOfCall>
+    <Description>Helping with meal preparation</Description>
     <Adress>Rav Ashi 2, Bnei Brak, Israel</Adress>
     <Latitude>32.078106</Latitude>
     <Longtitude>34.837997</Longtitude>
-    <OpeningTime>2025-02-04T10:36:38</OpeningTime>
-    <MaxTime>2025-02-04T11:15:38</MaxTime>
+    <OpeningTime>2025-02-04T12:31:30</OpeningTime>
+    <MaxTime>2025-02-04T12:42:30</MaxTime>
   </Call>
   <Call>
     <Id>40</Id>
-    <TypeOfCall>TechnologicalHelp</TypeOfCall>
-    <Description>Planning and making nutritious dishes</Description>
+    <TypeOfCall>LaundryPreparation</TypeOfCall>
+    <Description>Engaging in activities like reading, playing games, or simply being present to keep loneliness at bay.</Description>
     <Adress>Hashura 4, Ramat Gan, Israel</Adress>
     <Latitude>32.082066</Latitude>
     <Longtitude>34.823005</Longtitude>
-    <OpeningTime>2025-02-04T10:24:38</OpeningTime>
-    <MaxTime>2025-02-04T11:02:38</MaxTime>
+    <OpeningTime>2025-02-04T12:15:30</OpeningTime>
+    <MaxTime>2025-02-04T12:59:30</MaxTime>
   </Call>
   <Call>
     <Id>41</Id>
-    <TypeOfCall>TechnologicalHelp</TypeOfCall>
-    <Description>Planning and making nutritious dishes</Description>
+    <TypeOfCall>ProvidingCompanionship</TypeOfCall>
+    <Description>Helping with meal preparation</Description>
     <Adress>Herzog 21, Bnei Brak, Israel</Adress>
     <Latitude>32.088964</Latitude>
     <Longtitude>34.8252</Longtitude>
-    <OpeningTime>2025-02-04T10:30:38</OpeningTime>
-    <MaxTime>2025-02-04T10:59:38</MaxTime>
+    <OpeningTime>2025-02-04T12:34:30</OpeningTime>
+    <MaxTime>2025-02-04T13:01:30</MaxTime>
   </Call>
   <Call>
     <Id>42</Id>
@@ -417,108 +417,108 @@
     <Adress>Abarbanel 50, Bnei Brak, Israel</Adress>
     <Latitude>32.084466</Latitude>
     <Longtitude>34.838664</Longtitude>
-    <OpeningTime>2025-02-04T10:27:38</OpeningTime>
-    <MaxTime>2025-02-04T11:03:38</MaxTime>
+    <OpeningTime>2025-02-04T12:21:30</OpeningTime>
+    <MaxTime>2025-02-04T12:37:30</MaxTime>
   </Call>
   <Call>
     <Id>43</Id>
-    <TypeOfCall>ProvidingCompanionship</TypeOfCall>
-    <Description>Helping with meal preparation</Description>
+    <TypeOfCall>LaundryPreparation</TypeOfCall>
+    <Description>Engaging in activities like reading, playing games, or simply being present to keep loneliness at bay.</Description>
     <Adress>Elisha 6, Bnei Brak, Israel</Adress>
     <Latitude>32.089871</Latitude>
     <Longtitude>34.823245</Longtitude>
-    <OpeningTime>2025-02-04T10:43:38</OpeningTime>
-    <MaxTime>2025-02-04T11:16:38</MaxTime>
+    <OpeningTime>2025-02-04T12:30:30</OpeningTime>
+    <MaxTime>2025-02-04T12:41:30</MaxTime>
   </Call>
   <Call>
     <Id>44</Id>
-    <TypeOfCall>ProvidingCompanionship</TypeOfCall>
-    <Description>Helping with meal preparation</Description>
+    <TypeOfCall>PreparingMeals</TypeOfCall>
+    <Description>Cooking healthy meals</Description>
     <Adress>Natan Hanavi 15, Bnei Brak, Israel</Adress>
     <Latitude>32.0960186</Latitude>
     <Longtitude>34.824692</Longtitude>
-    <OpeningTime>2025-02-04T10:42:38</OpeningTime>
-    <MaxTime>2025-02-04T11:04:38</MaxTime>
+    <OpeningTime>2025-02-04T12:09:30</OpeningTime>
+    <MaxTime>2025-02-04T12:59:30</MaxTime>
   </Call>
   <Call>
     <Id>45</Id>
-    <TypeOfCall>ProvidingCompanionship</TypeOfCall>
-    <Description>Helping with meal preparation</Description>
+    <TypeOfCall>PreparingMeals</TypeOfCall>
+    <Description>Cooking healthy meals</Description>
     <Adress>Metzada 10, Bnei Brak, Israel</Adress>
     <Latitude>32.078742</Latitude>
     <Longtitude>34.840635</Longtitude>
-    <OpeningTime>2025-02-04T10:45:38</OpeningTime>
-    <MaxTime>2025-02-04T10:57:38</MaxTime>
+    <OpeningTime>2025-02-04T12:15:30</OpeningTime>
+    <MaxTime>2025-02-04T12:40:30</MaxTime>
   </Call>
   <Call>
     <Id>46</Id>
-    <TypeOfCall>HomeMaintenance</TypeOfCall>
-    <Description>Spending quality time together, sharing conversations and creating meaningful moments.</Description>
+    <TypeOfCall>PreparingMeals</TypeOfCall>
+    <Description>Cooking healthy meals</Description>
     <Adress>Shlomo HaMelech 12, Bnei Brak, Israel</Adress>
     <Latitude>32.074811</Latitude>
     <Longtitude>34.829684</Longtitude>
-    <OpeningTime>2025-02-04T10:25:38</OpeningTime>
-    <MaxTime>2025-02-04T11:00:38</MaxTime>
+    <OpeningTime>2025-02-04T12:32:30</OpeningTime>
+    <MaxTime>2025-02-04T12:38:30</MaxTime>
   </Call>
   <Call>
     <Id>47</Id>
-    <TypeOfCall>HomeMaintenance</TypeOfCall>
-    <Description>Spending quality time together, sharing conversations and creating meaningful moments.</Description>
+    <TypeOfCall>TechnologicalHelp</TypeOfCall>
+    <Description>Planning and making nutritious dishes</Description>
     <Adress>Molcho 7, Ramat Gan, Israel</Adress>
     <Latitude>32.074348</Latitude>
     <Longtitude>34.828286</Longtitude>
-    <OpeningTime>2025-02-04T10:35:38</OpeningTime>
-    <MaxTime>2025-02-04T11:02:38</MaxTime>
+    <OpeningTime>2025-02-04T12:06:30</OpeningTime>
+    <MaxTime>2025-02-04T12:44:30</MaxTime>
   </Call>
   <Call>
     <Id>48</Id>
-    <TypeOfCall>LaundryPreparation</TypeOfCall>
-    <Description>Engaging in activities like reading, playing games, or simply being present to keep loneliness at bay.</Description>
+    <TypeOfCall>HomeMaintenance</TypeOfCall>
+    <Description>Spending quality time together, sharing conversations and creating meaningful moments.</Description>
     <Adress>Tirza 9, Ramat Gan, Israel</Adress>
     <Latitude>32.0820281</Latitude>
     <Longtitude>34.8240345</Longtitude>
-    <OpeningTime>2025-02-04T10:42:38</OpeningTime>
-    <MaxTime>2025-02-04T11:19:38</MaxTime>
+    <OpeningTime>2025-02-04T12:15:30</OpeningTime>
+    <MaxTime>2025-02-04T12:54:30</MaxTime>
   </Call>
   <Call>
     <Id>49</Id>
-    <TypeOfCall>ProvidingCompanionship</TypeOfCall>
-    <Description>Helping with meal preparation</Description>
+    <TypeOfCall>LaundryPreparation</TypeOfCall>
+    <Description>Engaging in activities like reading, playing games, or simply being present to keep loneliness at bay.</Description>
     <Adress>Yavne 3, Ramat Gan, Israel</Adress>
     <Latitude>32.0828646</Latitude>
     <Longtitude>34.8258636</Longtitude>
-    <OpeningTime>2025-02-04T10:29:38</OpeningTime>
-    <MaxTime>2025-02-04T10:53:38</MaxTime>
+    <OpeningTime>2025-02-04T12:17:30</OpeningTime>
+    <MaxTime>2025-02-04T12:54:30</MaxTime>
   </Call>
   <Call>
     <Id>50</Id>
-    <TypeOfCall>HomeMaintenance</TypeOfCall>
-    <Description>Spending quality time together, sharing conversations and creating meaningful moments.</Description>
+    <TypeOfCall>PreparingMeals</TypeOfCall>
+    <Description>Cooking healthy meals</Description>
     <Adress>Rachel 1, Bnei Brak, Israel</Adress>
     <Latitude>32.070182</Latitude>
     <Longtitude>34.8287561</Longtitude>
-    <OpeningTime>2025-02-04T10:36:38</OpeningTime>
-    <MaxTime>2025-02-04T11:04:38</MaxTime>
+    <OpeningTime>2025-02-04T12:07:30</OpeningTime>
+    <MaxTime>2025-02-04T13:04:30</MaxTime>
   </Call>
   <Call>
     <Id>51</Id>
-    <TypeOfCall>ProvidingCompanionship</TypeOfCall>
-    <Description>Helping with meal preparation</Description>
+    <TypeOfCall>HomeMaintenance</TypeOfCall>
+    <Description>Spending quality time together, sharing conversations and creating meaningful moments.</Description>
     <Adress>Mate Aaron 3, Ramat Gan, Israel</Adress>
     <Latitude>32.089788</Latitude>
     <Longtitude>34.825886</Longtitude>
-    <OpeningTime>2025-02-04T10:45:38</OpeningTime>
-    <MaxTime>2025-02-04T11:07:38</MaxTime>
+    <OpeningTime>2025-02-04T12:34:30</OpeningTime>
+    <MaxTime>2025-02-04T12:41:30</MaxTime>
   </Call>
   <Call>
     <Id>52</Id>
-    <TypeOfCall>HomeMaintenance</TypeOfCall>
-    <Description>Spending quality time together, sharing conversations and creating meaningful moments.</Description>
+    <TypeOfCall>ProvidingCompanionship</TypeOfCall>
+    <Description>Helping with meal preparation</Description>
     <Adress>Rabbi Akiva 18, Bnei Brak, Israel</Adress>
     <Latitude>32.090987</Latitude>
     <Longtitude>34.824547</Longtitude>
-    <OpeningTime>2025-02-04T10:26:38</OpeningTime>
-    <MaxTime>2025-02-04T11:18:38</MaxTime>
+    <OpeningTime>2025-02-04T12:11:30</OpeningTime>
+    <MaxTime>2025-02-04T12:57:30</MaxTime>
   </Call>
   <Call>
     <Id>53</Id>
@@ -527,18 +527,18 @@
     <Adress>Jabotinsky 12, Bnei Brak, Israel</Adress>
     <Latitude>32.083274</Latitude>
     <Longtitude>34.835551</Longtitude>
-    <OpeningTime>2025-02-04T10:41:38</OpeningTime>
-    <MaxTime>2025-02-04T10:55:38</MaxTime>
+    <OpeningTime>2025-02-04T12:22:30</OpeningTime>
+    <MaxTime>2025-02-04T12:57:30</MaxTime>
   </Call>
   <Call>
     <Id>54</Id>
-    <TypeOfCall>HomeMaintenance</TypeOfCall>
-    <Description>Spending quality time together, sharing conversations and creating meaningful moments.</Description>
+    <TypeOfCall>TechnologicalHelp</TypeOfCall>
+    <Description>Planning and making nutritious dishes</Description>
     <Adress>Chazon Ish 22, Bnei Brak, Israel</Adress>
     <Latitude>32.086011</Latitude>
     <Longtitude>34.835579</Longtitude>
-    <OpeningTime>2025-02-04T10:21:38</OpeningTime>
-    <MaxTime>2025-02-04T11:03:38</MaxTime>
+    <OpeningTime>2025-02-04T12:21:30</OpeningTime>
+    <MaxTime>2025-02-04T12:48:30</MaxTime>
   </Call>
   <Call>
     <Id>55</Id>
@@ -547,68 +547,68 @@
     <Adress>HaRav Shach 4, Bnei Brak, Israel</Adress>
     <Latitude>32.077991</Latitude>
     <Longtitude>34.839687</Longtitude>
-    <OpeningTime>2025-02-04T10:34:38</OpeningTime>
-    <MaxTime>2025-02-04T11:19:38</MaxTime>
+    <OpeningTime>2025-02-04T12:25:30</OpeningTime>
+    <MaxTime>2025-02-04T12:50:30</MaxTime>
   </Call>
   <Call>
     <Id>56</Id>
-    <TypeOfCall>ProvidingCompanionship</TypeOfCall>
-    <Description>Helping with meal preparation</Description>
+    <TypeOfCall>TechnologicalHelp</TypeOfCall>
+    <Description>Planning and making nutritious dishes</Description>
     <Adress>Ben Yaakov 15, Bnei Brak, Israel</Adress>
     <Latitude>32.0814134</Latitude>
     <Longtitude>34.8413637</Longtitude>
-    <OpeningTime>2025-02-04T10:33:38</OpeningTime>
-    <MaxTime>2025-02-04T11:19:38</MaxTime>
+    <OpeningTime>2025-02-04T12:13:30</OpeningTime>
+    <MaxTime>2025-02-04T12:38:30</MaxTime>
   </Call>
   <Call>
     <Id>57</Id>
-    <TypeOfCall>PreparingMeals</TypeOfCall>
-    <Description>Cooking healthy meals</Description>
+    <TypeOfCall>ProvidingCompanionship</TypeOfCall>
+    <Description>Helping with meal preparation</Description>
     <Adress>Kahaneman 7, Bnei Brak, Israel,</Adress>
     <Latitude>32.082901</Latitude>
     <Longtitude>34.834793</Longtitude>
-    <OpeningTime>2025-02-04T10:36:38</OpeningTime>
-    <MaxTime>2025-02-04T11:10:38</MaxTime>
+    <OpeningTime>2025-02-04T12:33:30</OpeningTime>
+    <MaxTime>2025-02-04T12:40:30</MaxTime>
   </Call>
   <Call>
     <Id>58</Id>
-    <TypeOfCall>TechnologicalHelp</TypeOfCall>
-    <Description>Planning and making nutritious dishes</Description>
+    <TypeOfCall>PreparingMeals</TypeOfCall>
+    <Description>Cooking healthy meals</Description>
     <Adress>Rashi 30, Bnei Brak, Israel</Adress>
     <Latitude>32.085898</Latitude>
     <Longtitude>34.828879</Longtitude>
-    <OpeningTime>2025-02-04T10:33:38</OpeningTime>
-    <MaxTime>2025-02-04T10:55:38</MaxTime>
+    <OpeningTime>2025-02-04T12:11:30</OpeningTime>
+    <MaxTime>2025-02-04T12:55:30</MaxTime>
   </Call>
   <Call>
     <Id>59</Id>
-    <TypeOfCall>TechnologicalHelp</TypeOfCall>
-    <Description>Planning and making nutritious dishes</Description>
+    <TypeOfCall>LaundryPreparation</TypeOfCall>
+    <Description>Engaging in activities like reading, playing games, or simply being present to keep loneliness at bay.</Description>
     <Adress>HaGra 9, Bnei Brak, Israel</Adress>
     <Latitude>32.027527</Latitude>
     <Longtitude>34.778453</Longtitude>
-    <OpeningTime>2025-02-04T10:32:38</OpeningTime>
-    <MaxTime>2025-02-04T10:57:38</MaxTime>
+    <OpeningTime>2025-02-04T12:18:30</OpeningTime>
+    <MaxTime>2025-02-04T12:57:30</MaxTime>
   </Call>
   <Call>
     <Id>60</Id>
-    <TypeOfCall>HomeMaintenance</TypeOfCall>
-    <Description>Spending quality time together, sharing conversations and creating meaningful moments.</Description>
+    <TypeOfCall>TechnologicalHelp</TypeOfCall>
+    <Description>Planning and making nutritious dishes</Description>
     <Adress>Hashomer 21, Bnei Brak, Israel</Adress>
     <Latitude>32.088547</Latitude>
     <Longtitude>34.839637</Longtitude>
-    <OpeningTime>2025-02-04T10:48:38</OpeningTime>
-    <MaxTime>2025-02-04T10:55:38</MaxTime>
+    <OpeningTime>2025-02-04T12:06:30</OpeningTime>
+    <MaxTime>2025-02-04T13:00:30</MaxTime>
   </Call>
   <Call>
     <Id>61</Id>
-    <TypeOfCall>TechnologicalHelp</TypeOfCall>
-    <Description>Planning and making nutritious dishes</Description>
+    <TypeOfCall>ProvidingCompanionship</TypeOfCall>
+    <Description>Helping with meal preparation</Description>
     <Adress>Bar Ilan 5, Bnei Brak, Israel</Adress>
     <Latitude>32.059887</Latitude>
     <Longtitude>34.770708</Longtitude>
-    <OpeningTime>2025-02-04T10:34:38</OpeningTime>
-    <MaxTime>2025-02-04T11:13:38</MaxTime>
+    <OpeningTime>2025-02-04T12:18:30</OpeningTime>
+    <MaxTime>2025-02-04T13:04:30</MaxTime>
   </Call>
   <Call>
     <Id>62</Id>
@@ -617,8 +617,8 @@
     <Adress>Herzl 33, Bnei Brak, Israel</Adress>
     <Latitude>32.0940523</Latitude>
     <Longtitude>34.8223312</Longtitude>
-    <OpeningTime>2025-02-04T10:33:38</OpeningTime>
-    <MaxTime>2025-02-04T10:51:38</MaxTime>
+    <OpeningTime>2025-02-04T12:27:30</OpeningTime>
+    <MaxTime>2025-02-04T12:48:30</MaxTime>
   </Call>
   <Call>
     <Id>63</Id>
@@ -627,18 +627,18 @@
     <Adress>Ben Gurion 14, Bnei Brak, Israel</Adress>
     <Latitude>32.087629</Latitude>
     <Longtitude>34.828997</Longtitude>
-    <OpeningTime>2025-02-04T10:29:38</OpeningTime>
-    <MaxTime>2025-02-04T11:19:38</MaxTime>
+    <OpeningTime>2025-02-04T12:13:30</OpeningTime>
+    <MaxTime>2025-02-04T12:51:30</MaxTime>
   </Call>
   <Call>
     <Id>64</Id>
-    <TypeOfCall>HomeMaintenance</TypeOfCall>
-    <Description>Spending quality time together, sharing conversations and creating meaningful moments.</Description>
+    <TypeOfCall>TechnologicalHelp</TypeOfCall>
+    <Description>Planning and making nutritious dishes</Description>
     <Adress>Ahiezer 6, Bnei Brak, Israel</Adress>
     <Latitude>32.084826</Latitude>
     <Longtitude>34.841284</Longtitude>
-    <OpeningTime>2025-02-04T10:30:38</OpeningTime>
-    <MaxTime>2025-02-04T11:18:38</MaxTime>
+    <OpeningTime>2025-02-04T12:18:30</OpeningTime>
+    <MaxTime>2025-02-04T13:02:30</MaxTime>
   </Call>
   <Call>
     <Id>65</Id>
@@ -647,7 +647,7 @@
     <Adress>Ramat Aharon 10, Bnei Brak, Israel</Adress>
     <Latitude>32.091719</Latitude>
     <Longtitude>34.83906</Longtitude>
-    <OpeningTime>2025-02-04T10:40:38</OpeningTime>
-    <MaxTime>2025-02-04T11:07:38</MaxTime>
+    <OpeningTime>2025-02-04T12:08:30</OpeningTime>
+    <MaxTime>2025-02-04T13:01:30</MaxTime>
   </Call>
 </ArrayOfCall>

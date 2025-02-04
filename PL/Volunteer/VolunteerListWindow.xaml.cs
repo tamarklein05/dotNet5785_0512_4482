@@ -94,7 +94,7 @@ namespace PL.Volunteer
         /// </summary>
         private void ViewChangesToList()
         {
-            RefreshVolunteersList();
+            Dispatcher.BeginInvoke(new Action( RefreshVolunteersList));
         }
 
         /// <summary>
