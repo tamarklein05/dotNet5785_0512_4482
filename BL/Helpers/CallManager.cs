@@ -98,6 +98,15 @@ internal static class CallManager
 
         throw new BlNotImplementedException("The call isn't in treatment at all");
     }
+    
+    /// <summary>
+    /// Assigns a call to a volunteer.
+    /// </summary>
+    /// <param name="volunteerId">The ID of the volunteer to assign the call to.</param>
+    /// <param name="callId">The ID of the call to be assigned.</param>
+    /// <exception cref="BlDoesNotExistException">Thrown when the call does not exist.</exception>
+    /// <exception cref="BlInvalidOperationException">Thrown when the call has expired or is already being handled by another volunteer.</exception>
+    /// <exception cref="BlAlreadyExistsException">Thrown when the assignment already exists in the data layer.</exception>
     internal static void AssignCallToVolunteer(int volunteerId, int callId)
     {
         DO.Call? call;
@@ -152,15 +161,26 @@ internal static class CallManager
         Observers.NotifyItemUpdated(callId);
     }
 
+    /// <summary>
+    /// Updates the status of a call assignment to "Completed".
+    /// </summary>
+    /// <param name="volunteerId">The ID of the volunteer completing the assignment.</param>
+    /// <param name="assignmentId">The ID of the assignment being completed.</param>
+    /// <exception cref="BlDoesNotExistException">Thrown when the assignment does not exist.</exception>
+    /// <exception cref="BlUnauthorizedAccessException">Thrown when the volunteer does not have permission to complete the assignment.</exception>
+    /// <exception cref="BlInvalidOperationException">Thrown when the assignment is already closed or canceled.</exception>
     internal static void CompletedCallUpdate(int volunteerId, int assignmentId)
     {
         DO.Volunteer? volunteer;
         DO.Assignment? assignment;
+
         // Fetch the assignment from the data layer
         lock (AdminManager.BlMutex)
             volunteer = s_dal.Volunteer.Read(volunteerId);
+
         lock (AdminManager.BlMutex)
             assignment = s_dal.Assignment.Read(assignmentId);
+
         if (assignment == null)
         {
             throw new BlDoesNotExistException($"Assignment with ID {assignmentId} not found.");
@@ -188,71 +208,125 @@ internal static class CallManager
             EndTime = AdminManager.Clock,
             TypeOfEnd = DO.TerminationStatus.Treated
         };
+
         try
         {
             // Attempt to update the assignment in the data layer
             lock (AdminManager.BlMutex)
                 s_dal.Assignment.Update(newAssignment);
-
         }
-
         catch (DO.DalAlreadyExistsException ex)
         {
             throw new BlAlreadyExistsException("Failed to update assignment.", ex);
         }
+
         CallManager.Observers.NotifyItemUpdated(newAssignment.Id);
         CallManager.Observers.NotifyListUpdated();
         VolunteerManager.Observers.NotifyItemUpdated(volunteerId);
         VolunteerManager.Observers.NotifyListUpdated();
     }
 
+
+    /// <summary>
+    /// Updates the status of a call assignment to "Canceled".
+    /// </summary>
+    /// <param name="volunteerId">The ID of the volunteer canceling the assignment.</param>
+    /// <param name="assignmentId">The ID of the assignment being canceled.</param>
+    /// <exception cref="BlDoesNotExistException">Thrown when the assignment does not exist.</exception>
+    /// <exception cref="BlUnauthorizedAccessException">Thrown when the volunteer does not have permission to cancel the assignment.</exception>
+    /// <exception cref="BlInvalidOperationException">Thrown when the assignment is already closed or canceled.</exception>
     internal static void CanceledCallUpdate(int volunteerId, int assignmentId)
     {
+
         DO.Volunteer? volunteer;
+
         DO.Assignment? assignment;
+
         lock (AdminManager.BlMutex)
+
             volunteer = s_dal.Volunteer.Read(volunteerId);
+
         lock (AdminManager.BlMutex)
+
             assignment = s_dal.Assignment.Read(assignmentId);
+
         if (assignment == null)
+
         {
+
             throw new BlDoesNotExistException($"Assignment with ID {assignmentId} not found.");
+
         }
 
+
+
         // Check if the requester is the volunteer for whom the assignment is registered
+
         if (assignment.VolunteerId != volunteerId && volunteer!.Role != DO.Role.Admin)
+
         {
+
             throw new BlUnauthorizedAccessException("Volunteer does not have permission to end this assignment.");
+
         }
+
         if (assignment.EndTime.HasValue || assignment.TypeOfEnd.HasValue)
+
         {
+
             throw new BlInvalidOperationException("Assignment is already closed or canceled.");
+
         }
+
         var newAssignment = new DO.Assignment
+
         {
+
             Id = assignmentId,
+
             CallId = assignment.CallId,
+
             VolunteerId = assignment.VolunteerId,
+
             EntryTime = assignment.EntryTime,
+
             EndTime = AdminManager.Clock,
+
             TypeOfEnd = (assignment.VolunteerId == volunteerId) ? DO.TerminationStatus.SelfCancel : DO.TerminationStatus.ManagerCancel,
+
         };
+
         try
+
         {
+
             // Attempt to update the assignment in the data layer
+
             lock (AdminManager.BlMutex)
+
                 s_dal.Assignment.Update(newAssignment);
+
         }
+
         catch (DO.DalDoesNotExistException ex)
+
         {
+
             // Rethrow a suitable exception towards the display layer
+
             throw new BlDoesNotExistException($"Failed to update assignment.", ex);
+
         }
+
         CallManager.Observers.NotifyItemUpdated(newAssignment.Id);
+
         CallManager.Observers.NotifyListUpdated();
+
         VolunteerManager.Observers.NotifyItemUpdated(volunteerId);
+
         VolunteerManager.Observers.NotifyListUpdated();
-    }
+
+    }
     /// <summary>
     /// Updates the status of expired calls.
     /// </summary>
@@ -380,6 +454,12 @@ internal static class CallManager
             }
         }
     }
+    /// <summary>
+    /// Updates the coordinates of a call by geocoding its address.
+    /// </summary>
+    /// <param name="call">The call to update with new coordinates.</param>
+    /// <returns>A task representing the asynchronous operation.</returns>
+    /// <exception cref="Exception">Thrown when unable to get coordinates from Google Maps API.</exception>
     internal static async Task CallUpdateCoordinatesAsync(DO.Call call)
     {
         var coordinates = await GeocodeAddressAsync(call.Adress);

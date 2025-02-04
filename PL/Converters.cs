@@ -170,6 +170,9 @@ class ConvertVolunteerStatusToVisible : IValueConverter
         throw new NotImplementedException();
     }
 }
+/// <summary>
+/// Converts BO.CallStatus to true if not Open or OpenInRisk, otherwise false.
+/// </summary>
 class ConvertCallStatusToTrue : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
@@ -184,6 +187,9 @@ class ConvertCallStatusToTrue : IValueConverter
         throw new NotImplementedException();
     }
 }
+/// <summary>
+/// Converts BO.CallStatus to false if Open or OpenInRisk, otherwise true.
+/// </summary>
 class ConvertCallStatusToFalse : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
@@ -198,6 +204,9 @@ class ConvertCallStatusToFalse : IValueConverter
         throw new NotImplementedException();
     }
 }
+/// <summary>
+/// Converts BO.CallStatus to true if not InTreatment, TreatmantInRisk, Open, or OpenInRisk, otherwise false.
+/// </summary>
 class ConvertStatusToTrue : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
@@ -206,7 +215,6 @@ class ConvertStatusToTrue : IValueConverter
         if (status == 0)
             return false;
         return !(status == BO.CallStatus.InTreatment || status == BO.CallStatus.TreatmantInRisk || status == BO.CallStatus.Open || status == BO.CallStatus.OpenInRisk);
-
     }
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
     {
@@ -214,6 +222,9 @@ class ConvertStatusToTrue : IValueConverter
     }
 }
 
+/// <summary>
+/// Converts boolean value to "Stop Simulator" if true, otherwise "Start Simulator".
+/// </summary>
 class ConvertBoolToText : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
@@ -227,8 +238,10 @@ class ConvertBoolToText : IValueConverter
     {
         throw new NotImplementedException();
     }
-
 }
+/// <summary>
+/// Converts boolean value to true if true, otherwise false.
+/// </summary>
 class ConvertTextToTrue : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
@@ -244,6 +257,9 @@ class ConvertTextToTrue : IValueConverter
         throw new NotImplementedException();
     }
 }
+/// <summary>
+/// Converts boolean value to false if true, otherwise true.
+/// </summary>
 class ConvertTextToFalse : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
