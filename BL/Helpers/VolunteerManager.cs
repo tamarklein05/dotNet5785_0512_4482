@@ -191,7 +191,7 @@ internal static class VolunteerManager
             var mail = new MailAddress(email);
             return true;
         }
-        catch (FormatException)
+        catch (DalFormatException)
         {
             return false;
         }
@@ -231,16 +231,24 @@ internal static class VolunteerManager
 
     private static readonly Random s_rand = new();
     public static TimeSpan OneHour = TimeSpan.FromHours(1);
+
     internal static void SimulateVolunteerActivity()
     {
-        DO.Assignment? assignment;
         List<DO.Volunteer> activeVolunteers;
         lock (AdminManager.BlMutex)
+        {
             activeVolunteers = s_dal.Volunteer.ReadAll(v => v.IsActive == true).ToList();
+        }
+
         foreach (var volunteer in activeVolunteers)
         {
-            assignment = s_dal.Assignment.Read(a => a.VolunteerId == volunteer.Id && a.EndTime == null);
-            var call = VolunteerManager.GetCurrentCall(volunteer.Id);
+            DO.Assignment? assignment;
+            lock (AdminManager.BlMutex)
+            {
+                assignment = s_dal.Assignment.Read(a => a.VolunteerId == volunteer.Id && a.EndTime == null);
+            }
+
+            var call = GetCurrentCall(volunteer.Id);
             var BOvolunteer = new BO.Volunteer()
             {
                 Id = volunteer.Id,
@@ -254,9 +262,9 @@ internal static class VolunteerManager
                 IsActive = volunteer.IsActive,
                 Role = (BO.Role)volunteer.Role,
                 MaxDistance = volunteer.MaxDistance,
-                TreatedCallCount = VolunteerManager.GetTreatedCallsCount(volunteer.Id),
-                CanceledCallCount = VolunteerManager.GetCanceledCallsCount(volunteer.Id),
-                ExpiredCallCount = VolunteerManager.GetExpiredCallsCount(volunteer.Id),
+                TreatedCallCount = GetTreatedCallsCount(volunteer.Id),
+                CanceledCallCount = GetCanceledCallsCount(volunteer.Id),
+                ExpiredCallCount = GetExpiredCallsCount(volunteer.Id),
                 CallInProgress = assignment == null || call == null ? null : new BO.CallInProgress()
                 {
                     Id = assignment.Id,
@@ -267,40 +275,53 @@ internal static class VolunteerManager
                     OpeningTime = call.OpeningTime,
                     MaxTime = call.MaxTime,
                     CallEntryTime = assignment.EntryTime,
-                    CallDistance = CallManager.GetDistanceType(volunteer.Id!, call.Id),
+                    CallDistance = CallManager.GetDistanceType(volunteer.Id, call.Id),
                     CallStatus = CallManager.GetCurrentStatus(call),
                 }
             };
+
             if (BOvolunteer.CallInProgress == null || BOvolunteer.CallInProgress.TypeOfCall == BO.TypeOfCall.None)
             {
                 if (s_rand.NextDouble() <= 0.20)
                 {
                     IEnumerable<BO.OpenCallInList> openCalls;
                     lock (AdminManager.BlMutex)
+                    {
                         openCalls = s_bl.Call.GetOpenCalls(BOvolunteer.Id, null, null);
+                    }
                     var randomCall = openCalls.OrderBy(x => Guid.NewGuid()).FirstOrDefault();
-                    lock (AdminManager.BlMutex)
-                        s_bl.Call.AssignCall(BOvolunteer.Id, randomCall!.Id);
+                    if (randomCall != null)
+                    {
+                        lock (AdminManager.BlMutex)
+                        {
+                            s_bl.Call.AssignCall(BOvolunteer.Id, randomCall.Id);
+                        }
+                    }
                 }
             }
             else
             {
-                lock (AdminManager.BlMutex)
-                    if (s_dal.Config.Clock - BOvolunteer.CallInProgress.OpeningTime > OneHour)
+                if (s_dal.Config.Clock - BOvolunteer.CallInProgress.OpeningTime > OneHour)
+                {
+                    lock (AdminManager.BlMutex)
+                    {
+                        s_bl.Call.CompletedCallUpdate(BOvolunteer.Id, BOvolunteer.CallInProgress.Id);
+                    }
+                }
+                else
+                {
+                    if (s_rand.NextDouble() <= 0.10)
                     {
                         lock (AdminManager.BlMutex)
-                            s_bl.Call.CompletedCallUpdate(BOvolunteer.Id, BOvolunteer.CallInProgress.Id);
-                    }
-                    else
-                    {
-                        if (s_rand.NextDouble() <= 0.10)
                         {
-                            lock (AdminManager.BlMutex)
-                                s_bl.Call.CanceledCallUpdate(BOvolunteer.Id, BOvolunteer.CallInProgress.Id);
+                            s_bl.Call.CanceledCallUpdate(BOvolunteer.Id, BOvolunteer.CallInProgress.Id);
                         }
                     }
+                }
             }
+            Observers.NotifyItemUpdated(volunteer.Id);
         }
+        Observers.NotifyListUpdated();
     }
     internal static async Task VolunteerUpdateCoordinatesAsync(DO.Volunteer volunteer)
     {

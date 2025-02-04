@@ -247,7 +247,8 @@ internal class Program
                         break;
                     case CallSubMenu.Delete:
                         Console.WriteLine("Please enter an Assignment id:");
-                        int id = int.Parse(Console.ReadLine());
+                        if (!int.TryParse(Console.ReadLine(), out int id))
+                            throw new InvalidInputException("Invalid Id");
                         s_dal.Assignment.Delete(id);
                         break;
                     case CallSubMenu.DeleteAll:

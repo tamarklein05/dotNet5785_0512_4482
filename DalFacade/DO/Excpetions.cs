@@ -51,7 +51,7 @@ public class DalXMLFileLoadCreateException : Exception
 }
 
 [Serializable]
-public class FormatException : Exception
+public class DalFormatException : Exception
 {
-    public FormatException (string? message) : base(message) { }
+    public DalFormatException (string? message) : base(message) { }
 }

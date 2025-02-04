@@ -19,26 +19,36 @@ sealed internal class DalList : IDal
     {
         internal static readonly DalList instance = new DalList();
     }
+
+    #region Volunteer
     /// <summary>
     /// Provides CRUD operations for Volunteer entities using a specific implementation.
     /// </summary>
     public IVolunteer Volunteer { get; } = new VolunteerImplementation();
-    
+    #endregion
+
+    #region Call
     /// <summary>
     /// Provides CRUD operations for Call entities using a specific implementation.
     /// </summary>
     public ICall Call { get; } = new CallImplementation();
+    #endregion
 
+    #region Assignment
     /// <summary>
     /// Provides CRUD operations for Assignment entities using a specific implementation.
     /// </summary>
     public IAssignment Assignment { get; } = new AssignmentImplementation();
+    #endregion
 
+    #region Config
     /// <summary>
     /// Provides configuration management using a specific implementation.
     /// </summary>
     public IConfig Config { get; } = new ConfigImplementation();
+    #endregion
 
+    #region ResetDB
     /// <summary>
     /// Resets the database by deleting all entities and resetting configuration settings.
     /// </summary>
@@ -49,6 +59,7 @@ sealed internal class DalList : IDal
         Assignment.DeleteAll();
         Config.Reset();
     }
+    #endregion
 }
 
 

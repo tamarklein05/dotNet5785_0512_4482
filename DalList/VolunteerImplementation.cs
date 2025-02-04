@@ -11,12 +11,12 @@ using System.Runtime.CompilerServices;
 /// </summary>
 internal class VolunteerImplementation : IVolunteer
 {
+    #region Create
     /// <summary>
     /// Creates a new volunteer and adds it to the data source.
     /// Throws an exception if a volunteer with the same ID already exists.
     /// </summary>
     /// <param name="item">The volunteer object to create.</param>
-
     [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public void Create(Volunteer item)
     {
@@ -29,13 +29,14 @@ internal class VolunteerImplementation : IVolunteer
             DataSource.Volunteers.Add(item);
         }
     }
+    #endregion
 
+    #region Delete
     /// <summary>
     /// Deletes a volunteer by its ID.
     /// Throws an exception if the volunteer does not exist.
     /// </summary>
     /// <param name="id">The ID of the volunteer to delete.</param>
-
     [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public void Delete(int id)
     {
@@ -53,24 +54,23 @@ internal class VolunteerImplementation : IVolunteer
     /// <summary>
     /// Deletes all volunteers from the data source.
     /// </summary>
-
     [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public void DeleteAll()
     {
         DataSource.Volunteers.Clear();
     }
+    #endregion
 
+    #region Read
     /// <summary>
     /// Reads a specific volunteer by its ID.
     /// Returns null if the volunteer is not found.
     /// </summary>
     /// <param name="id">The ID of the volunteer to read.</param>
     /// <returns>The volunteer object if found, otherwise null.</returns>
-
     [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public Volunteer? Read(int id)
     {
-
         return DataSource.Volunteers.FirstOrDefault(item => item.Id == id);
     }
 
@@ -81,9 +81,8 @@ internal class VolunteerImplementation : IVolunteer
     /// <returns>
     /// The first Volunteer object that satisfies the filter condition, or null if no matching object is found.
     /// </returns>
-
     [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
-    public Volunteer? Read (Func<Volunteer, bool> filter)
+    public Volunteer? Read(Func<Volunteer, bool> filter)
     {
         return DataSource.Volunteers.FirstOrDefault(filter);
     }
@@ -98,7 +97,6 @@ internal class VolunteerImplementation : IVolunteer
     /// <returns>
     /// An IEnumerable of Volunteer objects that match the filter condition, or all Volunteer objects if no filter is specified.
     /// </returns>
-
     [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public IEnumerable<Volunteer> ReadAll(Func<Volunteer, bool>? filter = null)
         // If a filter is provided, use LINQ to return only the items that satisfy the filter condition.
@@ -106,17 +104,17 @@ internal class VolunteerImplementation : IVolunteer
         ? from item in DataSource.Volunteers
           where filter(item)
           select item
-          // If no filter is provided, return all items in the data source.
+        // If no filter is provided, return all items in the data source.
         : from item in DataSource.Volunteers
           select item;
+    #endregion
 
-
+    #region Update
     /// <summary>
     /// Updates an existing volunteer in the data source.
     /// Throws an exception if the volunteer does not exist.
     /// </summary>
     /// <param name="item">The updated volunteer object.</param>
-
     [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
     public void Update(Volunteer item)
     {
@@ -128,4 +126,5 @@ internal class VolunteerImplementation : IVolunteer
         }
         throw new DalDoesNotExistException($"Volunteer with ID={item.Id} does Not exist");
     }
+    #endregion
 }

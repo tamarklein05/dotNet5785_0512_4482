@@ -27,5 +27,5 @@ public record Call
     /// <summary>
     /// Default constructor for stage 3
     /// </summary>
-    public Call() : this(0, TypeOfCall.None, null, null,  0, 0, default(DateTime), null) { }
+    public Call() : this(0, TypeOfCall.None, null, "",  0, 0, default(DateTime), null) { }
 }

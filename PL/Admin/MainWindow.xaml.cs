@@ -132,7 +132,7 @@ namespace PL
                 _observerWorking = true;
                 _ = Dispatcher.BeginInvoke(() =>
                 {
-                   CurrentTime=s_bl.Admin.ClockRequest();
+                    CurrentTime = s_bl.Admin.ClockRequest();
                     _observerWorking = false;
                 });
             }
@@ -206,7 +206,6 @@ namespace PL
                 Mouse.OverrideCursor = Cursors.Wait;
                 try
                 {
-                    //CloseAllWindowsExceptMain();
                     s_bl.Admin.InitializeDatabase();
                     MessageBox.Show("Database initialization completed successfully.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
                 }

@@ -10,12 +10,12 @@ using System.Runtime.CompilerServices;
 /// </summary>
 internal class AssignmentImplementation : IAssignment
 {
+    #region Create
     /// <summary>
     /// Creates a new assignment. Throws an exception if an assignment with the same ID already exists.
     /// </summary>
     /// <param name="item">The assignment to create.</param>
-
-    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public void Create(Assignment item)
     {
         if (Read(item.Id) != null)
@@ -27,12 +27,14 @@ internal class AssignmentImplementation : IAssignment
             DataSource.Assignments.Add(item);
         }
     }
+    #endregion
+
+    #region Delete
     /// <summary>
     /// Deletes an assignment by ID. Throws an exception if the assignment does not exist.
     /// </summary>
     /// <param name="id">The ID of the assignment to delete.</param>
-
-    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public void Delete(int id)
     {
         var assignment = Read(id);
@@ -42,30 +44,30 @@ internal class AssignmentImplementation : IAssignment
         }
         else
         {
-             DataSource.Assignments.Remove(assignment);
+            DataSource.Assignments.Remove(assignment);
         }
     }
 
     /// <summary>
     /// Deletes all assignments.
     /// </summary>
-
-    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public void DeleteAll()
     {
         DataSource.Assignments.Clear();
     }
+    #endregion
 
+    #region Read
     /// <summary>
     /// Reads an assignment by ID. Returns null if no assignment with the specified ID exists.
     /// </summary>
     /// <param name="id">The ID of the assignment to read.</param>
     /// <returns>The assignment if found; otherwise, null.</returns>
-
-    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public Assignment? Read(int id)
     {
-      return DataSource.Assignments.FirstOrDefault(item => item.Id == id);
+        return DataSource.Assignments.FirstOrDefault(item => item.Id == id);
     }
 
     /// <summary>
@@ -75,11 +77,9 @@ internal class AssignmentImplementation : IAssignment
     /// <returns>
     /// The first Assignment object that satisfies the filter condition, or null if no matching object is found.
     /// </returns>
-
-    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public Assignment? Read(Func<Assignment, bool> filter)
     {
-        // Uses LINQ's FirstOrDefault to find the first Assignment object that matches the filter.
         return DataSource.Assignments.FirstOrDefault(filter);
     }
 
@@ -93,8 +93,7 @@ internal class AssignmentImplementation : IAssignment
     /// <returns>
     /// An IEnumerable of Assignment objects that match the filter condition, or all Assignment objects if no filter is specified.
     /// </returns>
-
-    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public IEnumerable<Assignment> ReadAll(Func<Assignment, bool>? filter = null)
        => filter != null
         ? from item in DataSource.Assignments
@@ -102,13 +101,14 @@ internal class AssignmentImplementation : IAssignment
           select item
         : from item in DataSource.Assignments
           select item;
+    #endregion
 
+    #region Update
     /// <summary>
     /// Updates an existing assignment. Throws an exception if the assignment does not exist.
     /// </summary>
     /// <param name="item">The assignment to update.</param>
-
-    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public void Update(Assignment item)
     {
         var assignment = Read(item.Id);
@@ -120,4 +120,5 @@ internal class AssignmentImplementation : IAssignment
         }
         throw new DalDoesNotExistException($"Assignment with ID={item.Id} doesn't exist");
     }
+    #endregion
 }

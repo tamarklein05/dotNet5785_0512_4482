@@ -102,28 +102,17 @@ namespace PL.Call
                 });
             }
         }
-        private volatile bool observerWorking = false; //stage 7
-        private void VolunteerObserver()
-        {
-            if (!observerWorking)
-            {
-                observerWorking = true;
-                _ = Dispatcher.BeginInvoke(() =>
-                {
-                    int id = Volunteer!.Id;
-                    Volunteer = null;
-                    Volunteer = s_bl.Volunteer.Read(id);
-                    observerWorking = false;
-                });
-            }
-        }
-
+        
         /// <summary>
         /// Handles the selection change event for the type of call combo box.
         /// </summary>
         /// <param name="sender">The event sender.</param>
         /// <param name="e">The event arguments.</param>
         private void ComboBox_TypeOfCallSelection(object sender, SelectionChangedEventArgs e)
+        {
+            DisplayCalls();
+        }
+        private void OpenCallsListObserver()
         {
             DisplayCalls();
         }
@@ -140,20 +129,6 @@ namespace PL.Call
             OpenCallsList = s_bl.Call.GetOpenCalls(Volunteer.Id, CallType, null);
         }
 
-        /// <summary>
-        /// Handles the text changed event for the address text box.
-        /// </summary>
-        /// <param name="sender">The event sender.</param>
-        /// <param name="e">The event arguments.</param>
-        private void AddressChanged(object sender, TextChangedEventArgs e)
-        {
-            if (Volunteer == null)
-            {
-                return;
-            }
-            Volunteer.Address = SelectedAddress;
-            DisplayCalls();
-        }
         /// <summary>
         /// Handles the click event for the choose button.
         /// </summary>
@@ -199,8 +174,8 @@ namespace PL.Call
         /// <param name="e">The event arguments.</param>
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            s_bl.Call.AddObserver(ViewChangesToList);
-            //DisplayCalls();
+            s_bl.Call.AddObserver(OpenCallsListObserver);
+
         }
 
         /// <summary>
@@ -210,12 +185,30 @@ namespace PL.Call
         /// <param name="e">The event arguments.</param>
         private void Window_Closed(object sender, EventArgs e)
         {
-            s_bl.Call.RemoveObserver(ViewChangesToList);
+            s_bl.Call.RemoveObserver(OpenCallsListObserver);
         }
 
         private void UpdateButton_Click(object sender, RoutedEventArgs e)
         {
-           
+            if (Volunteer == null)
+            {
+                MessageBox.Show("No volunteer found.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            // Assuming there is a TextBox named AddressTextBox for the address input
+            Volunteer.Address = SelectedAddress;
+            DisplayCalls();
+
+            try
+            {
+                s_bl.Volunteer.Update(Volunteer.Id, Volunteer);
+                MessageBox.Show("Volunteer address updated successfully.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"An error occurred while updating the volunteer: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
     }
 }

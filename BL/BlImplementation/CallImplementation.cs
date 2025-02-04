@@ -374,7 +374,7 @@ internal class CallImplementation : BlApi.ICall
     public IEnumerable<BO.OpenCallInList> GetOpenCalls(int volunteerId, BO.TypeOfCall? filterByProperty, BO.OpenCallInListProperties? sortByproperty)
     {
         DO.Volunteer? volunteer;
-        IEnumerable<BO.OpenCallInList>? calls;
+        IEnumerable<BO.OpenCallInList> calls;
         lock (AdminManager.BlMutex)
             volunteer = _dal.Volunteer.Read(volunteerId);
         if (volunteer == null)
@@ -396,7 +396,7 @@ internal class CallImplementation : BlApi.ICall
                         CallAddress = call.Adress,
                         OpeningTime = call.OpeningTime,
                         MaxTime = call.MaxTime,
-                        CallDistance = CallManager.GetDistanceType(volunteerId, call.Id)
+                        CallDistance = distance
                     };
         }
         calls = calls.Where(call => filterByProperty == null || call.TypeOfCall == filterByProperty);

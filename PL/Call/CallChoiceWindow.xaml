@@ -47,7 +47,7 @@
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
         <Label Content="Enter Address:" HorizontalAlignment="Left" Grid.Column="0" Grid.Row="0" VerticalAlignment="Top" FontFamily="Tunga" FontSize="18" FontWeight="Bold" Margin="10,10,0,0" Foreground="SteelBlue"/>
-        <TextBox Text="{Binding SelectedAddress, Mode=TwoWay}" Margin="10,10,0,0" BorderBrush="SteelBlue" BorderThickness="1" Grid.Column="1" Grid.Row="0" Height="30" VerticalAlignment="Top" HorizontalAlignment="Left" Width="300" />
+        <TextBox Text="{Binding SelectedAddress, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="10,10,0,0" BorderBrush="SteelBlue" BorderThickness="1" Grid.Column="1" Grid.Row="0" Height="30" VerticalAlignment="Top" HorizontalAlignment="Left" Width="300" />
         <Label Content="Choose Call Type:" HorizontalAlignment="Left" Grid.Column="0" Grid.Row="1" VerticalAlignment="Top" FontFamily="Tunga" FontWeight="Bold" Foreground="SteelBlue" FontSize="18" Margin="10,10,0,0"/>
         <ComboBox 
           ItemsSource="{Binding Source={StaticResource CallsCollectionKey}}"

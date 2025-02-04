@@ -18,16 +18,16 @@ internal class AssignmentImplementation : IAssignment
     /// </summary>
     /// <param name="element">The XElement representing an assignment.</param>
     /// <returns>An Assignment object.</returns>
-    /// <exception cref="DO.FormatException">Thrown if required fields cannot be converted.</exception>
+    /// <exception cref="DO.DalFormatException">Thrown if required fields cannot be converted.</exception>
     [MethodImpl(MethodImplOptions.Synchronized)] // stage 7
     static Assignment ConvertToAssignment(XElement element)
     {
         return new DO.Assignment()
         {
-            Id = element.ToIntNullable("Id") ?? throw new DO.FormatException("can't convert id"),
-            CallId = element.ToIntNullable("CallId") ?? throw new DO.FormatException("can't convert call id"),
-            VolunteerId = element.ToIntNullable("VolunteerId") ?? throw new DO.FormatException("can't convert volunteer id"),
-            EntryTime = element.ToDateTimeNullable("EntryTime") ?? throw new DO.FormatException("can't convert time of call"),
+            Id = element.ToIntNullable("Id") ?? throw new DO.DalFormatException("can't convert id"),
+            CallId = element.ToIntNullable("CallId") ?? throw new DO.DalFormatException("can't convert call id"),
+            VolunteerId = element.ToIntNullable("VolunteerId") ?? throw new DO.DalFormatException("can't convert volunteer id"),
+            EntryTime = element.ToDateTimeNullable("EntryTime") ?? throw new DO.DalFormatException("can't convert time of call"),
             EndTime = element.ToDateTimeNullable("EndTime"),
             TypeOfEnd = element.ToEnumNullable<DO.TerminationStatus>("TypeOfEnd")
         };

@@ -8,6 +8,8 @@ using System.Collections.Generic;
 /// </summary>
 internal class ConfigImplementation : IConfig
 {
+    #region Properties
+
     /// <summary>
     /// Gets or sets the current system clock (DateTime).
     /// </summary>
@@ -36,6 +38,10 @@ internal class ConfigImplementation : IConfig
     /// </summary>
     public int NextAssignmentId => Config.NextAssignmentId;
 
+    #endregion
+
+    #region Methods
+
     /// <summary>
     /// Resets all configuration values to their default states.
     /// </summary>
@@ -43,4 +49,6 @@ internal class ConfigImplementation : IConfig
     {
         Config.Reset();
     }
+
+    #endregion
 }

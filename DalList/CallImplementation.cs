@@ -9,28 +9,28 @@ using System.Runtime.CompilerServices;
 /// </summary>
 internal class CallImplementation : ICall
 {
+    #region Create
     /// <summary>
     /// Creates a new call and adds it to the data source. 
     /// The call ID is automatically assigned by the configuration.
     /// </summary>
     /// <param name="item">The call object to create.</param>
-    /// 
-    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public void Create(Call item)
     {
         int newId = Config.NextCallId; // Get next unique ID for the call.
         Call copy = item with { Id = newId };
         DataSource.Calls.Add(copy);
-
     }
+    #endregion
 
+    #region Delete
     /// <summary>
     /// Deletes a call by its ID from the data source. 
     /// Throws an exception if the call does not exist.
     /// </summary>
     /// <param name="id">The ID of the call to delete.</param>
-
-    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public void Delete(int id)
     {
         var assignment = Read(id);
@@ -43,26 +43,27 @@ internal class CallImplementation : ICall
             DataSource.Calls.Remove(assignment);
         }
     }
+
     /// <summary>
     /// Deletes all calls from the data source.
     /// </summary>
-
-    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public void DeleteAll()
     {
         DataSource.Calls.Clear();
     }
+    #endregion
+
+    #region Read
     /// <summary>
     /// Reads a specific call by its ID from the data source.
     /// Returns null if the call with the specified ID is not found.
     /// </summary>
     /// <param name="id">The ID of the call to read.</param>
     /// <returns>The call object if found, otherwise null.</returns>
-
-    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public Call? Read(int id)
     {
-
         return DataSource.Calls.FirstOrDefault(item => item.Id == id);
     }
 
@@ -73,12 +74,10 @@ internal class CallImplementation : ICall
     /// <returns>
     /// The first Call object that satisfies the filter condition, or null if no matching object is found.
     /// </returns>
-
-    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public Call? Read(Func<Call, bool> filter)
     {
         return DataSource.Calls.FirstOrDefault(filter);
-       
     }
 
     /// <summary>
@@ -91,22 +90,22 @@ internal class CallImplementation : ICall
     /// <returns>
     /// An IEnumerable of Call objects that match the filter condition, or all Call objects if no filter is specified.
     /// </returns>
-
-    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
-    public IEnumerable<Call> ReadAll(Func< Call, bool>? filter = null)
+    [MethodImpl(MethodImplOptions.Synchronized)]
+    public IEnumerable<Call> ReadAll(Func<Call, bool>? filter = null)
        => filter != null
         ? from item in DataSource.Calls
           where filter(item)
           select item
         : from item in DataSource.Calls
           select item;
+    #endregion
 
+    #region Update
     /// <summary>
     /// Updates an existing call. If the call doesn't exist, throws an exception.
     /// </summary>
     /// <param name="item">The updated call object.</param>
-
-    [MethodImpl(MethodImplOptions.Synchronized)] //stage 7
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public void Update(Call item)
     {
         var assignment = Read(item.Id);
@@ -117,4 +116,5 @@ internal class CallImplementation : ICall
         }
         throw new DalDoesNotExistException($"Call with ID={item.Id} doesn't exist");
     }
+    #endregion
 }

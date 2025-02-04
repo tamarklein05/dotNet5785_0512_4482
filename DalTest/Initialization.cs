@@ -20,6 +20,8 @@ public static class Initialization
     private static readonly Random s_rand = new(); // Random instance for generating random data.
     private static IDal? s_dal; // Data Access Layer interface instance.
 
+    #region CreateMethods
+
     /// <summary>
     /// Creates mock data for Volunteers and adds them to the DAL.
     /// </summary>
@@ -264,7 +266,7 @@ public static class Initialization
             s_dal?.Assignment?.Create(new Assignment(1, callId, volunteerId, start, end, reason));
 
         }
-        for (int i=17; i<40; i++)
+        for (int i = 17; i < 40; i++)
         {
             Call currentCall = calls.ElementAt(i);
             int callId = currentCall.Id;
@@ -313,62 +315,6 @@ public static class Initialization
             }
             s_dal?.Assignment?.Create(new Assignment(14, callId, volunteerId, start, end, reason));
         }
-        //var volunteers = s_dal?.Volunteer?.ReadAll();
-        //var calls = s_dal?.Call?.ReadAll();
-        //if (volunteers == null || calls == null || s_dal?.Config == null) return; // Ensure volunteers, calls, and config are not null
-
-        //for (int i = 0; i < calls.Count() - 10; i++)
-        //{
-        //    Call current = calls.ElementAt(i);
-        //    int callId = current.Id;
-        //    if (volunteers == null || volunteers.Count() == 0) return; // Ensure there are volunteers available
-        //    int volunteerId = volunteers.ElementAt(s_rand.Next(volunteers.Count())).Id; // Random volunteer from list
-
-        //    int range = (int)(current.MaxTime?.Subtract(current.OpeningTime).TotalSeconds)!;
-        //    if (current.MaxTime is not null && current.MaxTime < s_dal?.Config.Clock)
-        //        range = (int)(s_dal.Config.Clock.Subtract(current.OpeningTime).TotalSeconds);
-        //    DateTime start = current.OpeningTime.AddSeconds(s_rand.Next(range));
-
-        //    // Random end time between the start time and the deadline or the current system time
-        //    range = (int)(current.MaxTime?.Subtract(start).TotalSeconds)!;
-        //    if (current.MaxTime is null || current.MaxTime < s_dal?.Config.Clock)
-        //        range = (int)s_dal!.Config.Clock.Subtract(start).TotalSeconds;
-        //    DateTime? end = start.AddSeconds(s_rand.Next(range));
-        //    TerminationStatus? reason = null;
-
-        //    if (i < 5)
-        //    {
-        //        reason = TerminationStatus.ManagerCancel;
-        //    }
-        //    else if (i >= 5 && i < 15)
-        //    {
-        //        reason = TerminationStatus.SelfCancel;
-        //    }
-        //    else if (i >= 15 && i < 35)
-        //    {
-        //        if (current.MaxTime < s_dal!.Config.Clock)
-        //        {
-        //            end = current.MaxTime;
-        //            reason = TerminationStatus.Expired;
-        //        }
-        //        else
-        //        {
-        //            reason = TerminationStatus.Treated;
-        //        }
-        //    }
-        //    else if (i >= 35 && i < 50) // Still in progress
-        //    {
-        //        reason = null;
-        //        end = null;
-        //    }
-        //    else // Open calls
-        //    {
-        //        reason = null;
-        //        end = null;
-        //    }
-
-        //    s_dal?.Assignment?.Create(new Assignment(1, callId, volunteerId, start, end, reason));
-        //}
     }
 
     /// <summary>
@@ -394,6 +340,8 @@ public static class Initialization
 
 
     }
+    #endregion
+
     /// <summary>
     /// This method is implemented with the help of GitHub Copilot
     /// Encrypts the given plain text using AES encryption.
@@ -430,42 +378,6 @@ public static class Initialization
             }
 
             return Convert.ToBase64String(encryptedBytes);
-        }
-    }
-
-    /// <summary>
-    /// This method is implemented with the help of GitHub Copilot
-    /// Decrypts the given encrypted text using AES decryption.
-    /// </summary>
-    /// <param name="encryptedText">The encrypted text in Base64 format.</param>
-    /// <returns>The decrypted plain text.</returns>
-    /// <exception cref="ArgumentException">Thrown when the encrypted text is null or empty.</exception>
-    public static string Decrypt(string encryptedText)
-    {
-        if (string.IsNullOrEmpty(encryptedText))
-        {
-            throw new ArgumentException("Encrypted password cannot be null or empty", nameof(encryptedText));
-        }
-
-        byte[] key = Encoding.UTF8.GetBytes("1234567890123456"); // 16-byte key for AES encryption
-        byte[] encryptedBytes = Convert.FromBase64String(encryptedText);
-
-        using (Aes aes = Aes.Create())
-        {
-            aes.Key = key;
-            byte[] iv = new byte[16];
-            Array.Copy(encryptedBytes, 0, iv, 0, iv.Length);
-            aes.IV = iv;
-
-            ICryptoTransform decryptor = aes.CreateDecryptor(aes.Key, aes.IV);
-
-            using (var ms = new System.IO.MemoryStream(encryptedBytes, 16, encryptedBytes.Length - 16))
-            using (var cs = new CryptoStream(ms, decryptor, CryptoStreamMode.Read))
-            using (var reader = new System.IO.StreamReader(cs))
-            {
-                string decryptedPassword = reader.ReadToEnd();
-                return decryptedPassword;
-            }
         }
     }
 };
