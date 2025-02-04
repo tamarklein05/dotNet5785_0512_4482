@@ -8,6 +8,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8A2CFF11-7987-482E-90A6-E5541DD0F379}"
 	ProjectSection(SolutionItems) = preProject
 		README.md = README.md
+		דוח_סיום_פרוייקט.docx = דוח_סיום_פרוייקט.docx
 	EndProjectSection
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DalFacade", "DalFacade\DalFacade.csproj", "{0E709391-DF03-4120-9878-B52697846A0D}"
