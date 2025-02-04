@@ -5,13 +5,13 @@
     <Name>Dani Levy</Name>
     <PhoneNumber>0525744777</PhoneNumber>
     <Email>Dani2000@gmail.com</Email>
-    <Password>dilFugLP4Gi8CP3UvM1c79HG+DnR6Kf6PV18RC/kGo4=</Password>
+    <Password>KR7qeXwOMIfEN25dGjBBBYEjTf4RyI/OhoUEo9R3O9w=</Password>
     <Address>Chevron 22, Bnei Brak, Israel</Address>
     <Latitude>32.08566</Latitude>
     <Longitude>34.826199</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>4</MaxDistance>
+    <MaxDistance>3</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -19,13 +19,13 @@
     <Name>Eli Amar</Name>
     <PhoneNumber>0545832866</PhoneNumber>
     <Email>EliA@gmail.com</Email>
-    <Password>5KC4Um1uGUN5+zScFSucd8Yw0TUPF6g5s1F2JOnYF4U=</Password>
+    <Password>iMm9iTfbEjeiPSehwXeovbhdjFtINP4lgbTfIR3F9zA=</Password>
     <Address>Amiel 6, Bnei Brak, Israel</Address>
     <Latitude>32.0790639</Latitude>
     <Longitude>34.8276657</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>3</MaxDistance>
+    <MaxDistance>10</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -33,13 +33,13 @@
     <Name>Yair Lapid</Name>
     <PhoneNumber>0545877664</PhoneNumber>
     <Email>Lapid@gmail.com</Email>
-    <Password>CLtzCE0UCDwcex7Jp4R1bbB1mDJX4LoekOc1QVZ2RS4=</Password>
+    <Password>E5wb+4SABrZhdfI5zLLCYZLbSyV/8xkbeftHqlt95lI=</Password>
     <Address>Daniel 8, Bnei Brak, Israel</Address>
     <Latitude>32.081888</Latitude>
     <Longitude>34.826228</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>6</MaxDistance>
+    <MaxDistance>10</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -47,13 +47,13 @@
     <Name>Ariel Sharon</Name>
     <PhoneNumber>0548789756</PhoneNumber>
     <Email>Ariel15@gmail.com</Email>
-    <Password>H9hdEfDqsbodMQBYOKlXWRd0sxSdIepkwsRvADO3z7M=</Password>
+    <Password>dBVm1FXePYwwlTAEwfBz855Gnm9lyxm3galzw5i9xe8=</Password>
     <Address>Avishai 3, Ramat Gan, Israel</Address>
     <Latitude>32.071749</Latitude>
     <Longitude>34.823386</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>8</MaxDistance>
+    <MaxDistance>1</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -61,13 +61,13 @@
     <Name>Ronen Bar</Name>
     <PhoneNumber>0543678921</PhoneNumber>
     <Email>RBar@gmail.com</Email>
-    <Password>vSsdUrOMkgUq3etDZHAoeHrkcEf1G0pw7vCPohMIKoA=</Password>
+    <Password>NwM7EN5GJzP+ZbyVY7pwAmB8iOab42LHW6uVK3mvTZ8=</Password>
     <Address>Rabi Akiva 102, Bnei Brak, Israel</Address>
     <Latitude>32.085832</Latitude>
     <Longitude>34.832693</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>6</MaxDistance>
+    <MaxDistance>10</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -75,13 +75,13 @@
     <Name>Moshe Gafni</Name>
     <PhoneNumber>0528754333</PhoneNumber>
     <Email>Gafni@gmail.com</Email>
-    <Password>VSmp20ev5rsNN6mriEA5Jg67HZw6KqlfRduzkvt8W+I=</Password>
+    <Password>mdIV8IjqG6HynbA7+Bm4k3Ul/nHgN72q19HNoYBgNH4=</Password>
     <Address>Golomb 4, Ramat Gan, Israel</Address>
     <Latitude>32.075549</Latitude>
     <Longitude>34.830135</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>5</MaxDistance>
+    <MaxDistance>6</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -89,13 +89,13 @@
     <Name>Shaul Menachem</Name>
     <PhoneNumber>0547668797</PhoneNumber>
     <Email>Shaul222@gmail.com</Email>
-    <Password>aJhwUJJFHBnmRW7wCUk8Uy8q8J5nQiY8S0YMapyEtTk=</Password>
+    <Password>fzLv+qq8j5AJ22GScE7GD/rMWIxbstpDkZWNDuhTLNo=</Password>
     <Address>Rashi 3, Bnei Brak, Israel</Address>
     <Latitude>32.085477</Latitude>
     <Longitude>34.835532</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>5</MaxDistance>
+    <MaxDistance>2</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -103,13 +103,13 @@
     <Name>Shiri Shabtay</Name>
     <PhoneNumber>0547653222</PhoneNumber>
     <Email>11Shiri@gmail.com</Email>
-    <Password>OSHQoa/O92CStozeJCg9B4wff1NTW32wffnoP3BVVWg=</Password>
+    <Password>CV962tuqbsy8uMJHiJhktzASMUjinnoMS05VMxw2eqc=</Password>
     <Address>Habanim 5, Ramat Gan, Israel</Address>
     <Latitude>32.084998</Latitude>
     <Longitude>34.824821</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>10</MaxDistance>
+    <MaxDistance>5</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -117,13 +117,13 @@
     <Name>Orly Lev</Name>
     <PhoneNumber>0523455678</PhoneNumber>
     <Email>OrlyLev@gmail.com</Email>
-    <Password>QM8NdmB4y8sqSC24AJsDoZLTNrveMiNHv95FfUD2O3A=</Password>
+    <Password>SLlgkkBg97LWcDIQ8/Q3/1DEHQattW2778eSH1UcubY=</Password>
     <Address>Habanim 3,Ramat Gan,Israel</Address>
     <Latitude>32.085179</Latitude>
     <Longitude>34.824798</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>2</MaxDistance>
+    <MaxDistance>9</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -131,13 +131,13 @@
     <Name>Ishay Shimon</Name>
     <PhoneNumber>0525677844</PhoneNumber>
     <Email>IS7844@gmail.com</Email>
-    <Password>3Vxg0K7O5BzCAt9eU/n9emiQIx5WLqpAQAQoVO6O/Po=</Password>
+    <Password>tj5yqJAh974svPskiAyc9i0HuKM5JKouvr/7OcniadA=</Password>
     <Address>Gordon 8, Bnei Brak, Israel</Address>
     <Latitude>32.077245</Latitude>
     <Longitude>34.830205</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>7</MaxDistance>
+    <MaxDistance>9</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -145,13 +145,13 @@
     <Name>Tamar Ashkenazi</Name>
     <PhoneNumber>0546899768</PhoneNumber>
     <Email>Tamar9768@gmail.com</Email>
-    <Password>sCWVCReN0vnDXF2LMeDXkumf6jufakcs2Co/ZFn13lo=</Password>
+    <Password>yRiPJ0n2Ww33frjXPf7b3BHM/NkLaWTIHyyKhZB5svo=</Password>
     <Address>Yael 4, Bnei Brak, Israel</Address>
     <Latitude>32.078066</Latitude>
     <Longitude>34.83184</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>6</MaxDistance>
+    <MaxDistance>7</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -159,13 +159,13 @@
     <Name>Yonatan Biton</Name>
     <PhoneNumber>0525666784</PhoneNumber>
     <Email>Biton33@gmail.com</Email>
-    <Password>2AoRtEiEjZc4t7RsXR/8Fr+YjjKbyjFgHBCa4IRtPZw=</Password>
+    <Password>VdF4SrYA5NTR47zimLkPr8PvezX3IrXoQxzqHm1SgY8=</Password>
     <Address>Chevron 12, Bnei Brak, Israel</Address>
     <Latitude>32.084181</Latitude>
     <Longitude>34.826343</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>7</MaxDistance>
+    <MaxDistance>2</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -173,13 +173,13 @@
     <Name>Ariel Niv</Name>
     <PhoneNumber>0556544323</PhoneNumber>
     <Email>ANiv1@gmail.com</Email>
-    <Password>FIvI4k9GHmhY4NPaaJHdfd2llrSFsdHs9NwehprNz+k=</Password>
+    <Password>N3Q0O5QFLAWAubfvTZna//CT/bB1vDxk+7iepGVPBSk=</Password>
     <Address>Ben Gurion 17, Ramat Gan, Israel</Address>
     <Latitude>32.093092</Latitude>
     <Longitude>34.822515</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>3</MaxDistance>
+    <MaxDistance>9</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -187,13 +187,13 @@
     <Name>Daniel Katz</Name>
     <PhoneNumber>0525677896</PhoneNumber>
     <Email>D5677896@gmail.com</Email>
-    <Password>ywBJZDWKfj73lpbeM6LPkTo/8DPZA/jSGY+MlnQ71SY=</Password>
+    <Password>ipqkVHah6EDhWoz1UdNP2Xh8gqzAHB55PWA+aq5ZgnY=</Password>
     <Address>Rabi Akiva 5,Bnei Brak,Israel</Address>
     <Latitude>32.0906455</Latitude>
     <Longitude>34.8256817</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>7</MaxDistance>
+    <MaxDistance>1</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -201,13 +201,13 @@
     <Name>Michal Chemed</Name>
     <PhoneNumber>0543336785</PhoneNumber>
     <Email>MichalChemed@gmail.com</Email>
-    <Password>RUfKMUpwhuhGh+IzHRrPo1FCejKulwMZgMFtjlwLm0A=</Password>
+    <Password>1c1cIMWK/CD/U7SBvumNjIy/h53ewnfFniVOZhdQZp0=</Password>
     <Address>HaRoeh 105,Ramat Gan,Israel</Address>
     <Latitude>32.080625</Latitude>
     <Longitude>34.82586</Longitude>
     <Role>Volunteer</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>10</MaxDistance>
+    <MaxDistance>1</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -215,13 +215,13 @@
     <Name>Chaya Azmon</Name>
     <PhoneNumber>0525447925</PhoneNumber>
     <Email>Ca2005@gmail.com</Email>
-    <Password>qPz3DCmv4woWXHbz79wJL5wSu0lAoxW5k9QARXxjJBE=</Password>
+    <Password>N4Q3LX54rGdL8kl7TNORe/7v+oh0/FF7t0gjvp53fqY=</Password>
     <Address>Yeoshua 2, Bnei Brak, Israel</Address>
     <Latitude>32.085771</Latitude>
     <Longitude>34.827923</Longitude>
     <Role>Volunteer</Role>
     <IsActive>false</IsActive>
-    <MaxDistance>8</MaxDistance>
+    <MaxDistance>10</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -229,13 +229,13 @@
     <Name>Rachel Orlik</Name>
     <PhoneNumber>0545232379</PhoneNumber>
     <Email>Orlikr@gmail.com</Email>
-    <Password>CPPGs45LihOmJsT2kQpQqdkcG/0G4jDfj5hQgGFv544=</Password>
+    <Password>fmLuRO8OQsKh2HAL+/oEipvaz3h/FF/RKldD/vTJ8+g=</Password>
     <Address>Amiel 8, Bnei Brak, Israel</Address>
     <Latitude>32.0790011</Latitude>
     <Longitude>34.8274486</Longitude>
     <Role>Volunteer</Role>
     <IsActive>false</IsActive>
-    <MaxDistance>7</MaxDistance>
+    <MaxDistance>4</MaxDistance>
     <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
   <Volunteer>
@@ -243,13 +243,13 @@
     <Name>Yoni Meshulam</Name>
     <PhoneNumber>0525667897</PhoneNumber>
     <Email>Yoni7897@gmail.com</Email>
-    <Password>Ju3v76V6Q0W0mtg46h2u7KDFoCPDX/S3b0m87FOyIMs=</Password>
-    <Address>Yavne 4, Ramat Gan</Address>
-    <Latitude>32.08</Latitude>
-    <Longitude>34.83</Longitude>
+    <Password>949eN0SFZHW8lpIWph5GLK9g3TAbXQFtvsnOns2qNmg=</Password>
+    <Address>Hagilgal 3, Ramat Gan,Israel</Address>
+    <Latitude>32.080625</Latitude>
+    <Longitude>34.82586</Longitude>
     <Role>Admin</Role>
     <IsActive>true</IsActive>
-    <MaxDistance>5</MaxDistance>
-    <TypeOfDistance>WalkingDistance</TypeOfDistance>
+    <MaxDistance>4</MaxDistance>
+    <TypeOfDistance>AirDistance</TypeOfDistance>
   </Volunteer>
 </ArrayOfVolunteer>
