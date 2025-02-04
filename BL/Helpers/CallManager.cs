@@ -6,6 +6,7 @@ using System.Net;
 using System.Xml;
 using Microsoft.EntityFrameworkCore.ChangeTracking.Internal;
 using Microsoft.EntityFrameworkCore.Storage.Json;
+using DO;
 
 /// <summary>
 /// Manages various call-related operations.
@@ -97,7 +98,161 @@ internal static class CallManager
 
         throw new BlNotImplementedException("The call isn't in treatment at all");
     }
+    internal static void AssignCallToVolunteer(int volunteerId, int callId)
+    {
+        DO.Call? call;
+        IEnumerable<DO.Assignment>? openAssignments;
+        // Fetch the call from the data layer
+        lock (AdminManager.BlMutex)
+            call = s_dal.Call.Read(callId);
+        if (call == null)
+        {
+            throw new BlDoesNotExistException($"Call with ID {callId} not found.");
+        }
 
+        // Check if the call has expired
+        if (call.MaxTime.HasValue && call.MaxTime.Value < AdminManager.Clock)
+        {
+            throw new BlInvalidOperationException("Cannot handle an already closed call.");
+        }
+
+        // Check if the call is already being handled
+        lock (AdminManager.BlMutex)
+            openAssignments = s_dal.Assignment.ReadAll(a => a.CallId == callId && !a.EndTime.HasValue && !a.TypeOfEnd.HasValue);
+        if (openAssignments.Any())
+        {
+            throw new BlInvalidOperationException("Call is already being handled by another volunteer.");
+        }
+
+        // Create a new assignment entity
+        var newAssignment = new DO.Assignment
+        {
+            Id = 0,
+            CallId = callId,
+            VolunteerId = volunteerId,
+            EntryTime = AdminManager.Clock,
+            EndTime = null,
+            TypeOfEnd = null
+        };
+
+        try
+        {
+            // Attempt to add the new assignment to the data layer
+            lock (AdminManager.BlMutex)
+                s_dal.Assignment.Create(newAssignment);
+        }
+
+        catch (DO.DalAlreadyExistsException ex)
+        {
+            throw new BlAlreadyExistsException("Failed to create call.", ex);
+        }
+        Observers.NotifyListUpdated();
+        VolunteerManager.Observers.NotifyListUpdated();
+        VolunteerManager.Observers.NotifyItemUpdated(volunteerId);
+        Observers.NotifyItemUpdated(callId);
+    }
+
+    internal static void CompletedCallUpdate(int volunteerId, int assignmentId)
+    {
+        DO.Volunteer? volunteer;
+        DO.Assignment? assignment;
+        // Fetch the assignment from the data layer
+        lock (AdminManager.BlMutex)
+            volunteer = s_dal.Volunteer.Read(volunteerId);
+        lock (AdminManager.BlMutex)
+            assignment = s_dal.Assignment.Read(assignmentId);
+        if (assignment == null)
+        {
+            throw new BlDoesNotExistException($"Assignment with ID {assignmentId} not found.");
+        }
+
+        // Check if the requester is the volunteer for whom the assignment is registered
+        if (assignment.VolunteerId != volunteerId && (volunteer == null || (BO.Role)volunteer.Role != BO.Role.Admin))
+        {
+            throw new BlUnauthorizedAccessException("Volunteer does not have permission to end this assignment.");
+        }
+
+        // Check if the assignment is open
+        if (assignment.EndTime.HasValue || assignment.TypeOfEnd.HasValue)
+        {
+            throw new BlInvalidOperationException("Assignment is already closed or canceled.");
+        }
+
+        // Update the assignment with end time and status
+        var newAssignment = new DO.Assignment
+        {
+            Id = assignmentId,
+            CallId = assignment.CallId,
+            VolunteerId = assignment.VolunteerId,
+            EntryTime = assignment.EntryTime,
+            EndTime = AdminManager.Clock,
+            TypeOfEnd = DO.TerminationStatus.Treated
+        };
+        try
+        {
+            // Attempt to update the assignment in the data layer
+            lock (AdminManager.BlMutex)
+                s_dal.Assignment.Update(newAssignment);
+
+        }
+
+        catch (DO.DalAlreadyExistsException ex)
+        {
+            throw new BlAlreadyExistsException("Failed to update assignment.", ex);
+        }
+        CallManager.Observers.NotifyItemUpdated(newAssignment.Id);
+        CallManager.Observers.NotifyListUpdated();
+        VolunteerManager.Observers.NotifyItemUpdated(volunteerId);
+        VolunteerManager.Observers.NotifyListUpdated();
+    }
+
+    internal static void CanceledCallUpdate(int volunteerId, int assignmentId)
+    {
+        DO.Volunteer? volunteer;
+        DO.Assignment? assignment;
+        lock (AdminManager.BlMutex)
+            volunteer = s_dal.Volunteer.Read(volunteerId);
+        lock (AdminManager.BlMutex)
+            assignment = s_dal.Assignment.Read(assignmentId);
+        if (assignment == null)
+        {
+            throw new BlDoesNotExistException($"Assignment with ID {assignmentId} not found.");
+        }
+
+        // Check if the requester is the volunteer for whom the assignment is registered
+        if (assignment.VolunteerId != volunteerId && volunteer!.Role != DO.Role.Admin)
+        {
+            throw new BlUnauthorizedAccessException("Volunteer does not have permission to end this assignment.");
+        }
+        if (assignment.EndTime.HasValue || assignment.TypeOfEnd.HasValue)
+        {
+            throw new BlInvalidOperationException("Assignment is already closed or canceled.");
+        }
+        var newAssignment = new DO.Assignment
+        {
+            Id = assignmentId,
+            CallId = assignment.CallId,
+            VolunteerId = assignment.VolunteerId,
+            EntryTime = assignment.EntryTime,
+            EndTime = AdminManager.Clock,
+            TypeOfEnd = (assignment.VolunteerId == volunteerId) ? DO.TerminationStatus.SelfCancel : DO.TerminationStatus.ManagerCancel,
+        };
+        try
+        {
+            // Attempt to update the assignment in the data layer
+            lock (AdminManager.BlMutex)
+                s_dal.Assignment.Update(newAssignment);
+        }
+        catch (DO.DalDoesNotExistException ex)
+        {
+            // Rethrow a suitable exception towards the display layer
+            throw new BlDoesNotExistException($"Failed to update assignment.", ex);
+        }
+        CallManager.Observers.NotifyItemUpdated(newAssignment.Id);
+        CallManager.Observers.NotifyListUpdated();
+        VolunteerManager.Observers.NotifyItemUpdated(volunteerId);
+        VolunteerManager.Observers.NotifyListUpdated();
+    }
     /// <summary>
     /// Updates the status of expired calls.
     /// </summary>
@@ -344,24 +499,24 @@ internal static class CallManager
     internal static double GetDistanceType(int volunteerId, int callId)
     {
         DO.Volunteer volunteer;
-        lock(AdminManager.BlMutex)
+        lock (AdminManager.BlMutex)
             volunteer = s_dal.Volunteer.Read(volunteerId) ?? throw new BlDoesNotExistException("Volunteer with ID " + volunteerId + " does not exist");
         if (string.IsNullOrEmpty(volunteer.Address)) return 0;
         string volunteerAddress = volunteer.Address ?? "";
 
         DO.Call? call;
-        lock(AdminManager.BlMutex)
+        lock (AdminManager.BlMutex)
             call = s_dal.Call.Read(callId);
         if (string.IsNullOrEmpty(call?.Adress)) throw new BlInvalidValueException("Call address in null");
         string callAddress = call?.Adress ?? "";
 
-        while(call?.Latitude == 190 || call?.Longtitude == 190)
+        while (call?.Latitude == 190 || call?.Longtitude == 190)
         {
             Task.Delay(1000).Wait();
-            lock(AdminManager.BlMutex)
+            lock (AdminManager.BlMutex)
                 call = s_dal.Call.Read(callId);
         }
-        return(volunteer?.TypeOfDistance) switch
+        return (volunteer?.TypeOfDistance) switch
         {
             DO.TypeOfDistance.WalkingDistance => CalculateWalkingDistance(volunteerAddress, callAddress),
             DO.TypeOfDistance.DrivingDistance => CalculateDrivingDistance(volunteerAddress, callAddress),

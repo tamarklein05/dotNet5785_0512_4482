@@ -22,7 +22,7 @@ namespace PL.Admin;
 /// </summary>
 public partial class CallsCount : Window
 {
-    public CallsCount(int id=0)
+    public CallsCount(int id = 0)
     {
         AdminId = id;
         RefreshCallsCountList();
@@ -54,27 +54,32 @@ public partial class CallsCount : Window
             _observerWorking = true;
             _ = Dispatcher.BeginInvoke(() =>
             {
-                 RefreshCallsCountList();
+                RefreshCallsCountList();
                 _observerWorking = false;
             });
         }
 
-     
+
     }
     private void RefreshCallsCountList()
     {
-        CallsCountList =s_bl.Call.GetCallsByStatus().ToList();
+        CallsCountList = s_bl.Call.GetCallsByStatus().ToList();
     }
     private void Window_Loaded(object sender, RoutedEventArgs e)
     {
         s_bl.Call.AddObserver(ViewChangesToList);
+        s_bl.Admin.AddConfigObserver(RefreshCallsCountList);
     }
     private void Window_Closed(object sender, EventArgs e)
-            => s_bl.Call.RemoveObserver(ViewChangesToList);
+    {
+        s_bl.Call.RemoveObserver(ViewChangesToList);
+        s_bl.Admin.RemoveConfigObserver(RefreshCallsCountList);
+
+    }
 
     private void BtnOpenShow_Click(object sender, RoutedEventArgs e)
     {
-        new CallListWindow(AdminId,BO.CallStatus.Open).Show();
+        new CallListWindow(AdminId, BO.CallStatus.Open).Show();
     }
     private void BtnOpenInRisk_Click(object sender, RoutedEventArgs e)
     {

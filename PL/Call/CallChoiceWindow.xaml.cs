@@ -112,11 +112,6 @@ namespace PL.Call
         {
             DisplayCalls();
         }
-        private void OpenCallsListObserver()
-        {
-            DisplayCalls();
-        }
-
         /// <summary>
         /// Displays the list of open calls based on the volunteer ID and call type.
         /// </summary>
@@ -149,7 +144,7 @@ namespace PL.Call
                     return;
                 }
                 s_bl.Call.AssignCall(Volunteer.Id, SelectedCall.Id);
-                MessageBox.Show($"The call was assigned successfully.\nDescription: {SelectedCall.Description}",
+                MessageBox.Show($"The call was assigned successfully.",
                                 "Success", MessageBoxButton.OK, MessageBoxImage.Information);
                 this.Close();
             }
@@ -174,7 +169,8 @@ namespace PL.Call
         /// <param name="e">The event arguments.</param>
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            s_bl.Call.AddObserver(OpenCallsListObserver);
+            s_bl.Call.AddObserver(ViewChangesToList);
+            s_bl.Volunteer.AddObserver(Volunteer.Id, ViewChangesToList);
 
         }
 
@@ -185,7 +181,8 @@ namespace PL.Call
         /// <param name="e">The event arguments.</param>
         private void Window_Closed(object sender, EventArgs e)
         {
-            s_bl.Call.RemoveObserver(OpenCallsListObserver);
+            s_bl.Call.RemoveObserver(ViewChangesToList);
+            s_bl.Volunteer.RemoveObserver(Volunteer.Id, ViewChangesToList);
         }
 
         private void UpdateButton_Click(object sender, RoutedEventArgs e)

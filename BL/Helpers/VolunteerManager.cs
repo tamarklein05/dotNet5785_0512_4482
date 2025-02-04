@@ -294,7 +294,7 @@ internal static class VolunteerManager
                     {
                         lock (AdminManager.BlMutex)
                         {
-                            s_bl.Call.AssignCall(BOvolunteer.Id, randomCall.Id);
+                            CallManager.AssignCallToVolunteer(BOvolunteer.Id, randomCall.Id);
                         }
                     }
                 }
@@ -305,7 +305,7 @@ internal static class VolunteerManager
                 {
                     lock (AdminManager.BlMutex)
                     {
-                        s_bl.Call.CompletedCallUpdate(BOvolunteer.Id, BOvolunteer.CallInProgress.Id);
+                        CallManager.CompletedCallUpdate(BOvolunteer.Id, BOvolunteer.CallInProgress.Id);
                     }
                 }
                 else
@@ -314,7 +314,7 @@ internal static class VolunteerManager
                     {
                         lock (AdminManager.BlMutex)
                         {
-                            s_bl.Call.CanceledCallUpdate(BOvolunteer.Id, BOvolunteer.CallInProgress.Id);
+                            CallManager.CanceledCallUpdate(BOvolunteer.Id, BOvolunteer.CallInProgress.Id);
                         }
                     }
                 }
