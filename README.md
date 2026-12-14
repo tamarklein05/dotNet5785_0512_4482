@@ -8,7 +8,6 @@ A Windows desktop application for managing volunteers and service calls. The sys
 - [Features](#features)
 - [Architecture](#architecture)
 - [Technology Stack](#technology-stack)
-- [Repository Structure](#repository-structure)
 - [Prerequisites](#prerequisites)
 - [Getting Started](#getting-started)
 - [Data Storage and Configuration](#data-storage-and-configuration)
@@ -75,48 +74,6 @@ The business-logic layer accesses the selected implementation through the shared
 - **XAML** for UI layouts and data binding
 - **XML** for configuration and file-based data storage
 - **NuGet** for dependency management
-
-Packages explicitly referenced by the project files include:
-
-- Microsoft.EntityFrameworkCore 9.0.1
-- Newtonsoft.Json 13.0.3
-- RestSharp 112.1.0
-- System.Diagnostics.DiagnosticSource 9.0.1
-- System.Net.Http 4.3.4
-
-## Repository Structure
-
-```text
-.
-├── dotNet5785_0512_4482.sln
-├── Stage0/
-│   └── Stage0.csproj
-├── DalFacade/
-│   ├── DalFacade.csproj
-│   ├── DalApi/
-│   └── DO/
-├── DalList/
-│   └── DalList.csproj
-├── DalXml/
-│   └── DalXml.csproj
-├── DalTest/
-│   └── DalTest.csproj
-├── BL/
-│   └── BL.csproj
-├── BlTest/
-│   └── BlTest.csproj
-├── PL/
-│   ├── PL.csproj
-│   ├── App.xaml
-│   └── Volunteer/
-├── xml/
-│   ├── dal-config.xml
-│   ├── data-config.xml
-│   ├── volunteers.xml
-│   ├── calls.xml
-│   └── assignments.xml
-└── README.md
-```
 
 ## Prerequisites
 
@@ -209,5 +166,3 @@ Call types include:
 Assignment termination statuses include treated, self-canceled, manager-canceled, and expired.
 
 ---
-
-This project was developed as part of the .NET coursework for the 5785 academic year.
